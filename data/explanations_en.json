@@ -1,0 +1,103 @@
+{
+ "q1": {
+  "explanation": "**Technology management** = learning how to steer both technology and people in a company. You combine three kinds of knowledge: *science*, *technical* and *business skills*. Technology itself is simply \"a practical way to meet a need\". The course has five blocks: **technology strategy, forecasting, roadmap, project management and information management**.",
+  "example": "A bike is technology: a practical way to meet the need 'get from A to B fast'. A technology manager at Swapfiets decides which technology (locks, app, GPS) to use and how.",
+  "short_answer": "Technology management gives people science, technical and business skills to manage people and systems in technology-based firms. Technology is a practical way to meet a need. It covers technology strategy, forecasting, roadmapping, project management and information management."
+ },
+ "q2": {
+  "explanation": "In the digital age technology moves so fast (*pace of change*) that a manager must understand both tech and business. Firms become **less hierarchical** and **more collaborative**, decisions become **data-driven** and faster. **Information** becomes a *key resource*. And **timing** is everything: adopting too late or the wrong way can kill your whole business model.",
+  "example": "Blockbuster ignored streaming and went bankrupt while Netflix won. Napster had the right technology (music online) but used it the wrong (illegal) way.",
+  "short_answer": "In the digital age you need **technological knowledge** plus a good understanding of **business**, because technology changes very fast. Decisions become faster and data-driven, and firms become less hierarchical. Timing matters: Blockbuster reacted too late and lost to Netflix."
+ },
+ "q3": {
+  "explanation": "The framework has 5 steps, remember **I-S-A-E-P**: **Identify** (what tech is out there?), **Select** (what fits our strategy?), **Acquire** (build or buy), **Exploit** (put it in products/processes), **Protect** (patents, copyrights, trademarks). Each step belongs to a course part: information mgmt, forecasting, project mgmt, roadmap, strategy.",
+  "example": "Amazon identifies robotics and cloud, selects what fits fast and cheap delivery, buys Kiva Systems (acquire), puts robots in warehouses and builds AWS (exploit), and files patents (protect).",
+  "short_answer": "The framework has five steps: **identify, select, acquire, exploit and protect** technology. Example: Amazon identified robotics, selected it to fit fast delivery, acquired Kiva Systems, exploited the robots in its warehouses and protects them with patents."
+ },
+ "q4": {
+  "explanation": "**Technology strategy** = an overall *business plan* of *principles, objectives and tactics* for using technology to reach the organization's goals. Three questions: **which** technologies (as a *portfolio*), **how** to acquire/develop/protect them, and **how to exploit** them for an *optimum return*. You build it in **5 steps**: steering committee + brainstorm, review the current setup, interview key people, analyze the data, prioritize plans. **Timing** is crucial.",
+  "example": "A hospital picks a portfolio: AI for scans + electronic patient records. First a steering committee, then interviews with doctors, then analysis and prioritizing.",
+  "short_answer": "**Technology strategy** is a business plan of principles, objectives and tactics for using technology to reach the **organizational objectives**. It decides **which technologies** to invest in (a **portfolio**), how to get them, and how to use them for an **optimum return**. Timing is crucial."
+ },
+ "q5": {
+  "explanation": "A **decision cube** (*data cube*) stores data in **3 or more dimensions**, e.g. *product × region × time*. It is the data model behind **OLAP**. You can **slice** (take one region) and **drill down** (from year to month). A **matrix** has only **2 dimensions**: rows × columns, like Excel.",
+  "example": "Question: \"How many washers were sold in the East in June vs. the forecast?\" That combines product, region, time and plan/actual. A cube does it in one go, a matrix cannot.",
+  "short_answer": "A decision cube stores data in three or more dimensions, for example product × region × time. A matrix has only two dimensions: rows and columns. With a cube (OLAP) you can slice and drill down, e.g. washers sold in the East in June vs. the forecast."
+ },
+ "q6": {
+  "explanation": "A good strategy has 4 advantages, remember **A-L-O-C**: **Alignment** with business objectives, **Long-term vision**, **Operational efficiency**, **Competitive advantage**. Plus: the **timing** is right and you involve **all major players** (marketing, finance, business development, outside experts).",
+  "example": "Amazon: robots, AWS and recommendation systems all serve the same goal of low cost and fast delivery. That is alignment.",
+  "short_answer": "A good technology strategy is aligned with the business goals and gives a **long-term vision**, **operational efficiency** and a **competitive advantage**. Example: **Amazon**'s robots and AWS all support fast, cheap delivery. Good timing matters too."
+ },
+ "q7": {
+  "explanation": "**OLAP** = *Online Analytical Processing*: **multidimensional** data analysis. Each aspect (product, price, cost, region, time) is a separate **dimension**. You get **fast, online answers to ad hoc queries**. It is a **business intelligence** tool, next to data mining, text mining and web mining.",
+  "example": "\"How many washers were sold in the East in June compared to the sales forecast?\": the classic OLAP example from the slides.",
+  "short_answer": "**OLAP** (Online Analytical Processing) is **multidimensional data analysis**: every aspect, like product, region or time, is a dimension. It gives fast answers to ad hoc questions. Example: how many washers were sold in the East in June compared to the forecast?"
+ },
+ "q8": {
+  "explanation": "**Technology forecasting** = every systematic attempt to anticipate the *direction, rate, characteristics and effects* of technological change. You use it for **strategic decisions**, **prioritizing R&D** and **new product development**. Every department uses forecasts: accounting, finance, HR, marketing, operations. In companies it is often called **technology intelligence**.",
+  "example": "An energy company forecasts how fast solar panels get cheaper before investing millions in solar energy.",
+  "short_answer": "**Technology forecasting** tries to **anticipate** the direction, speed and effects of technological change. You **use** it for strategic decisions, choosing R&D and new products, in every function (finance, marketing, operations). In firms it is called **technical intelligence**, e.g. before investing in solar energy."
+ },
+ "q9": {
+  "explanation": "A **cluster** = a group of data points that are similar to each other. **Clustering** is *data mining* without labels (*unsupervised*). In **k-means** you pick k groups, assign points to the nearest centre and move the centres until they stop moving. **Minimize** the distance *within* a cluster, **maximize** the distance *between* clusters.",
+  "example": "An online shop groups customers into segments (students, families). In the lecture: on a bridge, clustering found the centre of the cracks (crack detection).",
+  "short_answer": "A cluster is a group of similar data points, found with data mining without labels, e.g. **k-means clustering**. We **minimize** the distance within a cluster and **maximize** the distance between clusters. Example: customer segments, or finding cracks in a bridge."
+ },
+ "q10": {
+  "explanation": "A **time series** = values of one variable at fixed moments in time (e.g. monthly demand). You **predict the future from the past**. Three components: **trend, seasonality, noise**. Models: **SMA, DMA, exponential smoothing, SARIMA, LSTM**. To draw it: x-axis time, y-axis value, rising line + waves + noise.",
+  "example": "SMA with n=3: demand was 9, 8, 9 → forecast month 4 = (9+8+9)/3 = **8.67**. Ice cream sales: rise every year (trend), peak every summer (seasonality).",
+  "visualize": "Draw a line chart with time on the x-axis and value on the y-axis. Show a rising line (trend), a wave that returns every year (seasonality) and small random spikes (noise).",
+  "short_answer": "A time series is a sequence of values of one variable over time, like monthly sales. It has a trend, seasonality and noise, and we use past values to predict the future, e.g. with **SMA** or **DMA**. Draw: time on the x-axis, value on the y-axis, a rising wavy line."
+ },
+ "q11": {
+  "explanation": "A **model** = a *simplified representation of reality*. Covered: **agent-based modelling**, **cross impact analysis**, **causal models**, **diffusion modelling**, **System Dynamics** (Club of Rome, *Limits to Growth*), **Lotka-Volterra** (predator-prey, competing technologies), **digital twins**. **Monte Carlo** = run the model thousands of times with **random inputs** → you get a **distribution of outcomes** = risk.",
+  "example": "Monte Carlo for a construction project: every task gets a random duration, simulated 10,000 times → \"30% chance we finish late\".",
+  "short_answer": "A model is a simplified picture of reality used to predict the behaviour of a complex system. We covered agent-based modelling, **System Dynamics (Club of Rome)**, **Lotka-Volterra** and digital twins. **Monte Carlo** runs a model many times with random inputs to show the spread of outcomes, i.e. the risk."
+ },
+ "q12": {
+  "explanation": "A **technology roadmap** = a *high-level visual plan* that **communicates the technology strategy**. It links **short-term and long-term goals** to tech solutions. Three questions: **Where are we going? Where are we now? How can we get there?** Three layers: **know-why** (purpose/drivers), **know-what** (products/services), **know-how** (resources/technology). Today **knowledge graphs and LLMs** help build them.",
+  "example": "Tesla's roadmap: expensive Roadster → Model S → affordable Model 3, with battery technology as the know-how layer.",
+  "short_answer": "A **technology roadmap** is a high-level visual plan that communicates the technology strategy by **matching short-term and long-term** goals with technology solutions. It answers: where are we now, where are we going, and how do we get there? Today a **knowledge graph** and **LLMs** help build them."
+ },
+ "q13": {
+  "explanation": "**Project management** = applying *processes, methods, skills, knowledge and experience* to reach **specific objectives** within agreed limits. A project is **unique and temporary** (fixed time + budget). Three building blocks: **time** (scheduling), **cost** (budget), **quality** (*fitness for purpose*). Methods: **waterfall** (phases one after another), **lean** (cut waste), **agile/Scrum** (sprints, daily scrum).",
+  "example": "Building an app with Scrum: two-week sprints and a short daily scrum. Building a bridge = waterfall: plan everything first.",
+  "short_answer": "Project management is applying processes, methods and skills to reach specific goals within a fixed time and budget. Its building blocks are time (**scheduling**), cost and quality (**fitness for purpose**). Examples of methods: waterfall, lean and agile/Scrum."
+ },
+ "q14": {
+  "explanation": "**Big data** = data sets too large for normal tools: the **3 V's: volume, variety, velocity**. Three challenges: (1) **lack of knowledgeable professionals**, (2) **data growth issues** (storage must keep up), (3) **securing data**. Extra: poor understanding of massive data, confusion when selecting a **big data tool**, **integrating** many sources.",
+  "example": "A hospital collects terabytes of scans: too few data scientists, storage fills up, and patient data must be strictly secured.",
+  "short_answer": "Big data is data too large for normal tools (volume, variety, velocity). Three **big data challenges**: a lack of skilled professionals, fast data growth, and securing the data."
+ },
+ "q15": {
+  "explanation": "**MIS** = *management information systems*: combines **computer science, management science and operations research** with **behavioural issues**. **Sociotechnical view**: best results when social and technical systems are optimized together. An IS does **input → processing → output + feedback**. Three dimensions: **organizations, management, technology**. **Six strategic objectives**: operational excellence, new products/business models, customer & supplier intimacy, better decisions, competitive advantage, survival.",
+  "example": "A supermarket checkout system: scans items (input), updates stock (processing), sends a reorder (output), and sales figures adjust the product range (feedback).",
+  "short_answer": "**MIS** (management information systems) combines computer science, management science and OR with **behavioral issues**. An **information system** collects (input), processes and shares (output) information, with feedback, to support decisions. It helps firms reach **strategic business objectives** like operational excellence and competitive advantage."
+ },
+ "q16": {
+  "explanation": "**Business information value chain**: **raw data** → collection & storage → transformation → dissemination → better **management decisions** (planning, coordinating, controlling) → **profitability + strategic position**. IT alone is not enough: you need **complementary assets** (right business model, culture). **Porter's five forces**: traditional **competitors**, **new entrants**, **substitutes**, **customers**, **suppliers**. **Value chain**: *primary* vs *support activities*.",
+  "example": "Uber: GPS data (raw) → matching algorithm → smart pricing → profit. Five forces: taxi companies (competitors), Bolt (new entrant), public transport (substitute).",
+  "short_answer": "The **business information value chain** turns raw data step by step into information for better management decisions, which leads to profit and **superior long-term strategic positioning**. **Porter's competitive forces model**: five forces shape the fate of a firm: competitors, new entrants, substitutes, customers and suppliers. Information systems help a firm respond to them."
+ },
+ "q17": {
+  "explanation": "**IT infrastructure** = the *physical devices, software and firm-wide services* needed to run a company, seen as a **service platform**. **7 components**: hardware platforms, OS platforms, enterprise software, data management & storage, networking/telecom, internet platforms, consulting & system integration. Drivers: **Moore's law** (computing power ×2 every 2 years), **mass digital storage**, **Metcalfe's law** (network value grows with the number of users), falling communication costs, standards.",
+  "example": "Metcalfe's law: WhatsApp is worthless with 1 user, but hugely valuable with 2 billion.",
+  "short_answer": "IT infrastructure is the hardware, software and services a firm needs, seen as a **service platform**. Components: hardware, operating systems, enterprise software, data management, networking, internet platforms and consulting/integration. Growth is driven by **Moore's law**: computing power doubles every 2 years."
+ },
+ "q18": {
+  "explanation": "An **analytic platform** = a *high-speed platform* with **relational and non-relational** tools, optimized for **large data sets**. Part of the **BI infrastructure** next to the **data warehouse, data marts, Hadoop, in-memory computing**.",
+  "example": "E-scooters (lecture): every scooter sends **GPS, battery level, trip data**. The platform forecasts **demand per area** in real time, decides where scooters should stand and plans **charging routes** (vehicle routing problem).",
+  "short_answer": "An **analytic platform** is a high-speed system with relational and non-relational tools to analyze large data sets; it is part of **business intelligence**. Example: an e-scooter company combines GPS, battery and trip data to predict demand and plan where to place and charge scooters."
+ },
+ "q19": {
+  "explanation": "Six trends: **analytics augmentation, intelligent devices, intelligent agents, quantum computing, cloud/edge computing, digital twins** (+ green IT, virtualization, AI/ML). Explain two: **Intelligent agents** = software that does repetitive tasks without human input. **Edge computing** = servers close to where data is created → **less latency**, less network traffic.",
+  "example": "Intelligent agent: Siri, or an agent that finds the cheapest flight. Edge computing: a self-driving car can't wait for a server overseas, so it computes locally.",
+  "short_answer": "Trends: **analytics augmentation, intelligent devices, intelligent agents, quantum computing, cloud and edge computing**, digital twins. **Intelligent agents** are software that does repetitive tasks without human input, like Siri. **Edge computing** processes data close to where it is created, which reduces delay (e.g. self-driving cars)."
+ },
+ "q20": {
+  "explanation": "**Wassily Leontief**, Nobel Prize in Economics **1973**, for **input-output analysis**. The slides show in red \"Input – Leontief Models\" at the **input** stage of an information system (*input → processing → output → feedback*). The output of one sector is the input of another: the same systems view as TOM. Alternative: **Hinton & Hopfield**, Physics **2024**, **neural networks**.",
+  "example": "Leontief: if steel production rises, the car sector gets more input, and the car sector in turn demands more steel. Everything is linked, like a supply chain.",
+  "short_answer": "**Wassily Leontief** (Nobel Prize in Economics, 1973) created **input-output models**: the output of one sector is the input of another. The lecture links this to the **input** stage of an information system (input → processing → **output**). Alternative: Hinton & Hopfield (Physics 2024) for **neural networks**."
+ }
+}

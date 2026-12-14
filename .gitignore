@@ -1,0 +1,22 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Course material (large, not ours to redistribute)
+*.pptx
+*.pdf
+Table of Contents.html
+
+# Third-party skill installed with `npx skills add`
+.agents/
+.claude/skills/
+skills-lock.json
+
+# Python
+__pycache__/
+*.pyc
