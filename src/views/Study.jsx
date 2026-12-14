@@ -53,7 +53,8 @@ export default function Study({ items, state, setState, forced }) {
     try {
       const result = await grade(item, answer);
       // Time spent on this question (reading + answering), capped so idle time doesn't skew the pace.
-      const opts = { sec: Math.min(900, Math.round((Date.now() - openedAt.current) / 1000)), kind: (prog.history || []).length === 0 ? "new" : "review" };
+      const opts = { sec: Math.min(900, Math.round((Date.now() - openedAt.current) / 1000)), kind: (prog.history || []).length === 0 ? "new" : "review",
+        newLeft: items.exam.filter((i) => i.id !== cur.id && statusOf(progressOf(state, i.id)) === "new").length };
       const o = applyResult(state, cur.id, result, opts);
       setState((s) => applyResult(s, cur.id, result, opts).state);
       setOutcome({ result, msg: o.msg, before: o.before, after: o.after });

@@ -138,7 +138,7 @@ export const STATUS_BAR = { new: "bg-surface-3", weak: "bg-bad", mid: "bg-warn",
  * Apply a graded result. Returns a new state and a human-readable schedule message.
  * sec/kind record how long the question took, for the pace estimate.
  */
-export function applyResult(state, id, result, { mock = false, sec = null, kind = null } = {}) {
+export function applyResult(state, id, result, { mock = false, sec = null, kind = null, newLeft = 0 } = {}) {
   const prev = progressOf(state, id);
   const score = Number(result.score) || 0;
   const mastery = prev.mastery == null ? score : Math.round((0.3 * prev.mastery + 0.7 * score) * 10) / 10;
@@ -148,17 +148,18 @@ export function applyResult(state, id, result, { mock = false, sec = null, kind 
   const status = statusOf({ history });
   let next = { dueStep: null, nextReviewTime: null, needsHelp: false };
   let msg;
+  const after = newLeft > 0 ? `after your ${newLeft} new question${newLeft > 1 ? "s" : ""}` : null;
   if (status === "weak") {
     next = { dueStep: step + 2, nextReviewTime: now, needsHelp: true };
-    msg = "Score < 6 → comes back after 2 other questions, with extra explanation.";
+    msg = `Score < 6 → comes back ${after ?? "after 2 other questions"}, with extra explanation.`;
   } else if (status === "ready") {
     msg = "Exam-ready (two 8+ scores in a row)! Only comes back in the mock exam and the morning round.";
   } else if (score >= 8) {
     next.nextReviewTime = now + 20 * MIN;
-    msg = "Good! One more 8+ and it's exam-ready. Comes back in 20 minutes.";
+    msg = `Good! One more 8+ and it's exam-ready. Comes back ${after ?? "in 20 minutes"}.`;
   } else {
     next.nextReviewTime = now + 15 * MIN;
-    msg = "Score 6–8 → comes back in 15 minutes.";
+    msg = `Score 6–8 → comes back ${after ?? "in 15 minutes"}.`;
   }
   const item = { ...prev, ...next, learned: true, mastery, attempts: prev.attempts + 1, last: result, history };
   return { state: { ...state, step, items: { ...state.items, [id]: item } }, msg, before: prev.mastery, after: mastery };
@@ -194,9 +195,10 @@ export function pickNext(state, items, currentId, now = Date.now()) {
 
   const tiers = [
     [morningQueue(state, items, now), "Morning round"],
+    // All new exam questions first; reviews wait until every question has been seen once.
+    [unseenExam, "New question"],
     [examOpen.filter((i) => S(i) === "weak" && due(i)).sort(byDue), "Weak question is back"],
     [examOpen.filter((i) => S(i) === "mid" && due(i)).sort(byDue), "Scheduled review"],
-    [unseenExam, "New question"],
     [bonusOpen.filter(due).sort(byDue), "Red term review"],
     [unseenBonus, "Red terms bonus"],
     [examOpen.slice().sort(byDue), "Review (earlier than planned)"],
