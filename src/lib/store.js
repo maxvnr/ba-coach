@@ -20,28 +20,29 @@ export function defaultState() {
     readyMin: 30, // breakfast and getting ready on the exam morning
     travelMin: 70, // door to exam room: bike to Delft station, train, walk in Leiden, buffer
     travelLabel: "Travel Delft → Leiden",
-    chats: {}, mockHistory: [], startedAt: Date.now(), settingsV: 2,
+    chats: {}, mockHistory: [], startedAt: Date.now(), settingsV: 3,
   };
 }
 
 export function loadState() {
   try {
     const raw = JSON.parse(localStorage.getItem(KEY));
-    return raw ? migrate({ ...defaultState(), ...raw }) : defaultState();
+    // Migrate before merging: the defaults already carry the newest settingsV.
+    return raw ? { ...defaultState(), ...migrate(raw) } : defaultState();
   } catch {
     return defaultState();
   }
 }
 
 /**
- * v2: the exam is at 12:00, not 09:00, and the alarm moved to 08:30.
+ * v3 (v2 never ran because of a merge-order bug): the exam is at 12:00, not 09:00, and the alarm moved to 08:30.
  * Only touches values that still hold the old defaults.
  */
 function migrate(s) {
-  if ((s.settingsV ?? 1) >= 2) return s;
-  const out = { ...s, settingsV: 2 };
+  if ((s.settingsV ?? 1) >= 3) return s;
+  const out = { ...s, settingsV: 3 };
   const d = new Date(s.examAt);
-  if (d.getHours() === 9 && d.getMinutes() === 0) { d.setHours(12); out.examAt = d.getTime(); }
+  if (s.examAt && d.getHours() === 9 && d.getMinutes() === 0) { d.setHours(12); out.examAt = d.getTime(); }
   if (s.wakeTime === "07:00") out.wakeTime = "08:30";
   return out;
 }
