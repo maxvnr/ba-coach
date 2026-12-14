@@ -76,7 +76,7 @@ export default function RedSlides({ data }) {
                         {card && (
                           <div className="mt-2.5 space-y-2">
                             <Bullets items={card.cheat} className="text-[15px] leading-snug text-fg" />
-                            <p className="text-[13px] text-warn [&_strong]:font-semibold"><Line text={card.mnemonic} /></p>
+                            {card.mnemonic && <p className="text-[13px] text-warn [&_strong]:font-semibold"><Line text={card.mnemonic} /></p>}
                           </div>
                         )}
                       </div>

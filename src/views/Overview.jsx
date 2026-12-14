@@ -26,8 +26,8 @@ function CheatRow({ item, n, state, title }) {
       </div>
       {card ? (
         <div className="ml-[52px] mt-3 space-y-2.5">
-          <Bullets items={card.cheat} className="text-[16px] leading-snug" />
-          <p className="text-[14px] text-warn [&_strong]:font-semibold"><Line text={card.mnemonic} /></p>
+          <Bullets items={card.cheat} className="text-[16px] leading-relaxed text-fg-2" />
+          {card.mnemonic && <p className="text-[14px] text-warn [&_strong]:font-semibold"><Line text={card.mnemonic} /></p>}
         </div>
       ) : (
         <p className="ml-[52px] mt-3 text-[15px] text-fg-2">{item.keywords.join(" · ")}</p>

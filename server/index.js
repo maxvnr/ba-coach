@@ -52,10 +52,10 @@ Scoring (0-10, one decimal allowed):
 - 0-2.9: wrong, off-topic, empty or nonsense.
 Never ask for a specific company. Ignore red terms that are noise or about another topic (VIDEO, SUMMARY, links, titles). Never take points off for a missing useful term.
 
-The student must memorize fast: ZERO walls of text.
-- feedback: ONE line, max 20 words: what was good → what was missing.
-- ten_bullets: 3-5 bullets, max 10 words each, simple English, the answer that scores a 10. Bold the red terms with **...**. Use → for steps or cause/effect. Keep the student's own example if it was good. No full sentences needed.
-- mnemonic: one short acronym or image hook (max 12 words) for what was missing, or for the whole answer if nothing was.
+Write clear and compact, never telegram style: simple English, full normal sentences.
+- feedback: 1-2 short, normal sentences: what was good, and what was missing.
+- ten_bullets: 3-4 bullets. Each is ONE full, simple English sentence of 10-18 words. Together they are the answer that scores a 10, which the student can write down word for word tomorrow. Bold the red terms with **...**. Keep the student's own example if it was good.
+- mnemonic: only if a natural, easy memory hook exists (like an acronym of the parts). Otherwise an empty string. Never forced.
 - could_add_red: red terms of THIS question the student did not mention, in the red term's wording. Empty if none.`;
 
 app.post("/api/grade", async (req, res) => {
@@ -71,7 +71,7 @@ RED TEXT FROM THE SLIDES (official exam material; only the terms relevant to thi
 ${red_text.length ? red_text.map((r) => `- ${r}`).join("\n") : "(none)"}
 
 REFERENCE CARD (self-generated, background only):
-${card ? [card.core, ...card.points].map((x) => `- ${x}`).join("\n") : model_answer}
+${card ? [card.summary, ...card.points].map((x) => `- ${x}`).join("\n") : model_answer}
 
 USEFUL TERMS (self-generated, NOT a checklist):
 ${keywords.join(" · ")}
@@ -92,7 +92,7 @@ STUDENT ANSWER:
       },
     });
     const out = JSON.parse(r.text);
-    out.ten_bullets = (out.ten_bullets || []).slice(0, 5);
+    out.ten_bullets = (out.ten_bullets || []).slice(0, 4);
     out.score = Math.max(0, Math.min(10, Math.round(Number(out.score) * 10) / 10));
     res.json({ ...out, source: "gemini" });
   } catch (err) {
@@ -101,25 +101,30 @@ STUDENT ANSWER:
   }
 });
 
-const EXPLAIN_SYSTEM = `You are a study coach for Technology and Operations Management (TOM). The student has the exam tomorrow and must memorize fast.
-ALWAYS answer short and punchy. Zero walls of text. Use exactly this shape:
-**Example:** one concrete real-world line (max 12 words), e.g. Amazon, Netflix vs Blockbuster, Tesla, e-scooters, Uber.
-- 3 or 4 bullets, max 10 words each, simple English
-- **bold** the key exam terms, use → for steps or cause/effect
-**Remember:** one acronym or image hook (max 12 words).
-No other text: no intro, no closing remarks, no paragraphs. If the student asks something else, still answer in this shape.`;
+const EXPLAIN_SYSTEM = `You are a study coach for Technology and Operations Management (TOM). The student has the exam tomorrow and may see this topic for the first time.
+Be clear and understandable, but compact. Simple English, full normal sentences, never telegram style. Use this shape:
+**Example:** 1-2 sentences with a concrete real-world case (e.g. Amazon, Netflix vs Blockbuster, Tesla, e-scooters, Uber).
+- 3 or 4 bullets (never 5 or more), each "**Term:** one full, clear sentence of 10-18 words"
+Usually stop there. Only add a last line "**Remember:** ..." when the first letters of the points form a real acronym (like I-S-A-E-P). No invented stories or slogans.
+No intro, no closing remarks, no long paragraphs. Follow-up questions get the same shape.`;
+
+/** Keep at most `max` bullet lines, whatever the model returned. */
+function limitBullets(text, max) {
+  let n = 0;
+  return text.split("\n").filter((line) => !/^\s*[-*•]\s/.test(line) || ++n <= max).join("\n");
+}
 
 app.post("/api/explain", async (req, res) => {
   const { question, card = null, model_answer, keywords = [], message, history = [] } = req.body || {};
   if (!ai) {
     return res.json({
       text: card
-        ? `**Example:** ${card.example}\n\n${card.points.map((p) => `- ${p}`).join("\n")}\n\n**Remember:** ${card.mnemonic}`
+        ? `**Example:** ${card.example}\n\n${card.points.map((p) => `- ${p}`).join("\n")}${card.mnemonic ? `\n\n**Remember:** ${card.mnemonic}` : ""}`
         : `- ${keywords.slice(0, 4).join("\n- ")}`,
       source: "fallback",
     });
   }
-  const context = `Context: the exam question is "${question}".\nCard:\n${card ? [card.core, ...card.points, `Mnemonic: ${card.mnemonic}`].join("\n") : model_answer}\nUseful terms: ${keywords.join(" · ")}`;
+  const context = `Context: the exam question is "${question}".\nCard:\n${card ? [card.summary, ...card.points].join("\n") : model_answer}\nUseful terms: ${keywords.join(" · ")}`;
   const contents = [
     { role: "user", parts: [{ text: context }] },
     { role: "model", parts: [{ text: "Got it, I will help you with this question." }] },
@@ -130,9 +135,9 @@ app.post("/api/explain", async (req, res) => {
     const r = await ai.models.generateContent({
       model: MODEL,
       contents,
-      config: { systemInstruction: EXPLAIN_SYSTEM, temperature: 0.5, maxOutputTokens: 300, thinkingConfig: { thinkingBudget: 0 } },
+      config: { systemInstruction: EXPLAIN_SYSTEM, temperature: 0.5, maxOutputTokens: 500, thinkingConfig: { thinkingBudget: 0 } },
     });
-    res.json({ text: r.text, source: "gemini" });
+    res.json({ text: limitBullets(r.text, 4), source: "gemini" });
   } catch (err) {
     console.error("[explain]", err.message);
     res.status(502).json({ error: err.message });

@@ -34,22 +34,23 @@ export function Mnemonic({ text, className = "" }) {
   );
 }
 
-/** Fixed, scannable card: core → points → mnemonic → example. */
+/** Learn card: what it is and why it matters → key points → a concrete example → mnemonic only if natural. */
 export default function MiniCard({ card }) {
   if (!card) return null;
   return (
-    <div className="space-y-6">
-      <p className="text-balance text-[24px] font-semibold leading-snug tracking-tight [&_strong]:text-white">
-        <Line text={card.core} />
-      </p>
-      <Bullets items={card.points} className="text-[17px] leading-relaxed text-fg" />
-      <Mnemonic text={card.mnemonic} className="text-[16px]" />
+    <div className="space-y-8">
+      <p className="text-[19px] leading-[1.6] text-fg [&_strong]:text-white"><Line text={card.summary} /></p>
+      <section>
+        <div className="mb-3 text-[12px] font-semibold uppercase tracking-[0.08em] text-fg-3">Key points</div>
+        <Bullets items={card.points} className="text-[17px] leading-relaxed text-fg-2" />
+      </section>
       {card.example && (
-        <p className="flex gap-3 text-[15px] text-fg-2">
-          <Icon name="sparkles" size={17} className="mt-0.5 text-accent" />
-          <Line text={card.example} />
-        </p>
+        <div className="flex gap-3 rounded-2xl bg-surface p-4 text-[16px] leading-relaxed">
+          <Icon name="sparkles" size={18} className="mt-1 text-accent" />
+          <p><span className="font-medium text-fg">Example. </span><Line text={card.example} className="text-fg-2" /></p>
+        </div>
       )}
+      <Mnemonic text={card.mnemonic} className="text-[16px]" />
     </div>
   );
 }

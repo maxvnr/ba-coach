@@ -1,477 +1,201 @@
 {
  "bonus-TechnologyManagement2026_II-10": {
-  "core": "Rapid global growth of online selling driven by mobile and social tech.",
+  "summary": "E-commerce expansion refers to the rapid global growth of online buying and selling driven by mobile devices and social platforms. This growth forces traditional businesses to digitize their operations to remain competitive in a connected economy.",
   "points": [
-   "Worldwide online sales reached **$3.6 trillion** by 2019.",
-   "Mobile growth → **Social commerce** expands rapidly.",
-   "Mobile retail grows over **20 percent** each year.",
-   "Mobile tools → Managers collaborate and act **faster**."
+   "**Global reach:** Worldwide online sales have scaled rapidly to reach trillions of dollars in transactions.",
+   "**Social integration:** Social commerce uses networks to drive customer purchasing decisions and product discovery.",
+   "**Mobile platform:** Mobile retail serves as the primary catalyst for modern online shopping growth.",
+   "**Managerial adaptation:** Business leaders must adopt mobile intelligence tools to handle fast digital shifts."
   ],
-  "mnemonic": "MSM: Mobile and Social drive Millions.",
-  "example": "Shopping directly through Instagram posts on a smartphone.",
+  "example": "Retailers like Nike expanded their mobile applications and social media storefronts to sell products directly to global consumers.",
+  "mnemonic": "",
   "cheat": [
-   "Global online sales **rapidly expanding**.",
-   "Driven by **mobile** platforms and **social commerce**.",
-   "Enables **faster** management decisions."
+   "E-commerce expansion is the global growth of online sales powered by mobile devices.",
+   "Businesses use social commerce and mobile platforms to reach millions of new consumers daily.",
+   "Explain how management must adopt business intelligence tools to support this rapid digital expansion."
   ]
  },
  "bonus-TechnologyManagement2026_II-17": {
-  "core": "Using IT investments to gain lasting competitive advantage over market rivals.",
+  "summary": "Superior long-term strategic positioning means using information technology investments to build a lasting competitive advantage over market rivals. It matters because technology should do more than increase short-term efficiency by securing a firm's market leadership for the future.",
   "points": [
-   "IT drives **productivity** and **revenue** growth.",
-   "Data transformation → **better decisions** and **efficiency**.",
-   "Creates **sustainable value** across the business value chain.",
-   "Focuses on **managerial** and **organizational** alignment."
+   "**Strategic positioning:** It involves configuring business activities to deliver unique value that competitors cannot easily copy.",
+   "**Long-term advantage:** Investments in information systems build durable capabilities that sustain market dominance over time.",
+   "**Value creation:** Aligning technology with strategy allows a firm to capture higher revenues and profits."
   ],
-  "mnemonic": "POSITION: Long-term IT strategy beats short-term rivals.",
-  "example": "Amazon uses its recommendation engine for lasting market dominance.",
+  "example": "Amazon secured a superior long-term strategic positioning by building an advanced global logistics network powered by proprietary information systems.",
+  "mnemonic": "",
   "cheat": [
-   "IT investments → **superior returns**",
-   "Gives lasting **competitive advantage**",
-   "Requires **organizational alignment**"
+   "Explain that information systems must provide a lasting competitive advantage rather than temporary efficiency gains.",
+   "Mention that technology investments should position the firm uniquely to secure higher long-term profitability."
   ]
  },
  "bonus-TechnologyManagement2026_II-19": {
-  "core": "Contrast between hard math-based IS models and human-centered organizational issues.",
+  "summary": "Behavioral issues refer to the human, organizational, and social factors that influence how information systems are adopted and used. Addressing these non-technical challenges is essential because even advanced technology fails if employees resist it or business processes do not align.",
   "points": [
-   "**Technical Approach** uses math → computer and management science.",
-   "**Behavioral Approach** addresses humans → strategy, psychology, and implementation.",
-   "**Sociotechnical View** combines both → optimizes tech plus people.",
-   "Goal → avoid purely technological systems without human integration."
+   "**Human perspective:** The behavioral approach focuses on how psychology, economics, and sociology influence human interactions with new technology.",
+   "**Strategic integration:** Successful adoption requires aligning new information systems with overarching business strategies and organizational goals.",
+   "**Smooth implementation:** Managing employee resistance and organizational change is critical for the effective rollout of any technology.",
+   "**Sociotechnical balance:** Optimal performance happens when technical tools and social systems are designed to support each other continuously."
   ],
-  "mnemonic": "Math builds tech, humans drive behavior.",
-  "example": "Integrating new SAP software while training employees on changed routines.",
+  "example": "A company installs expensive new enterprise software, but employees refuse to use it because they were never properly trained.",
+  "mnemonic": "",
   "cheat": [
-   "**Technical** = math, computer science, operations research.",
-   "**Behavioral** = psychology, strategy, social implementation.",
-   "**Sociotechnical** = joint optimization of tech and people."
+   "Behavioral issues involve human, social, and strategic aspects of implementing and using information systems successfully.",
+   "To solve these challenges, organizations rely on disciplines like psychology, economics, and sociology instead of pure technology.",
+   "Achieving optimal organizational performance requires balancing technical tools with social systems and employee needs."
   ]
  },
  "bonus-TechnologyManagement2026_II-23": {
-  "core": "Tech causing radical change, creating first movers and fast followers.",
+  "summary": "Disruptive technologies are substitute innovations that perform as well as or better than existing products, causing radical market changes. Understanding these concepts helps managers decide whether to invent new technology or quickly adapt to industry shifts.",
   "points": [
-   "Perform **as well or better** than current product substitutes",
-   "Bring **radical change** to entire businesses, industries, and markets",
-   "**First movers** → inventors who first create the disruptive technology",
-   "**Fast followers** → large firms capitalizing on invented technology"
+   "**Disruptive Technologies:** These are substitute innovations that perform better than existing products and radically transform entire industries.",
+   "**Radical Change:** This represents the complete transformation of existing business models, markets, and traditional consumer habits.",
+   "**First Movers:** These are the original inventors who create and introduce a disruptive technology to market first.",
+   "**Fast Followers:** These are large, well-resourced firms that quickly adopt and commercialize innovations introduced by inventors."
   ],
-  "mnemonic": "RACE: Radical, Equal/better performance, Creator first, Exploiter follows.",
-  "example": "Smartphones radically changed the market, disrupting traditional mobile phones.",
+  "example": "Apple acted as a fast follower by taking existing smartphone concepts and refining them into the iPhone to dominate the mobile market.",
+  "mnemonic": "",
   "cheat": [
-   "Substitute tech with **equal/better performance**",
-   "Triggers **radical change** in whole markets",
-   "**First movers** invent, **fast followers** scale up"
+   "Disruptive technologies act as superior substitute products that cause radical change across whole industries.",
+   "First movers invent the initial disruptive innovation, whereas fast followers use superior resources to capitalize on it."
   ]
  },
  "bonus-TechnologyManagement2026_II-24": {
-  "core": "How IT flattens companies and shifts power toward knowledge-based decisions.",
+  "summary": "Organizational and behavioral impacts refer to how information technology reshapes corporate structures, managerial hierarchies, and decision-making processes. Understanding these impacts helps businesses reduce administrative overhead while empowering skilled employees at lower operational levels.",
   "points": [
-   "IT **flattens organizations** by reducing management layers.",
-   "Decision making → pushed to **lower levels**.",
-   "Increases **span of control** so fewer managers are needed.",
-   "Postindustrial rule → authority relies on **knowledge and competence**."
+   "**Flattened structures:** Information technology reduces management layers by providing lower-level employees with direct access to decision-making data.",
+   "**Span of control:** Managers can oversee more subordinates effectively because automated systems handle routine monitoring and reporting tasks.",
+   "**Knowledge authority:** Postindustrial organizations shift authority away from formal positions toward employees with specialized technical knowledge and competence.",
+   "**Faster decisions:** Empowered operational staff can make quicker decisions without waiting for approval from multiple administrative tiers."
   ],
-  "mnemonic": "FLAT: Fewer Layers, Authority by Technology.",
-  "example": "A tech firm empowering developers to deploy code without management approval.",
+  "example": "A logistics company uses real-time tracking software so truck drivers can reroute themselves instantly without waiting for regional managers.",
+  "mnemonic": "",
   "cheat": [
-   "IT **flattens** organizational structure.",
-   "Empowers **lower-level** decision making.",
-   "Authority shifts to **knowledge and competence**."
-  ]
- },
- "bonus-TechnologyManagement2026_II-25": {
-  "core": "Four key factors driving employee resistance to new information system changes.",
-  "points": [
-   "IS changes **politics** by altering access to key information.",
-   "Factor 1: **Nature** of the technological innovation.",
-   "Factor 2 & 3: **Structure** and **culture** of the firm.",
-   "Factor 4: Specific **tasks** affected by the innovation."
-  ],
-  "mnemonic": "N-S-C-T: New Systems Change Tasks",
-  "example": "Staff resisting a new CRM that exposes sales data company-wide.",
-  "cheat": [
-   "IS shifts **information access** and **power politics**.",
-   "Resisted by **Nature**, **Structure**, **Culture**, **Tasks**."
-  ]
- },
- "bonus-TechnologyManagement2026_II-35": {
-  "core": "The five historical eras shaping modern business computing systems over time.",
-  "points": [
-   "1959+: **Mainframe** era with centralized computing power.",
-   "1981+: **PC** era bringing desktop computers to individuals.",
-   "1983+: **Client/server** era connecting laptops → central server networks.",
-   "1992+: **Enterprise** era linking company-wide software applications together."
-  ],
-  "mnemonic": "Many People Can Enter Clouds (Mainframe, PC, Client, Enterprise, Cloud).",
-  "example": "Banks moving from 1960s mainframes to modern cloud mobile apps.",
-  "cheat": [
-   "Five eras: Mainframe → PC → Client/Server → Enterprise → Cloud.",
-   "Shows shift from **centralized** to **distributed** cloud systems."
-  ]
- },
- "bonus-TechnologyManagement2026_II-39": {
-  "core": "Seven interconnected hardware, software, and networking components powering enterprise IT.",
-  "points": [
-   "Hardware platforms → **servers** and **mainframes** power operations",
-   "Operating systems → **Windows**, **Linux**, and **iOS** manage hardware",
-   "Enterprise applications → **SAP** and **Oracle** integrate business processes",
-   "Data management → **database** software stores critical company information"
-  ],
-  "mnemonic": "HOED-NET: Hardware, OS, Enterprise apps, Data, Networking, Internet, Systems",
-  "example": "A bank combining IBM mainframes, Oracle databases, and Cisco networks.",
-  "cheat": [
-   "7 interconnected **IT components**",
-   "Includes **hardware**, **software**, **networks**",
-   "Powers enterprise **digital infrastructure**"
+   "Explain that information technology flattens traditional corporate hierarchies by pushing decision rights downward.",
+   "Mention that managers gain a wider span of control, which significantly reduces total administrative costs.",
+   "Highlight that postindustrial organizations base authority on employee knowledge rather than formal hierarchical positions."
   ]
  },
  "bonus-TechnologyManagement2026_II-54": {
-  "core": "A database organizing data into two-dimensional tables of rows and columns.",
+  "summary": "A relational DBMS is a database system that organizes data into two-dimensional tables consisting of rows and columns. This structure matters because it allows businesses to easily link, query, and manage complex relationships between different entities.",
   "points": [
-   "Stores **entities** and **attributes** in flat tables.",
-   "**Rows** represent individual records or tuples.",
-   "**Columns** represent specific attributes of data.",
-   "Connects tables using **primary** and **foreign keys**."
+   "**Table Structure:** Data is stored in grids where rows represent individual records and columns represent specific entity attributes.",
+   "**Primary Key:** A unique field in a table that distinctly identifies each individual record or tuple.",
+   "**Foreign Key:** A primary key placed in a second table to create a direct lookup link between entities."
   ],
-  "mnemonic": "TABLES: Two-dimensional Attributes Built Linkable Everywhere Systematically.",
-  "example": "Microsoft Access organizing customer details and orders in linked tables.",
+  "example": "An e-commerce store uses a relational DBMS to link customer IDs in an orders table to the primary customer database.",
+  "mnemonic": "",
   "cheat": [
-   "Data in **2D tables**",
-   "**Rows** = records, **Columns** = attributes",
-   "Linked by **keys**"
-  ]
- },
- "bonus-TechnologyManagement2026_II-63": {
-  "core": "Algorithm grouping unlabeled data into K distinct clusters based on similarity.",
-  "points": [
-   "Finds **hidden patterns** without predefined categories.",
-   "Calculates distance to **K centroids** iteratively.",
-   "Groups **similar customers** or data points together.",
-   "Data mining → **unsupervised learning** technique."
-  ],
-  "mnemonic": "K-Centroids Move Every Average Neighbor Together",
-  "example": "Grouping online shoppers into three distinct buying behavior segments.",
-  "cheat": [
-   "Groups **unlabeled data** into K clusters.",
-   "Measures distance to **centroids**.",
-   "Used for **customer segmentation**."
-  ]
- },
- "bonus-TechnologyManagement2026_II-69": {
-  "core": "Technology using radio waves to automatically identify and track tagged objects.",
-  "points": [
-   "**Host computer** processes incoming data from the system",
-   "**Reader** emits radio waves to read tag signals",
-   "**Tag** attached to item sends stored data back",
-   "Radio signal → **antenna** → reader → computer process"
-  ],
-  "mnemonic": "TRAC: Tag, Reader, Antenna, Computer",
-  "example": "Scanning a tagged shipping pallet automatically without manual line-of-sight barcode reading.",
-  "cheat": [
-   "Tag transmits item data",
-   "Reader captures radio signal",
-   "Host computer receives data"
-  ]
- },
- "bonus-TechnologyManagement2026_II-72": {
-  "core": "Reasons information systems face security threats, breakdowns, and data loss.",
-  "points": [
-   "**Network accessibility** opens pathways for external attacks.",
-   "**Hardware issues** cause breakdowns or configuration errors.",
-   "**Software bugs** lead to unauthorized changes and failures.",
-   "Mobile devices → high risk of **loss or theft**."
-  ],
-  "mnemonic": "NHS-DM: Networks, Hardware, Software, Disasters, Mobile losses vulnerability.",
-  "example": "An employee loses an unencrypted company laptop in a cafe.",
-  "cheat": [
-   "**Hardware and software bugs** create entry points.",
-   "**Open networks** increase external attack risks.",
-   "**Lost portable devices** expose sensitive internal data."
+   "State that a relational DBMS stores information in two-dimensional tables of rows and columns.",
+   "Explain that primary keys uniquely identify records while foreign keys connect related tables together."
   ]
  },
  "bonus-TechnologyManagement2026_II-77": {
-  "core": "Scientific analysis of computer data for legal evidence in court.",
+  "summary": "Computer forensics is the scientific collection, examination, and analysis of digital data from storage devices for legal proceedings. It matters because it allows organizations to uncover critical digital evidence while preserving its integrity for court cases.",
   "points": [
-   "Process: **collect** → **examine** → **authenticate** → **preserve** → **analyze** data.",
-   "Focuses on retrieving **ambient data** from computer storage.",
-   "Provides digital evidence for **white collar crime** cases.",
-   "Proper data control saves time during **legal discovery**."
+   "**Scientific analysis:** It involves the structured extraction and examination of data from digital storage media.",
+   "**Court evidence:** The gathered information must be properly authenticated to remain valid in legal proceedings.",
+   "**Ambient data:** It focuses on recovering hidden or unallocated data that users cannot normally see.",
+   "**Data preservation:** It ensures that digital evidence is preserved without any tampering during the investigation."
   ],
-  "mnemonic": "CEAPA: Collect, Examine, Authenticate, Preserve, Analyze for court.",
-  "example": "Recovering hidden deleted files from a laptop for a fraud trial.",
+  "example": "Investigators use computer forensics to recover deleted emails and hidden files from a company server during a fraud investigation.",
+  "mnemonic": "",
   "cheat": [
-   "Scientific digital data analysis for court",
-   "Recovers ambient data from storage",
-   "Steps: collect, examine, authenticate, preserve, analyze"
-  ]
- },
- "bonus-TechnologyManagement2026_II-81": {
-  "core": "A system using asymmetric key pairs to secure digital communications.",
-  "points": [
-   "Uses **public key** to encrypt messages.",
-   "Uses **private key** to decrypt messages.",
-   "PKI manages **digital certificates** and keys.",
-   "Ensures **confidentiality** → safe online data exchange."
-  ],
-  "mnemonic": "Public locks, Private unlocks.",
-  "example": "HTTPS websites use PKI certificates to secure browser data.",
-  "cheat": [
-   "Public key = encrypts data.",
-   "Private key = decrypts data.",
-   "PKI manages **certificates**."
-  ]
- },
- "bonus-TechnologyManagement2026_II-82": {
-  "core": "Using machine learning and smart systems to automate business tasks.",
-  "points": [
-   "**Data** → AI processes raw input fast",
-   "Transforms information into **usable knowledge**",
-   "Automates **KM value chain** steps",
-   "Improves **decision making** and efficiency"
-  ],
-  "mnemonic": "SMART: Systems Make Automated Reasoning Today",
-  "example": "ChatGPT automating customer support responses for companies.",
-  "cheat": [
-   "AI automates **KM chain**",
-   "Data → **usable knowledge**",
-   "Drives smart **decisions**"
+   "Computer forensics is the scientific collection and analysis of digital storage data for court evidence.",
+   "It plays a key role in recovering hidden ambient data during legal discovery processes."
   ]
  },
  "bonus-TechnologyManagement2026_II-90": {
-  "core": "AI programs capturing human expert knowledge using structured IF-THEN rules.",
+  "summary": "Expert systems are computer programs that capture human tacit knowledge within a specific, highly limited domain. They help organizations standardize complex operational decision-making by converting human expertise into structured rules.",
   "points": [
-   "Captures **tacit knowledge** in limited, specific domains.",
-   "Uses a **knowledge base** with thousands of rules.",
-   "Driven by an **inference engine** using forward/backward chaining.",
-   "Best for **discrete, highly structured** decision-making processes."
+   "**Knowledge base:** This component converts domain expertise into a set of hundreds or thousands of rules.",
+   "**Inference engine:** This software strategy searches through the rules using forward or backward chaining logic.",
+   "**Limited domain:** These systems perform discrete, highly structured tasks rather than general broad decision-making."
   ],
-  "mnemonic": "RULES: Rules Capture Expert Skills.",
-  "example": "A bank system automatically approving or denying loan applications.",
+  "example": "A bank uses an expert system to instantly evaluate credit applications by applying fixed rule sets to customer data.",
+  "mnemonic": "",
   "cheat": [
-   "Captures **tacit knowledge** via rules.",
-   "Requires **knowledge base** and **inference engine**.",
-   "Used for **structured decision making**."
-  ]
- },
- "bonus-TechnologyManagement2026_II-91": {
-  "core": "AI software mimicking human expert decisions using IF-THEN rules.",
-  "points": [
-   "Uses a **knowledge base** filled with expert rules.",
-   "Employs an **inference engine** to process logic.",
-   "Inputs data → applies **IF-THEN** rules → gives decision.",
-   "Automates routine complex reasoning for fast outcomes."
-  ],
-  "mnemonic": "KIE: Knowledge, Inference, Expert rules.",
-  "example": "A bank software automatically approving credit card applications.",
-  "cheat": [
-   "Mimics human experts",
-   "Uses IF-THEN rules",
-   "Knowledge base + Inference engine"
-  ]
- },
- "bonus-TechnologyManagement2026_II-106": {
-  "core": "Grouping data into K distinct clusters based on similarity.",
-  "points": [
-   "Unsupervised learning → finds **hidden patterns** in data.",
-   "Groups items with **similar characteristics** together.",
-   "Calculates distance to **K cluster centroids**.",
-   "Infers rules to **segment customers** or items."
-  ],
-  "mnemonic": "K-GROUPS: Keep Similar Data Points Together",
-  "example": "Grouping online shoppers by purchase history into three distinct segments.",
-  "cheat": [
-   "Unsupervised **data mining** technique.",
-   "Groups data into **K clusters**.",
-   "Based on **similarity**."
+   "Expert systems capture tacit human expertise using a rule-based knowledge base for narrow domain tasks.",
+   "The inference engine processes these rules using forward or backward chaining to make automated decisions.",
+   "They are best applied to discrete, highly structured problems like diagnostic tasks or credit approvals."
   ]
  },
  "bonus-TechnologyManagement2026_II-113": {
-  "core": "Finding the best routes for multiple vehicles serving multiple customers.",
+  "summary": "The Traveling Salesman Problem (TSP) is a classic optimization challenge to find the shortest route visiting all stops once. It serves as the foundational single-vehicle baseline for complex logistics and routing models.",
   "points": [
-   "Generalizes the **Travelling Salesman Problem** to multiple vehicles.",
-   "Uses **combinatorial optimization** and integer programming.",
-   "Goal: **Minimizes total cost** or travel distance.",
-   "Delivers to a **given set** of customer locations."
+   "**Single vehicle:** The problem focuses on finding one optimal tour for a single traveler or vehicle.",
+   "**Unique visits:** Every designated destination must be visited exactly once before returning to the starting point.",
+   "**Distance minimization:** The primary goal is to minimize the total distance traveled or total journey time.",
+   "**Optimization baseline:** It acts as the core mathematical foundation for solving the multi-vehicle Vehicle Routing Problem."
   ],
-  "mnemonic": "VRP expands TSP to a fleet",
-  "example": "DHL planning daily delivery routes for twenty trucks.",
+  "example": "A single delivery driver must find the shortest path to visit ten specific houses in a city and return to the depot.",
+  "mnemonic": "",
   "cheat": [
-   "VRP = TSP with multiple vehicles.",
-   "Uses integer programming.",
-   "Finds optimal fleet routes."
-  ]
- },
- "bonus-TechnologyManagement2026_II-115": {
-  "core": "Matching transport limits with customer requirements to measure delivery efficiency.",
-  "points": [
-   "Key **KPI** for evaluating transport efficiency.",
-   "Balances **customer demand** against limited **vehicle capacities**.",
-   "Prevents **overloading** while maximizing **vehicle utilization**.",
-   "Directly drives total **network cost** minimization."
-  ],
-  "mnemonic": "CAP-DEM: Capacities Aligned Perfectly with Demand.",
-  "example": "DHL loads trucks to max capacity without exceeding weight limits.",
-  "cheat": [
-   "Balance **demand** and **capacity**.",
-   "Key **TOM KPI**.",
-   "Minimizes **total cost**."
-  ]
- },
- "bonus-TechnologyManagement2026_II-118": {
-  "core": "Vehicle Routing Problem is difficult due to dynamic and complex calculations.",
-  "points": [
-   "Requires **massive computational effort** for large fleets",
-   "High complexity → **NP-hard** mathematical problem",
-   "Affected by **unpredictable factors** like traffic jams",
-   "Real-time changes → dynamic **route adjustments**"
-  ],
-  "mnemonic": "CPU: Computational effort, Predictability issues, Unpredictable factors.",
-  "example": "DHL struggling to re-route deliveries during sudden rush-hour traffic jams.",
-  "cheat": [
-   "High **computational effort** needed",
-   "Impacted by **unpredictable factors**",
-   "NP-hard optimization problem"
+   "Define TSP as finding the shortest route for one vehicle to visit every customer once.",
+   "State that the main goal of this problem is to minimize total distance or travel time.",
+   "Explain that the Vehicle Routing Problem is a generalization of the TSP for multiple vehicles."
   ]
  },
  "bonus-TechnologyManagement2026_II-124": {
-  "core": "Optimization algorithm inspired by social behavior of bird flocks or fish.",
+  "summary": "Particle Swarm Optimization is a computational method that solves optimization problems by simulating the social behavior of flocking birds. It matters because it efficiently finds near-optimal solutions in complex, non-linear search spaces without requiring gradient information.",
   "points": [
-   "Particles **move** through search space to find best solution.",
-   "Updates position using **personal best** and **global best**.",
-   "Swarm cooperation → **fast convergence** on complex problems.",
-   "Used for **continuous** and non-linear optimization tasks."
+   "**Particles:** Each candidate solution moves through the search space adjusting its position based on personal experience.",
+   "**Swarm:** The entire population of particles shares information to collectively discover the global best solution.",
+   "**Velocity:** Movement vectors are dynamically updated using both individual best history and global best findings.",
+   "**Convergence:** The algorithm iteratively guides particles toward optimal regions until a satisfactory solution is reached."
   ],
-  "mnemonic": "BIRDS: Best Individual Result Drives Swarm.",
-  "example": "Routing delivery drones efficiently by sharing best flight paths.",
+  "example": "A logistics company uses Particle Swarm Optimization to dynamically route delivery trucks through traffic by simulating moving particles.",
+  "mnemonic": "",
   "cheat": [
-   "Mimics **flocking birds** behavior.",
-   "Combines **personal best** + **global best**.",
-   "Iterative **search algorithm** for optimization."
-  ]
- },
- "bonus-TechnologyManagement2026_II-129": {
-  "core": "Vehicle Routing Problem solutions are growing vital for operation management success.",
-  "points": [
-   "Reduces **logistic cost** and boosts overall **profit rates**.",
-   "Attains **sustainable growth** through reduced fuel emissions.",
-   "Enhances **fleet productivity** and operational **fleet efficiency**.",
-   "Faster deliveries increase **customer satisfaction** dramatically."
-  ],
-  "mnemonic": "COSTS: Cuts Operations, Satisfies Transport Sustainability.",
-  "example": "Amazon optimizes delivery routes to lower costs and satisfy customers.",
-  "cheat": [
-   "VRP boosts **fleet productivity** and **profits**.",
-   "Lowers **logistic costs** and drives **sustainable growth**."
-  ]
- },
- "bonus-TechnologyOperationsManagement2026_I-78": {
-  "core": "The process companies use to evaluate and choose major technology investments.",
-  "points": [
-   "Requires **technology forecasting** to reduce future uncertainty",
-   "Evaluates high **financial risks** and strategic fit",
-   "Uses structured **decision tools** for multi-million dollar investments",
-   "Analysis → **Risk management** → Capital allocation decision"
-  ],
-  "mnemonic": "BIG MONEY: Budget, Industry forecast, Growth, Risk, Management decision.",
-  "example": "A utility firm deciding to invest millions into solar energy.",
-  "cheat": [
-   "Corporate **decision process** for investments",
-   "Uses **forecasting** to lower risk",
-   "Guides major **capital allocation**"
+   "Particle Swarm Optimization models bird flocking behavior to solve complex mathematical search and optimization problems.",
+   "Particles continuously adjust their movement velocity using both their personal best and global best known locations.",
+   "Write that it works well for complex search spaces where mathematical gradients are unavailable or difficult to compute."
   ]
  },
  "bonus-TechnologyOperationsManagementINTRO2026-6": {
-  "core": "Using machine learning and real-time data to forecast future system failures.",
+  "summary": "Predictive Analytics uses machine learning algorithms and historical data to forecast future events and potential operational anomalies. It matters because it allows organizations to fix problems before equipment fails, reducing unexpected downtime.",
   "points": [
-   "Integrates **machine learning** into the **digital twin**",
-   "Analyzes data to **forecast potential anomalies** early",
-   "Identifies **irregular patterns** → prevents unexpected operational failures",
-   "Enables proactive strategy known as **predictive maintenance**"
+   "**Data Collection:** Digital twins continuously collect and process real-time operational data from physical systems.",
+   "**Pattern Recognition:** Machine learning models identify irregular patterns by comparing live data against normal historical behavior.",
+   "**Anomaly Forecasting:** Algorithms predict potential equipment failures before they actually occur in the real world.",
+   "**Proactive Maintenance:** Managers can schedule maintenance in advance based on data-driven failure forecasts."
   ],
-  "mnemonic": "PA: Predict Anomalies before panic happens.",
-  "example": "Sensors on wind turbines forecast gear failure before it breaks.",
+  "example": "A wind turbine company uses digital twin data to predict gear failure weeks before a total breakdown occurs.",
+  "mnemonic": "",
   "cheat": [
-   "**ML + Digital Twin**",
-   "Forecasts **anomalies** early",
-   "Enables **predictive maintenance**"
+   "Predictive analytics uses machine learning within digital twins to forecast upcoming operational anomalies.",
+   "It helps identify irregular behavior patterns before they result in actual system failures.",
+   "This capability enables proactive predictive maintenance that reduces costly operational downtime."
   ]
  },
  "bonus-TechnologyOperationsManagementINTRO2026-41": {
-  "core": "A simulation environment using digital twins to model and manage risks.",
+  "summary": "The Risk Cycle Lab is a specialized experimental facility that uses digital twins to simulate and analyze operational risks. It matters because it allows organizations to safely test risk mitigation strategies before applying them in real systems.",
   "points": [
-   "Uses **Digital Twin** technology → creates virtual system replicas.",
-   "Simulates **risk scenarios** → predicts potential operational failures.",
-   "Tests **mitigations** → optimizes response before real-world execution."
+   "**Virtual Simulation:** The lab creates precise digital twins to model complex operational environments and potential failure points.",
+   "**Continuous Assessment:** Operational risks are dynamically monitored and evaluated through every stage of the risk lifecycle.",
+   "**Controlled Testing:** Managers can execute extreme crisis scenarios safely without causing any actual physical or financial damage.",
+   "**Data Integration:** Real-time sensor data feed the virtual model to improve predictive risk management accuracy continuously."
   ],
-  "mnemonic": "TWIN: Test Warnings In Networks",
-  "example": "Simulating supply chain disruptions in a virtual factory model.",
+  "example": "An airport operations team uses a Risk Cycle Lab to simulate severe weather disruptions and test emergency evacuation procedures virtually.",
+  "mnemonic": "",
   "cheat": [
-   "Virtual lab for **risk simulation**.",
-   "Uses **digital twins** to test responses.",
-   "Predicts and avoids **real-world failures**."
+   "Describe the lab as a virtual simulation environment for continuously testing operational risk scenarios.",
+   "Explain that digital twins allow safe risk mitigation experiments without disrupting real physical operations.",
+   "Highlight its role in enhancing predictive decision-making through real-time operational data integration."
   ]
  },
  "bonus-TechnologyOperationsManagementINTRO2026-43": {
-  "core": "Simulation testing sensor alarm accuracy to guide public transport security decisions.",
+  "summary": "Alarm detection is the process of using a network of sensors to identify true threat events while filtering out false warnings. It matters because public transport providers need accurate real-time data to deploy security measures effectively without causing unnecessary panic.",
   "points": [
-   "Tests **30 sensors** placed randomly to track plume hazards.",
-   "Measures **total alarms**, valid alarms, and false alarms.",
-   "Simulation → provides **decision support** for security management.",
-   "Supported by **ACATECH** for public transport security planning."
+   "**Sensor placement:** A grid of randomly distributed sensors captures environmental changes across the target simulation area.",
+   "**Event identification:** The system calculates valid alarms by subtracting false positives from the total triggered alerts.",
+   "**Performance metric:** Decision support models evaluate how quickly and accurately new threats are correctly detected."
   ],
-  "mnemonic": "SAFE: Sensors, Alarms, False-alarms, Evaluation.",
-  "example": "Public transport network testing gas plume detectors via computer simulation.",
+  "example": "A subway network uses sensor simulation to accurately detect chemical gas plumes while filtering out harmless dust triggers.",
+  "mnemonic": "",
   "cheat": [
-   "**Simulation experiments** support public transport security decisions.",
-   "Tracks **sensor alarms** versus **false alarms**."
-  ]
- },
- "bonus-TechnologyOperationsManagementINTRO2026-45": {
-  "core": "Creating operational test situations automatically using software to evaluate decisions.",
-  "points": [
-   "Software builds **simulated scenarios** automatically.",
-   "Feeds data into an **intelligent decision support tool**.",
-   "Balances **technical maximum** against **economic efficiency**.",
-   "Helps public transport select **optimal security measures**."
-  ],
-  "mnemonic": "AUTO-SCENARIO: System creates tests to guide smart choices.",
-  "example": "Software simulates metro attack scenarios to test emergency security plans.",
-  "cheat": [
-   "Automated scenario generation.",
-   "Powers decision support tool.",
-   "Balances cost and security."
-  ]
- },
- "bonus-TechnologyOperationsManagementINTRO2026-57": {
-  "core": "Autonomous agents interacting while facing massive state, action, and feedback complexity.",
-  "points": [
-   "High complexity from **too many states** in the system",
-   "Extreme choices due to **too many actions** available",
-   "System response delayed or hidden by complex **feedback** loops",
-   "Agents must coordinate → **multi-agent interaction** solves dynamic environments"
-  ],
-  "mnemonic": "SAF: States, Actions, Feedback create multi-agent chaos.",
-  "example": "Autonomous drone swarms coordinating flight paths without colliding.",
-  "cheat": [
-   "Too many states + actions",
-   "Complex dynamic feedback loops",
-   "Multiple interacting autonomous agents"
-  ]
- },
- "bonus-TechnologyOperationsManagementINTRO2026-58": {
-  "core": "Early concept precursor facing complex state, action, and feedback challenges.",
-  "points": [
-   "High complexity → **too many states** to manage easily.",
-   "High choice → **too many actions** to evaluate effectively.",
-   "Uncertain outcomes → hard to get **real-time feedback**.",
-   "Modern solution → solved today using a **DigiTwin** model."
-  ],
-  "mnemonic": "SAF-D: States, Actions, Feedback lead to DigiTwin.",
-  "example": "Early factory planning before digital twins made complex simulation easy.",
-  "cheat": [
-   "Too many **states** and **actions**",
-   "Lack of immediate **feedback**",
-   "Precursor resolved by **DigiTwin**"
+   "Alarm detection evaluates the ratio of true alerts to false alarms using sensor networks.",
+   "Write that decision support models use this metric to optimize security responses in public transport."
   ]
  }
 }

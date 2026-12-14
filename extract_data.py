@@ -244,7 +244,7 @@ def extract_deck(path):
             if len(re.sub(r"[^A-Za-z0-9]", "", snip)) < 2 or snip.lower() in seen:
                 continue
             seen.add(snip.lower())
-            red.append({"text": snip, "context": ctx if ctx != snip else ""})
+            red.append({"text": snip, "context": ctx if ctx != snip else "", "concept": is_concept(snip)})
         slides.append({
             "deck": name,
             "deck_label": DECK_LABELS.get(name, name),
@@ -260,7 +260,27 @@ def extract_deck(path):
 # ---------------------------------------------------------------- merge
 
 def norm(s):
-    return re.sub(r"[^a-z0-9 ]", " ", s.lower()).split()
+    # "k-means" and "KMEANS" should match, so hyphens are dropped before splitting.
+    return re.sub(r"[^a-z0-9 ]", " ", s.lower().replace("-", "")).split()
+
+
+# Red text that is a slide title, a heading, a sentence fragment or a loose word, not a concept.
+NOT_CONCEPT = re.compile(
+    r"^(https?://|www\.)|\?\W*$|…|\.\.\.|"
+    r"^(big data )?video$|^summary$|master thesis|^the future$|^the vision|^outlook:|^conclusion|"
+    r"^what(’|')?s new|^what (are|is)\b|^how\b|^why\b|^types of|^major types of|^evolution of|^understanding\b|"
+    r"^the i ?t infrastructure ecosystem$|acatech|avant la lettre|multi-agenten|^based on\b",
+    re.I,
+)
+LOOSE_WORDS = {"use", "being made", "business", "output", "platform", "experiments", "matching",
+               "short-term", "long-term", "anticipate", "four factors"}
+
+
+def is_concept(text):
+    t = text.strip(" “”\"")
+    if NOT_CONCEPT.search(t) or t.lower() in LOOSE_WORDS:
+        return False
+    return len(t.split()) <= 7
 
 
 NOISE = re.compile(r"^(https?://|www\.)|^(big data )?video$|^summary$|^master thesis|^\W*$", re.I)
@@ -272,7 +292,8 @@ def covered(term, corpus_words, corpus_text):
     words = [w for w in norm(term) if len(w) > 2]
     if not words:
         return True
-    if " ".join(norm(term)) in corpus_text:
+    joined = "".join(norm(term))
+    if " ".join(norm(term)) in corpus_text or (len(norm(term)) > 1 and joined in corpus_text.replace(" ", "")):
         return True
     hits = sum(1 for w in words if w in corpus_words)
     return hits / len(words) >= 0.8
@@ -308,8 +329,9 @@ def main():
             for n in ref["slides"]:
                 s = by_key.get((ref["deck"], n))
                 if s and s["red"]:
-                    rel.append({"deck_label": s["deck_label"], "slide": n, "title": s["title"],
-                                "red": [r["text"] for r in s["red"]]})
+                    concepts = [r["text"] for r in s["red"] if r["concept"]]
+                    if concepts:
+                        rel.append({"deck_label": s["deck_label"], "slide": n, "title": s["title"], "red": concepts})
         q["red_slide_text"] = rel
         q["explanation"] = explanations.get(q["id"], {}).get("explanation", "")
         q["visualize_tip"] = explanations.get(q["id"], {}).get("visualize", q["visualize_tip"])
@@ -321,10 +343,15 @@ def main():
     corpus_text = " ".join(" ".join(norm(q["model_answer"] + " " + " ".join(q["keywords"]) + " " + q["question"])) for q in questions)
     corpus_words = set(corpus_text.split())
     bonus = []
+    seen_bonus = set()
     for s in all_slides:
-        new_terms = [r for r in s["red"] if not covered(r["text"], corpus_words, corpus_text)]
+        new_terms = [r for r in s["red"] if r["concept"] and not covered(r["text"], corpus_words, corpus_text)]
         if not new_terms:
             continue
+        key = frozenset(r["text"].lower() for r in new_terms)
+        if key in seen_bonus:  # same red terms repeated on a later slide
+            continue
+        seen_bonus.add(key)
         bonus.append({
             "id": f"bonus-{os.path.splitext(s['deck'])[0]}-{s['slide']}",
             "type": "bonus",

@@ -27,9 +27,9 @@ export function termHit(term, answer) {
 }
 
 export function fallbackGrade({ card = null, model_answer = "", keywords = [], red_text = [], answer = "" }) {
-  const tenBullets = card ? card.cheat.length >= 3 ? card.cheat : card.points : keywords.slice(0, 4);
+  const tenBullets = card ? card.cheat : keywords.slice(0, 4);
   if (!answer.trim()) {
-    return { score: 0, feedback: "Empty answer → write whatever you remember.", ten_bullets: tenBullets, mnemonic: card?.mnemonic ?? "", could_add_red: [] };
+    return { score: 0, feedback: "Your answer was empty. Write down whatever you remember, even a few words.", ten_bullets: tenBullets, mnemonic: card?.mnemonic ?? "", could_add_red: [] };
   }
   const red = [...new Set(red_text.filter((t) => !NOISE.test(t)))];
   const redHit = red.filter((t) => termHit(t, answer));
@@ -44,7 +44,7 @@ export function fallbackGrade({ card = null, model_answer = "", keywords = [], r
   const missedRed = red.filter((t) => !redHit.includes(t));
   return {
     score,
-    feedback: `Offline grader → checks terms only. ${missedRed.length ? `Missing: ${missedRed.slice(0, 3).join(", ")}.` : "Red terms covered."}`,
+    feedback: `The offline grader only checks terms. ${missedRed.length ? `You did not mention ${missedRed.slice(0, 3).join(", ")}.` : "You covered the red terms."}`,
     ten_bullets: tenBullets,
     mnemonic: card?.mnemonic ?? "",
     could_add_red: missedRed,

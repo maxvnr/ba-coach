@@ -13,23 +13,23 @@ const existing = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, "utf-8")) 
 const schema = {
   type: Type.OBJECT,
   properties: {
-    core: { type: Type.STRING },
+    summary: { type: Type.STRING },
     points: { type: Type.ARRAY, items: { type: Type.STRING } },
-    mnemonic: { type: Type.STRING },
     example: { type: Type.STRING },
+    mnemonic: { type: Type.STRING },
     cheat: { type: Type.ARRAY, items: { type: Type.STRING } },
   },
-  required: ["core", "points", "mnemonic", "example", "cheat"],
+  required: ["summary", "points", "example", "mnemonic", "cheat"],
 };
 
-const SYSTEM = `You write memorization cards for a Technology & Operations Management exam (Leiden, slides by Prof. Pickl).
-Hard rules, simple English:
-- core: what the red term means, max 12 words, very simple.
-- points: 3-4 bullets, max 10 words each. Put key terms in **bold**. Use → for cause/effect or steps.
-- mnemonic: one short acronym or image hook, max 12 words.
-- example: one line, max 12 words, a concrete company or real-world case.
-- cheat: 1-3 bullets, max 10 words each, the minimum to write on the exam.
-Explain the red term as it is meant on this slide, using the slide text as context. No markdown other than **bold**.`;
+const SYSTEM = `You write study cards for a Technology & Operations Management exam (Leiden, slides by Prof. Pickl).
+The student reads the card for the first time, so it must be clear and understandable, but compact. Simple English, normal sentences, no telegram style.
+- summary: exactly 2 clear sentences: what the concept is, and why it matters. Never restate a question.
+- points: 3-4 bullets. Each bullet is "**Term:** one full, clear sentence of 10-18 words".
+- example: 1-2 sentences with a concrete company or real-world case.
+- mnemonic: only if a natural, easy memory hook exists (like an acronym of the points). Otherwise an empty string. Never forced.
+- cheat: 2-3 full simple sentences of 10-18 words: what to write on the exam.
+Explain the red term as it is meant on this slide, using the slide text as context. No markdown except **bold** for the term labels.`;
 
 async function card(b) {
   const prompt = `Red term(s): ${b.terms.join(" | ")}
