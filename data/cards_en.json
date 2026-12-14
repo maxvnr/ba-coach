@@ -1,0 +1,142 @@
+{
+ "q1": {
+  "core": "Managing people and technology to meet a need.",
+  "points": ["**Science + technical + business** skills", "Manage **people and systems** in tech firms", "Technology = **practical way to meet a need**", "Parts: strategy, forecasting, roadmap, project, info mgmt"],
+  "mnemonic": "**SFRPI**: Strategy, Forecasting, Roadmap, Project, Information",
+  "example": "Swapfiets picks locks, app and GPS → bikes meet a need.",
+  "cheat": ["Skills: **science + technical + business**", "Technology = **practical way to meet a need**", "Parts: **S**trategy, **F**orecast, **R**oadmap, **P**roject, **I**nfo"]
+ },
+ "q2": {
+  "core": "Tech changes fast, so combine tech knowledge with business.",
+  "points": ["**Technological knowledge + business** understanding", "Fast **pace of change** → faster, **data-driven** decisions", "Less hierarchy → more **collaboration**", "**Timing**: too late → business model dies"],
+  "mnemonic": "**Fast data, flat firm, good timing**",
+  "example": "Blockbuster too late for streaming → Netflix won.",
+  "cheat": ["**Technological knowledge + business** together", "Fast change → **data-driven**, less hierarchy", "**Timing**: Blockbuster vs Netflix, Napster"]
+ },
+ "q3": {
+  "core": "Five steps to handle a technology: I-S-A-E-P.",
+  "points": ["**Identify** → spot new technologies", "**Select** → pick what fits the strategy", "**Acquire** → build or buy", "**Exploit** → use in products; **Protect** → patents"],
+  "mnemonic": "**I See An Easy Profit**: Identify, Select, Acquire, Exploit, Protect",
+  "example": "Amazon: robots → buys Kiva → warehouses → patents.",
+  "cheat": ["Identify → Select → Acquire → Exploit → Protect", "Always add an example (any company)"]
+ },
+ "q4": {
+  "core": "A business plan for using technology to reach company goals.",
+  "points": ["Plan of **principles, objectives, tactics**", "Serves the **organizational objectives**", "**Which technologies** → a **portfolio**", "Exploit for an **optimum return**; timing matters"],
+  "mnemonic": "**WHO**: Which tech, How to get it, Optimum return",
+  "example": "Hospital portfolio: AI scans + digital patient records.",
+  "cheat": ["Plan to reach **organizational objectives** with tech", "**Which technologies** (portfolio) → **optimum return**", "Built in 5 steps; **timing** is crucial"]
+ },
+ "q5": {
+  "core": "Cube = data in 3+ dimensions; matrix = only 2.",
+  "points": ["**Cube**: product × region × time", "**Matrix**: rows × columns, like Excel", "Cube powers **OLAP**: slice and **drill down**", "Answers multi-angle questions at once"],
+  "mnemonic": "**Cube = 3D, matrix = flat**",
+  "example": "Washers sold in the East in June vs forecast → cube.",
+  "cheat": ["Cube **3+ dimensions** vs matrix **2**", "OLAP: **slice, drill down**", "Washers × East × June"]
+ },
+ "q6": {
+  "core": "Aligned, long-term, efficient and competitive.",
+  "points": ["**Alignment** with business objectives", "**Long-term vision**", "**Operational efficiency**", "**Competitive advantage**, plus good timing"],
+  "mnemonic": "**ALOC**: Alignment, Long-term, Operational, Competitive",
+  "example": "Amazon: robots + AWS → lower cost, faster delivery.",
+  "cheat": ["**A**lignment, **L**ong-term vision", "**O**perational efficiency, **C**ompetitive advantage", "Example: **Amazon**"]
+ },
+ "q7": {
+  "core": "Fast, multidimensional analysis of business data.",
+  "points": ["**Online Analytical Processing**", "**Multidimensional**: product, region, time, price", "Fast answers to **ad hoc** questions", "A **business intelligence** tool"],
+  "mnemonic": "**OLAP = look at data from all angles**",
+  "example": "Washers sold in the East in June vs forecast?",
+  "cheat": ["**Multidimensional data analysis**", "Fast answers to **ad hoc** queries", "Washers × East × June vs forecast"]
+ },
+ "q8": {
+  "core": "Predicting where technology goes, to decide better.",
+  "points": ["**Anticipate** direction, rate, effects of change", "**Use**: strategy, R&D priorities, new products", "Every function: finance, HR, marketing, operations", "In firms: **technical intelligence**"],
+  "mnemonic": "**Forecast → Focus → Fund**",
+  "example": "Energy firm forecasts solar costs before investing millions.",
+  "cheat": ["**Anticipate** technological change", "Used for strategy, **R&D**, new products", "= **technical intelligence**"]
+ },
+ "q9": {
+  "core": "A group of similar data points.",
+  "points": ["**Data mining** without labels", "**k-means**: k centres, move until stable", "**Minimize** distance within a cluster", "**Maximize** distance between clusters"],
+  "mnemonic": "**In tight, out far**",
+  "example": "Customer segments; cracks found on a bridge.",
+  "cheat": ["Group of **similar points** (**k-means**)", "**Min** within, **max** between", "Example: customer segments"]
+ },
+ "q10": {
+  "core": "Values of one variable measured over time.",
+  "points": ["Three parts: **trend, seasonality, noise**", "Predict the future from **past values**", "Models: **SMA, DMA**, smoothing, LSTM", "Draw: time on x, value on y"],
+  "mnemonic": "**TSN**: Trend, Season, Noise",
+  "example": "SMA n=3: (9+8+9)/3 = 8.67.",
+  "cheat": ["Values **over time** → predict the future", "**Trend, seasonality, noise**", "**SMA / DMA**; draw a rising wavy line"]
+ },
+ "q11": {
+  "core": "Models simplify reality to predict complex systems.",
+  "points": ["**Agent-based** modelling, **digital twins**", "**System Dynamics** → Club of Rome", "**Lotka-Volterra** → competing technologies", "**Monte Carlo** → many random runs → risk"],
+  "mnemonic": "**SALM**: System dynamics, Agents, Lotka, Monte Carlo",
+  "example": "Monte Carlo: 10,000 runs → 30% chance of delay.",
+  "cheat": ["**System Dynamics (Club of Rome)**, **Lotka-Volterra**", "Agent-based, digital twins", "**Monte Carlo** = random runs → risk"]
+ },
+ "q12": {
+  "core": "A visual plan linking goals to technology over time.",
+  "points": ["Communicates the **technology strategy**", "**Matching short-term and long-term** goals", "Where now? Where to? How to get there?", "Built with **knowledge graphs** and **LLMs**"],
+  "mnemonic": "**Why → What → How** layers",
+  "example": "Tesla: Roadster → Model S → Model 3.",
+  "cheat": ["Visual plan **matching short- & long-term**", "Know-**why**, know-**what**, know-**how**", "Help: **knowledge graph, LLM**"]
+ },
+ "q13": {
+  "core": "Reaching specific goals within fixed time and budget.",
+  "points": ["A project is **unique and temporary**", "Time → **scheduling**", "Cost → budget; quality → **fitness for purpose**", "Methods: waterfall, lean, agile (Scrum)"],
+  "mnemonic": "**TCQ**: Time, Cost, Quality",
+  "example": "App with Scrum: two-week sprints, daily scrum.",
+  "cheat": ["Specific goals, **fixed time + budget**", "Time (**scheduling**), cost, quality (**fitness for purpose**)", "Waterfall, lean, agile"]
+ },
+ "q14": {
+  "core": "Data too big for normal tools.",
+  "points": ["**3 V's**: volume, variety, velocity", "Challenge 1: **lack of professionals**", "Challenge 2: **data growth**", "Challenge 3: **securing data**"],
+  "mnemonic": "**PGS**: People, Growth, Security",
+  "example": "Hospital scans: few experts, full storage, privacy risk.",
+  "cheat": ["Volume, variety, velocity", "**Professionals, growth, security**"]
+ },
+ "q15": {
+  "core": "Information systems in business: technology plus people.",
+  "points": ["CS + management science + OR + **behavioral issues**", "**Sociotechnical**: optimize social + technical together", "**Information system**: input → processing → output", "Serves **strategic business objectives**"],
+  "mnemonic": "**IPO + F**: Input, Processing, Output, Feedback",
+  "example": "Supermarket till: scan → update stock → reorder.",
+  "cheat": ["Tech + **behavioral issues** (sociotechnical)", "Input → processing → output + feedback", "Six **strategic business objectives**"]
+ },
+ "q16": {
+  "core": "Raw data → information → better decisions → profit.",
+  "points": ["**Business information value chain**: data gains value", "Goal: **superior long-term strategic positioning**", "**Porter: five competitive forces** shape the firm", "Rivals, new entrants, substitutes, customers, suppliers"],
+  "mnemonic": "**3 R's + buyers & sellers**: Rivals, Rookies, Replacements",
+  "example": "Uber: GPS data → smart prices; Bolt = new entrant.",
+  "cheat": ["Data → info → decisions → **strategic positioning**", "**Porter's five forces**: 3 R's + buyers & sellers", "IS helps the firm respond"]
+ },
+ "q17": {
+  "core": "All hardware, software and services a firm runs on.",
+  "points": ["Seen as a **service platform**", "7 parts: hardware, OS, software, data, network, internet, consulting", "**Moore's law**: computing power ×2 every 2 years", "**Metcalfe's law**: more users → more network value"],
+  "mnemonic": "**Hot Sauce Does Nice Indian Curry** = HOSDNIC",
+  "example": "WhatsApp: useless alone, valuable with billions of users.",
+  "cheat": ["**Service platform**: devices, software, services", "7 parts: Hot Sauce Does Nice Indian Curry", "**Moore's law**: ×2 every 2 years"]
+ },
+ "q18": {
+  "core": "A fast system to analyze very large data sets.",
+  "points": ["**High-speed**, relational + non-relational tools", "Part of **business intelligence** infrastructure", "Next to data warehouse, Hadoop, in-memory", "E-scooters: GPS + battery → demand + charging routes"],
+  "mnemonic": "**Fast + big + BI**",
+  "example": "E-scooter GPS data → place scooters where demand is.",
+  "cheat": ["**High-speed** platform for **large data**", "Part of **business intelligence**", "E-scooters: GPS, battery → demand, routes"]
+ },
+ "q19": {
+  "core": "Name six trends, then explain two.",
+  "points": ["**Analytics augmentation**, **intelligent devices**", "**Intelligent agents**: software working alone (Siri)", "**Quantum**, **cloud** and **edge computing**", "Edge: compute near the data → **less latency**"],
+  "mnemonic": "**All Devices Act Quick, Cloud Edge**",
+  "example": "Self-driving car computes at the edge, not far away.",
+  "cheat": ["Augmentation, devices, **agents**, quantum, cloud, **edge**", "Agents: tasks without a human (Siri)", "Edge: near the data → low latency"]
+ },
+ "q20": {
+  "core": "Leontief: one sector's output is another's input.",
+  "points": ["**Wassily Leontief**, Economics **1973**", "**Input-output models**", "Linked to the **input** stage of an information system", "Alternative: **Hinton & Hopfield**, 2024, **neural networks**"],
+  "mnemonic": "**Leontief links input to output**",
+  "example": "More steel → more cars → more steel demand.",
+  "cheat": ["**Leontief** 1973: **input-output** models", "Input → processing → **output** in an IS", "Alt: Hinton & Hopfield, neural networks"]
+ }
+}

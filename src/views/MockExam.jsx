@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { applyResult, progressOf, statusOf } from "../lib/store.js";
 import { grade } from "../lib/api.js";
-import { Btn, Card, Collapse, Eyebrow, Icon, Kbd, Md, SpeechButton } from "../components/ui.jsx";
+import { Btn, Collapse, Eyebrow, Kbd, SpeechButton } from "../components/ui.jsx";
 import { ResultPoints } from "./Study.jsx";
 
 function shuffle(a) {
@@ -40,7 +40,7 @@ export default function MockExam({ items, state, setState }) {
     let done = 0;
     const res = await Promise.all(
       exam.ids.map(async (id, i) => {
-        const r = await grade(items.byId[id], exam.answers[i]).catch((e) => ({ score: 0, strong_points: [], could_add_red: [], could_add: [], feedback: `Error: ${e.message}`, mnemonic: "", improved_answer: items.byId[id].short_answer || items.byId[id].model_answer }));
+        const r = await grade(items.byId[id], exam.answers[i]).catch((e) => ({ score: 0, strong_points: [], could_add_red: [], could_add: [], feedback: `Error: ${e.message}`, mnemonic: "", ten_bullets: items.byId[id].card?.cheat ?? [], could_add_red: [] }));
         setProgress(++done);
         return { id, answer: exam.answers[i], result: r };
       })
@@ -74,8 +74,7 @@ export default function MockExam({ items, state, setState }) {
         <div className="animate-rise mx-auto max-w-2xl px-6 pb-24 pt-12">
           <h1 className="text-[34px] font-semibold tracking-tight">Mock exam</h1>
           <p className="mt-3 text-[17px] leading-relaxed text-fg-2">
-            Random questions from the 20. No hints and no feedback until the end; then the coach grades everything at once and updates your mastery.
-            Exam-ready questions (<span className="tabular">{ready}</span>/20) only come back here.
+            Random questions, no hints. Feedback comes at the end.
           </p>
           <div className="mt-8 inline-flex rounded-full bg-surface-2 p-1" role="radiogroup" aria-label="Number of questions">
             {[3, 6, 10, 20].map((k) => (
@@ -157,12 +156,7 @@ export default function MockExam({ items, state, setState }) {
           const item = items.byId[r.id];
           return (
             <Collapse key={r.id} title={<span className="flex gap-3"><span className={`tabular w-8 font-semibold ${tone(r.result.score)}`}>{r.result.score}</span><span className="text-fg">{item.question}</span></span>}>
-              <div className="space-y-6 text-[15px]">
-                <Md text={r.result.feedback} />
-                <ResultPoints res={r.result} />
-                {r.result.mnemonic && <p className="flex gap-2 text-fg-2"><Icon name="bulb" size={16} className="mt-0.5 text-warn" />{r.result.mnemonic}</p>}
-                <Card tone="green" className="!p-5"><Eyebrow className="text-ok">Your answer as a 10</Eyebrow><Md text={r.result.improved_answer} /></Card>
-              </div>
+              <ResultPoints res={r.result} />
             </Collapse>
           );
         })}

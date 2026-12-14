@@ -26,14 +26,10 @@ export function termHit(term, answer) {
   return hits.length / tw.length >= 0.5;
 }
 
-export function fallbackGrade({ short_answer = "", model_answer = "", keywords = [], red_text = [], answer = "" }) {
-  const reference = short_answer || model_answer;
+export function fallbackGrade({ card = null, model_answer = "", keywords = [], red_text = [], answer = "" }) {
+  const tenBullets = card ? card.cheat.length >= 3 ? card.cheat : card.points : keywords.slice(0, 4);
   if (!answer.trim()) {
-    return {
-      score: 0, strong_points: [], could_add_red: [], could_add: [],
-      feedback: "Empty answer. Write down whatever you remember, even single words.",
-      mnemonic: "", improved_answer: reference,
-    };
+    return { score: 0, feedback: "Empty answer → write whatever you remember.", ten_bullets: tenBullets, mnemonic: card?.mnemonic ?? "", could_add_red: [] };
   }
   const red = [...new Set(red_text.filter((t) => !NOISE.test(t)))];
   const redHit = red.filter((t) => termHit(t, answer));
@@ -48,11 +44,9 @@ export function fallbackGrade({ short_answer = "", model_answer = "", keywords =
   const missedRed = red.filter((t) => !redHit.includes(t));
   return {
     score,
-    strong_points: [...redHit, ...kwHit].slice(0, 4),
+    feedback: `Offline grader → checks terms only. ${missedRed.length ? `Missing: ${missedRed.slice(0, 3).join(", ")}.` : "Red terms covered."}`,
+    ten_bullets: tenBullets,
+    mnemonic: card?.mnemonic ?? "",
     could_add_red: missedRed,
-    could_add: keywords.filter((k) => !kwHit.includes(k)).slice(0, 3),
-    feedback: `Offline grader: it only checks terms, not understanding. Add GEMINI_API_KEY for real feedback.`,
-    mnemonic: missedRed.length ? `Red terms to add: ${missedRed.join(" – ")}` : "Good, say it out loud once more.",
-    improved_answer: reference,
   };
 }

@@ -8,7 +8,7 @@ async function post(url, body) {
 export const grade = (item, answer) =>
   post("/api/grade", {
     question: item.question,
-    short_answer: item.short_answer,
+    card: item.card,
     model_answer: item.model_answer,
     keywords: item.keywords,
     red_text: item.red,
@@ -16,4 +16,4 @@ export const grade = (item, answer) =>
   });
 
 export const explain = (item, message, history) =>
-  post("/api/explain", { question: item.question, short_answer: item.short_answer, model_answer: item.model_answer, keywords: item.keywords, message, history });
+  post("/api/explain", { question: item.question, card: item.card, model_answer: item.model_answer, keywords: item.keywords, message, history });

@@ -59,6 +59,8 @@ const RED_NOISE = /^(https?:|www\.)|^(big data )?video$|^summary$|^master thesis
 export const strongOf = (r) => r?.strong_points ?? r?.hit_keywords ?? [];
 export const redToAdd = (r) => r?.could_add_red ?? [];
 export const optionalToAdd = (r) => r?.could_add ?? r?.missed_keywords ?? [];
+/** "How to get a 10" bullets; older results had one improved_answer string. */
+export const tenBulletsOf = (r) => r?.ten_bullets ?? (r?.improved_answer ? [r.improved_answer] : []);
 
 /** Normalize exam questions and bonus items to one shape. */
 export function buildItems(data) {
@@ -68,6 +70,7 @@ export function buildItems(data) {
     label: `Question ${q.number}`,
     question: q.question,
     short_answer: q.short_answer,
+    card: q.card,
     model_answer: q.model_answer + (q.visualize_tip ? `\n\n**Visualize:** ${q.visualize_tip}` : ""),
     keywords: q.keywords,
     explanation: q.explanation,
@@ -81,6 +84,7 @@ export function buildItems(data) {
     id: b.id,
     kind: "bonus",
     short_answer: "",
+    card: b.card,
     label: `Bonus ${b.deck_label} #${b.slide}`,
     question: `Explain what ${b.terms.length > 1 ? "these red terms mean and how they fit" : "this red term means and how it fits"} in TOM: ${b.terms.map((t) => `“${t}”`).join(", ")}`,
     model_answer: [

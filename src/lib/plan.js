@@ -148,25 +148,25 @@ export function dayPlan(state, items, stats, now = Date.now()) {
     blocks.push({ key: "sleep", label: "Sleep", detail: `${sleepH.toFixed(1)} h`, start: bed, end: wake });
     if (core > coreBudget) {
       const pct = Math.round((coreBudget / core) * 100);
-      advice = { tone: "bad", text: `Tight: all ${Math.round(avail)} min until bedtime go to the 20 exam questions (about ${pct}% of what they need)${mock ? ", with a short 3-question mock exam" : ""}. No red terms today. Weak questions come first, so every minute counts.` };
+      advice = { tone: "bad", text: `Tight → all ${Math.round(avail)} min go to the 20 questions (~${pct}% of what they need). No red terms today.` };
     } else if (bonus > 0 && bonusTerms < work.bonusLeft) {
-      advice = { tone: "good", text: `The 20 questions fit. The ${Math.round(bonus)} min left go to the red terms bonus (~${bonusTerms} of ${work.bonusLeft}), until bedtime at ${state.bedTime}.` };
+      advice = { tone: "good", text: `20 questions fit → ${Math.round(bonus)} min left for red terms (~${bonusTerms} of ${work.bonusLeft}).` };
     } else {
-      advice = { tone: "good", text: `Everything fits: the 20 questions, the mock exam${work.bonusLeft ? " and all red terms" : ""}. ${rest >= 1 ? `The last ${Math.round(rest)} min are extra review of your weakest questions.` : ""}` };
+      advice = { tone: "good", text: `Everything fits${rest >= 1 ? ` → last ${Math.round(rest)} min: extra review` : ""}.` };
     }
   } else if (now < wake) {
     mode = "night";
     blocks.push({ key: "sleep", label: "Sleep", detail: "now", start: now, end: wake });
-    advice = { tone: "bad", text: `It's past your bedtime. Go to sleep: that's when today's work sticks. Morning round at ${fmtTime(readyEnd)}, leave at ${fmtTime(depart)}.` };
+    advice = { tone: "bad", text: `Past bedtime → sleep now. Morning round at ${fmtTime(readyEnd)}.` };
   } else if (now < exam) {
     mode = "morning";
     const left = morningQueue(state, items, now).length;
     advice = now >= depart
-      ? { tone: "ok", text: "Time to go! Put the app away and travel to the exam. You've got this." }
-      : { tone: "ok", text: `${left ? `Morning round: ${left} of your weakest questions to go over.` : "Morning round done: read your short answers once more."} Leave at ${fmtTime(depart)}.` };
+      ? { tone: "ok", text: "Time to go → put the app away. You've got this." }
+      : { tone: "ok", text: `${left ? `Morning round → ${left} weakest questions.` : "Round done → read the cheat sheet."} Leave at ${fmtTime(depart)}.` };
   } else {
     mode = "after";
-    advice = { tone: "ok", text: "The exam time has passed. Good luck, or set a new exam time in Settings." };
+    advice = { tone: "ok", text: "Exam time passed. Set a new one in Settings." };
   }
   if (mode !== "after") {
     if ((state.readyMin ?? 0) > 0 && now < readyEnd) blocks.push({ key: "fixed", label: "Breakfast & get ready", detail: `${state.readyMin} min`, start: Math.max(now, wake), end: readyEnd });
@@ -174,7 +174,7 @@ export function dayPlan(state, items, stats, now = Date.now()) {
     if ((state.travelMin ?? 0) > 0 && now < exam) blocks.push({ key: "fixed", label: state.travelLabel || "Travel to exam", detail: `leave ${fmtTime(depart)}`, start: Math.max(now, depart), end: exam });
     blocks.push({ key: "exam", label: "Exam", detail: "", start: exam, end: exam });
     if (mode !== "morning" && morningLen < 5) {
-      advice = { tone: "bad", text: `No time for a morning round: getting ready (${state.readyMin} min) and travelling (${state.travelMin} min) fill the time between waking up and the exam. Set your alarm earlier in Settings. ` + advice.text };
+      advice = { tone: "bad", text: `No time for a morning round → set your alarm earlier. ` + advice.text };
     }
   }
   return { blocks, advice, mode, pace: work.pace, slackMin, depart };

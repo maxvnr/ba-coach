@@ -18,6 +18,8 @@ from pptx.enum.shapes import MSO_SHAPE_TYPE
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "data", "study_data.json")
 EXPLANATIONS = os.path.join(ROOT, "data", "explanations_en.json")
+CARDS = os.path.join(ROOT, "data", "cards_en.json")  # mini-cards for fast memorizing
+BONUS_CARDS = os.path.join(ROOT, "data", "bonus_cards.json")  # from scripts/make_bonus_cards.mjs
 MD_NAME = "TOM antwoordenblad — 20 tentamenvragen.md"
 
 # Short codes used in the "Bron" lines of the answer sheet.
@@ -296,9 +298,8 @@ def main():
 
     by_key = {(s["deck"], s["slide"]): s for s in all_slides}
 
-    explanations = {}
-    if os.path.exists(EXPLANATIONS):
-        explanations = json.load(open(EXPLANATIONS, encoding="utf-8"))
+    load = lambda p: json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+    explanations, cards, bonus_cards = load(EXPLANATIONS), load(CARDS), load(BONUS_CARDS)
 
     # Attach red text from the referenced slides to each question.
     for q in questions:
@@ -314,6 +315,7 @@ def main():
         q["visualize_tip"] = explanations.get(q["id"], {}).get("visualize", q["visualize_tip"])
         q["example"] = explanations.get(q["id"], {}).get("example", "")
         q["short_answer"] = explanations.get(q["id"], {}).get("short_answer", "")
+        q["card"] = cards.get(q["id"])
 
     # Red terms not yet in the 20 questions -> bonus items (grouped per slide).
     corpus_text = " ".join(" ".join(norm(q["model_answer"] + " " + " ".join(q["keywords"]) + " " + q["question"])) for q in questions)
@@ -335,6 +337,7 @@ def main():
             "slide_text": s["text"],
             "keywords": [r["text"] for r in new_terms],
         })
+        bonus[-1]["card"] = bonus_cards.get(bonus[-1]["id"])
 
     red_overview = OrderedDict()
     for s in all_slides:

@@ -43,7 +43,23 @@
    "red_slide_text": [],
    "explanation": "**Technology management** = learning how to steer both technology and people in a company. You combine three kinds of knowledge: *science*, *technical* and *business skills*. Technology itself is simply \"a practical way to meet a need\". The course has five blocks: **technology strategy, forecasting, roadmap, project management and information management**.",
    "example": "A bike is technology: a practical way to meet the need 'get from A to B fast'. A technology manager at Swapfiets decides which technology (locks, app, GPS) to use and how.",
-   "short_answer": "Technology management gives people science, technical and business skills to manage people and systems in technology-based firms. Technology is a practical way to meet a need. It covers technology strategy, forecasting, roadmapping, project management and information management."
+   "short_answer": "Technology management gives people science, technical and business skills to manage people and systems in technology-based firms. Technology is a practical way to meet a need. It covers technology strategy, forecasting, roadmapping, project management and information management.",
+   "card": {
+    "core": "Managing people and technology to meet a need.",
+    "points": [
+     "**Science + technical + business** skills",
+     "Manage **people and systems** in tech firms",
+     "Technology = **practical way to meet a need**",
+     "Parts: strategy, forecasting, roadmap, project, info mgmt"
+    ],
+    "mnemonic": "**SFRPI**: Strategy, Forecasting, Roadmap, Project, Information",
+    "example": "Swapfiets picks locks, app and GPS → bikes meet a need.",
+    "cheat": [
+     "Skills: **science + technical + business**",
+     "Technology = **practical way to meet a need**",
+     "Parts: **S**trategy, **F**orecast, **R**oadmap, **P**roject, **I**nfo"
+    ]
+   }
   },
   {
    "id": "q2",
@@ -127,7 +143,23 @@
    ],
    "explanation": "In the digital age technology moves so fast (*pace of change*) that a manager must understand both tech and business. Firms become **less hierarchical** and **more collaborative**, decisions become **data-driven** and faster. **Information** becomes a *key resource*. And **timing** is everything: adopting too late or the wrong way can kill your whole business model.",
    "example": "Blockbuster ignored streaming and went bankrupt while Netflix won. Napster had the right technology (music online) but used it the wrong (illegal) way.",
-   "short_answer": "In the digital age you need **technological knowledge** plus a good understanding of **business**, because technology changes very fast. Decisions become faster and data-driven, and firms become less hierarchical. Timing matters: Blockbuster reacted too late and lost to Netflix."
+   "short_answer": "In the digital age you need **technological knowledge** plus a good understanding of **business**, because technology changes very fast. Decisions become faster and data-driven, and firms become less hierarchical. Timing matters: Blockbuster reacted too late and lost to Netflix.",
+   "card": {
+    "core": "Tech changes fast, so combine tech knowledge with business.",
+    "points": [
+     "**Technological knowledge + business** understanding",
+     "Fast **pace of change** → faster, **data-driven** decisions",
+     "Less hierarchy → more **collaboration**",
+     "**Timing**: too late → business model dies"
+    ],
+    "mnemonic": "**Fast data, flat firm, good timing**",
+    "example": "Blockbuster too late for streaming → Netflix won.",
+    "cheat": [
+     "**Technological knowledge + business** together",
+     "Fast change → **data-driven**, less hierarchy",
+     "**Timing**: Blockbuster vs Netflix, Napster"
+    ]
+   }
   },
   {
    "id": "q3",
@@ -159,7 +191,22 @@
    "red_slide_text": [],
    "explanation": "The framework has 5 steps, remember **I-S-A-E-P**: **Identify** (what tech is out there?), **Select** (what fits our strategy?), **Acquire** (build or buy), **Exploit** (put it in products/processes), **Protect** (patents, copyrights, trademarks). Each step belongs to a course part: information mgmt, forecasting, project mgmt, roadmap, strategy.",
    "example": "Amazon identifies robotics and cloud, selects what fits fast and cheap delivery, buys Kiva Systems (acquire), puts robots in warehouses and builds AWS (exploit), and files patents (protect).",
-   "short_answer": "The framework has five steps: **identify, select, acquire, exploit and protect** technology. Example: Amazon identified robotics, selected it to fit fast delivery, acquired Kiva Systems, exploited the robots in its warehouses and protects them with patents."
+   "short_answer": "The framework has five steps: **identify, select, acquire, exploit and protect** technology. Example: Amazon identified robotics, selected it to fit fast delivery, acquired Kiva Systems, exploited the robots in its warehouses and protects them with patents.",
+   "card": {
+    "core": "Five steps to handle a technology: I-S-A-E-P.",
+    "points": [
+     "**Identify** → spot new technologies",
+     "**Select** → pick what fits the strategy",
+     "**Acquire** → build or buy",
+     "**Exploit** → use in products; **Protect** → patents"
+    ],
+    "mnemonic": "**I See An Easy Profit**: Identify, Select, Acquire, Exploit, Protect",
+    "example": "Amazon: robots → buys Kiva → warehouses → patents.",
+    "cheat": [
+     "Identify → Select → Acquire → Exploit → Protect",
+     "Always add an example (any company)"
+    ]
+   }
   },
   {
    "id": "q4",
@@ -248,7 +295,23 @@
    ],
    "explanation": "**Technology strategy** = an overall *business plan* of *principles, objectives and tactics* for using technology to reach the organization's goals. Three questions: **which** technologies (as a *portfolio*), **how** to acquire/develop/protect them, and **how to exploit** them for an *optimum return*. You build it in **5 steps**: steering committee + brainstorm, review the current setup, interview key people, analyze the data, prioritize plans. **Timing** is crucial.",
    "example": "A hospital picks a portfolio: AI for scans + electronic patient records. First a steering committee, then interviews with doctors, then analysis and prioritizing.",
-   "short_answer": "**Technology strategy** is a business plan of principles, objectives and tactics for using technology to reach the **organizational objectives**. It decides **which technologies** to invest in (a **portfolio**), how to get them, and how to use them for an **optimum return**. Timing is crucial."
+   "short_answer": "**Technology strategy** is a business plan of principles, objectives and tactics for using technology to reach the **organizational objectives**. It decides **which technologies** to invest in (a **portfolio**), how to get them, and how to use them for an **optimum return**. Timing is crucial.",
+   "card": {
+    "core": "A business plan for using technology to reach company goals.",
+    "points": [
+     "Plan of **principles, objectives, tactics**",
+     "Serves the **organizational objectives**",
+     "**Which technologies** → a **portfolio**",
+     "Exploit for an **optimum return**; timing matters"
+    ],
+    "mnemonic": "**WHO**: Which tech, How to get it, Optimum return",
+    "example": "Hospital portfolio: AI scans + digital patient records.",
+    "cheat": [
+     "Plan to reach **organizational objectives** with tech",
+     "**Which technologies** (portfolio) → **optimum return**",
+     "Built in 5 steps; **timing** is crucial"
+    ]
+   }
   },
   {
    "id": "q5",
@@ -287,7 +350,23 @@
    ],
    "explanation": "A **decision cube** (*data cube*) stores data in **3 or more dimensions**, e.g. *product × region × time*. It is the data model behind **OLAP**. You can **slice** (take one region) and **drill down** (from year to month). A **matrix** has only **2 dimensions**: rows × columns, like Excel.",
    "example": "Question: \"How many washers were sold in the East in June vs. the forecast?\" That combines product, region, time and plan/actual. A cube does it in one go, a matrix cannot.",
-   "short_answer": "A decision cube stores data in three or more dimensions, for example product × region × time. A matrix has only two dimensions: rows and columns. With a cube (OLAP) you can slice and drill down, e.g. washers sold in the East in June vs. the forecast."
+   "short_answer": "A decision cube stores data in three or more dimensions, for example product × region × time. A matrix has only two dimensions: rows and columns. With a cube (OLAP) you can slice and drill down, e.g. washers sold in the East in June vs. the forecast.",
+   "card": {
+    "core": "Cube = data in 3+ dimensions; matrix = only 2.",
+    "points": [
+     "**Cube**: product × region × time",
+     "**Matrix**: rows × columns, like Excel",
+     "Cube powers **OLAP**: slice and **drill down**",
+     "Answers multi-angle questions at once"
+    ],
+    "mnemonic": "**Cube = 3D, matrix = flat**",
+    "example": "Washers sold in the East in June vs forecast → cube.",
+    "cheat": [
+     "Cube **3+ dimensions** vs matrix **2**",
+     "OLAP: **slice, drill down**",
+     "Washers × East × June"
+    ]
+   }
   },
   {
    "id": "q6",
@@ -339,7 +418,23 @@
    ],
    "explanation": "A good strategy has 4 advantages, remember **A-L-O-C**: **Alignment** with business objectives, **Long-term vision**, **Operational efficiency**, **Competitive advantage**. Plus: the **timing** is right and you involve **all major players** (marketing, finance, business development, outside experts).",
    "example": "Amazon: robots, AWS and recommendation systems all serve the same goal of low cost and fast delivery. That is alignment.",
-   "short_answer": "A good technology strategy is aligned with the business goals and gives a **long-term vision**, **operational efficiency** and a **competitive advantage**. Example: **Amazon**'s robots and AWS all support fast, cheap delivery. Good timing matters too."
+   "short_answer": "A good technology strategy is aligned with the business goals and gives a **long-term vision**, **operational efficiency** and a **competitive advantage**. Example: **Amazon**'s robots and AWS all support fast, cheap delivery. Good timing matters too.",
+   "card": {
+    "core": "Aligned, long-term, efficient and competitive.",
+    "points": [
+     "**Alignment** with business objectives",
+     "**Long-term vision**",
+     "**Operational efficiency**",
+     "**Competitive advantage**, plus good timing"
+    ],
+    "mnemonic": "**ALOC**: Alignment, Long-term, Operational, Competitive",
+    "example": "Amazon: robots + AWS → lower cost, faster delivery.",
+    "cheat": [
+     "**A**lignment, **L**ong-term vision",
+     "**O**perational efficiency, **C**ompetitive advantage",
+     "Example: **Amazon**"
+    ]
+   }
   },
   {
    "id": "q7",
@@ -414,7 +509,23 @@
    ],
    "explanation": "**OLAP** = *Online Analytical Processing*: **multidimensional** data analysis. Each aspect (product, price, cost, region, time) is a separate **dimension**. You get **fast, online answers to ad hoc queries**. It is a **business intelligence** tool, next to data mining, text mining and web mining.",
    "example": "\"How many washers were sold in the East in June compared to the sales forecast?\": the classic OLAP example from the slides.",
-   "short_answer": "**OLAP** (Online Analytical Processing) is **multidimensional data analysis**: every aspect, like product, region or time, is a dimension. It gives fast answers to ad hoc questions. Example: how many washers were sold in the East in June compared to the forecast?"
+   "short_answer": "**OLAP** (Online Analytical Processing) is **multidimensional data analysis**: every aspect, like product, region or time, is a dimension. It gives fast answers to ad hoc questions. Example: how many washers were sold in the East in June compared to the forecast?",
+   "card": {
+    "core": "Fast, multidimensional analysis of business data.",
+    "points": [
+     "**Online Analytical Processing**",
+     "**Multidimensional**: product, region, time, price",
+     "Fast answers to **ad hoc** questions",
+     "A **business intelligence** tool"
+    ],
+    "mnemonic": "**OLAP = look at data from all angles**",
+    "example": "Washers sold in the East in June vs forecast?",
+    "cheat": [
+     "**Multidimensional data analysis**",
+     "Fast answers to **ad hoc** queries",
+     "Washers × East × June vs forecast"
+    ]
+   }
   },
   {
    "id": "q8",
@@ -488,7 +599,23 @@
    ],
    "explanation": "**Technology forecasting** = every systematic attempt to anticipate the *direction, rate, characteristics and effects* of technological change. You use it for **strategic decisions**, **prioritizing R&D** and **new product development**. Every department uses forecasts: accounting, finance, HR, marketing, operations. In companies it is often called **technology intelligence**.",
    "example": "An energy company forecasts how fast solar panels get cheaper before investing millions in solar energy.",
-   "short_answer": "**Technology forecasting** tries to **anticipate** the direction, speed and effects of technological change. You **use** it for strategic decisions, choosing R&D and new products, in every function (finance, marketing, operations). In firms it is called **technical intelligence**, e.g. before investing in solar energy."
+   "short_answer": "**Technology forecasting** tries to **anticipate** the direction, speed and effects of technological change. You **use** it for strategic decisions, choosing R&D and new products, in every function (finance, marketing, operations). In firms it is called **technical intelligence**, e.g. before investing in solar energy.",
+   "card": {
+    "core": "Predicting where technology goes, to decide better.",
+    "points": [
+     "**Anticipate** direction, rate, effects of change",
+     "**Use**: strategy, R&D priorities, new products",
+     "Every function: finance, HR, marketing, operations",
+     "In firms: **technical intelligence**"
+    ],
+    "mnemonic": "**Forecast → Focus → Fund**",
+    "example": "Energy firm forecasts solar costs before investing millions.",
+    "cheat": [
+     "**Anticipate** technological change",
+     "Used for strategy, **R&D**, new products",
+     "= **technical intelligence**"
+    ]
+   }
   },
   {
    "id": "q9",
@@ -552,7 +679,23 @@
    ],
    "explanation": "A **cluster** = a group of data points that are similar to each other. **Clustering** is *data mining* without labels (*unsupervised*). In **k-means** you pick k groups, assign points to the nearest centre and move the centres until they stop moving. **Minimize** the distance *within* a cluster, **maximize** the distance *between* clusters.",
    "example": "An online shop groups customers into segments (students, families). In the lecture: on a bridge, clustering found the centre of the cracks (crack detection).",
-   "short_answer": "A cluster is a group of similar data points, found with data mining without labels, e.g. **k-means clustering**. We **minimize** the distance within a cluster and **maximize** the distance between clusters. Example: customer segments, or finding cracks in a bridge."
+   "short_answer": "A cluster is a group of similar data points, found with data mining without labels, e.g. **k-means clustering**. We **minimize** the distance within a cluster and **maximize** the distance between clusters. Example: customer segments, or finding cracks in a bridge.",
+   "card": {
+    "core": "A group of similar data points.",
+    "points": [
+     "**Data mining** without labels",
+     "**k-means**: k centres, move until stable",
+     "**Minimize** distance within a cluster",
+     "**Maximize** distance between clusters"
+    ],
+    "mnemonic": "**In tight, out far**",
+    "example": "Customer segments; cracks found on a bridge.",
+    "cheat": [
+     "Group of **similar points** (**k-means**)",
+     "**Min** within, **max** between",
+     "Example: customer segments"
+    ]
+   }
   },
   {
    "id": "q10",
@@ -609,7 +752,23 @@
    ],
    "explanation": "A **time series** = values of one variable at fixed moments in time (e.g. monthly demand). You **predict the future from the past**. Three components: **trend, seasonality, noise**. Models: **SMA, DMA, exponential smoothing, SARIMA, LSTM**. To draw it: x-axis time, y-axis value, rising line + waves + noise.",
    "example": "SMA with n=3: demand was 9, 8, 9 → forecast month 4 = (9+8+9)/3 = **8.67**. Ice cream sales: rise every year (trend), peak every summer (seasonality).",
-   "short_answer": "A time series is a sequence of values of one variable over time, like monthly sales. It has a trend, seasonality and noise, and we use past values to predict the future, e.g. with **SMA** or **DMA**. Draw: time on the x-axis, value on the y-axis, a rising wavy line."
+   "short_answer": "A time series is a sequence of values of one variable over time, like monthly sales. It has a trend, seasonality and noise, and we use past values to predict the future, e.g. with **SMA** or **DMA**. Draw: time on the x-axis, value on the y-axis, a rising wavy line.",
+   "card": {
+    "core": "Values of one variable measured over time.",
+    "points": [
+     "Three parts: **trend, seasonality, noise**",
+     "Predict the future from **past values**",
+     "Models: **SMA, DMA**, smoothing, LSTM",
+     "Draw: time on x, value on y"
+    ],
+    "mnemonic": "**TSN**: Trend, Season, Noise",
+    "example": "SMA n=3: (9+8+9)/3 = 8.67.",
+    "cheat": [
+     "Values **over time** → predict the future",
+     "**Trend, seasonality, noise**",
+     "**SMA / DMA**; draw a rising wavy line"
+    ]
+   }
   },
   {
    "id": "q11",
@@ -683,7 +842,23 @@
    ],
    "explanation": "A **model** = a *simplified representation of reality*. Covered: **agent-based modelling**, **cross impact analysis**, **causal models**, **diffusion modelling**, **System Dynamics** (Club of Rome, *Limits to Growth*), **Lotka-Volterra** (predator-prey, competing technologies), **digital twins**. **Monte Carlo** = run the model thousands of times with **random inputs** → you get a **distribution of outcomes** = risk.",
    "example": "Monte Carlo for a construction project: every task gets a random duration, simulated 10,000 times → \"30% chance we finish late\".",
-   "short_answer": "A model is a simplified picture of reality used to predict the behaviour of a complex system. We covered agent-based modelling, **System Dynamics (Club of Rome)**, **Lotka-Volterra** and digital twins. **Monte Carlo** runs a model many times with random inputs to show the spread of outcomes, i.e. the risk."
+   "short_answer": "A model is a simplified picture of reality used to predict the behaviour of a complex system. We covered agent-based modelling, **System Dynamics (Club of Rome)**, **Lotka-Volterra** and digital twins. **Monte Carlo** runs a model many times with random inputs to show the spread of outcomes, i.e. the risk.",
+   "card": {
+    "core": "Models simplify reality to predict complex systems.",
+    "points": [
+     "**Agent-based** modelling, **digital twins**",
+     "**System Dynamics** → Club of Rome",
+     "**Lotka-Volterra** → competing technologies",
+     "**Monte Carlo** → many random runs → risk"
+    ],
+    "mnemonic": "**SALM**: System dynamics, Agents, Lotka, Monte Carlo",
+    "example": "Monte Carlo: 10,000 runs → 30% chance of delay.",
+    "cheat": [
+     "**System Dynamics (Club of Rome)**, **Lotka-Volterra**",
+     "Agent-based, digital twins",
+     "**Monte Carlo** = random runs → risk"
+    ]
+   }
   },
   {
    "id": "q12",
@@ -747,7 +922,23 @@
    ],
    "explanation": "A **technology roadmap** = a *high-level visual plan* that **communicates the technology strategy**. It links **short-term and long-term goals** to tech solutions. Three questions: **Where are we going? Where are we now? How can we get there?** Three layers: **know-why** (purpose/drivers), **know-what** (products/services), **know-how** (resources/technology). Today **knowledge graphs and LLMs** help build them.",
    "example": "Tesla's roadmap: expensive Roadster → Model S → affordable Model 3, with battery technology as the know-how layer.",
-   "short_answer": "A **technology roadmap** is a high-level visual plan that communicates the technology strategy by **matching short-term and long-term** goals with technology solutions. It answers: where are we now, where are we going, and how do we get there? Today a **knowledge graph** and **LLMs** help build them."
+   "short_answer": "A **technology roadmap** is a high-level visual plan that communicates the technology strategy by **matching short-term and long-term** goals with technology solutions. It answers: where are we now, where are we going, and how do we get there? Today a **knowledge graph** and **LLMs** help build them.",
+   "card": {
+    "core": "A visual plan linking goals to technology over time.",
+    "points": [
+     "Communicates the **technology strategy**",
+     "**Matching short-term and long-term** goals",
+     "Where now? Where to? How to get there?",
+     "Built with **knowledge graphs** and **LLMs**"
+    ],
+    "mnemonic": "**Why → What → How** layers",
+    "example": "Tesla: Roadster → Model S → Model 3.",
+    "cheat": [
+     "Visual plan **matching short- & long-term**",
+     "Know-**why**, know-**what**, know-**how**",
+     "Help: **knowledge graph, LLM**"
+    ]
+   }
   },
   {
    "id": "q13",
@@ -819,7 +1010,23 @@
    ],
    "explanation": "**Project management** = applying *processes, methods, skills, knowledge and experience* to reach **specific objectives** within agreed limits. A project is **unique and temporary** (fixed time + budget). Three building blocks: **time** (scheduling), **cost** (budget), **quality** (*fitness for purpose*). Methods: **waterfall** (phases one after another), **lean** (cut waste), **agile/Scrum** (sprints, daily scrum).",
    "example": "Building an app with Scrum: two-week sprints and a short daily scrum. Building a bridge = waterfall: plan everything first.",
-   "short_answer": "Project management is applying processes, methods and skills to reach specific goals within a fixed time and budget. Its building blocks are time (**scheduling**), cost and quality (**fitness for purpose**). Examples of methods: waterfall, lean and agile/Scrum."
+   "short_answer": "Project management is applying processes, methods and skills to reach specific goals within a fixed time and budget. Its building blocks are time (**scheduling**), cost and quality (**fitness for purpose**). Examples of methods: waterfall, lean and agile/Scrum.",
+   "card": {
+    "core": "Reaching specific goals within fixed time and budget.",
+    "points": [
+     "A project is **unique and temporary**",
+     "Time → **scheduling**",
+     "Cost → budget; quality → **fitness for purpose**",
+     "Methods: waterfall, lean, agile (Scrum)"
+    ],
+    "mnemonic": "**TCQ**: Time, Cost, Quality",
+    "example": "App with Scrum: two-week sprints, daily scrum.",
+    "cheat": [
+     "Specific goals, **fixed time + budget**",
+     "Time (**scheduling**), cost, quality (**fitness for purpose**)",
+     "Waterfall, lean, agile"
+    ]
+   }
   },
   {
    "id": "q14",
@@ -859,7 +1066,22 @@
    ],
    "explanation": "**Big data** = data sets too large for normal tools: the **3 V's: volume, variety, velocity**. Three challenges: (1) **lack of knowledgeable professionals**, (2) **data growth issues** (storage must keep up), (3) **securing data**. Extra: poor understanding of massive data, confusion when selecting a **big data tool**, **integrating** many sources.",
    "example": "A hospital collects terabytes of scans: too few data scientists, storage fills up, and patient data must be strictly secured.",
-   "short_answer": "Big data is data too large for normal tools (volume, variety, velocity). Three **big data challenges**: a lack of skilled professionals, fast data growth, and securing the data."
+   "short_answer": "Big data is data too large for normal tools (volume, variety, velocity). Three **big data challenges**: a lack of skilled professionals, fast data growth, and securing the data.",
+   "card": {
+    "core": "Data too big for normal tools.",
+    "points": [
+     "**3 V's**: volume, variety, velocity",
+     "Challenge 1: **lack of professionals**",
+     "Challenge 2: **data growth**",
+     "Challenge 3: **securing data**"
+    ],
+    "mnemonic": "**PGS**: People, Growth, Security",
+    "example": "Hospital scans: few experts, full storage, privacy risk.",
+    "cheat": [
+     "Volume, variety, velocity",
+     "**Professionals, growth, security**"
+    ]
+   }
   },
   {
    "id": "q15",
@@ -986,7 +1208,23 @@
    ],
    "explanation": "**MIS** = *management information systems*: combines **computer science, management science and operations research** with **behavioural issues**. **Sociotechnical view**: best results when social and technical systems are optimized together. An IS does **input → processing → output + feedback**. Three dimensions: **organizations, management, technology**. **Six strategic objectives**: operational excellence, new products/business models, customer & supplier intimacy, better decisions, competitive advantage, survival.",
    "example": "A supermarket checkout system: scans items (input), updates stock (processing), sends a reorder (output), and sales figures adjust the product range (feedback).",
-   "short_answer": "**MIS** (management information systems) combines computer science, management science and OR with **behavioral issues**. An **information system** collects (input), processes and shares (output) information, with feedback, to support decisions. It helps firms reach **strategic business objectives** like operational excellence and competitive advantage."
+   "short_answer": "**MIS** (management information systems) combines computer science, management science and OR with **behavioral issues**. An **information system** collects (input), processes and shares (output) information, with feedback, to support decisions. It helps firms reach **strategic business objectives** like operational excellence and competitive advantage.",
+   "card": {
+    "core": "Information systems in business: technology plus people.",
+    "points": [
+     "CS + management science + OR + **behavioral issues**",
+     "**Sociotechnical**: optimize social + technical together",
+     "**Information system**: input → processing → output",
+     "Serves **strategic business objectives**"
+    ],
+    "mnemonic": "**IPO + F**: Input, Processing, Output, Feedback",
+    "example": "Supermarket till: scan → update stock → reorder.",
+    "cheat": [
+     "Tech + **behavioral issues** (sociotechnical)",
+     "Input → processing → output + feedback",
+     "Six **strategic business objectives**"
+    ]
+   }
   },
   {
    "id": "q16",
@@ -1078,7 +1316,23 @@
    ],
    "explanation": "**Business information value chain**: **raw data** → collection & storage → transformation → dissemination → better **management decisions** (planning, coordinating, controlling) → **profitability + strategic position**. IT alone is not enough: you need **complementary assets** (right business model, culture). **Porter's five forces**: traditional **competitors**, **new entrants**, **substitutes**, **customers**, **suppliers**. **Value chain**: *primary* vs *support activities*.",
    "example": "Uber: GPS data (raw) → matching algorithm → smart pricing → profit. Five forces: taxi companies (competitors), Bolt (new entrant), public transport (substitute).",
-   "short_answer": "The **business information value chain** turns raw data step by step into information for better management decisions, which leads to profit and **superior long-term strategic positioning**. **Porter's competitive forces model**: five forces shape the fate of a firm: competitors, new entrants, substitutes, customers and suppliers. Information systems help a firm respond to them."
+   "short_answer": "The **business information value chain** turns raw data step by step into information for better management decisions, which leads to profit and **superior long-term strategic positioning**. **Porter's competitive forces model**: five forces shape the fate of a firm: competitors, new entrants, substitutes, customers and suppliers. Information systems help a firm respond to them.",
+   "card": {
+    "core": "Raw data → information → better decisions → profit.",
+    "points": [
+     "**Business information value chain**: data gains value",
+     "Goal: **superior long-term strategic positioning**",
+     "**Porter: five competitive forces** shape the firm",
+     "Rivals, new entrants, substitutes, customers, suppliers"
+    ],
+    "mnemonic": "**3 R's + buyers & sellers**: Rivals, Rookies, Replacements",
+    "example": "Uber: GPS data → smart prices; Bolt = new entrant.",
+    "cheat": [
+     "Data → info → decisions → **strategic positioning**",
+     "**Porter's five forces**: 3 R's + buyers & sellers",
+     "IS helps the firm respond"
+    ]
+   }
   },
   {
    "id": "q17",
@@ -1154,7 +1408,23 @@
    ],
    "explanation": "**IT infrastructure** = the *physical devices, software and firm-wide services* needed to run a company, seen as a **service platform**. **7 components**: hardware platforms, OS platforms, enterprise software, data management & storage, networking/telecom, internet platforms, consulting & system integration. Drivers: **Moore's law** (computing power ×2 every 2 years), **mass digital storage**, **Metcalfe's law** (network value grows with the number of users), falling communication costs, standards.",
    "example": "Metcalfe's law: WhatsApp is worthless with 1 user, but hugely valuable with 2 billion.",
-   "short_answer": "IT infrastructure is the hardware, software and services a firm needs, seen as a **service platform**. Components: hardware, operating systems, enterprise software, data management, networking, internet platforms and consulting/integration. Growth is driven by **Moore's law**: computing power doubles every 2 years."
+   "short_answer": "IT infrastructure is the hardware, software and services a firm needs, seen as a **service platform**. Components: hardware, operating systems, enterprise software, data management, networking, internet platforms and consulting/integration. Growth is driven by **Moore's law**: computing power doubles every 2 years.",
+   "card": {
+    "core": "All hardware, software and services a firm runs on.",
+    "points": [
+     "Seen as a **service platform**",
+     "7 parts: hardware, OS, software, data, network, internet, consulting",
+     "**Moore's law**: computing power ×2 every 2 years",
+     "**Metcalfe's law**: more users → more network value"
+    ],
+    "mnemonic": "**Hot Sauce Does Nice Indian Curry** = HOSDNIC",
+    "example": "WhatsApp: useless alone, valuable with billions of users.",
+    "cheat": [
+     "**Service platform**: devices, software, services",
+     "7 parts: Hot Sauce Does Nice Indian Curry",
+     "**Moore's law**: ×2 every 2 years"
+    ]
+   }
   },
   {
    "id": "q18",
@@ -1196,7 +1466,23 @@
    ],
    "explanation": "An **analytic platform** = a *high-speed platform* with **relational and non-relational** tools, optimized for **large data sets**. Part of the **BI infrastructure** next to the **data warehouse, data marts, Hadoop, in-memory computing**.",
    "example": "E-scooters (lecture): every scooter sends **GPS, battery level, trip data**. The platform forecasts **demand per area** in real time, decides where scooters should stand and plans **charging routes** (vehicle routing problem).",
-   "short_answer": "An **analytic platform** is a high-speed system with relational and non-relational tools to analyze large data sets; it is part of **business intelligence**. Example: an e-scooter company combines GPS, battery and trip data to predict demand and plan where to place and charge scooters."
+   "short_answer": "An **analytic platform** is a high-speed system with relational and non-relational tools to analyze large data sets; it is part of **business intelligence**. Example: an e-scooter company combines GPS, battery and trip data to predict demand and plan where to place and charge scooters.",
+   "card": {
+    "core": "A fast system to analyze very large data sets.",
+    "points": [
+     "**High-speed**, relational + non-relational tools",
+     "Part of **business intelligence** infrastructure",
+     "Next to data warehouse, Hadoop, in-memory",
+     "E-scooters: GPS + battery → demand + charging routes"
+    ],
+    "mnemonic": "**Fast + big + BI**",
+    "example": "E-scooter GPS data → place scooters where demand is.",
+    "cheat": [
+     "**High-speed** platform for **large data**",
+     "Part of **business intelligence**",
+     "E-scooters: GPS, battery → demand, routes"
+    ]
+   }
   },
   {
    "id": "q19",
@@ -1296,7 +1582,23 @@
    ],
    "explanation": "Six trends: **analytics augmentation, intelligent devices, intelligent agents, quantum computing, cloud/edge computing, digital twins** (+ green IT, virtualization, AI/ML). Explain two: **Intelligent agents** = software that does repetitive tasks without human input. **Edge computing** = servers close to where data is created → **less latency**, less network traffic.",
    "example": "Intelligent agent: Siri, or an agent that finds the cheapest flight. Edge computing: a self-driving car can't wait for a server overseas, so it computes locally.",
-   "short_answer": "Trends: **analytics augmentation, intelligent devices, intelligent agents, quantum computing, cloud and edge computing**, digital twins. **Intelligent agents** are software that does repetitive tasks without human input, like Siri. **Edge computing** processes data close to where it is created, which reduces delay (e.g. self-driving cars)."
+   "short_answer": "Trends: **analytics augmentation, intelligent devices, intelligent agents, quantum computing, cloud and edge computing**, digital twins. **Intelligent agents** are software that does repetitive tasks without human input, like Siri. **Edge computing** processes data close to where it is created, which reduces delay (e.g. self-driving cars).",
+   "card": {
+    "core": "Name six trends, then explain two.",
+    "points": [
+     "**Analytics augmentation**, **intelligent devices**",
+     "**Intelligent agents**: software working alone (Siri)",
+     "**Quantum**, **cloud** and **edge computing**",
+     "Edge: compute near the data → **less latency**"
+    ],
+    "mnemonic": "**All Devices Act Quick, Cloud Edge**",
+    "example": "Self-driving car computes at the edge, not far away.",
+    "cheat": [
+     "Augmentation, devices, **agents**, quantum, cloud, **edge**",
+     "Agents: tasks without a human (Siri)",
+     "Edge: near the data → low latency"
+    ]
+   }
   },
   {
    "id": "q20",
@@ -1355,7 +1657,23 @@
    ],
    "explanation": "**Wassily Leontief**, Nobel Prize in Economics **1973**, for **input-output analysis**. The slides show in red \"Input – Leontief Models\" at the **input** stage of an information system (*input → processing → output → feedback*). The output of one sector is the input of another: the same systems view as TOM. Alternative: **Hinton & Hopfield**, Physics **2024**, **neural networks**.",
    "example": "Leontief: if steel production rises, the car sector gets more input, and the car sector in turn demands more steel. Everything is linked, like a supply chain.",
-   "short_answer": "**Wassily Leontief** (Nobel Prize in Economics, 1973) created **input-output models**: the output of one sector is the input of another. The lecture links this to the **input** stage of an information system (input → processing → **output**). Alternative: Hinton & Hopfield (Physics 2024) for **neural networks**."
+   "short_answer": "**Wassily Leontief** (Nobel Prize in Economics, 1973) created **input-output models**: the output of one sector is the input of another. The lecture links this to the **input** stage of an information system (input → processing → **output**). Alternative: Hinton & Hopfield (Physics 2024) for **neural networks**.",
+   "card": {
+    "core": "Leontief: one sector's output is another's input.",
+    "points": [
+     "**Wassily Leontief**, Economics **1973**",
+     "**Input-output models**",
+     "Linked to the **input** stage of an information system",
+     "Alternative: **Hinton & Hopfield**, 2024, **neural networks**"
+    ],
+    "mnemonic": "**Leontief links input to output**",
+    "example": "More steel → more cars → more steel demand.",
+    "cheat": [
+     "**Leontief** 1973: **input-output** models",
+     "Input → processing → **output** in an IS",
+     "Alt: Hinton & Hopfield, neural networks"
+    ]
+   }
   }
  ],
  "bonus": [
@@ -1373,7 +1691,23 @@
    "slide_text": "TOM1* – Information Systems in Global Business Today | E-commerce Expansion | E-commerce worldwide expands to nearly $3.6 trillion in 2019 | Growth in social commerce spurred by growth of mobile platform | Mobile retail e-commerce growing more than 20 percent a year, reaching almost $300 billion in 2020 | Management Changes | Managers becoming more mobile | Managers use social networks, collaboration tools | Business intelligence applications accelerate",
    "keywords": [
     "E-commerce Expansion"
-   ]
+   ],
+   "card": {
+    "core": "Rapid global growth of online selling driven by mobile and social tech.",
+    "points": [
+     "Worldwide online sales reached **$3.6 trillion** by 2019.",
+     "Mobile growth → **Social commerce** expands rapidly.",
+     "Mobile retail grows over **20 percent** each year.",
+     "Mobile tools → Managers collaborate and act **faster**."
+    ],
+    "mnemonic": "MSM: Mobile and Social drive Millions.",
+    "example": "Shopping directly through Instagram posts on a smartphone.",
+    "cheat": [
+     "Global online sales **rapidly expanding**.",
+     "Driven by **mobile** platforms and **social commerce**.",
+     "Enables **faster** management decisions."
+    ]
+   }
   },
   {
    "id": "bonus-TechnologyManagement2026_II-17",
@@ -1389,7 +1723,23 @@
    "slide_text": "Information system is instrument for creating value | Investments in information technology should result in superior returns | Productivity increases | Revenue increases | Superior long-term strategic positioning | Business information value chain | Raw data acquired and transformed through stages that add value to that information | Value of information system determined in part by extent to which it leads to better decisions, greater efficiency, and higher profits | Business perspective | Calls attention to organizational and managerial nature of information systems | 1.5 It Isn’t Just Technology: A Business Perspective on Information Systems",
    "keywords": [
     "Superior long-term strategic positioning"
-   ]
+   ],
+   "card": {
+    "core": "Using IT investments to gain lasting competitive advantage over market rivals.",
+    "points": [
+     "IT drives **productivity** and **revenue** growth.",
+     "Data transformation → **better decisions** and **efficiency**.",
+     "Creates **sustainable value** across the business value chain.",
+     "Focuses on **managerial** and **organizational** alignment."
+    ],
+    "mnemonic": "POSITION: Long-term IT strategy beats short-term rivals.",
+    "example": "Amazon uses its recommendation engine for lasting market dominance.",
+    "cheat": [
+     "IT investments → **superior returns**",
+     "Gives lasting **competitive advantage**",
+     "Requires **organizational alignment**"
+    ]
+   }
   },
   {
    "id": "bonus-TechnologyManagement2026_II-19",
@@ -1410,7 +1760,23 @@
    "keywords": [
     "mathematically based models WHICH?",
     "Behavioral issues"
-   ]
+   ],
+   "card": {
+    "core": "Contrast between hard math-based IS models and human-centered organizational issues.",
+    "points": [
+     "**Technical Approach** uses math → computer and management science.",
+     "**Behavioral Approach** addresses humans → strategy, psychology, and implementation.",
+     "**Sociotechnical View** combines both → optimizes tech plus people.",
+     "Goal → avoid purely technological systems without human integration."
+    ],
+    "mnemonic": "Math builds tech, humans drive behavior.",
+    "example": "Integrating new SAP software while training employees on changed routines.",
+    "cheat": [
+     "**Technical** = math, computer science, operations research.",
+     "**Behavioral** = psychology, strategy, social implementation.",
+     "**Sociotechnical** = joint optimization of tech and people."
+    ]
+   }
   },
   {
    "id": "bonus-TechnologyManagement2026_II-23",
@@ -1434,7 +1800,23 @@
     "Disruptive Technologies",
     "radical change",
     "First movers"
-   ]
+   ],
+   "card": {
+    "core": "Tech causing radical change, creating first movers and fast followers.",
+    "points": [
+     "Perform **as well or better** than current product substitutes",
+     "Bring **radical change** to entire businesses, industries, and markets",
+     "**First movers** → inventors who first create the disruptive technology",
+     "**Fast followers** → large firms capitalizing on invented technology"
+    ],
+    "mnemonic": "RACE: Radical, Equal/better performance, Creator first, Exploiter follows.",
+    "example": "Smartphones radically changed the market, disrupting traditional mobile phones.",
+    "cheat": [
+     "Substitute tech with **equal/better performance**",
+     "Triggers **radical change** in whole markets",
+     "**First movers** invent, **fast followers** scale up"
+    ]
+   }
   },
   {
    "id": "bonus-TechnologyManagement2026_II-24",
@@ -1452,7 +1834,23 @@
    "slide_text": "TOM2 – Information Systems, Organizations, and Strategy | 2.5 Organizational and Behavioral Impacts | IT flattens organizations | Decision making is pushed to lower levels | Fewer managers are needed (IT enables faster decision making and increases span of control) | Postindustrial organizations | Organizations flatten because in postindustrial societies, authority increasingly relies on knowledge and competence rather than formal positions",
    "keywords": [
     "Organizational and Behavioral Impacts"
-   ]
+   ],
+   "card": {
+    "core": "How IT flattens companies and shifts power toward knowledge-based decisions.",
+    "points": [
+     "IT **flattens organizations** by reducing management layers.",
+     "Decision making → pushed to **lower levels**.",
+     "Increases **span of control** so fewer managers are needed.",
+     "Postindustrial rule → authority relies on **knowledge and competence**."
+    ],
+    "mnemonic": "FLAT: Fewer Layers, Authority by Technology.",
+    "example": "A tech firm empowering developers to deploy code without management approval.",
+    "cheat": [
+     "IT **flattens** organizational structure.",
+     "Empowers **lower-level** decision making.",
+     "Authority shifts to **knowledge and competence**."
+    ]
+   }
   },
   {
    "id": "bonus-TechnologyManagement2026_II-25",
@@ -1472,7 +1870,22 @@
    "keywords": [
     "Understanding Organizational Resistance to Change … link to Part I",
     "Four factors"
-   ]
+   ],
+   "card": {
+    "core": "Four key factors driving employee resistance to new information system changes.",
+    "points": [
+     "IS changes **politics** by altering access to key information.",
+     "Factor 1: **Nature** of the technological innovation.",
+     "Factor 2 & 3: **Structure** and **culture** of the firm.",
+     "Factor 4: Specific **tasks** affected by the innovation."
+    ],
+    "mnemonic": "N-S-C-T: New Systems Change Tasks",
+    "example": "Staff resisting a new CRM that exposes sales data company-wide.",
+    "cheat": [
+     "IS shifts **information access** and **power politics**.",
+     "Resisted by **Nature**, **Structure**, **Culture**, **Tasks**."
+    ]
+   }
   },
   {
    "id": "bonus-TechnologyManagement2026_II-35",
@@ -1490,7 +1903,22 @@
    "slide_text": "TOM 3 – IT Infrastructure and Emerging Technologies | 3.2 Evolution of IT Infrastructure | General-purpose mainframe and minicomputer era: 1959 to present | Personal computer era: 1981 to present | Client/server era: 1983 to present | Enterprise computing era: 1992 to present | Cloud and mobile computing: 2000 to present",
    "keywords": [
     "Evolution of IT Infrastructure"
-   ]
+   ],
+   "card": {
+    "core": "The five historical eras shaping modern business computing systems over time.",
+    "points": [
+     "1959+: **Mainframe** era with centralized computing power.",
+     "1981+: **PC** era bringing desktop computers to individuals.",
+     "1983+: **Client/server** era connecting laptops → central server networks.",
+     "1992+: **Enterprise** era linking company-wide software applications together."
+    ],
+    "mnemonic": "Many People Can Enter Clouds (Mainframe, PC, Client, Enterprise, Cloud).",
+    "example": "Banks moving from 1960s mainframes to modern cloud mobile apps.",
+    "cheat": [
+     "Five eras: Mainframe → PC → Client/Server → Enterprise → Cloud.",
+     "Shows shift from **centralized** to **distributed** cloud systems."
+    ]
+   }
   },
   {
    "id": "bonus-TechnologyManagement2026_II-39",
@@ -1508,7 +1936,23 @@
    "slide_text": "Components of IT Infrastructure | Figure 3.1 The I T Infrastructure Ecosystem",
    "keywords": [
     "The I T Infrastructure Ecosystem"
-   ]
+   ],
+   "card": {
+    "core": "Seven interconnected hardware, software, and networking components powering enterprise IT.",
+    "points": [
+     "Hardware platforms → **servers** and **mainframes** power operations",
+     "Operating systems → **Windows**, **Linux**, and **iOS** manage hardware",
+     "Enterprise applications → **SAP** and **Oracle** integrate business processes",
+     "Data management → **database** software stores critical company information"
+    ],
+    "mnemonic": "HOED-NET: Hardware, OS, Enterprise apps, Data, Networking, Internet, Systems",
+    "example": "A bank combining IBM mainframes, Oracle databases, and Cisco networks.",
+    "cheat": [
+     "7 interconnected **IT components**",
+     "Includes **hardware**, **software**, **networks**",
+     "Powers enterprise **digital infrastructure**"
+    ]
+   }
   },
   {
    "id": "bonus-TechnologyManagement2026_II-54",
@@ -1526,7 +1970,23 @@
    "slide_text": "4.3 Relational DBMS | Represent data as two-dimensional tables | Each table contains data on entity and attributes | Table: grid of columns and rows | Rows (tuples): Records for different entities | Fields (columns): Represents attribute for entity | Key field: Field used to uniquely identify each record | Primary key: Field in table used for key fields | Foreign key: Primary key used in second table as look-up field to identify records from original table | TOM 4 – Foundations of Business Intelligence: Databases and Information Management",
    "keywords": [
     "Relational DBMS"
-   ]
+   ],
+   "card": {
+    "core": "A database organizing data into two-dimensional tables of rows and columns.",
+    "points": [
+     "Stores **entities** and **attributes** in flat tables.",
+     "**Rows** represent individual records or tuples.",
+     "**Columns** represent specific attributes of data.",
+     "Connects tables using **primary** and **foreign keys**."
+    ],
+    "mnemonic": "TABLES: Two-dimensional Attributes Built Linkable Everywhere Systematically.",
+    "example": "Microsoft Access organizing customer details and orders in linked tables.",
+    "cheat": [
+     "Data in **2D tables**",
+     "**Rows** = records, **Columns** = attributes",
+     "Linked by **keys**"
+    ]
+   }
   },
   {
    "id": "bonus-TechnologyManagement2026_II-63",
@@ -1542,7 +2002,23 @@
    "slide_text": "TOM 4 – Foundations of Business Intelligence: Databases and Information Management | 4.9 Data Mining | Finds hidden patterns, relationships in datasets | Example: customer buying patterns | Infers rules to predict future behavior | Types of information obtainable from data mining: | Associations | Sequences | Classification | Clustering KMEANS | Forecasting | https://www.youtube.com/watch?v=4b5d3muPQmA",
    "keywords": [
     "Clustering KMEANS"
-   ]
+   ],
+   "card": {
+    "core": "Algorithm grouping unlabeled data into K distinct clusters based on similarity.",
+    "points": [
+     "Finds **hidden patterns** without predefined categories.",
+     "Calculates distance to **K centroids** iteratively.",
+     "Groups **similar customers** or data points together.",
+     "Data mining → **unsupervised learning** technique."
+    ],
+    "mnemonic": "K-Centroids Move Every Average Neighbor Together",
+    "example": "Grouping online shoppers into three distinct buying behavior segments.",
+    "cheat": [
+     "Groups **unlabeled data** into K clusters.",
+     "Measures distance to **centroids**.",
+     "Used for **customer segmentation**."
+    ]
+   }
   },
   {
    "id": "bonus-TechnologyManagement2026_II-69",
@@ -1563,7 +2039,23 @@
    "keywords": [
     "OUTLOOK: RFID and Wireless Sensor Networks",
     "How RFID Works"
-   ]
+   ],
+   "card": {
+    "core": "Technology using radio waves to automatically identify and track tagged objects.",
+    "points": [
+     "**Host computer** processes incoming data from the system",
+     "**Reader** emits radio waves to read tag signals",
+     "**Tag** attached to item sends stored data back",
+     "Radio signal → **antenna** → reader → computer process"
+    ],
+    "mnemonic": "TRAC: Tag, Reader, Antenna, Computer",
+    "example": "Scanning a tagged shipping pallet automatically without manual line-of-sight barcode reading.",
+    "cheat": [
+     "Tag transmits item data",
+     "Reader captures radio signal",
+     "Host computer receives data"
+    ]
+   }
   },
   {
    "id": "bonus-TechnologyManagement2026_II-72",
@@ -1581,7 +2073,23 @@
    "slide_text": "TOM 6 – Securing Information Systems | 6.1 Why Systems are Vulnerable | Accessibility of networks | Hardware problems (breakdowns, configuration errors, damage from improper use or crime) | Software problems (programming errors, installation errors, unauthorized changes) | Disasters | Use of networks/computers outside of firm’s control | Loss and theft of portable devices",
    "keywords": [
     "Why Systems are Vulnerable"
-   ]
+   ],
+   "card": {
+    "core": "Reasons information systems face security threats, breakdowns, and data loss.",
+    "points": [
+     "**Network accessibility** opens pathways for external attacks.",
+     "**Hardware issues** cause breakdowns or configuration errors.",
+     "**Software bugs** lead to unauthorized changes and failures.",
+     "Mobile devices → high risk of **loss or theft**."
+    ],
+    "mnemonic": "NHS-DM: Networks, Hardware, Software, Disasters, Mobile losses vulnerability.",
+    "example": "An employee loses an unencrypted company laptop in a cafe.",
+    "cheat": [
+     "**Hardware and software bugs** create entry points.",
+     "**Open networks** increase external attack risks.",
+     "**Lost portable devices** expose sensitive internal data."
+    ]
+   }
   },
   {
    "id": "bonus-TechnologyManagement2026_II-77",
@@ -1597,7 +2105,23 @@
    "slide_text": "TOM 6 – Securing Information Systems | 6.6 Electronic Evidence and Computer Forensics | Electronic evidence | Evidence for white collar crimes often in digital form | Proper control of data can save time and money when responding to legal discovery request | Computer forensics | Scientific collection, examination, authentication, preservation, and analysis of data from computer storage media for use as evidence in court of law | Recovery of ambient data",
    "keywords": [
     "Computer forensics"
-   ]
+   ],
+   "card": {
+    "core": "Scientific analysis of computer data for legal evidence in court.",
+    "points": [
+     "Process: **collect** → **examine** → **authenticate** → **preserve** → **analyze** data.",
+     "Focuses on retrieving **ambient data** from computer storage.",
+     "Provides digital evidence for **white collar crime** cases.",
+     "Proper data control saves time during **legal discovery**."
+    ],
+    "mnemonic": "CEAPA: Collect, Examine, Authenticate, Preserve, Analyze for court.",
+    "example": "Recovering hidden deleted files from a laptop for a fraud trial.",
+    "cheat": [
+     "Scientific digital data analysis for court",
+     "Recovers ambient data from storage",
+     "Steps: collect, examine, authenticate, preserve, analyze"
+    ]
+   }
   },
   {
    "id": "bonus-TechnologyManagement2026_II-81",
@@ -1615,7 +2139,23 @@
    "slide_text": "OUTLOOK: Encryption and Public Key Infrastructure (II) | Figure 8.1 Public Key Encryption",
    "keywords": [
     "OUTLOOK: Encryption and Public Key Infrastructure"
-   ]
+   ],
+   "card": {
+    "core": "A system using asymmetric key pairs to secure digital communications.",
+    "points": [
+     "Uses **public key** to encrypt messages.",
+     "Uses **private key** to decrypt messages.",
+     "PKI manages **digital certificates** and keys.",
+     "Ensures **confidentiality** → safe online data exchange."
+    ],
+    "mnemonic": "Public locks, Private unlocks.",
+    "example": "HTTPS websites use PKI certificates to secure browser data.",
+    "cheat": [
+     "Public key = encrypts data.",
+     "Private key = decrypts data.",
+     "PKI manages **certificates**."
+    ]
+   }
   },
   {
    "id": "bonus-TechnologyManagement2026_II-82",
@@ -1633,7 +2173,23 @@
    "slide_text": "TOM 7 – Managing Knowledge and OUTLOOK: Artificial Intelligence | 7.1 Knowledge Management and its Value Chain (I) | Knowledge management | Set of business processes developed in an organization to create, store, transfer, and apply knowledge | Knowledge management value chain | Each stage adds value to raw data and information as they are transformed into usable knowledge | - Knowledge acquisition | - Knowledge storage | - Knowledge dissemination | - Knowledge application",
    "keywords": [
     "OUTLOOK: Artificial Intelligence"
-   ]
+   ],
+   "card": {
+    "core": "Using machine learning and smart systems to automate business tasks.",
+    "points": [
+     "**Data** → AI processes raw input fast",
+     "Transforms information into **usable knowledge**",
+     "Automates **KM value chain** steps",
+     "Improves **decision making** and efficiency"
+    ],
+    "mnemonic": "SMART: Systems Make Automated Reasoning Today",
+    "example": "ChatGPT automating customer support responses for companies.",
+    "cheat": [
+     "AI automates **KM chain**",
+     "Data → **usable knowledge**",
+     "Drives smart **decisions**"
+    ]
+   }
   },
   {
    "id": "bonus-TechnologyManagement2026_II-90",
@@ -1651,7 +2207,23 @@
    "slide_text": "TOM 7 – Managing Knowledge and Artificial Intelligence | 7.5 Expert Systems | Capture tacit knowledge in very specific and limited domain of human expertise | Capture knowledge as set of rules | Typically perform limited tasks | Diagnosing malfunctioning machine | Determining whether to grant credit for loan | Used for discrete, highly structured decision making | Knowledge base: Set of hundreds or thousands of rules | Inference engine: Strategy used to search knowledge base | Forward chaining | Backward chaining",
    "keywords": [
     "Expert Systems"
-   ]
+   ],
+   "card": {
+    "core": "AI programs capturing human expert knowledge using structured IF-THEN rules.",
+    "points": [
+     "Captures **tacit knowledge** in limited, specific domains.",
+     "Uses a **knowledge base** with thousands of rules.",
+     "Driven by an **inference engine** using forward/backward chaining.",
+     "Best for **discrete, highly structured** decision-making processes."
+    ],
+    "mnemonic": "RULES: Rules Capture Expert Skills.",
+    "example": "A bank system automatically approving or denying loan applications.",
+    "cheat": [
+     "Captures **tacit knowledge** via rules.",
+     "Requires **knowledge base** and **inference engine**.",
+     "Used for **structured decision making**."
+    ]
+   }
   },
   {
    "id": "bonus-TechnologyManagement2026_II-91",
@@ -1667,7 +2239,23 @@
    "slide_text": "Expert Systems | Figure 9.1 Rules for a simple credit-granting expert systems ->",
    "keywords": [
     "Expert Systems"
-   ]
+   ],
+   "card": {
+    "core": "AI software mimicking human expert decisions using IF-THEN rules.",
+    "points": [
+     "Uses a **knowledge base** filled with expert rules.",
+     "Employs an **inference engine** to process logic.",
+     "Inputs data → applies **IF-THEN** rules → gives decision.",
+     "Automates routine complex reasoning for fast outcomes."
+    ],
+    "mnemonic": "KIE: Knowledge, Inference, Expert rules.",
+    "example": "A bank software automatically approving credit card applications.",
+    "cheat": [
+     "Mimics human experts",
+     "Uses IF-THEN rules",
+     "Knowledge base + Inference engine"
+    ]
+   }
   },
   {
    "id": "bonus-TechnologyManagement2026_II-106",
@@ -1683,7 +2271,23 @@
    "slide_text": "TOM – Foundations of Business Intelligence: Databases and Information Management | 4.9 Data Mining | Finds hidden patterns, relationships in datasets | Example: customer buying patterns | Infers rules to predict future behavior | Types of information obtainable from data mining: | Associations | Sequences | Classification | Clustering KMEANS | Forecasting | https://www.youtube.com/watch?v=4b5d3muPQmA",
    "keywords": [
     "Clustering KMEANS"
-   ]
+   ],
+   "card": {
+    "core": "Grouping data into K distinct clusters based on similarity.",
+    "points": [
+     "Unsupervised learning → finds **hidden patterns** in data.",
+     "Groups items with **similar characteristics** together.",
+     "Calculates distance to **K cluster centroids**.",
+     "Infers rules to **segment customers** or items."
+    ],
+    "mnemonic": "K-GROUPS: Keep Similar Data Points Together",
+    "example": "Grouping online shoppers by purchase history into three distinct segments.",
+    "cheat": [
+     "Unsupervised **data mining** technique.",
+     "Groups data into **K clusters**.",
+     "Based on **similarity**."
+    ]
+   }
   },
   {
    "id": "bonus-TechnologyManagement2026_II-113",
@@ -1703,7 +2307,23 @@
    "keywords": [
     "\"What is the optimal set of routes for a fleet of vehicles to traverse in order to deliver to a given set of customers?\"",
     "TSP"
-   ]
+   ],
+   "card": {
+    "core": "Finding the best routes for multiple vehicles serving multiple customers.",
+    "points": [
+     "Generalizes the **Travelling Salesman Problem** to multiple vehicles.",
+     "Uses **combinatorial optimization** and integer programming.",
+     "Goal: **Minimizes total cost** or travel distance.",
+     "Delivers to a **given set** of customer locations."
+    ],
+    "mnemonic": "VRP expands TSP to a fleet",
+    "example": "DHL planning daily delivery routes for twenty trucks.",
+    "cheat": [
+     "VRP = TSP with multiple vehicles.",
+     "Uses integer programming.",
+     "Finds optimal fleet routes."
+    ]
+   }
   },
   {
    "id": "bonus-TechnologyManagement2026_II-115",
@@ -1719,7 +2339,23 @@
    "slide_text": "Vehicle Routing Problem | subject to the following constraints: | Minimize the total cost of a network. | Routing | Demand and capacities …. KPI for TOM",
    "keywords": [
     "Demand and capacities …. KPI for TOM"
-   ]
+   ],
+   "card": {
+    "core": "Matching transport limits with customer requirements to measure delivery efficiency.",
+    "points": [
+     "Key **KPI** for evaluating transport efficiency.",
+     "Balances **customer demand** against limited **vehicle capacities**.",
+     "Prevents **overloading** while maximizing **vehicle utilization**.",
+     "Directly drives total **network cost** minimization."
+    ],
+    "mnemonic": "CAP-DEM: Capacities Aligned Perfectly with Demand.",
+    "example": "DHL loads trucks to max capacity without exceeding weight limits.",
+    "cheat": [
+     "Balance **demand** and **capacity**.",
+     "Key **TOM KPI**.",
+     "Minimizes **total cost**."
+    ]
+   }
   },
   {
    "id": "bonus-TechnologyManagement2026_II-118",
@@ -1735,7 +2371,23 @@
    "slide_text": "VRP is really challenging … | Massive computational effort required | Unpredictable factors",
    "keywords": [
     "VRP is really challenging …"
-   ]
+   ],
+   "card": {
+    "core": "Vehicle Routing Problem is difficult due to dynamic and complex calculations.",
+    "points": [
+     "Requires **massive computational effort** for large fleets",
+     "High complexity → **NP-hard** mathematical problem",
+     "Affected by **unpredictable factors** like traffic jams",
+     "Real-time changes → dynamic **route adjustments**"
+    ],
+    "mnemonic": "CPU: Computational effort, Predictability issues, Unpredictable factors.",
+    "example": "DHL struggling to re-route deliveries during sudden rush-hour traffic jams.",
+    "cheat": [
+     "High **computational effort** needed",
+     "Impacted by **unpredictable factors**",
+     "NP-hard optimization problem"
+    ]
+   }
   },
   {
    "id": "bonus-TechnologyManagement2026_II-124",
@@ -1751,7 +2403,23 @@
    "slide_text": "Particle Swarm Optimization | Wang, D., Tan, D., & Liu, L. (2018). Particle swarm optimization algorithm: an overview. Soft computing, 22(2), 387-408.",
    "keywords": [
     "Particle Swarm Optimization"
-   ]
+   ],
+   "card": {
+    "core": "Optimization algorithm inspired by social behavior of bird flocks or fish.",
+    "points": [
+     "Particles **move** through search space to find best solution.",
+     "Updates position using **personal best** and **global best**.",
+     "Swarm cooperation → **fast convergence** on complex problems.",
+     "Used for **continuous** and non-linear optimization tasks."
+    ],
+    "mnemonic": "BIRDS: Best Individual Result Drives Swarm.",
+    "example": "Routing delivery drones efficiently by sharing best flight paths.",
+    "cheat": [
+     "Mimics **flocking birds** behavior.",
+     "Combines **personal best** + **global best**.",
+     "Iterative **search algorithm** for optimization."
+    ]
+   }
   },
   {
    "id": "bonus-TechnologyManagement2026_II-129",
@@ -1767,7 +2435,22 @@
    "slide_text": "Why is an effective solution for VRP is important | Reduce logistic cost | Attain sustainable growth | Enhances the productivity and efficiency of the fleet | Increases customer satisfaction | Boosting profit rates | … increasing relevance for TOM",
    "keywords": [
     "… increasing relevance for TOM"
-   ]
+   ],
+   "card": {
+    "core": "Vehicle Routing Problem solutions are growing vital for operation management success.",
+    "points": [
+     "Reduces **logistic cost** and boosts overall **profit rates**.",
+     "Attains **sustainable growth** through reduced fuel emissions.",
+     "Enhances **fleet productivity** and operational **fleet efficiency**.",
+     "Faster deliveries increase **customer satisfaction** dramatically."
+    ],
+    "mnemonic": "COSTS: Cuts Operations, Satisfies Transport Sustainability.",
+    "example": "Amazon optimizes delivery routes to lower costs and satisfy customers.",
+    "cheat": [
+     "VRP boosts **fleet productivity** and **profits**.",
+     "Lowers **logistic costs** and drives **sustainable growth**."
+    ]
+   }
   },
   {
    "id": "bonus-TechnologyOperationsManagement2026_I-78",
@@ -1785,7 +2468,23 @@
    "slide_text": "Technology Forecasting in Practice | How are corporate decisions, such as investing millions of dollars to a new technology like solar energy, being made?",
    "keywords": [
     "being made"
-   ]
+   ],
+   "card": {
+    "core": "The process companies use to evaluate and choose major technology investments.",
+    "points": [
+     "Requires **technology forecasting** to reduce future uncertainty",
+     "Evaluates high **financial risks** and strategic fit",
+     "Uses structured **decision tools** for multi-million dollar investments",
+     "Analysis → **Risk management** → Capital allocation decision"
+    ],
+    "mnemonic": "BIG MONEY: Budget, Industry forecast, Growth, Risk, Management decision.",
+    "example": "A utility firm deciding to invest millions into solar energy.",
+    "cheat": [
+     "Corporate **decision process** for investments",
+     "Uses **forecasting** to lower risk",
+     "Guides major **capital allocation**"
+    ]
+   }
   },
   {
    "id": "bonus-TechnologyOperationsManagementINTRO2026-6",
@@ -1801,7 +2500,23 @@
    "slide_text": "AIM: Anomaly Detection and Digital Twins | Digital Twin | Digital Twins continuously collect and process real-world data. | This allows for real-time monitoring of the physical entity, detecting deviations from normal behavior. | Machine Learning | Real-time Monitoring & Data Collection | Our idea:Machine learning models can be integrated into the digital twin to forecast potential anomalies. | These predictions help in identifying irregular patterns before they lead to failures. | Predictive Analytics | Predictive Maintenance",
    "keywords": [
     "Predictive Analytics"
-   ]
+   ],
+   "card": {
+    "core": "Using machine learning and real-time data to forecast future system failures.",
+    "points": [
+     "Integrates **machine learning** into the **digital twin**",
+     "Analyzes data to **forecast potential anomalies** early",
+     "Identifies **irregular patterns** → prevents unexpected operational failures",
+     "Enables proactive strategy known as **predictive maintenance**"
+    ],
+    "mnemonic": "PA: Predict Anomalies before panic happens.",
+    "example": "Sensors on wind turbines forecast gear failure before it breaks.",
+    "cheat": [
+     "**ML + Digital Twin**",
+     "Forecasts **anomalies** early",
+     "Enables **predictive maintenance**"
+    ]
+   }
   },
   {
    "id": "bonus-TechnologyOperationsManagementINTRO2026-41",
@@ -1819,7 +2534,22 @@
    "slide_text": "Digital Twin Risk Cycle Lab",
    "keywords": [
     "Risk Cycle Lab"
-   ]
+   ],
+   "card": {
+    "core": "A simulation environment using digital twins to model and manage risks.",
+    "points": [
+     "Uses **Digital Twin** technology → creates virtual system replicas.",
+     "Simulates **risk scenarios** → predicts potential operational failures.",
+     "Tests **mitigations** → optimizes response before real-world execution."
+    ],
+    "mnemonic": "TWIN: Test Warnings In Networks",
+    "example": "Simulating supply chain disruptions in a virtual factory model.",
+    "cheat": [
+     "Virtual lab for **risk simulation**.",
+     "Uses **digital twins** to test responses.",
+     "Predicts and avoids **real-world failures**."
+    ]
+   }
   },
   {
    "id": "bonus-TechnologyOperationsManagementINTRO2026-43",
@@ -1842,7 +2572,22 @@
     "experiments",
     "ALARM DETECTION",
     "German Acadademy of Technology ACATECH “Security”"
-   ]
+   ],
+   "card": {
+    "core": "Simulation testing sensor alarm accuracy to guide public transport security decisions.",
+    "points": [
+     "Tests **30 sensors** placed randomly to track plume hazards.",
+     "Measures **total alarms**, valid alarms, and false alarms.",
+     "Simulation → provides **decision support** for security management.",
+     "Supported by **ACATECH** for public transport security planning."
+    ],
+    "mnemonic": "SAFE: Sensors, Alarms, False-alarms, Evaluation.",
+    "example": "Public transport network testing gas plume detectors via computer simulation.",
+    "cheat": [
+     "**Simulation experiments** support public transport security decisions.",
+     "Tracks **sensor alarms** versus **false alarms**."
+    ]
+   }
   },
   {
    "id": "bonus-TechnologyOperationsManagementINTRO2026-45",
@@ -1858,7 +2603,23 @@
    "slide_text": "New AI Approach | The presented approach helps decision makers of public | transportation providers to decide and manage the | implementation of different security measures. | The holistic risk management supports the development to a customised optimal security, including | prevention and civil protection in times of tension between the technical and organisational maximum attainable | the striving of economically meaningful concepts derived from the social values of security | Efficient measures will be developed and embedded in an intelligent decision support tool | based on an automated generated scenario process",
    "keywords": [
     "based on an automated generated scenario process"
-   ]
+   ],
+   "card": {
+    "core": "Creating operational test situations automatically using software to evaluate decisions.",
+    "points": [
+     "Software builds **simulated scenarios** automatically.",
+     "Feeds data into an **intelligent decision support tool**.",
+     "Balances **technical maximum** against **economic efficiency**.",
+     "Helps public transport select **optimal security measures**."
+    ],
+    "mnemonic": "AUTO-SCENARIO: System creates tests to guide smart choices.",
+    "example": "Software simulates metro attack scenarios to test emergency security plans.",
+    "cheat": [
+     "Automated scenario generation.",
+     "Powers decision support tool.",
+     "Balances cost and security."
+    ]
+   }
   },
   {
    "id": "bonus-TechnologyOperationsManagementINTRO2026-57",
@@ -1874,7 +2635,23 @@
    "slide_text": "Multi-Agenten Interaktion | Too many states | + | Too many actions | + | Feedback?",
    "keywords": [
     "Multi-Agenten Interaktion"
-   ]
+   ],
+   "card": {
+    "core": "Autonomous agents interacting while facing massive state, action, and feedback complexity.",
+    "points": [
+     "High complexity from **too many states** in the system",
+     "Extreme choices due to **too many actions** available",
+     "System response delayed or hidden by complex **feedback** loops",
+     "Agents must coordinate → **multi-agent interaction** solves dynamic environments"
+    ],
+    "mnemonic": "SAF: States, Actions, Feedback create multi-agent chaos.",
+    "example": "Autonomous drone swarms coordinating flight paths without colliding.",
+    "cheat": [
+     "Too many states + actions",
+     "Complex dynamic feedback loops",
+     "Multiple interacting autonomous agents"
+    ]
+   }
   },
   {
    "id": "bonus-TechnologyOperationsManagementINTRO2026-58",
@@ -1890,7 +2667,23 @@
    "slide_text": "Avant La Lettre | Too many states | + | Too many actions | + | Feedback? | Digitwin",
    "keywords": [
     "Avant La Lettre"
-   ]
+   ],
+   "card": {
+    "core": "Early concept precursor facing complex state, action, and feedback challenges.",
+    "points": [
+     "High complexity → **too many states** to manage easily.",
+     "High choice → **too many actions** to evaluate effectively.",
+     "Uncertain outcomes → hard to get **real-time feedback**.",
+     "Modern solution → solved today using a **DigiTwin** model."
+    ],
+    "mnemonic": "SAF-D: States, Actions, Feedback lead to DigiTwin.",
+    "example": "Early factory planning before digital twins made complex simulation easy.",
+    "cheat": [
+     "Too many **states** and **actions**",
+     "Lack of immediate **feedback**",
+     "Precursor resolved by **DigiTwin**"
+    ]
+   }
   }
  ],
  "red_slides": [

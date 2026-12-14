@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { applyResult, markLearned, strongOf, redToAdd, optionalToAdd, modeFor, pickNext, progressOf, statusOf, STATUS_COLOR, STATUS_LABEL } from "../lib/store.js";
+import { applyResult, markLearned, redToAdd, tenBulletsOf, modeFor, pickNext, progressOf, statusOf, STATUS_COLOR, STATUS_LABEL } from "../lib/store.js";
 import { grade } from "../lib/api.js";
 import { Btn, Card, Chip, Collapse, Eyebrow, Icon, Kbd, Md, SpeechButton } from "../components/ui.jsx";
 import CoachChat from "../components/CoachChat.jsx";
+import MiniCard, { Bullets, Line, Mnemonic } from "../components/MiniCard.jsx";
 
 export default function Study({ items, state, setState, forced }) {
   const [cur, setCur] = useState(null); // {id, mode, reason}
@@ -117,49 +118,31 @@ export default function Study({ items, state, setState, forced }) {
 
           {stage === "learn" && (
             <div className="mt-10 space-y-8">
-              <section>
-                <Eyebrow className={cur.mode === "help" ? "text-bad" : ""}>
-                  {cur.mode === "help" ? "One more time, slowly" : "Understand it first"}
-                </Eyebrow>
-                <Md text={item.explanation} className="text-[17px] leading-[1.7]" />
-                {item.example && (
-                  <div className="mt-5 flex gap-3 rounded-2xl bg-surface p-4 text-[15px]">
-                    <Icon name="sparkles" size={18} className="mt-0.5 text-warn" />
-                    <div><span className="font-medium text-fg">Example. </span><Md text={item.example} className="inline text-fg-2 [&_p]:inline" /></div>
-                  </div>
-                )}
-              </section>
-
-              {cur.mode === "help" && prog.last && (
-                <section>
-                  <Eyebrow>Last time you could still add</Eyebrow>
+              {cur.mode === "help" && prog.last && (redToAdd(prog.last).length > 0 || prog.last.mnemonic) && (
+                <section className="rounded-2xl bg-bad/[0.07] p-4 ring-1 ring-bad/20">
+                  <Eyebrow className="text-bad">Missed last time</Eyebrow>
                   <div className="flex flex-wrap gap-1.5">
                     {redToAdd(prog.last).map((k) => <Chip key={"r" + k} tone="red">{k}</Chip>)}
-                    {optionalToAdd(prog.last).map((k) => <Chip key={"o" + k}>{k}</Chip>)}
                   </div>
-                  {prog.last.mnemonic && <p className="mt-3 flex gap-2 text-[15px] text-fg-2"><Icon name="bulb" size={18} className="mt-0.5 text-warn" />{prog.last.mnemonic}</p>}
+                  {prog.last.mnemonic && <Mnemonic text={prog.last.mnemonic} className="mt-3 text-[15px]" />}
                 </section>
               )}
 
-              {item.short_answer && (
-                <Card tone="green">
-                  <Eyebrow className="text-ok">Short answer to remember</Eyebrow>
-                  <Md text={item.short_answer} className="text-[17px] leading-[1.7]" />
-                </Card>
-              )}
+              {item.card ? <MiniCard card={item.card} /> : <Md text={item.explanation} className="text-[17px] leading-[1.7]" />}
 
               {item.red.length > 0 && (
                 <section>
-                  <Eyebrow>Red terms <span className="font-normal normal-case tracking-normal text-fg-3">· official exam material</span></Eyebrow>
+                  <Eyebrow>Red terms <span className="font-normal normal-case tracking-normal">· exam material</span></Eyebrow>
                   <div className="flex flex-wrap gap-1.5">{item.red.map((k, i) => <Chip key={i} tone="red">{k}</Chip>)}</div>
                 </section>
               )}
-              <section>
-                <Eyebrow>Useful terms <span className="font-normal normal-case tracking-normal text-fg-3">· handy, not required</span></Eyebrow>
-                <div className="flex flex-wrap gap-1.5">{item.keywords.map((k) => <Chip key={k}>{k}</Chip>)}</div>
-              </section>
-              <Collapse title={item.short_answer ? "Longer background (self-generated)" : "Slide text"} defaultOpen={!item.short_answer}>
-                <Md text={item.model_answer} className="text-[15px] text-fg-2" />
+
+              <Collapse title="Show extended text">
+                <div className="space-y-5 text-[15px] text-fg-2">
+                  {item.card && item.explanation && <Md text={item.explanation} />}
+                  <Md text={item.model_answer} />
+                  <p className="text-[13px] text-fg-3">Useful terms: {item.keywords.join(" · ")}</p>
+                </div>
               </Collapse>
 
               <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -196,30 +179,20 @@ export default function Study({ items, state, setState, forced }) {
                 </div>
                 <div className="pb-2 text-[15px] leading-relaxed">
                   <div className="text-fg-3">Mastery <span className="tabular">{outcome.before ?? "–"}</span> → <span className={`tabular font-medium ${scoreColor(outcome.after)}`}>{outcome.after}</span></div>
-                  <div className="text-fg">{outcome.msg}</div>
+                  <div className="text-fg-2">{outcome.msg}</div>
                   {res.source !== "gemini" && <div className="text-[13px] text-warn">Offline grader{res.error ? ` (Gemini error: ${res.error.slice(0, 80)})` : ""}</div>}
                 </div>
               </div>
 
-              <Md text={res.feedback} className="text-[17px] leading-[1.7]" />
-              <ResultPoints res={res} />
-              {res.mnemonic && (
-                <div className="flex gap-3 rounded-2xl bg-warn/[0.08] p-4 text-[15px]">
-                  <Icon name="bulb" size={18} className="mt-0.5 text-warn" />
-                  <div><span className="font-medium">Memory aid. </span><span className="text-fg-2">{res.mnemonic}</span></div>
-                </div>
-              )}
+              <p className="text-[17px] leading-snug text-fg [&_strong]:text-white"><Line text={res.feedback} /></p>
               <Card tone="green">
-                <Eyebrow className="text-ok">Your answer as a 10</Eyebrow>
-                <Md text={res.improved_answer} className="text-[17px] leading-[1.7]" />
+                <Eyebrow className="text-ok">How to get a 10</Eyebrow>
+                <Bullets items={tenBulletsOf(res)} marker="check" className="text-[17px] leading-relaxed" />
               </Card>
-              <div className="space-y-2">
-                <Collapse title="Your answer"><p className="whitespace-pre-wrap text-[15px] text-fg-2">{answer || "(empty)"}</p></Collapse>
-                {item.short_answer && <Collapse title="Short reference answer"><Md text={item.short_answer} className="text-[15px] text-fg-2" /></Collapse>}
-              </div>
+              <Mnemonic text={res.mnemonic} className="text-[16px]" />
               <div className="flex flex-wrap items-center gap-3">
                 <Btn onClick={next} icon="arrowRight">Next question</Btn>
-                <Btn variant="ghost" onClick={() => setTrigger({ n: Date.now(), text: `I could still add: ${[...redToAdd(res), ...optionalToAdd(res)].join(", ") || "nothing"}. Explain those simply with a real-world example.` })}>Explain what I could add</Btn>
+                <Btn variant="ghost" onClick={() => setTrigger({ n: Date.now(), text: `Explain what I missed: ${redToAdd(res).join(", ") || "the key points"}.` })}>Explain what I missed</Btn>
                 <span className="ml-auto hidden text-[12px] text-fg-3 sm:inline"><Kbd>N</Kbd></span>
               </div>
             </div>
@@ -235,26 +208,13 @@ function Spinner() {
   return <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" aria-hidden="true" />;
 }
 
+/** Compact result: one feedback line, how to get a 10, mnemonic. */
 export function ResultPoints({ res }) {
-  const strong = strongOf(res), red = redToAdd(res), opt = optionalToAdd(res);
   return (
-    <div className="grid gap-8 sm:grid-cols-2">
-      <section>
-        <Eyebrow className="text-ok">Strong points</Eyebrow>
-        <ul className="space-y-2 text-[15px] leading-snug">
-          {strong.length ? strong.map((k) => (
-            <li key={k} className="flex gap-2"><Icon name="check" size={16} className="mt-0.5 text-ok" />{k}</li>
-          )) : <li className="text-fg-3">–</li>}
-        </ul>
-      </section>
-      <section>
-        <Eyebrow>Could add <span className="font-normal normal-case tracking-normal">· optional / red terms</span></Eyebrow>
-        {red.length + opt.length === 0 && <p className="text-[15px] text-fg-3">Nothing important. Nice.</p>}
-        <div className="flex flex-wrap gap-1.5">
-          {red.map((k) => <Chip key={"r" + k} tone="red"><Icon name="dot" size={10} />{k}</Chip>)}
-          {opt.map((k) => <Chip key={"o" + k}>{k}</Chip>)}
-        </div>
-      </section>
+    <div className="space-y-4">
+      <p className="text-[16px] text-fg [&_strong]:text-white"><Line text={res.feedback} /></p>
+      <Bullets items={tenBulletsOf(res)} marker="check" className="text-[15px]" />
+      <Mnemonic text={res.mnemonic} className="text-[15px]" />
     </div>
   );
 }

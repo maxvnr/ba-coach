@@ -1,5 +1,7 @@
 import { useMemo, useState } from "react";
 import { Icon } from "../components/ui.jsx";
+import { Bullets, Line } from "../components/MiniCard.jsx";
+import Segmented from "../components/Segmented.jsx";
 
 function highlight(context, terms) {
   if (!context) return null;
@@ -12,6 +14,9 @@ function highlight(context, terms) {
 export default function RedSlides({ data }) {
   const [q, setQ] = useState("");
   const [deck, setDeck] = useState("all");
+  const [mode, setMode] = useState("cheat");
+  // Bonus cards (red terms not in the 20 questions), keyed by deck + slide.
+  const cards = useMemo(() => Object.fromEntries(data.bonus.filter((b) => b.card).map((b) => [`${b.deck_label}#${b.slide}`, b.card])), [data]);
   const decks = data.red_slides.map((d) => d.deck);
 
   const filtered = useMemo(() => {
@@ -30,8 +35,13 @@ export default function RedSlides({ data }) {
   return (
     <div className="h-full overflow-y-auto">
       <div className="mx-auto max-w-3xl px-6 pb-24 pt-12">
-        <h1 className="text-[34px] font-semibold tracking-tight">Red slides</h1>
-        <p className="mt-2 text-[17px] text-fg-2">Everything the lecturer marked in red: the official exam material.</p>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h1 className="text-[34px] font-semibold tracking-tight">Red slides</h1>
+            <p className="mt-1 text-[17px] text-fg-2">Red = official exam material.</p>
+          </div>
+          <Segmented label="View" value={mode} onChange={setMode} options={[["cheat", "Cheat sheet"], ["full", "With context"]]} />
+        </div>
         <div className="sticky top-0 z-10 -mx-6 mt-6 flex flex-wrap items-center gap-3 bg-bg/80 px-6 py-3 backdrop-blur-xl">
           <div className="flex min-h-11 flex-1 items-center gap-2 rounded-full bg-surface-2 px-4 ring-1 ring-line focus-within:ring-2 focus-within:ring-accent">
             <Icon name="search" size={16} className="text-fg-3" />
@@ -52,6 +62,27 @@ export default function RedSlides({ data }) {
             <ul className="divide-y divide-line">
               {d.slides.map((s) => {
                 const terms = s.red.map((r) => r.text);
+                const card = cards[`${d.deck}#${s.slide}`];
+                if (mode === "cheat") {
+                  const words = s.red.filter((r) => !/^https?:/.test(r.text) && !/^(big data )?video$|^summary$/i.test(r.text));
+                  if (!words.length) return null;
+                  return (
+                    <li key={s.slide} className="flex gap-5 py-3">
+                      <span className="w-8 shrink-0 pt-1 text-right text-[13px] text-fg-3 tabular">{s.slide}</span>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap gap-1.5">
+                          {words.map((r, i) => <span key={i} className="rounded-lg bg-bad/12 px-2.5 py-1 text-[14px] font-medium text-red-term">{r.text}</span>)}
+                        </div>
+                        {card && (
+                          <div className="mt-2.5 space-y-2">
+                            <Bullets items={card.cheat} className="text-[15px] leading-snug text-fg" />
+                            <p className="text-[13px] text-warn [&_strong]:font-semibold"><Line text={card.mnemonic} /></p>
+                          </div>
+                        )}
+                      </div>
+                    </li>
+                  );
+                }
                 return (
                   <li key={s.slide} className="flex gap-5 py-4">
                     <span className="w-8 shrink-0 pt-0.5 text-right text-[13px] text-fg-3 tabular">{s.slide}</span>
