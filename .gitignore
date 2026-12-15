@@ -21,3 +21,6 @@ skills-lock.json
 __pycache__/
 *.pyc
 cheatsheet.html
+
+# Extracted course text (regenerate with python extract_sources.py)
+tmp_extracted/

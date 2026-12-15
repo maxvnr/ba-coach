@@ -1,50 +1,38 @@
-# TOM Coach
+# BA Coach
 
-Lokale studie-app voor het TOM-tentamen: 20 vragen, rode slidetekst, adaptief leerpad en een Gemini-coach.
+Static study app for the online multiple-choice exam in Business Analytics (Leiden). 120 questions: the 37 official Wooclap questions plus 83 new questions from the slides (L01–L07) and the two papers. No backend, no API keys: the frontend imports `data/ba_questions.json` and keeps progress in `localStorage`.
 
-## Starten
-
-```powershell
-npm start
-```
-
-Open daarna http://localhost:3001. Gebruik steeds dezelfde URL: voortgang staat in `localStorage` en is per adres apart.
-
-Voor ontwikkelen (hot reload): `npm run dev` en open http://localhost:5173.
-
-## Gemini-coach aanzetten
-
-1. Kopieer `.env.example` naar `.env`.
-2. Vul `GEMINI_API_KEY=` in (key via https://aistudio.google.com/apikey).
-3. Herstart de server.
-
-Zonder key werkt alles, maar kijkt een offline nakijker na op kernwoorden. Feedback, het ezelsbruggetje en "jouw antwoord als 10" zijn dan simpeler.
-
-## Data opnieuw extraheren
+## Starting
 
 ```powershell
-python extract_data.py
+npm install
+npm run dev
 ```
 
-Leest `TOM antwoordenblad — 20 tentamenvragen.md` en alle `.pptx` in deze map en schrijft `data/study_data.json`. Rode tekst wordt herkend op tint (rood, niet oranje), inclusief themakleuren. De Nederlandse uitleg per vraag staat in `data/explanations_nl.json`.
+Then open http://localhost:5173. Progress is saved per address, so always use the same URL.
 
-## Sneltoetsen
+## What's in it
 
-- `Ctrl/Cmd + Enter`: verder van uitleg naar antwoord, en inleveren
-- `N`: volgende vraag (na nakijken)
+- **Learn**: one question at a time, filterable by module (Wooclap 37, L01–L02, L03, L04, L05, L06–L07 Process Mining, Papers, all calculation questions). Single choice (radio), multi-select (checkboxes with a "Meerdere antwoorden mogelijk" badge) and calculation questions (formula hint and scratchpad).
+- **Instant feedback**: green/red per option with a sentence on why it is right or a trap, the general explanation, the worked solution for calculation questions, and a "Leg simpeler uit (voorbeeld)" toggle.
+- **Learning path**: wrong comes back after 2 questions. A multi-select question that is only partly right counts as weak. Exam-ready means two correct answers in a row.
+- **Mock exam**: 20, 40 or 60 mixed questions on a timer, with feedback only after you hand in, plus a grade and a score per module.
+- **Formulas**: all formulas and the most common traps on one page (printable).
 
-## Leerpad
+Keyboard: `1`–`6` to pick an option, `Enter` to submit / go to the next question, `N` for the next question.
 
-- Fase 1: nieuwe vraag → korte uitleg, kort antwoord en rode termen → zelf beantwoorden.
-- Fase 2: blurten (typen of inspreken), daarna nakijken.
-- Fase 3: score < 6 komt na 2 andere vragen terug met extra uitleg; 6–8 komt na 15 min terug; een eerste 8+ na 20 min.
-- Tentamenklaar = twee keer achter elkaar een 8 of hoger. Daarna komt de vraag alleen nog in het proeftentamen en de ochtendronde.
-- Ochtendronde: na het opstaan krijg je eerst je 5 zwakste vragen.
+## Regenerating the data
 
-## Dagplan
+```powershell
+python extract_sources.py
+```
 
-De balk bovenaan plant op de klok: leren, herhalen, proeftentamen, slapen, ochtendronde, tentamen. Tentamentijd, bedtijd en opstaan stel je in via Settings.
+Pulls the text out of all PDFs and PPTX files in `ba_brightspace/` and writes it to `tmp_extracted/`.
 
-- Tempo: de app meet hoe lang je over elke vraag doet (mediaan van je laatste 8, met een maximum van 15 min per vraag) en rekent daarmee. Tot je een paar vragen hebt gedaan geldt 6 min per nieuwe en 3 min per herhaling.
-- Herhalingen worden meegeteld (een nieuwe vraag kost gemiddeld nog 1,5 extra ronde), plus 10 min pauze per uur.
-- Red je het niet voor je bedtijd, dan zegt de app hoeveel minuten je tekort komt en wat je kunt schrappen.
+```powershell
+npm run questions
+```
+
+Runs `scripts/build_questions.py` (questions, explanations, figures) and then `verify_math.py`. The build script writes `data/ba_questions.json` and the readable overview `data/ba_alle_vragen.md`. The per-option feedback and simple examples live in `scripts/enrichment.py`.
+
+`verify_math.py` independently recalculates every calculation question: confusion matrix, Cohen's kappa, MRR/success@n, TF-IDF, neuron/ReLU/softmax/XOR, SAX, Petri net reachability and properties, and the α-algorithm footprint and places. It also checks that the true options are exactly the marked answers. It also validates the structure: unique ids, one answer for single/calc, option feedback for every option.

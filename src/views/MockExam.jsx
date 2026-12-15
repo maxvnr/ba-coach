@@ -1,99 +1,74 @@
-import { useEffect, useRef, useState } from "react";
-import { applyResult, progressOf, statusOf } from "../lib/store.js";
-import { grade } from "../lib/api.js";
-import { Btn, Collapse, Eyebrow, Kbd, SpeechButton } from "../components/ui.jsx";
-import { ResultPoints } from "./Study.jsx";
+import { useEffect, useState } from "react";
+import { applyResult, BY_ID, grade, isMulti, MODULE_NAMES, MODULES, sampleMock } from "../lib/store.js";
+import QuestionView, { Explanation } from "../components/QuestionView.jsx";
+import { ResultBanner } from "./Study.jsx";
+import { Btn, Collapse, Eyebrow } from "../components/ui.jsx";
 
-function shuffle(a) {
-  const b = a.slice();
-  for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; }
-  return b;
-}
+const SIZES = [[20, 30], [40, 60], [60, 90]]; // [questions, minutes]
 
-export default function MockExam({ items, state, setState }) {
-  const [n, setN] = useState(6);
-  const [exam, setExam] = useState(null); // {ids, answers, idx, startedAt}
-  const [phase, setPhase] = useState("setup"); // setup | writing | grading | done
-  const [results, setResults] = useState([]);
-  const [progress, setProgress] = useState(0);
-  const [tick, setTick] = useState(Date.now());
-  const taRef = useRef(null);
+const fmtClock = (s) => `${Math.floor(s / 60)}:${String(Math.max(0, s) % 60).padStart(2, "0")}`;
+const grade10 = (pts, n) => Math.round((1 + (9 * pts) / n) * 10) / 10; // Dutch 1–10 scale
+
+export default function MockExam({ state, setState }) {
+  const [size, setSize] = useState(1);
+  const [exam, setExam] = useState(null); // { ids, answers: {id: [..]}, idx, startedAt, minutes, flagged }
+  const [phase, setPhase] = useState("setup"); // setup | writing | done
+  const [results, setResults] = useState(null);
+  const [now, setNow] = useState(Date.now());
 
   useEffect(() => {
     if (phase !== "writing") return;
-    const t = setInterval(() => setTick(Date.now()), 1000);
+    const t = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(t);
   }, [phase]);
-  useEffect(() => { taRef.current?.focus(); }, [exam?.idx]);
+
+  const left = exam ? Math.round((exam.startedAt + exam.minutes * 60000 - now) / 1000) : 0;
+  useEffect(() => { if (phase === "writing" && left <= 0) finish(); }); // eslint-disable-line react-hooks/exhaustive-deps
 
   const start = () => {
-    const ids = shuffle(items.exam.map((i) => i.id)).slice(0, n);
-    setExam({ ids, answers: ids.map(() => ""), idx: 0, startedAt: Date.now() });
+    const [n, minutes] = SIZES[size];
+    setExam({ ids: sampleMock(n), answers: {}, idx: 0, startedAt: Date.now(), minutes, flagged: [] });
+    setNow(Date.now());
     setPhase("writing");
   };
 
-  const setAnswer = (v) => setExam((e) => ({ ...e, answers: e.answers.map((a, i) => (i === e.idx ? v : a)) }));
-
-  const finish = async () => {
-    setPhase("grading");
-    setProgress(0);
-    let done = 0;
-    const res = await Promise.all(
-      exam.ids.map(async (id, i) => {
-        const r = await grade(items.byId[id], exam.answers[i]).catch((e) => ({ score: 0, strong_points: [], could_add_red: [], could_add: [], feedback: `Error: ${e.message}`, mnemonic: "", ten_bullets: items.byId[id].card?.cheat ?? [], could_add_red: [] }));
-        setProgress(++done);
-        return { id, answer: exam.answers[i], result: r };
-      })
-    );
+  const finish = () => {
+    const res = exam.ids.map((id) => ({ id, selected: exam.answers[id] || [], result: grade(BY_ID[id], exam.answers[id] || []) }));
     let s = state;
-    for (const r of res) s = applyResult(s, r.id, r.result, { mock: true }).state;
-    const avg = Math.round((res.reduce((a, r) => a + r.result.score, 0) / res.length) * 10) / 10;
-    s = { ...s, mockHistory: [...s.mockHistory, { ts: Date.now(), n: res.length, avg }] };
+    for (const r of res) if (r.selected.length) s = applyResult(s, r.id, r.result, { mock: true }).state;
+    const pts = res.reduce((a, r) => a + r.result.score, 0);
+    s = { ...s, mockHistory: [...(s.mockHistory || []), { ts: Date.now(), n: res.length, pts: Math.round(pts * 10) / 10, grade: grade10(pts, res.length) }] };
     setState(s);
     setResults(res);
     setPhase("done");
   };
 
-  const nextQ = () => {
-    if (exam.idx < exam.ids.length - 1) setExam((e) => ({ ...e, idx: e.idx + 1 }));
-    else finish();
-  };
-
-  useEffect(() => {
-    const onKey = (e) => {
-      if (phase === "writing" && (e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); nextQ(); }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  });
-
   if (phase === "setup") {
-    const ready = items.exam.filter((i) => statusOf(progressOf(state, i.id)) === "ready").length;
     return (
       <div className="h-full overflow-y-auto">
         <div className="animate-rise mx-auto max-w-2xl px-6 pb-24 pt-12">
-          <h1 className="text-[34px] font-semibold tracking-tight">Mock exam</h1>
+          <h1 className="text-[34px] font-semibold tracking-tight">Proeftentamen</h1>
           <p className="mt-3 text-[17px] leading-relaxed text-fg-2">
-            Random questions, no hints. Feedback comes at the end.
+            Een getimed tentamen met gemixte vragen uit alle modules (Process Mining weegt extra mee). Je krijgt pas feedback als je inlevert, net als op het echte online tentamen.
           </p>
-          <div className="mt-8 inline-flex rounded-full bg-surface-2 p-1" role="radiogroup" aria-label="Number of questions">
-            {[3, 6, 10, 20].map((k) => (
-              <button key={k} role="radio" aria-checked={n === k} onClick={() => setN(k)}
-                className={`min-h-9 rounded-full px-4 text-[13px] font-medium transition-colors ${n === k ? "bg-surface-3 text-fg shadow-sm" : "text-fg-2 hover:text-fg"}`}>
-                {k} questions
+          <div className="mt-8 inline-flex rounded-full bg-surface-2 p-1" role="radiogroup" aria-label="Lengte">
+            {SIZES.map(([n, m], i) => (
+              <button key={n} role="radio" aria-checked={size === i} onClick={() => setSize(i)}
+                className={`min-h-9 rounded-full px-4 text-[13px] font-medium transition-colors ${size === i ? "bg-surface-3 text-fg shadow-sm" : "text-fg-2 hover:text-fg"}`}>
+                {n} vragen · {m} min
               </button>
             ))}
           </div>
-          <p className="mt-3 text-[13px] text-fg-3">About {n * 5} minutes.</p>
-          <Btn className="mt-8" onClick={start} icon="play">Start</Btn>
-          {state.mockHistory.length > 0 && (
+          <p className="mt-3 text-[13px] text-fg-3">Multi-select geeft deelpunten: goede vinkjes min foute vinkjes. Cijfer = 1 + 9 × score.</p>
+          <Btn className="mt-8" onClick={start} icon="play">Start proeftentamen</Btn>
+          {state.mockHistory?.length > 0 && (
             <section className="mt-14">
-              <Eyebrow>Previous attempts</Eyebrow>
+              <Eyebrow>Eerdere pogingen</Eyebrow>
               <ul className="divide-y divide-line">
                 {state.mockHistory.slice().reverse().map((h) => (
                   <li key={h.ts} className="flex items-center justify-between py-3 text-[15px]">
-                    <span className="text-fg-2">{new Date(h.ts).toLocaleString("en-GB", { weekday: "short", hour: "2-digit", minute: "2-digit" })} · {h.n} questions</span>
-                    <span className={`tabular font-semibold ${h.avg >= 8 ? "text-ok" : h.avg >= 5.5 ? "text-warn" : "text-bad"}`}>{h.avg}</span>
+                    <span className="text-fg-2">{new Date(h.ts).toLocaleString("nl-NL", { weekday: "short", hour: "2-digit", minute: "2-digit" })} · {h.n} vragen · {h.pts} punten</span>
+                    <span className={`tabular font-semibold ${h.grade >= 8 ? "text-ok" : h.grade >= 5.5 ? "text-warn" : "text-bad"}`}>{h.grade}</span>
                   </li>
                 ))}
               </ul>
@@ -105,62 +80,89 @@ export default function MockExam({ items, state, setState }) {
   }
 
   if (phase === "writing") {
-    const item = items.byId[exam.ids[exam.idx]];
-    const secs = Math.floor((tick - exam.startedAt) / 1000);
+    const id = exam.ids[exam.idx];
+    const q = BY_ID[id];
+    const sel = exam.answers[id] || [];
+    const setSel = (fn) => setExam((e) => ({ ...e, answers: { ...e.answers, [id]: fn(e.answers[id] || []) } }));
+    const toggle = (o) => setSel((s) => (isMulti(q) ? (s.includes(o) ? s.filter((x) => x !== o) : [...s, o]) : [o]));
+    const go = (i) => setExam((e) => ({ ...e, idx: Math.max(0, Math.min(e.ids.length - 1, i)) }));
+    const answered = exam.ids.filter((x) => exam.answers[x]?.length).length;
+    const flagged = exam.flagged.includes(id);
     return (
       <div className="h-full overflow-y-auto">
-        <div key={exam.idx} className="animate-rise mx-auto max-w-2xl px-6 pb-24 pt-10">
-          <div className="mb-4 flex items-center justify-between text-[13px] text-fg-3">
-            <span>Question <span className="tabular">{exam.idx + 1}</span> of {exam.ids.length}</span>
-            <span className="tabular">{Math.floor(secs / 60)}:{String(secs % 60).padStart(2, "0")} <span className="text-fg-3">/ {exam.ids.length * 5}:00</span></span>
+        <div className="mx-auto max-w-3xl px-6 pb-24 pt-8">
+          <div className="mb-3 flex items-center justify-between text-[13px] text-fg-3">
+            <span>Vraag <span className="tabular text-fg">{exam.idx + 1}</span> van {exam.ids.length} · {answered} beantwoord</span>
+            <span className={`tabular text-[15px] font-semibold ${left < 300 ? "text-bad" : "text-fg"}`} aria-live="off">{fmtClock(left)}</span>
           </div>
-          <div className="mb-8 h-1 overflow-hidden rounded-full bg-surface-2">
-            <div className="h-full rounded-full bg-accent transition-[width] duration-300" style={{ width: `${((exam.idx + 1) / exam.ids.length) * 100}%` }} />
-          </div>
-          <h1 className="text-balance text-[34px] font-semibold leading-[1.15] tracking-tight">{item.question}</h1>
-          <label htmlFor="mock-answer" className="sr-only">Your answer</label>
-          <textarea id="mock-answer" ref={taRef} rows={12} value={exam.answers[exam.idx]} onChange={(e) => setAnswer(e.target.value)}
-            className="mt-8 w-full resize-y rounded-2xl bg-surface p-5 text-[17px] leading-[1.6] text-fg ring-1 ring-line outline-none placeholder:text-fg-3 focus:ring-2 focus:ring-accent" placeholder="Your exam answer…" />
-          <div className="mt-4 flex flex-wrap items-center gap-3">
-            <Btn variant="secondary" icon="arrowLeft" disabled={exam.idx === 0} onClick={() => setExam((e) => ({ ...e, idx: e.idx - 1 }))}>Previous</Btn>
-            <Btn onClick={nextQ}>{exam.idx < exam.ids.length - 1 ? "Next" : "Hand in"}</Btn>
-            <SpeechButton onText={(t) => setAnswer((exam.answers[exam.idx] ? exam.answers[exam.idx] + " " : "") + t)} />
-            <span className="ml-auto hidden text-[12px] text-fg-3 sm:inline"><Kbd>Ctrl</Kbd> <Kbd>Enter</Kbd></span>
+          <nav aria-label="Vragen" className="mb-6 flex flex-wrap gap-1">
+            {exam.ids.map((x, i) => (
+              <button key={x} onClick={() => go(i)} aria-label={`Vraag ${i + 1}${exam.answers[x]?.length ? ", beantwoord" : ""}`}
+                className={`h-7 w-7 rounded-md text-[11px] tabular transition-colors ${i === exam.idx ? "bg-accent-btn text-white" : exam.flagged.includes(x) ? "bg-warn/25 text-warn" : exam.answers[x]?.length ? "bg-surface-3 text-fg" : "bg-surface-2 text-fg-3 hover:bg-surface-3"}`}>
+                {i + 1}
+              </button>
+            ))}
+          </nav>
+          <article key={id} className="animate-rise rounded-[28px] bg-surface/60 p-7 ring-1 ring-line sm:p-9">
+            <QuestionView q={q} selected={sel} onToggle={toggle} mode="answer" showKeys={false} />
+          </article>
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <Btn variant="secondary" icon="arrowLeft" disabled={exam.idx === 0} onClick={() => go(exam.idx - 1)}>Vorige</Btn>
+            {exam.idx < exam.ids.length - 1 ? <Btn onClick={() => go(exam.idx + 1)} icon="arrowRight">Volgende</Btn> : null}
+            <Btn variant="subtle" onClick={() => setExam((e) => ({ ...e, flagged: flagged ? e.flagged.filter((x) => x !== id) : [...e.flagged, id] }))}>
+              {flagged ? "Markering weghalen" : "Markeer om terug te komen"}
+            </Btn>
+            <Btn variant="ghost" className="ml-auto" onClick={() => (answered === exam.ids.length || confirm(`${exam.ids.length - answered} vragen zijn nog niet beantwoord. Toch inleveren?`)) && finish()}>
+              Inleveren
+            </Btn>
           </div>
         </div>
       </div>
     );
   }
 
-  if (phase === "grading") {
-    return (
-      <div className="grid h-full place-items-center text-center" role="status">
-        <div>
-          <div className="mx-auto h-8 w-8 animate-spin rounded-full border-2 border-surface-3 border-t-accent" aria-hidden="true" />
-          <p className="mt-4 text-[15px] text-fg-2">Grading <span className="tabular">{progress}</span> of {exam.ids.length}…</p>
-        </div>
-      </div>
-    );
-  }
-
-  const avg = Math.round((results.reduce((a, r) => a + r.result.score, 0) / results.length) * 10) / 10;
-  const tone = (x) => (x >= 8 ? "text-ok" : x >= 6 ? "text-warn" : "text-bad");
+  // done
+  const pts = results.reduce((a, r) => a + r.result.score, 0);
+  const g = grade10(pts, results.length);
+  const tone = (x) => (x >= 8 ? "text-ok" : x >= 5.5 ? "text-warn" : "text-bad");
+  const perModule = MODULES.map((m) => {
+    const rs = results.filter((r) => BY_ID[r.id].module === m);
+    return { m, n: rs.length, pts: rs.reduce((a, r) => a + r.result.score, 0) };
+  }).filter((x) => x.n);
   return (
     <div className="h-full overflow-y-auto">
-      <div className="animate-rise mx-auto max-w-2xl space-y-3 px-6 pb-24 pt-12">
-        <div className="pb-8 text-center">
-          <Eyebrow>Mock exam grade</Eyebrow>
-          <div className={`text-[96px] font-semibold leading-none tracking-tighter tabular ${tone(avg)}`}>{avg}</div>
+      <div className="animate-rise mx-auto max-w-3xl space-y-3 px-6 pb-24 pt-12">
+        <div className="pb-6 text-center">
+          <Eyebrow>Cijfer proeftentamen</Eyebrow>
+          <div className={`text-[96px] font-semibold leading-none tracking-tighter tabular ${tone(g)}`}>{g}</div>
+          <p className="mt-2 text-[15px] text-fg-2"><span className="tabular">{Math.round(pts * 10) / 10}</span> van {results.length} punten</p>
         </div>
-        {results.map((r) => {
-          const item = items.byId[r.id];
+        <section className="rounded-[var(--radius-card)] bg-surface p-5 ring-1 ring-line">
+          <Eyebrow>Per module</Eyebrow>
+          <ul className="space-y-2.5">
+            {perModule.map(({ m, n, pts: p }) => (
+              <li key={m} className="text-[14px]">
+                <div className="flex justify-between"><span className="text-fg-2">{MODULE_NAMES[m]}</span><span className="tabular">{Math.round(p * 10) / 10} / {n}</span></div>
+                <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-surface-3"><div className={`h-full rounded-full ${p / n >= 0.8 ? "bg-ok" : p / n >= 0.55 ? "bg-warn" : "bg-bad"}`} style={{ width: `${(p / n) * 100}%` }} /></div>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <Eyebrow className="pt-6">Alle vragen nakijken</Eyebrow>
+        {results.map((r, i) => {
+          const q = BY_ID[r.id];
+          const mark = r.result.exact ? "text-ok" : r.result.partial ? "text-warn" : "text-bad";
           return (
-            <Collapse key={r.id} title={<span className="flex gap-3"><span className={`tabular w-8 font-semibold ${tone(r.result.score)}`}>{r.result.score}</span><span className="text-fg">{item.question}</span></span>}>
-              <ResultPoints res={r.result} />
+            <Collapse key={r.id} title={<span className="flex gap-3"><span className={`w-10 shrink-0 font-semibold tabular ${mark}`}>{i + 1}.</span><span className="line-clamp-2 text-fg">{q.question.split("\n")[0]}</span></span>}>
+              <div className="space-y-6 pt-2">
+                <QuestionView q={q} selected={r.selected} onToggle={() => {}} mode="feedback" />
+                <ResultBanner q={q} result={r.result} msg={r.selected.length ? null : "Niet beantwoord."} />
+                <Explanation q={q} />
+              </div>
             </Collapse>
           );
         })}
-        <div className="pt-6"><Btn onClick={() => setPhase("setup")}>New mock exam</Btn></div>
+        <div className="pt-6"><Btn onClick={() => setPhase("setup")}>Nieuw proeftentamen</Btn></div>
       </div>
     </div>
   );

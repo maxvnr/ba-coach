@@ -1,0 +1,3206 @@
+# BA Coach — alle vragen
+
+120 vragen: 37 officiële Wooclap-vragen en 83 nieuwe vragen uit de slides en papers. Gegenereerd door `scripts/build_questions.py`; de rekenvragen zijn gecontroleerd met `verify_math.py`.
+
+
+## Wooclap — de 37 officiële oefenvragen
+
+
+### W01 · Data exploration *(1 antwoord)*
+
+In what situations is it more informative to report the median than the mean? Why?
+
+
+- ▫️ **A.** The median is more informative if the data is normally distributed.  
+  *Fout: bij een normale verdeling zijn mean en median vrijwel gelijk, dus de mediaan voegt dan niets toe.*
+- ✅ **B.** The median is more informative to report if there are outliers in the data, specifically if outliers only occur on one side of the distribution.  
+  *Goed: uitschieters aan één kant trekken het gemiddelde mee, terwijl de mediaan op zijn plek blijft.*
+- ▫️ **C.** The median is more informative if there are no outliers present in the data.  
+  *Fout: zonder uitschieters zijn mean en median ongeveer gelijk; dan is de mediaan niet extra informatief.*
+- ▫️ **D.** The median is usually not more informative than the mean.  
+  *Fout: bij scheve data met uitschieters is de mediaan juist wél informatiever.*
+
+**Antwoord:** B
+
+**Uitleg:** De mediaan is ongevoelig voor uitschieters: één extreem hoge waarde trekt het gemiddelde mee, maar verschuift de middelste waarde nauwelijks. Bij een scheve verdeling (uitschieters aan één kant, zoals inkomens) geeft de mediaan daarom een eerlijker beeld van een 'typische' waarde. Bij een normale verdeling zonder uitschieters liggen mean en median vrijwel gelijk, dus dan is de mediaan niet informatiever.
+
+**Simpel gezegd:** Tien mensen in een café verdienen €3.000; dan loopt een miljardair binnen. Het gemiddelde inkomen schiet naar miljoenen, de mediaan blijft €3.000. Ezelsbruggetje: de mediaan 'staat in het midden van de rij' en trekt zich niets aan van één reus achteraan.
+
+*Bron: L01 slide 35*
+
+
+### W02 · Visualisatie-valkuilen *(meerdere antwoorden mogelijk)*
+
+What is wrong in this visualization?
+
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" width="100%" style="max-width:560px" role="img" aria-label="Bar chart with Year 1 to Year 5 and a much taller TOTAL bar, no y-axis labels" font-family="system-ui, sans-serif"><line x1="10" x2="550" y1="250.0" y2="250.0" stroke="#a1a1a6" stroke-dasharray="2 4" stroke-width="1"/><line x1="10" x2="550" y1="217.1" y2="217.1" stroke="#a1a1a6" stroke-dasharray="2 4" stroke-width="1"/><line x1="10" x2="550" y1="184.3" y2="184.3" stroke="#a1a1a6" stroke-dasharray="2 4" stroke-width="1"/><line x1="10" x2="550" y1="151.4" y2="151.4" stroke="#a1a1a6" stroke-dasharray="2 4" stroke-width="1"/><line x1="10" x2="550" y1="118.6" y2="118.6" stroke="#a1a1a6" stroke-dasharray="2 4" stroke-width="1"/><line x1="10" x2="550" y1="85.7" y2="85.7" stroke="#a1a1a6" stroke-dasharray="2 4" stroke-width="1"/><line x1="10" x2="550" y1="52.9" y2="52.9" stroke="#a1a1a6" stroke-dasharray="2 4" stroke-width="1"/><rect x="22" y="171.1" width="62" height="78.9" fill="#30b0ff"/><text x="53.0" y="189.1" text-anchor="middle" font-size="14" font-weight="700" fill="#111">$120m</text><text x="53.0" y="274" text-anchor="middle" font-size="13" font-weight="700" fill="#f5f5f7">YEAR 1</text><rect x="112" y="184.3" width="62" height="65.7" fill="#30b0ff"/><text x="143.0" y="202.3" text-anchor="middle" font-size="14" font-weight="700" fill="#111">$100m</text><text x="143.0" y="274" text-anchor="middle" font-size="13" font-weight="700" fill="#f5f5f7">YEAR 2</text><rect x="202" y="210.6" width="62" height="39.4" fill="#30b0ff"/><text x="233.0" y="228.6" text-anchor="middle" font-size="14" font-weight="700" fill="#111">$60m</text><text x="233.0" y="274" text-anchor="middle" font-size="13" font-weight="700" fill="#f5f5f7">YEAR 3</text><rect x="292" y="227.0" width="62" height="23.0" fill="#30b0ff"/><text x="323.0" y="221.0" text-anchor="middle" font-size="14" font-weight="700" fill="#f5f5f7">$35m</text><text x="323.0" y="274" text-anchor="middle" font-size="13" font-weight="700" fill="#f5f5f7">YEAR 4</text><rect x="382" y="243.4" width="62" height="6.6" fill="#30b0ff"/><text x="413.0" y="237.4" text-anchor="middle" font-size="14" font-weight="700" fill="#f5f5f7">$10m</text><text x="413.0" y="274" text-anchor="middle" font-size="13" font-weight="700" fill="#f5f5f7">YEAR 5</text><rect x="472" y="36.4" width="62" height="213.6" fill="#30b0ff"/><text x="503.0" y="54.4" text-anchor="middle" font-size="14" font-weight="700" fill="#111">$325m</text><text x="503.0" y="274" text-anchor="middle" font-size="13" font-weight="700" fill="#f5f5f7">TOTAL</text><line x1="10" x2="550" y1="250" y2="250" stroke="#a1a1a6" stroke-width="1.5"/></svg>
+
+
+- ✅ **A.** It is misleading as the total is shown as another bar, where you would expect the next year to be.  
+  *Goed: de TOTAL-staaf staat waar je 'jaar 6' verwacht en laat de jaarwaarden klein lijken.*
+- ▫️ **B.** The growth of the company seems to increase every year but this is false since the chart shows a cumulative growth.  
+  *Fout: de jaarstaven zijn niet cumulatief en ze dalen juist (120 → 10).*
+- ▫️ **C.** The total value of the last bar seems to be incorrect.  
+  *Fout: 120 + 100 + 60 + 35 + 10 = 325, dus het totaal klopt.*
+- ✅ **D.** There are no y-axis labels  
+  *Goed: er staan geen labels of schaalwaarden op de y-as.*
+
+**Antwoord:** A, D
+
+**Uitleg:** De TOTAL-staaf staat op dezelfde as als de jaren, waardoor je hem leest als 'jaar 6' en de jaarlijkse waarden erbij in het niet vallen; dat is misleidend ('parts and sums'). Daarnaast heeft de y-as geen labels. De jaren zijn gewone, niet-cumulatieve waarden die juist dalen (120 → 10), en het totaal klopt: 120 + 100 + 60 + 35 + 10 = 325.
+
+**Simpel gezegd:** Stel dat je je weekuitgaven per dag in een grafiek zet en daarnaast een staaf 'hele week'. Die laatste staaf is zo hoog dat alle dagen piepklein lijken, terwijl hij iets totaal anders meet. Totalen horen in een apart getal of een aparte grafiek.
+
+*Bron: L02 slide 52 (Parts and sums)*
+
+
+### W03 · Confusion matrix *(rekenvraag)*
+
+What is the recall of the Cat class?
+
+| | Truth: Cat | Truth: Dog |
+|---|---|---|
+| **Assigned: Cat** | 10 | 10 |
+| **Assigned: Dog** | 10 | 40 |
+
+
+- ▫️ **A.** 1/3  
+  *Fout: 1/3 is geen verhouding van cellen uit de kolom 'Truth: Cat'.*
+- ✅ **B.** 1/2  
+  *Goed: 10 van de 20 echte katten zijn gevonden, dus recall = 1/2.*
+- ▫️ **C.** 1  
+  *Fout: recall 1 zou betekenen dat geen enkele kat als hond is geclassificeerd, maar dat gebeurde 10 keer.*
+
+**Antwoord:** B
+
+**Uitleg:** Recall kijkt naar de kolom van de echte klasse: van alle echte katten (10 + 10 = 20) zijn er 10 ook als kat herkend, dus recall = 10/20 = 1/2. Een recall van 1 krijg je alleen als geen enkele echte kat als hond wordt geclassificeerd. Let op de oriëntatie: rijen zijn hier 'Assigned', kolommen 'Truth'.
+
+**Simpel gezegd:** Denk aan een zoekhond die katten moet vinden: recall is 'hoeveel van alle katten in het huis heb je gevonden?'. Er waren er 20, hij vond er 10, dus de helft. Ezelsbruggetje: Recall = Real (kolom van de echte klasse).
+
+**Berekening:**
+
+- TP (assigned Cat, truth Cat) = 10
+- FN (assigned Dog, truth Cat) = 10
+- Recall = 10 / (10 + 10) = **1/2**
+
+*Bron: L03 slide 29–33*
+
+
+### W04 · Confusion matrix *(rekenvraag)*
+
+Given the following confusion matrix, what is the Precision for label 1?
+
+| | Expected 1 | Expected 2 | Expected 3 | Expected 4 |
+|---|---|---|---|---|
+| **Predicted 1** | 52 | 3 | 7 | 2 |
+| **Predicted 2** | 2 | … | … | … |
+| **Predicted 3** | 5 | … | … | … |
+| **Predicted 4** | 1 | … | … | … |
+
+*(Alleen rij 1 en kolom 1 zijn nodig. De diagonaal telt in totaal 181 goede voorspellingen.)*
+
+
+- ▫️ **A.** Precision = TP / (TP + FP) = 181 / (181 + (3+7+2)) = 0.9378  
+  *Fout: 181 is de hele diagonaal (alle klassen), niet de TP van label 1.*
+- ▫️ **B.** Precision = TP / (TP + FN) = 52 / (52 + (2+5+1)) = 0.866  
+  *Fout: dit is TP/(TP+FN), de recall (kolom), niet de precision.*
+- ✅ **C.** Precision = TP / (TP + FP) = 52 / (52 + (3+7+2)) = 0.8125  
+  *Goed: rij 'Predicted 1' geeft 52 goed van 64 voorspellingen, dus 0.8125.*
+
+**Antwoord:** C
+
+**Uitleg:** Precision voor label 1 kijkt naar de rij 'Predicted 1': van alle 64 keer dat het model label 1 voorspelde, waren er 52 goed. Dus TP / (TP + FP) = 52 / (52 + 3 + 7 + 2) = 0.8125. Optie B is de recall (de kolom), en optie A gebruikt ten onrechte de hele diagonaal (181) als TP.
+
+**Simpel gezegd:** Precision is 'als het alarm afgaat, hoe vaak klopt het dan?'. Het model riep 64 keer 'label 1' en had 52 keer gelijk. Ezelsbruggetje: Precision = Predicted (rij van wat het model zei).
+
+**Berekening:**
+
+- TP = 52
+- FP = 3 + 7 + 2 = 12 (rij Predicted 1)
+- Precision = 52 / 64 = **0.8125**
+
+*Bron: L03 slide 29, L04 slide 12–13*
+
+
+### W05 · Confusion matrix *(rekenvraag)*
+
+Given the same confusion matrix, what is the Recall for label 1?
+
+| | Expected 1 | Expected 2 | Expected 3 | Expected 4 |
+|---|---|---|---|---|
+| **Predicted 1** | 52 | 3 | 7 | 2 |
+| **Predicted 2** | 2 | … | … | … |
+| **Predicted 3** | 5 | … | … | … |
+| **Predicted 4** | 1 | … | … | … |
+
+*(Alleen rij 1 en kolom 1 zijn nodig. De diagonaal telt in totaal 181 goede voorspellingen.)*
+
+
+- ▫️ **A.** Recall = TP / (TP + FP) = 181 / (181 + (3+7+2)) = 0.9378  
+  *Fout: 181 is de som van de hele diagonaal en hoort niet bij label 1.*
+- ✅ **B.** Recall = TP / (TP + FN) = 52 / (52 + (2+5+1)) = 0.866  
+  *Goed: van de 60 echte items met label 1 zijn er 52 gevonden, dus ≈ 0.866.*
+- ▫️ **C.** Recall = TP / (TP + FP) = 52 / (52 + (3+7+2)) = 0.8125  
+  *Fout: dit is TP/(TP+FP), de precision (rij), al staat er 'Recall' voor.*
+
+**Antwoord:** B
+
+**Uitleg:** Recall voor label 1 kijkt naar de kolom 'Expected 1': van de 60 items die echt label 1 hebben, heeft het model er 52 gevonden. Dus TP / (TP + FN) = 52 / (52 + 2 + 5 + 1) ≈ 0.866. Optie C is de precision (de rij) en optie A klopt met geen enkele definitie.
+
+**Simpel gezegd:** Recall is 'van alle echte gevallen, hoeveel heb je er gevangen?'. Een visnet dat 52 van de 60 vissen vangt heeft recall 0.87, los van hoeveel rommel er nog meer in het net zit.
+
+**Berekening:**
+
+- TP = 52
+- FN = 2 + 5 + 1 = 8 (kolom Expected 1)
+- Recall = 52 / 60 ≈ **0.867**
+
+*Bron: L03 slide 29*
+
+
+### W06 · Dataverzameling *(1 antwoord)*
+
+What is not an advantage of using benchmark data for training and evaluating machine learning methods?
+
+
+- ▫️ **A.** Large  
+  *Fout: benchmarkdatasets zoals ImageNet zijn juist groot.*
+- ▫️ **B.** Reusable  
+  *Fout: herbruikbaarheid is een voordeel; iedereen kan dezelfde data opnieuw gebruiken.*
+- ✅ **C.** Available for every task  
+  *Goed: dit is géén voordeel, want voor veel specifieke taken bestaat er geen benchmark.*
+- ▫️ **D.** Allows you to compare results to others  
+  *Fout: vergelijken met anderen is precies wat benchmarks mogelijk maken.*
+
+**Antwoord:** C
+
+**Uitleg:** Benchmarkdata (zoals ImageNet, Kaggle of OpenML) zijn groot, herbruikbaar, goed gedefinieerd en laten je resultaten vergelijken met anderen. Het nadeel uit de slides is juist dat er niet voor elke specifieke taak een benchmark bestaat; voor een nieuw bedrijfsprobleem moet je vaak zelf data labelen.
+
+**Simpel gezegd:** Een benchmark is als een gestandaardiseerd examen: iedereen maakt dezelfde toets, dus je kunt scores vergelijken. Maar voor het specifieke probleem van jouw bedrijf (bijvoorbeeld klachten over jouw product) bestaat zo'n examen meestal niet.
+
+*Bron: L03 slide 57*
+
+
+### W07 · Datatypes *(meerdere antwoorden mogelijk)*
+
+What are examples of unstructured data?
+
+
+- ▫️ **A.** CSV files  
+  *Fout: CSV is volgens de slides semi-gestructureerd (vaste kolommen, maar geen database).*
+- ✅ **B.** PDF files  
+  *Goed: een PDF bevat vrije tekst, dus ongestructureerde data.*
+- ▫️ **C.** A MySQL database  
+  *Fout: een MySQL-database is het schoolvoorbeeld van gestructureerde data.*
+- ✅ **D.** X-Ray images  
+  *Goed: röntgenfoto's zijn beelddata, dus ongestructureerd.*
+- ✅ **E.** Sensor data  
+  *Goed: sensordata zijn tijdreeksen en vallen in de slides onder ongestructureerd.*
+
+**Antwoord:** B, D, E
+
+**Uitleg:** Volgens de slides is gestructureerde data een database met tabellen en relaties (SQL, dus MySQL), en zijn CSV, JSON en XML semi-gestructureerd. Ongestructureerd is 'al het andere': tekst (zoals PDF's), beelden (röntgenfoto's), geluid en tijdreeksen/sensordata.
+
+**Simpel gezegd:** Gestructureerd is een Excel-achtige tabel met vaste kolommen en relaties, zoals een klantendatabase. Ongestructureerd is alles wat je eerst moet 'vertalen' naar getallen: een e-mail, een foto, een spraakbericht of het trillingssignaal van een brug.
+
+*Bron: L01 slide 24–29*
+
+
+### W08 · Feature normalisatie *(meerdere antwoorden mogelijk)*
+
+What are feature normalisation techniques? (multiple answers)
+
+
+- ✅ **A.** Scaling  
+  *Goed: scaling (min-max) zet een feature om naar het bereik [0, 1].*
+- ▫️ **B.** t-SNE  
+  *Fout: t-SNE is een niet-lineaire dimensiereductie voor visualisatie.*
+- ✅ **C.** Standardization  
+  *Goed: standardization zet een feature om naar gemiddelde 0 en standaarddeviatie 1.*
+- ▫️ **D.** Linear Discriminant Analysis  
+  *Fout: LDA is een supervised dimensiereductietechniek.*
+- ▫️ **E.** All of the above  
+  *Fout: t-SNE en LDA horen er niet bij, dus 'All of the above' klopt niet.*
+
+**Antwoord:** A, C
+
+**Uitleg:** Feature-normalisatie brengt features naar een vergelijkbare schaal: scaling (min-max naar [0, 1]) en standardization (z-score: gemiddelde 0, standaarddeviatie 1). t-SNE en LDA zijn dimensiereductietechnieken die nieuwe dimensies maken in plaats van bestaande features te herschalen, dus ook 'All of the above' is fout.
+
+**Simpel gezegd:** Normaliseren is alle features in dezelfde 'munteenheid' zetten. Huisoppervlak in m² (50–300) en aantal badkamers (1–3) kun je anders niet eerlijk vergelijken; na scaling liggen beide tussen 0 en 1.
+
+*Bron: L05 slide 49–50*
+
+
+### W09 · Visualisatie *(1 antwoord)*
+
+What do we see in the following image?
+
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 360" width="100%" style="max-width:520px" role="img" aria-label="Four scatter plots with very different point patterns but the same regression line y = 3 + 0.5x" font-family="system-ui, sans-serif"><rect x="0" y="0" width="250" height="170" fill="none" stroke="#a1a1a6" stroke-opacity="0.4" rx="8"/><text x="10" y="18" font-size="13" fill="#a1a1a6">I</text><line x1="35.2" y1="120.6" x2="220.4" y2="36.7" stroke="#0a84ff" stroke-width="1.5"/><circle cx="113.8" cy="84.6" r="3.5" fill="#ff9f0a"/><circle cx="91.3" cy="95.7" r="3.5" fill="#ff9f0a"/><circle cx="147.4" cy="89.3" r="3.5" fill="#ff9f0a"/><circle cx="102.6" cy="76.8" r="3.5" fill="#ff9f0a"/><circle cx="125.0" cy="81.6" r="3.5" fill="#ff9f0a"/><circle cx="158.7" cy="65.1" r="3.5" fill="#ff9f0a"/><circle cx="68.9" cy="92.7" r="3.5" fill="#ff9f0a"/><circle cx="46.4" cy="123.0" r="3.5" fill="#ff9f0a"/><circle cx="136.2" cy="56.1" r="3.5" fill="#ff9f0a"/><circle cx="80.1" cy="117.3" r="3.5" fill="#ff9f0a"/><circle cx="57.7" cy="108.6" r="3.5" fill="#ff9f0a"/><rect x="270" y="0" width="250" height="170" fill="none" stroke="#a1a1a6" stroke-opacity="0.4" rx="8"/><text x="280" y="18" font-size="13" fill="#a1a1a6">II</text><line x1="305.2" y1="120.6" x2="490.4" y2="36.7" stroke="#0a84ff" stroke-width="1.5"/><circle cx="383.8" cy="73.4" r="3.5" fill="#ff9f0a"/><circle cx="361.3" cy="83.6" r="3.5" fill="#ff9f0a"/><circle cx="417.4" cy="77.5" r="3.5" fill="#ff9f0a"/><circle cx="372.6" cy="77.2" r="3.5" fill="#ff9f0a"/><circle cx="395.0" cy="72.2" r="3.5" fill="#ff9f0a"/><circle cx="428.7" cy="84.0" r="3.5" fill="#ff9f0a"/><circle cx="338.9" cy="104.0" r="3.5" fill="#ff9f0a"/><circle cx="316.4" cy="134.8" r="3.5" fill="#ff9f0a"/><circle cx="406.2" cy="73.5" r="3.5" fill="#ff9f0a"/><circle cx="350.1" cy="92.5" r="3.5" fill="#ff9f0a"/><circle cx="327.7" cy="118.1" r="3.5" fill="#ff9f0a"/><rect x="0" y="190" width="250" height="170" fill="none" stroke="#a1a1a6" stroke-opacity="0.4" rx="8"/><text x="10" y="208" font-size="13" fill="#a1a1a6">III</text><line x1="35.2" y1="310.6" x2="220.4" y2="226.7" stroke="#0a84ff" stroke-width="1.5"/><circle cx="113.8" cy="280.5" r="3.5" fill="#ff9f0a"/><circle cx="91.3" cy="287.5" r="3.5" fill="#ff9f0a"/><circle cx="147.4" cy="226.8" r="3.5" fill="#ff9f0a"/><circle cx="102.6" cy="284.0" r="3.5" fill="#ff9f0a"/><circle cx="125.0" cy="276.9" r="3.5" fill="#ff9f0a"/><circle cx="158.7" cy="266.5" r="3.5" fill="#ff9f0a"/><circle cx="68.9" cy="294.5" r="3.5" fill="#ff9f0a"/><circle cx="46.4" cy="301.5" r="3.5" fill="#ff9f0a"/><circle cx="136.2" cy="273.5" r="3.5" fill="#ff9f0a"/><circle cx="80.1" cy="291.1" r="3.5" fill="#ff9f0a"/><circle cx="57.7" cy="298.1" r="3.5" fill="#ff9f0a"/><rect x="270" y="190" width="250" height="170" fill="none" stroke="#a1a1a6" stroke-opacity="0.4" rx="8"/><text x="280" y="208" font-size="13" fill="#a1a1a6">IV</text><line x1="305.2" y1="310.6" x2="490.4" y2="226.7" stroke="#0a84ff" stroke-width="1.5"/><circle cx="361.3" cy="289.4" r="3.5" fill="#ff9f0a"/><circle cx="361.3" cy="297.8" r="3.5" fill="#ff9f0a"/><circle cx="361.3" cy="277.9" r="3.5" fill="#ff9f0a"/><circle cx="361.3" cy="266.5" r="3.5" fill="#ff9f0a"/><circle cx="361.3" cy="270.2" r="3.5" fill="#ff9f0a"/><circle cx="361.3" cy="284.8" r="3.5" fill="#ff9f0a"/><circle cx="361.3" cy="303.0" r="3.5" fill="#ff9f0a"/><circle cx="484.8" cy="229.2" r="3.5" fill="#ff9f0a"/><circle cx="361.3" cy="299.8" r="3.5" fill="#ff9f0a"/><circle cx="361.3" cy="275.9" r="3.5" fill="#ff9f0a"/><circle cx="361.3" cy="286.3" r="3.5" fill="#ff9f0a"/></svg>
+
+
+- ▫️ **A.** The Simpsons Paradox  
+  *Fout: bij Simpson's paradox draait een trend om als je groepen samenvoegt; dat zie je hier niet.*
+- ✅ **B.** Anscombe's quartet  
+  *Goed: vier datasets met dezelfde statistieken en regressielijn maar een totaal ander beeld.*
+- ▫️ **C.** Different Visualisation techniques  
+  *Fout: het zijn vier keer dezelfde techniek (scatterplot), alleen met andere data.*
+- ▫️ **D.** An example of PCA  
+  *Fout: PCA zou nieuwe assen tonen; hier zie je gewone x-y-scatterplots.*
+
+**Antwoord:** B
+
+**Uitleg:** Anscombe's quartet bestaat uit vier datasets met (bijna) hetzelfde gemiddelde, dezelfde variantie, correlatie (0.816) en regressielijn (y = 3 + 0.5x), maar ze zien er totaal anders uit. De les: visualiseer altijd je data in plaats van alleen samenvattende statistieken te vertrouwen. Simpson's paradox gaat over een trend die omdraait als je groepen samenvoegt; dat zie je hier niet.
+
+**Simpel gezegd:** Vier klassen halen allemaal precies een 7 gemiddeld, maar in de ene klas heeft iedereen een 7 en in de andere de helft een 4 en de helft een 10. Dezelfde samenvatting, totaal andere werkelijkheid: kijk dus altijd naar de grafiek.
+
+*Bron: L01 slide 59–60*
+
+
+### W10 · Visualisatiemetaforen *(meerdere antwoorden mogelijk)*
+
+Which of the following are visualisation metaphors?
+
+
+- ✅ **A.** Happy is up  
+  *Goed: 'Happy is up' is een metafoor (een stijgende lijn voelt positief).*
+- ▫️ **B.** Bar charts  
+  *Fout: een bar chart is een grafiektype, geen metafoor.*
+- ▫️ **C.** 3d pie charts  
+  *Fout: een 3D-taartdiagram is een (slecht) grafiektype, geen metafoor.*
+- ✅ **D.** Categories are containers  
+  *Goed: 'Categories are containers' is een metafoor (groepen tekenen als vakjes of omkaderingen).*
+- ✅ **E.** Control is up  
+  *Goed: 'Control is up' is een metafoor (wie bovenaan staat, heeft de leiding).*
+
+**Antwoord:** A, D, E
+
+**Uitleg:** Visualisatiemetaforen (Cruz 2016) koppelen een visuele eigenschap aan een betekenis: Important is Big, Happy is Up, More is Up, Categories are Containers, Organization is Physical Structure, Similarity is Closeness en Control is Up. Bar charts en 3D-taartdiagrammen zijn grafiektypes, geen metaforen.
+
+**Simpel gezegd:** Denk aan een organogram: de baas staat bovenaan (Control is Up) en afdelingen zijn vakjes (Categories are Containers). Je begrijpt het zonder uitleg, omdat het aansluit bij hoe we over de wereld denken.
+
+*Bron: L01 slide 66*
+
+
+### W11 · KPI's & dashboards *(1 antwoord)*
+
+What is a KPI?
+
+
+- ▫️ **A.** A measure to validate the performance of a clustering algorithm.  
+  *Fout: clustering evalueer je met maten zoals de Variance Ratio Criterion, niet met KPI's.*
+- ▫️ **B.** A technique for dimensionality reduction.  
+  *Fout: dimensiereductie (zoals PCA) heeft niets met KPI's te maken.*
+- ▫️ **C.** A technique to train a regression model.  
+  *Fout: een KPI is geen trainingstechniek voor modellen.*
+- ✅ **D.** A measure to analyse the performance of (part of) an organisation.  
+  *Goed: een KPI meet de prestaties van (een deel van) een organisatie.*
+
+**Antwoord:** D
+
+**Uitleg:** Een KPI (Key Performance Indicator) is een maat om de prestaties van (een deel van) een organisatie te analyseren: strategische doelen worden vertaald naar meetbare variabelen, idealiter SMART. De andere opties beschrijven ML-technieken (clustering-evaluatie, dimensiereductie, regressie).
+
+**Simpel gezegd:** Een KPI is een dashboardmeter voor het bedrijf, zoals 'gemiddelde wachttijd aan de klantenservice' of 'omzet per maand'. Ezelsbruggetje: KPI = de 'cijferlijst' van een afdeling.
+
+*Bron: L01 slide 70*
+
+
+### W12 · Taakdefinitie *(1 antwoord)*
+
+What kind of task is the prediction of hand-written digits (the MNIST dataset: 28×28 grey-scale images of the digits 0 to 9)?
+
+
+- ▫️ **A.** A binary classification task  
+  *Fout: binary heeft maar twee klassen, hier zijn het er tien.*
+- ▫️ **B.** A multi-label classification task  
+  *Fout: multi-label betekent meerdere labels per afbeelding, maar elk cijfer heeft er precies één.*
+- ✅ **C.** A multi-class classification task  
+  *Goed: precies één label per afbeelding uit tien klassen, dus multi-class.*
+- ▫️ **D.** A regression task  
+  *Fout: het label is een categorie, geen continu getal.*
+- ▫️ **E.** A clustering task  
+  *Fout: er zijn labels beschikbaar, dus het is supervised, geen clustering.*
+
+**Antwoord:** C
+
+**Uitleg:** Elke afbeelding krijgt precies één label uit tien klassen (0–9), dus het is multi-class classificatie. Multi-label zou betekenen dat één afbeelding meerdere labels tegelijk kan hebben, binary heeft maar twee klassen, en regressie voorspelt een continu getal.
+
+**Simpel gezegd:** Een postsorteermachine leest een handgeschreven cijfer en moet het in één van tien bakjes (0–9) leggen. Eén bakje per brief = multi-class. Zou een brief in meerdere bakjes tegelijk mogen, dan was het multi-label.
+
+*Bron: L02 slide 72–75*
+
+
+### W13 · Missing data *(1 antwoord)*
+
+What does MCAR mean?
+
+
+- ▫️ **A.** That a value is missing not completely at random.  
+  *Fout: dit is het tegenovergestelde van MCAR (Completely At Random).*
+- ✅ **B.** That the probability that a value is missing is not dependent on the actual (missing) values.  
+  *Goed: bij MCAR hangt de kans op ontbreken niet af van de ontbrekende waarde zelf (of van iets anders).*
+- ▫️ **C.** It is a measure to calculate the mean correct aggregated rank.  
+  *Fout: verzonnen; de rankingmaat uit het vak heet MRR (Mean Reciprocal Rank).*
+- ▫️ **D.** It is one of the latest electric consumer vehicles.  
+  *Fout: een grapje; MCAR is geen auto.*
+
+**Antwoord:** B
+
+**Uitleg:** MCAR (Missing Completely At Random) betekent dat de kans dat een waarde ontbreekt nergens van afhangt: niet van andere variabelen en niet van de ontbrekende waarde zelf, zoals bij een muntworp. Optie A beschrijft juist het tegenovergestelde, en de laatste twee opties zijn verzonnen afkortingen.
+
+**Simpel gezegd:** MCAR is alsof de koffie omvalt over willekeurige vakjes van een enquêteformulier. Welke vakjes nat worden heeft niets met de antwoorden te maken, dus het ontbreken is pure pech.
+
+*Bron: L03 slide 5–8*
+
+
+### W14 · XAI *(1 antwoord)*
+
+What distinguishes a global explanation method from a local explanation method in XAI?
+
+
+- ✅ **A.** Global methods provide insights into overall model behavior, whereas local methods explain specific predictions.  
+  *Goed: globaal = gedrag van het hele model, lokaal = uitleg van één voorspelling.*
+- ▫️ **B.** Local methods are typically faster to compute than global methods.  
+  *Fout: snelheid is niet het onderscheid; dat hangt af van de methode.*
+- ▫️ **C.** Global methods can only be applied to linear models, while local methods work with any model.  
+  *Fout: globale methoden zoals SHAP (gemiddeld) werken op elk model, niet alleen op lineaire.*
+- ▫️ **D.** Local methods offer explanations that are universally applicable across all instances.  
+  *Fout: een uitleg die voor alle instanties geldt, is juist globaal.*
+
+**Antwoord:** A
+
+**Uitleg:** Globale XAI-methoden verklaren het gedrag van het hele model (bijvoorbeeld welke features gemiddeld het belangrijkst zijn), lokale methoden zoals LIME verklaren één specifieke voorspelling. Snelheid is niet het onderscheid, globale methoden werken niet alleen op lineaire modellen, en optie D beschrijft juist een globale uitleg.
+
+**Simpel gezegd:** Globaal: 'Bij deze bank telt inkomen gemiddeld het zwaarst mee bij leningen.' Lokaal: 'Jóuw lening werd afgewezen vooral door je korte arbeidscontract.' Het ene gaat over het model, het andere over jou.
+
+*Bron: L04 slide 32*
+
+
+### W15 · Evaluatie regressie *(1 antwoord)*
+
+Which of the following measures is NOT commonly used to evaluate regression models?
+
+
+- ▫️ **A.** R² (R-squared)  
+  *Fout: R² is een standaardmaat voor hoe goed een regressiemodel de variantie verklaart.*
+- ▫️ **B.** RMSE (Root Mean Square Error)  
+  *Fout: RMSE is juist een standaard regressiemaat (wortel van de gemiddelde gekwadrateerde fout).*
+- ✅ **C.** Precision  
+  *Goed: precision is een classificatiemaat en past niet bij continue voorspellingen.*
+- ▫️ **D.** MAE (Mean Absolute Error)  
+  *Fout: MAE (gemiddelde absolute fout) is een standaard regressiemaat.*
+
+**Antwoord:** C
+
+**Uitleg:** Precision is een classificatiemaat (TP / (TP + FP)) en zegt niets over hoe ver een voorspeld getal van de echte waarde ligt. R², RMSE en MAE meten allemaal de 'goodness of fit' van een regressiemodel op basis van de voorspelfout.
+
+**Simpel gezegd:** Bij een huisprijsvoorspelling vraag je 'hoeveel euro zat ik ernaast?' (MAE, RMSE), niet 'hoeveel van mijn alarmen waren terecht?' (precision). Regressie = afstand tot het echte getal.
+
+*Bron: L03 slide 37–39*
+
+
+### W16 · Ethiek & FACT *(1 antwoord)*
+
+Which approach enhances the transparency of a machine learning model?
+
+
+- ▫️ **A.** Using black-box models that are highly accurate.  
+  *Fout: een black box is per definitie niet transparant, hoe accuraat ook.*
+- ✅ **B.** Providing comprehensive documentation on how the model processes inputs to generate outputs.  
+  *Goed: documenteren hoe input tot output leidt, maakt het model transparanter.*
+- ▫️ **C.** Deploying models as quickly as possible to end-users.  
+  *Fout: snel uitrollen zegt niets over transparantie en kan het zelfs verminderen.*
+- ▫️ **D.** Prioritizing model complexity over understandability.  
+  *Fout: complexiteit boven begrijpelijkheid maakt een model juist minder transparant.*
+
+**Antwoord:** B
+
+**Uitleg:** Transparantie (de T van FACT) betekent dat duidelijk is hoe het model van input naar output komt en hoe data worden gebruikt; documentatie draagt daar direct aan bij. Black-box modellen, snelle deployment en complexiteit boven begrijpelijkheid maken een model juist minder transparant.
+
+**Simpel gezegd:** Transparantie is als een bijsluiter bij een medicijn: je ziet wat erin zit en hoe het werkt. Een model zonder documentatie is een pil zonder bijsluiter.
+
+*Bron: L04 slide 48–52*
+
+
+### W17 · Taakdefinitie *(1 antwoord)*
+
+What kind of task is the prediction of Spam versus No-Spam messages?
+
+
+- ▫️ **A.** Binary Regression  
+  *Fout: 'binary regression' is geen taaktype; spam is een categorie, geen getal.*
+- ▫️ **B.** Multi-label Classification  
+  *Fout: multi-label betekent meerdere labels per bericht.*
+- ✅ **C.** Binary Classification  
+  *Goed: twee klassen en precies één per bericht: binary classification.*
+- ▫️ **D.** Multi-class classification  
+  *Fout: multi-class heeft meer dan twee klassen.*
+- ▫️ **E.** Regression  
+  *Fout: regressie voorspelt een continu getal.*
+- ▫️ **F.** Ranking  
+  *Fout: ranking sorteert items; hier krijgt elk bericht een label.*
+
+**Antwoord:** C
+
+**Uitleg:** Spam versus geen spam heeft precies twee klassen en elk bericht krijgt er één van: binary classification. 'Binary regression' is geen taaktype, en multi-label of multi-class veronderstellen meerdere labels per item of meer dan twee klassen.
+
+**Simpel gezegd:** Een spamfilter is een portier met twee deuren: 'inbox' of 'spambox'. Elke mail gaat door precies één deur, dus binary classification.
+
+*Bron: L02 slide 72–73*
+
+
+### W18 · XAI *(1 antwoord)*
+
+What is the key concept behind SHAP (SHapley Additive exPlanations)?
+
+
+- ▫️ **A.** Visualizing decision trees for easy understanding.  
+  *Fout: SHAP visualiseert geen beslisbomen.*
+- ✅ **B.** Decomposing a prediction into the contribution of each feature based on game theory.  
+  *Goed: SHAP verdeelt de voorspelling eerlijk over de features met Shapley values uit de speltheorie.*
+- ▫️ **C.** Generating synthetic data to improve model accuracy.  
+  *Fout: synthetische data maken doet SMOTE, niet SHAP.*
+- ▫️ **D.** Reducing the dimensionality of large datasets.  
+  *Fout: dimensiereductie doen PCA en t-SNE, niet SHAP.*
+
+**Antwoord:** B
+
+**Uitleg:** SHAP gebruikt Shapley values uit de coöperatieve speltheorie: de voorspelling wordt eerlijk verdeeld over de features (de 'spelers') op basis van hun gemiddelde marginale bijdrage over alle combinaties. Het visualiseert geen beslisbomen, maakt geen synthetische data (dat doet SMOTE) en is geen dimensiereductie.
+
+**Simpel gezegd:** Drie vrienden delen een taxirit; Shapley values bepalen eerlijk wie hoeveel moet betalen op basis van ieders bijdrage. SHAP doet hetzelfde met features: welke feature 'betaalt' hoeveel van de voorspelling?
+
+*Bron: L04 slide 36–37*
+
+
+### W19 · XAI *(meerdere antwoorden mogelijk)*
+
+Select which of the below are XAI methods
+
+
+- ▫️ **A.** PCA  
+  *Fout: PCA is dimensiereductie, geen uitlegmethode.*
+- ✅ **B.** SHAP  
+  *Goed: SHAP is een model-agnostische XAI-methode (lokaal én globaal).*
+- ▫️ **C.** MCAR  
+  *Fout: MCAR is een type missing data.*
+- ✅ **D.** Random Forest Feature Importances  
+  *Goed: Random Forest feature importances zijn een globale, model-intrinsieke uitleg.*
+- ✅ **E.** LIME  
+  *Goed: LIME is een lokale, model-agnostische XAI-methode.*
+- ▫️ **F.** Gaussian Process Regression  
+  *Fout: Gaussian Process Regression is een voorspelmodel.*
+- ▫️ **G.** SVM  
+  *Fout: een SVM is een classificatiemodel, geen uitlegmethode.*
+
+**Antwoord:** B, D, E
+
+**Uitleg:** SHAP en LIME zijn model-agnostische XAI-methoden, en de feature importances van een Random Forest zijn een globale, model-intrinsieke uitleg. PCA is dimensiereductie, MCAR een type missing data, en Gaussian Process Regression en SVM zijn voorspelmodellen, geen uitlegmethoden.
+
+**Simpel gezegd:** XAI-methoden beantwoorden 'waarom zei het model dit?'. SHAP, LIME en feature importances geven dat antwoord; PCA, SVM en GPR zijn gereedschap om data te verwerken of te voorspellen.
+
+*Bron: L04 slide 32–42*
+
+
+### W20 · Visualisatie-valkuilen *(1 antwoord)*
+
+What can you see in this visualization?
+
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 220" width="100%" style="max-width:460px" role="img" aria-label="Four horizontal bars labelled No data, Some data, Most data, All data, with no axis or numbers" font-family="system-ui, sans-serif"><text x="10" y="24" font-size="16" font-weight="600" fill="#f5f5f7">We use data to inform decision-making</text><text x="10" y="70" font-size="13" fill="#a1a1a6">No data</text><rect x="100" y="50" width="40" height="28" rx="4" fill="#30b0ff"/><text x="10" y="112" font-size="13" fill="#a1a1a6">Some data</text><rect x="100" y="92" width="150" height="28" rx="4" fill="#30b0ff"/><text x="10" y="154" font-size="13" fill="#a1a1a6">Most data</text><rect x="100" y="134" width="260" height="28" rx="4" fill="#30b0ff"/><text x="10" y="196" font-size="13" fill="#a1a1a6">All data</text><rect x="100" y="176" width="330" height="28" rx="4" fill="#30b0ff"/></svg>
+
+
+- ▫️ **A.** It shows how much data different groups use  
+  *Fout: er staan geen getallen bij, dus de grafiek toont niet hoeveel data groepen gebruiken.*
+- ▫️ **B.** It is misleading as the bars do not start at zero  
+  *Fout: er is helemaal geen as, dus 'niet bij nul beginnen' is niet het probleem.*
+- ✅ **C.** It is misleading as there is no y-axis and the bars are purely illustrative, not corresponding to numbers  
+  *Goed: geen as en geen getallen, dus de balklengtes zijn puur illustratief en suggereren een kwantiteit.*
+- ▫️ **D.** There is nothing wrong in this visualization  
+  *Fout: de grafiek suggereert getallen die er niet zijn, dat is misleidend.*
+
+**Antwoord:** C
+
+**Uitleg:** De balken 'No data' tot 'All data' hebben geen as en geen getallen: de lengtes zijn puur illustratief en suggereren een kwantitatieve vergelijking die er niet is. Optie B gaat niet op, want er is helemaal geen as die ergens zou moeten beginnen.
+
+**Simpel gezegd:** Het is alsof iemand met handgebaren laat zien 'zóveel, zóveel en zóóóveel', maar nooit een getal noemt. Het lijkt een meting, maar het is decoratie.
+
+*Bron: L02 slide 36–45*
+
+
+### W21 · Model learning *(1 antwoord)*
+
+Which of the below is an Example-based method for classification?
+
+
+- ▫️ **A.** SVM  
+  *Fout: een SVM leert een model (het hyperplane), dus model-based.*
+- ▫️ **B.** Decision Trees  
+  *Fout: een beslisboom leert regels uit de data, dus model-based.*
+- ✅ **C.** kNN  
+  *Goed: kNN bewaart de voorbeelden en vergelijkt pas bij het voorspellen.*
+- ▫️ **D.** Random Forest  
+  *Fout: een Random Forest leert een ensemble van bomen.*
+- ▫️ **E.** ANN  
+  *Fout: een neuraal netwerk leert gewichten, dus model-based.*
+- ▫️ **F.** PCA  
+  *Fout: PCA is dimensiereductie, geen classificatiemethode.*
+
+**Antwoord:** C
+
+**Uitleg:** kNN is example-based: het leert geen model, maar bewaart alle trainingsvoorbeelden en classificeert een nieuw punt via de meerderheidsklasse van de k dichtstbijzijnde buren. SVM, beslisbomen, Random Forest en neurale netwerken leren vooraf een model; PCA is helemaal geen classificatiemethode.
+
+**Simpel gezegd:** kNN werkt zoals wanneer je een nieuwe buurt inschat: 'de drie dichtstbijzijnde huizen zijn duur, dus dit huis ook'. Je onthoudt alle voorbeelden in plaats van een regel te leren.
+
+*Bron: L02 slide 77–80*
+
+
+### W22 · Model learning *(meerdere antwoorden mogelijk)*
+
+Which of the below are methods that assume the contiguity hypothesis? (Select all that apply)
+
+
+- ✅ **A.** kNN  
+  *Goed: kNN gebruikt afstanden in de vectorruimte; nabij = vergelijkbaar.*
+- ▫️ **B.** Random Forests  
+  *Fout: Random Forests splitsen op drempels per feature, zonder afstanden.*
+- ✅ **C.** SVM  
+  *Goed: een SVM is een vectorruimtemodel dat aaneengesloten klassegebieden scheidt.*
+- ▫️ **D.** Decision Trees  
+  *Fout: beslisbomen splitsen op losse feature-drempels, niet op nabijheid.*
+- ▫️ **E.** ANN  
+  *Fout: in de slides wordt de contiguity hypothesis niet aan ANN gekoppeld.*
+- ▫️ **F.** Logistic Regression  
+  *Fout: in de slides wordt de contiguity hypothesis niet aan logistische regressie gekoppeld.*
+
+**Antwoord:** A, C
+
+**Uitleg:** De contiguity hypothesis zegt dat punten van dezelfde klasse een aaneengesloten gebied vormen in de vectorruimte en dat nabijheid gelijkenis betekent. In de slides zijn kNN (buren zoeken op afstand) en SVM (vectorruimtemodel met een scheidend hyperplane) de methoden die op deze aanname bouwen. Beslisbomen en Random Forests splitsen op losse feature-drempels en gebruiken geen afstanden in de vectorruimte.
+
+**Simpel gezegd:** De contiguity hypothesis is 'soort zoekt soort': katten liggen in de feature-ruimte in één gebied bij elkaar, honden in een ander. kNN en SVM rekenen erop dat zulke aaneengesloten gebieden bestaan.
+
+*Bron: L02 slide 78–81*
+
+
+### W23 · Regressie *(1 antwoord)*
+
+What is a correct assumption underlying the usage of a Linear Regression model?
+
+
+- ▫️ **A.** There is a non-linear relationship between X and Y  
+  *Fout: bij een niet-lineair verband past een rechte lijn slecht.*
+- ✅ **B.** There is a linear relationship between X and Y  
+  *Goed: lineaire regressie veronderstelt een lineair verband tussen X en Y.*
+- ▫️ **C.** The errors are correlated  
+  *Fout: de fouten moeten juist onafhankelijk (ongecorreleerd) zijn.*
+- ▫️ **D.** Y must be a discrete value  
+  *Fout: bij regressie is Y continu; een discrete Y vraagt om classificatie.*
+
+**Antwoord:** B
+
+**Uitleg:** Lineaire regressie (Y = βX + b) neemt aan dat er een lineair verband is tussen X en Y, met onafhankelijke (ongecorreleerde) fouten. Een niet-lineair verband of gecorreleerde fouten schenden juist die aannames, en Y is bij regressie continu, niet discreet.
+
+**Simpel gezegd:** Hoe meer m², hoe hoger de huisprijs, ongeveer langs een rechte lijn: dat is lineair. Voor iets als 'groei die eerst snel en dan steeds langzamer gaat' is een rechte lijn de verkeerde vorm.
+
+*Bron: L01 slide 39–40*
+
+
+### W24 · Onderzoeksparadigma's *(meerdere antwoorden mogelijk)*
+
+Which of the below is a research paradigm? Select all that apply.
+
+
+- ✅ **A.** Data-driven research  
+  *Goed: data-driven is een van de twee paradigma's (begin bij de data).*
+- ▫️ **B.** Machine Learning-driven research  
+  *Fout: 'ML-driven research' is geen paradigma uit het vak.*
+- ✅ **C.** Question-driven research  
+  *Goed: question-driven is het andere paradigma (begin bij een hypothese).*
+- ▫️ **D.** Curiosity-driven research  
+  *Fout: 'curiosity-driven research' wordt in het vak niet als paradigma genoemd.*
+
+**Antwoord:** A, C
+
+**Uitleg:** De slides noemen twee onderzoeksparadigma's: question-driven (eerst hypothese, dan data verzamelen en toetsen) en data-driven (eerst data verkennen, dan de onderzoeksvraag formuleren). 'Machine learning-driven' en 'curiosity-driven' zijn geen paradigma's uit het vak.
+
+**Simpel gezegd:** Question-driven is een detective met een verdachte die bewijs zoekt. Data-driven is een detective die eerst alle camerabeelden bekijkt en dan pas ziet wie verdacht is.
+
+*Bron: L01 slide 9–11*
+
+
+### W25 · Onderzoeksparadigma's *(1 antwoord)*
+
+What is a good example of Data-driven research?
+
+
+- ▫️ **A.** Formulating a specific hypothesis about customer churn and collecting survey data to test it.  
+  *Fout: eerst een hypothese en dan data verzamelen is question-driven.*
+- ✅ **B.** Exploring a large dataset of e-commerce transactions to discover unexpected purchasing patterns without a predefined hypothesis.  
+  *Goed: patronen ontdekken in bestaande data zonder vooraf gestelde hypothese is data-driven.*
+- ▫️ **C.** Conducting an A/B test to measure the impact of a new website layout on conversion rates.  
+  *Fout: een A/B-test toetst een vooraf gestelde vraag, dus question-driven.*
+- ▫️ **D.** Interviewing domain experts to understand the root causes of supply chain delays.  
+  *Fout: interviews met experts zijn kwalitatief onderzoek, geen data-driven analyse.*
+
+**Antwoord:** B
+
+**Uitleg:** Data-driven onderzoek begint bij de data: je verkent een grote dataset en ontdekt patronen zonder vooraf opgestelde hypothese. Een hypothese toetsen met een survey of A/B-test is question-driven, en interviews met experts zijn kwalitatief onderzoek.
+
+**Simpel gezegd:** Albert Heijn kijkt in de kassadata en ontdekt dat chips en bier vaak samen worden gekocht, zonder dat iemand dat had bedacht. Dat is data-driven: de data brengen de vraag.
+
+*Bron: L01 slide 10–11*
+
+
+### W26 · Data exploration *(1 antwoord)*
+
+What kind of visualization technique can help in finding outliers?
+
+
+- ▫️ **A.** Histograms  
+  *Fout: een histogram toont de vorm, maar losse uitschieters vallen weg in een bin met weinig hoogte.*
+- ▫️ **B.** Line plots  
+  *Fout: lijnplots tonen verloop in de tijd, niet speciaal uitschieters.*
+- ✅ **C.** Boxplots  
+  *Goed: een boxplot tekent uitschieters als losse punten buiten de whiskers.*
+- ▫️ **D.** Pie charts  
+  *Fout: een taartdiagram toont aandelen, geen uitschieters.*
+
+**Antwoord:** C
+
+**Uitleg:** Een boxplot tekent uitschieters expliciet als losse punten buiten de whiskers (meestal 1.5 × IQR), dus daar zie je ze direct. Een histogram toont vooral de vorm van de verdeling en maakt enkele extreme waarden slecht zichtbaar; lijn- en taartdiagrammen zijn er niet voor bedoeld.
+
+**Simpel gezegd:** Een boxplot is als een klassenfoto waar de 'gewone' leerlingen in het blok staan en de uitzonderingen als losse stipjes ernaast. Die stipjes zijn je outliers.
+
+*Bron: L01 slide 36–37*
+
+
+### W27 · Visualisatie *(1 antwoord)*
+
+What does a dendrogram show?
+
+
+- ▫️ **A.** The distribution of a single continuous variable.  
+  *Fout: de verdeling van één variabele toon je met een histogram of boxplot.*
+- ▫️ **B.** The correlation between multiple variables in a matrix.  
+  *Fout: correlaties toon je met een correlatiematrix of heatmap.*
+- ✅ **C.** The hierarchical relationship and arrangement of clusters produced by hierarchical clustering.  
+  *Goed: een dendrogram toont hoe hiërarchische clustering clusters stap voor stap samenvoegt.*
+- ▫️ **D.** The decision boundaries of a classification algorithm.  
+  *Fout: beslisgrenzen teken je in een scatterplot van de feature-ruimte.*
+
+**Antwoord:** C
+
+**Uitleg:** Een dendrogram is de boomstructuur van hiërarchische clustering: het laat zien welke clusters in welke volgorde en op welke afstand worden samengevoegd. De verdeling van één variabele zie je in een histogram, correlaties in een heatmap, en beslisgrenzen in een scatterplot van de feature-ruimte.
+
+**Simpel gezegd:** Een dendrogram is een stamboom voor data: onderaan staan losse punten, en hoe hoger je komt, hoe meer 'families' samensmelten tot grotere groepen.
+
+*Bron: L02 (visualisatietypes)*
+
+
+### W28 · Petri nets *(1 antwoord)*
+
+In a Petri net diagram, what do transitions (squares) primarily represent?
+
+
+- ✅ **A.** Active elements or events that occur.  
+  *Goed: transities zijn de actieve elementen: gebeurtenissen of activiteiten.*
+- ▫️ **B.** The causal relation between activities.  
+  *Fout: de causale relatie wordt weergegeven door de arcs (pijlen).*
+- ▫️ **C.** Passive elements that can hold tokens, such as states, buffers, or conditions.  
+  *Fout: dit beschrijft places (cirkels), de passieve elementen.*
+- ▫️ **D.** The flow of control, enabling the firing of the next activity.  
+  *Fout: de controlestroom ontstaat door tokens die over arcs bewegen, niet door de transitie zelf.*
+
+**Antwoord:** A
+
+**Uitleg:** Transities (rechthoeken) zijn de actieve elementen: gebeurtenissen, transformaties of transport die plaatsvinden. Places (cirkels) zijn de passieve elementen die tokens bevatten (toestanden, buffers, condities), en arcs (pijlen) geven de causale relatie aan.
+
+**Simpel gezegd:** In een restaurant zijn de tafels en de keukenbalie de places (waar dingen liggen of wachten) en zijn 'koken', 'opdienen' en 'afrekenen' de transities (wat er gebeurt). Rechthoek = actie.
+
+*Bron: L06 slide 55–58*
+
+
+### W29 · Petri nets *(1 antwoord)*
+
+In a Petri net diagram, when is a transition enabled to fire?
+
+
+- ▫️ **A.** When at least one of its input places contains a token.  
+  *Fout: alle input-places moeten een token hebben, niet maar één.*
+- ▫️ **B.** When all of its output places are empty.  
+  *Fout: de output-places mogen gewoon al tokens bevatten.*
+- ✅ **C.** When each of its input places contains at least one token.  
+  *Goed: een transitie is enabled als elke input-place minstens één token heeft.*
+- ▫️ **D.** Whenever the process reaches its final state.  
+  *Fout: enabling hangt af van de huidige marking, niet van een eindtoestand.*
+
+**Antwoord:** C
+
+**Uitleg:** Een transitie is enabled als élk van haar input-places minstens één token bevat. Een token in maar één van de inputs is niet genoeg (de valkuil bij een AND-join), en de output-places hoeven niet leeg te zijn.
+
+**Simpel gezegd:** Een taart bakken kan pas als je eieren én bloem én suiker hebt (elke input-place een token). Heb je alleen eieren, dan gebeurt er niets. Na het bakken zijn de ingrediënten op en staat er een taart (output).
+
+**Berekening:**
+
+- Regel: transitie t is enabled ⇔ elke input-place van t bevat ≥ 1 token
+- Vuren: haal 1 token uit elke input-place en leg 1 token in elke output-place
+
+*Bron: L06 slide 34–35*
+
+
+### W30 · Process discovery kwaliteit *(1 antwoord)*
+
+In process discovery, which requirement relates to preventing underfitting by ensuring the discovered model does not allow for a significant amount of behavior completely unrelated to what was seen in the event log?
+
+
+- ▫️ **A.** Fitness  
+  *Fout: fitness gaat over het kunnen afspelen van het gedrag in de log.*
+- ▫️ **B.** Simplicity  
+  *Fout: simplicity gaat over een zo eenvoudig mogelijk model.*
+- ▫️ **C.** Generalization  
+  *Fout: generalization gaat over overfitting voorkomen, niet underfitting.*
+- ✅ **D.** Precision  
+  *Goed: precision verbiedt gedrag dat niets met de log te maken heeft, tegen underfitting.*
+
+**Antwoord:** D
+
+**Uitleg:** Precision eist dat het model geen gedrag toestaat dat niets te maken heeft met de log; zo voorkom je underfitting (denk aan het flower model). Fitness gaat over het kunnen afspelen van de log, generalization over het voorkomen van overfitting, en simplicity over een zo eenvoudig mogelijk model.
+
+**Simpel gezegd:** Een routebeschrijving 'je mag elke straat in elke volgorde nemen' brengt je altijd aan (perfecte fitness), maar is waardeloos: veel te weinig precisie. Precision zegt: sta alleen toe wat lijkt op wat er echt gebeurt.
+
+*Bron: L07 slide 58*
+
+
+### W31 · Process mining *(1 antwoord)*
+
+Which of the following is NOT one of the three main types of process mining?
+
+
+- ▫️ **A.** Process Discovery  
+  *Fout: discovery is een van de drie typen (model maken uit de log).*
+- ▫️ **B.** Conformance Checking  
+  *Fout: conformance checking is een van de drie typen (model vs. log).*
+- ▫️ **C.** Process Enhancement  
+  *Fout: enhancement is een van de drie typen (model verrijken met log-info).*
+- ✅ **D.** Process Automation  
+  *Goed: process automation (zoals RPA) is geen type process mining.*
+
+**Antwoord:** D
+
+**Uitleg:** De drie typen process mining zijn discovery (model uit de log afleiden), conformance checking (model en log vergelijken) en enhancement (het model verrijken met informatie uit de log). Process automation (zoals RPA) is geen type process mining.
+
+**Simpel gezegd:** Ezelsbruggetje D-C-E: Discovery (tekenen hoe het gaat), Conformance (controleren of het gaat zoals gepland), Enhancement (verbeteren met extra info zoals wachttijden). Automatiseren is een ander vak.
+
+*Bron: L06 slide 21*
+
+
+### W32 · Process mining *(1 antwoord)*
+
+What is the primary goal of Conformance Checking in process mining?
+
+
+- ▫️ **A.** To automatically generate a process model from raw event log data.  
+  *Fout: een model genereren uit de log is process discovery.*
+- ✅ **B.** To compare an existing process model with an event log of the same process to check if reality conforms to the model.  
+  *Goed: conformance checking vergelijkt het model met de echte log om afwijkingen te vinden.*
+- ▫️ **C.** To predict the remaining time of an ongoing process instance.  
+  *Fout: resttijd voorspellen is operational support / enhancement.*
+- ▫️ **D.** To optimize resource allocation in a business process.  
+  *Fout: resourceoptimalisatie hoort bij enhancement en procesverbetering.*
+
+**Antwoord:** B
+
+**Uitleg:** Bij conformance checking vergelijk je een bestaand procesmodel met de event log van hetzelfde proces om te zien waar de werkelijkheid afwijkt (bijvoorbeeld via replay). Een model genereren uit de log is discovery; resttijd voorspellen of resources optimaliseren valt onder enhancement en operational support.
+
+**Simpel gezegd:** Het protocol zegt 'eerst betalen, dan leveren'. Conformance checking kijkt in de log of het magazijn ooit levert vóór de betaling binnen is. Het is een audit: klopt de praktijk met het boekje?
+
+*Bron: L06 slide 21, L07 slide 25–26*
+
+
+### W33 · ML-paradigma's *(1 antwoord)*
+
+Which of the following is an example of supervised learning?
+
+
+- ▫️ **A.** K-means clustering  
+  *Fout: k-means clustert zonder labels, dus unsupervised.*
+- ▫️ **B.** Principal Component Analysis (PCA)  
+  *Fout: PCA gebruikt geen labels, dus unsupervised.*
+- ✅ **C.** Predicting house prices based on square footage and location  
+  *Goed: huisprijzen voorspellen uit gelabelde voorbeelden met bekende prijzen is supervised.*
+- ▫️ **D.** Association rule mining (e.g., market basket analysis)  
+  *Fout: association rule mining zoekt patronen zonder labels, dus unsupervised.*
+
+**Antwoord:** C
+
+**Uitleg:** Supervised learning leert van gelabelde voorbeelden (input x met bekende output y); huisprijzen voorspellen uit oppervlakte en locatie is regressie met bekende verkoopprijzen als labels. K-means, PCA en association rule mining gebruiken geen labels en zijn dus unsupervised.
+
+**Simpel gezegd:** Supervised learning is leren met een antwoordenblad: je ziet duizend huizen mét verkoopprijs en leert daaruit de prijs van een nieuw huis te schatten.
+
+*Bron: L04 slide 21, paper Jordan & Mitchell*
+
+
+### W34 · Evaluatie-opzet *(1 antwoord)*
+
+What is the main purpose of cross-validation in machine learning?
+
+
+- ▫️ **A.** To speed up the training time of complex neural networks.  
+  *Fout: cross-validation kost juist méér rekentijd, omdat je meerdere keren traint.*
+- ✅ **B.** To assess how the results of a statistical analysis or ML model will generalize to an independent dataset and prevent overfitting.  
+  *Goed: het schat hoe goed het model generaliseert en helpt overfitting te herkennen.*
+- ▫️ **C.** To automatically select the best features from a high-dimensional dataset.  
+  *Fout: feature selection is een aparte stap (bijvoorbeeld met mutual information).*
+- ▫️ **D.** To balance imbalanced classes in a classification problem.  
+  *Fout: class imbalance los je op met over- of undersampling (zoals SMOTE).*
+
+**Antwoord:** B
+
+**Uitleg:** Cross-validation schat hoe goed een model generaliseert naar onafhankelijke data, door herhaald te trainen en te testen op wisselende delen (folds) van de data; zo zie je overfitting. Het versnelt training niet, kiest niet zelf features en lost class imbalance niet op.
+
+**Simpel gezegd:** Cross-validation is als een student die niet één, maar tien verschillende proeftentamens maakt. Het gemiddelde cijfer zegt veel betrouwbaarder hoe goed je echt bent dan één toevallig makkelijk tentamen.
+
+*Bron: L03 slide 20–22, L04 slide 26*
+
+
+### W35 · Overfitting *(1 antwoord)*
+
+What happens when a machine learning model is overfitted?
+
+
+- ▫️ **A.** It performs poorly on both the training data and unseen test data.  
+  *Fout: slecht op train én test is underfitting.*
+- ▫️ **B.** It captures the underlying trend of the data well and generalizes accurately to new data.  
+  *Fout: dit beschrijft een goed generaliserend model, niet overfitting.*
+- ✅ **C.** It learns the training data (including noise and outliers) too well, resulting in high training accuracy but poor performance on unseen test data.  
+  *Goed: het model leert de trainingsdata (met ruis) uit het hoofd en faalt op nieuwe data.*
+- ▫️ **D.** It is too simple to capture the complexity of the data.  
+  *Fout: te simpel zijn is underfitting.*
+
+**Antwoord:** C
+
+**Uitleg:** Een overfit model leert de trainingsdata inclusief ruis en uitschieters uit het hoofd: hoge training-accuracy, maar slechte prestaties op nieuwe testdata. Slecht op zowel train als test (opties A en D) is juist underfitting, en optie B beschrijft een goed generaliserend model.
+
+**Simpel gezegd:** Overfitting is een student die de antwoorden van het oefententamen uit het hoofd leert. Bij precies dezelfde vragen scoort hij een 10, maar bij nieuwe vragen op het echte tentamen zakt hij.
+
+*Bron: L04 slide 25*
+
+
+### W36 · Dimensiereductie *(1 antwoord)*
+
+Which dimensionality reduction technique finds new orthogonal axes (principal components) that maximize the variance in the data?
+
+
+- ▫️ **A.** t-SNE  
+  *Fout: t-SNE behoudt lokale buurten en maximaliseert geen variantie.*
+- ✅ **B.** PCA (Principal Component Analysis)  
+  *Goed: PCA vindt orthogonale assen die achtereenvolgens de meeste variantie vangen.*
+- ▫️ **C.** K-means  
+  *Fout: k-means is een clusteralgoritme, geen dimensiereductie.*
+- ▫️ **D.** Decision Trees  
+  *Fout: beslisbomen zijn classificatie- of regressiemodellen.*
+
+**Antwoord:** B
+
+**Uitleg:** PCA zoekt nieuwe, orthogonale assen (principal components) die achtereenvolgens zoveel mogelijk variantie vangen. t-SNE is een niet-lineaire methode die lokale buurten bewaart, k-means is clustering en beslisbomen zijn een classificatiemodel.
+
+**Simpel gezegd:** PCA is als een foto van een 3D-object vanuit de hoek waarin je de meeste vorm ziet. Je verliest één dimensie, maar behoudt zoveel mogelijk van het verschil tussen de punten.
+
+*Bron: L05 slide 54–55*
+
+
+### W37 · Preprocessing *(1 antwoord)*
+
+Why is it important to split data into training and testing sets before applying preprocessing steps like scaling or imputation?
+
+
+- ▫️ **A.** To reduce the computational memory required for preprocessing.  
+  *Fout: geheugen is niet de reden; het gaat om eerlijke evaluatie.*
+- ✅ **B.** To prevent data leakage from the test set into the training process, which would lead to overly optimistic performance estimates.  
+  *Goed: anders lekt informatie uit de testset in de training (data leakage) en is je score te optimistisch.*
+- ▫️ **C.** Because scaling algorithms cannot handle large datasets all at once.  
+  *Fout: scaling kan prima grote datasets aan.*
+- ▫️ **D.** To ensure the test set has the exact same mean and variance as the training set.  
+  *Fout: de testset hoeft niet hetzelfde gemiddelde te hebben; hij moet juist ongezien blijven.*
+
+**Antwoord:** B
+
+**Uitleg:** Als je scaling of imputatie op de hele dataset fit, lekt informatie uit de testset (zoals het gemiddelde) naar het trainingsproces: data leakage. Daardoor wordt je prestatieschatting te optimistisch. Fit preprocessing dus alleen op de trainset en pas die transformatie daarna toe op de testset.
+
+**Simpel gezegd:** Het is alsof je tijdens het leren al het gemiddelde cijfer van het echte tentamen kent. Je 'oefenscore' wordt dan te mooi. Bereken het gemiddelde voor scaling dus alleen op je eigen oefenmateriaal (de trainset).
+
+*Bron: L03 slide 20–22, L05 slide 50*
+
+
+## L01–L02 · Visual Analytics & Model Learning 1
+
+
+### N01 · Visualisatie-valkuilen *(1 antwoord)*
+
+A news site shows this bar chart of customer satisfaction for two stores (Store A: 34, Store B: 36). What is the main problem?
+
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" width="100%" style="max-width:360px" role="img" aria-label="Bar chart: Store A 34 and Store B 36, y-axis starting at 33" font-family="system-ui, sans-serif"><line x1="60" x2="340" y1="230.0" y2="230.0" stroke="#a1a1a6" stroke-opacity="0.35"/><text x="50" y="234.0" text-anchor="end" font-size="12" fill="#a1a1a6">33</text><line x1="60" x2="340" y1="172.9" y2="172.9" stroke="#a1a1a6" stroke-opacity="0.35"/><text x="50" y="176.9" text-anchor="end" font-size="12" fill="#a1a1a6">34</text><line x1="60" x2="340" y1="115.7" y2="115.7" stroke="#a1a1a6" stroke-opacity="0.35"/><text x="50" y="119.7" text-anchor="end" font-size="12" fill="#a1a1a6">35</text><line x1="60" x2="340" y1="58.6" y2="58.6" stroke="#a1a1a6" stroke-opacity="0.35"/><text x="50" y="62.6" text-anchor="end" font-size="12" fill="#a1a1a6">36</text><rect x="100" y="172.9" width="80" height="57.1" fill="#30b0ff"/><text x="140" y="250" text-anchor="middle" font-size="13" fill="#f5f5f7">Store A</text><rect x="220" y="58.6" width="80" height="171.4" fill="#30b0ff"/><text x="260" y="250" text-anchor="middle" font-size="13" fill="#f5f5f7">Store B</text><line x1="60" x2="340" y1="230" y2="230" stroke="#a1a1a6"/><text x="200" y="20" text-anchor="middle" font-size="13" fill="#f5f5f7">Customer satisfaction score</text></svg>
+
+
+- ▫️ **A.** Nothing is wrong: the axis is zoomed in to show the difference clearly.  
+  *Fout: bij staven moet de lengte evenredig zijn met de waarde, dus inzoomen is misleidend.*
+- ▫️ **B.** The bars should be sorted from high to low.  
+  *Fout: sorteren verandert niets aan de afgekapte as.*
+- ▫️ **C.** It should have been a pie chart, because there are only two categories.  
+  *Fout: een taartdiagram is slechter leesbaar en lost de vertekening niet op.*
+- ✅ **D.** The y-axis does not start at zero, so a difference of about 6% looks like a threefold difference.  
+  *Goed: de as begint bij 33, waardoor een klein verschil enorm lijkt.*
+
+**Antwoord:** D
+
+**Uitleg:** Bij een staafdiagram moet de lengte van de staaf evenredig zijn met de waarde. Door de y-as bij 33 te laten beginnen lijkt Store B (36) drie keer zo hoog als Store A (34), terwijl het verschil maar ongeveer 6% is. Een taartdiagram lost dat niet op en is zelfs slechter leesbaar, en sorteren verandert niets aan de vertekening.
+
+**Simpel gezegd:** Twee mensen van 1,78 m en 1,80 m. Als je de meetlat bij 1,77 m laat beginnen, lijkt de tweede drie keer zo lang. Staven moeten bij nul beginnen.
+
+*Bron: L02 slide 45–47 (Axis ranges)*
+
+
+### N02 · Visualisatie-valkuilen *(rekenvraag)*
+
+An infographic compares oil production: country X produces twice as much as country Y. The designer draws X's barrel icon twice as tall AND twice as wide as Y's. By what factor is the visual area of X's icon larger than Y's?
+
+
+- ▫️ **A.** 8×  
+  *Fout: 8× krijg je pas bij een 3D-icoon (volume), niet bij 2D.*
+- ✅ **B.** 4×  
+  *Goed: hoogte ×2 en breedte ×2 geeft oppervlakte ×4.*
+- ▫️ **C.** 2×  
+  *Fout: 2× klopt alleen als je maar één dimensie (de hoogte) schaalt.*
+- ▫️ **D.** √2 ≈ 1.41×  
+  *Fout: √2 zou kloppen als je de oppervlakte (niet de zijden) had verdubbeld.*
+
+**Antwoord:** B
+
+**Uitleg:** Mensen lezen de grootte van een icoon af aan de oppervlakte, niet aan de hoogte. Als je een 2D-icoon in beide richtingen schaalt, groeit de oppervlakte kwadratisch: een waarde die 2× zo groot is, ziet eruit als 4×. Tufte: de weergave moet direct evenredig zijn met de gemeten getallen, dus schaal alleen de lengte (een gewone staaf). Een 3D-icoon (volume) zou het zelfs tot 8× opblazen.
+
+**Simpel gezegd:** Een pizza met twee keer zo grote diameter heeft vier keer zoveel pizza. Zo werkt het ook met iconen: twee keer zo hoog én breed is vier keer zoveel 'inkt'.
+
+**Berekening:**
+
+- Hoogte ×2 en breedte ×2
+- Oppervlakte ×2 · 2 = **4×**
+- De data zeggen ×2, het oog ziet ×4: het verschil wordt 2× overdreven.
+
+*Bron: L02 slide 45, 53–56 (2D bars and icons)*
+
+
+### N03 · Visualisatie-valkuilen *(meerdere antwoorden mogelijk)*
+
+Which of the following design choices are misleading or make a chart hard to read correctly? (Select all that apply)
+
+
+- ▫️ **A.** Using the viridis colour map so that colour-blind readers can read the chart.  
+  *Fout: viridis is een aanbevolen, kleurenblind-vriendelijke kleurenschaal.*
+- ✅ **B.** A rainbow colour scale for an ordered variable such as temperature.  
+  *Goed: een regenboog heeft geen logische volgorde en is lastig voor kleurenblinden.*
+- ▫️ **C.** A bar chart whose y-axis starts at zero.  
+  *Fout: een y-as vanaf nul is juist de correcte keuze bij staven.*
+- ✅ **D.** A choropleth map of election results per county, where large but sparsely populated counties dominate the picture.  
+  *Goed: grote, dunbevolkte regio's domineren het kaartbeeld terwijl er weinig mensen wonen.*
+- ✅ **E.** A 3D pie chart, where slices at the front look bigger than equally large slices at the back.  
+  *Goed: perspectief laat voorste taartpunten groter lijken dan ze zijn.*
+
+**Antwoord:** B, D, E
+
+**Uitleg:** Een 3D-taart vervormt hoeken en oppervlaktes door het perspectief; een regenboogschaal heeft geen natuurlijke volgorde, laat sommige kleuren (geel) eruit springen en is lastig voor kleurenblinden; en bij een choropleth bepaalt de oppervlakte van een regio hoeveel kleur je ziet, niet het aantal mensen (alternatief: cartogram of graduated symbol map). Een y-as vanaf nul is juist correct, en viridis is een aanbevolen, kleurenblind-vriendelijke kleurenschaal.
+
+**Simpel gezegd:** Op een verkiezingskaart van de VS lijkt het hele land rood, omdat lege staten als Wyoming veel oppervlakte hebben. Maar er wonen meer mensen in een paar kleine, blauwe stedelijke gebieden. Oppervlakte is geen aantal mensen.
+
+*Bron: L02 slide 29, 34, 48–51, 57–58, 63–64*
+
+
+### N04 · Simpson's paradox *(rekenvraag)*
+
+A hospital compares two treatments for kidney stones (successes / patients). Which conclusion is correct?
+
+| | Small stones | Large stones | All patients |
+|---|---|---|---|
+| **Treatment A** | 81 / 87 | 192 / 263 | 273 / 350 |
+| **Treatment B** | 234 / 270 | 55 / 80 | 289 / 350 |
+
+
+- ▫️ **A.** A has the higher success rate in both groups and also overall.  
+  *Fout: in totaal scoort B hoger (83% vs. 78%).*
+- ▫️ **B.** B has the higher success rate in both groups and overall, so B is simply the better treatment.  
+  *Fout: B is in geen van beide subgroepen beter (87% < 93%, 69% < 73%).*
+- ▫️ **C.** B is better in both groups, but A is better overall.  
+  *Fout: het is precies andersom: A wint in de groepen, B in totaal.*
+- ✅ **D.** A has the higher success rate for small and for large stones, but B has the higher rate overall: this is Simpson's paradox.  
+  *Goed: A wint in beide subgroepen, B wint in totaal; dat is Simpson's paradox.*
+
+**Antwoord:** D
+
+**Uitleg:** Binnen elke subgroep scoort A beter (93% vs 87% bij kleine en 73% vs 69% bij grote stenen), maar opgeteld scoort B beter (83% vs 78%). Dat komt doordat A vooral de moeilijke gevallen (grote stenen) kreeg: de steengrootte is een confounder. Dit is Simpson's paradox: een trend kan omdraaien als je groepen samenvoegt, dus kijk altijd ook naar subgroepen.
+
+**Simpel gezegd:** Een topchirurg krijgt de zwaarste patiënten en heeft daardoor gemiddeld meer sterfgevallen dan een beginner met lichte gevallen, terwijl hij per type operatie beter is. Vergelijk dus binnen groepen.
+
+**Berekening:**
+
+| | Small | Large | All |
+|---|---|---|---|
+| A | 81/87 = 93.1% | 192/263 = 73.0% | 273/350 = 78.0% |
+| B | 234/270 = 86.7% | 55/80 = 68.8% | 289/350 = 82.6% |
+
+A wint in beide groepen, B wint in totaal → **Simpson's paradox**.
+
+*Bron: L01 slide 61*
+
+
+### N05 · Grafiekkeuze *(meerdere antwoorden mogelijk)*
+
+Which pairings of analysis goal and chart type are appropriate? (Select all that apply)
+
+
+- ▫️ **A.** Precisely compare 12 product categories with similar market shares → pie chart  
+  *Fout: met 12 vergelijkbare stukken zijn hoeken niet te vergelijken; gebruik een barplot.*
+- ✅ **B.** Show how website visitors flow from landing page to product page to checkout, with widths proportional to visitor numbers → Sankey diagram  
+  *Goed: een Sankey toont stromen tussen stappen met breedte als hoeveelheid.*
+- ✅ **C.** Show disk usage per folder and sub-folder as part of the whole → treemap  
+  *Goed: een treemap toont hiërarchisch deel-van-geheel als geneste rechthoeken.*
+- ✅ **D.** Show migration flows in both directions between 8 countries → chord diagram  
+  *Goed: een chord diagram toont stromen tussen meerdere entiteiten in beide richtingen.*
+- ▫️ **E.** Show the absolute number of flu cases per municipality, without correcting for population → choropleth map  
+  *Fout: absolute aantallen op een choropleth tonen vooral bevolkingsdichtheid; normaliseer per inwoner.*
+- ✅ **F.** Compare the full shape of salary distributions (one has two peaks) across 4 departments → violin plot  
+  *Goed: een violin plot toont de volledige vorm van een verdeling, ook twee pieken.*
+
+**Antwoord:** B, C, D, F
+
+**Uitleg:** Een violin plot toont de hele vorm van een verdeling (een boxplot verbergt twee pieken), een Sankey toont stromen tussen stappen met de breedte als hoeveelheid, een treemap toont hiërarchische deel-van-geheel data als geneste rechthoeken, en een chord diagram toont stromen tussen entiteiten. Mensen lezen hoeken slecht, dus voor 12 vergelijkbare categorieën is een barplot beter dan een pie chart. Een choropleth met absolute aantallen laat vooral zien waar veel mensen wonen, en grote regio's domineren; normaliseer per inwoner.
+
+**Simpel gezegd:** Kies de grafiek bij de vraag: 'hoe ziet de verdeling eruit?' → violin/boxplot; 'waar stroomt het heen?' → Sankey/chord; 'wat is het deel van het geheel?' → treemap; 'hoe zit het per regio?' → choropleth met per-inwonercijfers.
+
+*Bron: L02 slide 10–33*
+
+
+### N06 · KPI's & dashboards *(1 antwoord)*
+
+Which KPI is formulated according to SMART (Specific, Measurable, Acceptable, Realistic, Time-sensitive)?
+
+
+- ▫️ **A.** Improve customer happiness.  
+  *Fout: niet specifiek, niet meetbaar en zonder deadline.*
+- ▫️ **B.** Answer as many support calls as possible.  
+  *Fout: geen concrete streefwaarde en geen deadline.*
+- ▫️ **C.** Become the best company in the world in customer support.  
+  *Fout: niet meetbaar en niet realistisch.*
+- ✅ **D.** Reduce the average helpdesk response time from 8 to 4 hours before 1 July 2027.  
+  *Goed: specifiek, meetbaar (uren), realistisch en met een deadline.*
+
+**Antwoord:** D
+
+**Uitleg:** Optie D is specifiek (helpdesk-responstijd), meetbaar (uren), acceptabel en realistisch (halveren) en tijdgebonden (vóór 1 juli 2027). De andere opties missen een meetbare streefwaarde en een deadline, en 'de beste ter wereld' is niet realistisch. Let op: in de slides staat de A voor Acceptable.
+
+**Simpel gezegd:** 'Ik wil fitter worden' is geen SMART-doel; 'ik wil op 1 maart 5 km hardlopen binnen 30 minuten' wel. Een KPI werkt hetzelfde: getal, eenheid en datum.
+
+*Bron: L01 slide 70–71*
+
+
+### N07 · kNN *(rekenvraag)*
+
+A new customer must be classified as 'churn' or 'stay'. Its 5 nearest training points are: d = 1.0 churn, d = 1.5 stay, d = 2.0 stay, d = 2.5 churn, d = 3.0 churn. What does 3-NN predict, and what kind of method is kNN?
+
+
+- ▫️ **A.** churn; kNN is example-based: it stores the training examples and learns no model  
+  *Fout: met k = 3 wint 'stay', ook al is de allerdichtste buur 'churn'.*
+- ▫️ **B.** stay; kNN is model-based, just like an SVM  
+  *Fout: de voorspelling klopt, maar kNN is niet model-based.*
+- ▫️ **C.** churn; kNN is model-based: it learns a decision function during training  
+  *Fout: 3-NN geeft 'stay', en kNN leert geen model.*
+- ✅ **D.** stay; kNN is example-based: it stores the training examples and learns no model  
+  *Goed: 2 van de 3 dichtstbijzijnde buren zijn 'stay', en kNN is example-based.*
+
+**Antwoord:** D
+
+**Uitleg:** kNN neemt de meerderheidsklasse van de k dichtstbijzijnde buren; bij k = 3 zijn dat churn, stay en stay, dus 'stay'. kNN is example-based: het bewaart alle voorbeelden en rekent pas bij het voorspellen, terwijl model-based methoden zoals SVM vooraf een model leren. De keuze van k kan de voorspelling omdraaien: met k = 1 of k = 5 wordt het 'churn'.
+
+**Simpel gezegd:** Je verhuist en vraagt de drie dichtstbijzijnde buren of ze hun energiecontract opzeggen. Twee zeggen 'nee', dus je gokt dat jij ook blijft. Met meer buren (k = 5) kan de uitkomst omslaan.
+
+**Berekening:**
+
+- 3 dichtstbijzijnde: 1.0 churn, 1.5 stay, 2.0 stay
+- Stemmen: stay 2, churn 1 → **stay**
+- (k = 1 → churn; k = 5 → 3× churn, 2× stay → churn)
+
+*Bron: L02 slide 79–80*
+
+
+### N08 · SVM *(meerdere antwoorden mogelijk)*
+
+Which statements about Support Vector Machines are correct? (Select all that apply)
+
+
+- ▫️ **A.** An SVM is example-based: it stores all training points and lets the nearest ones vote.  
+  *Fout: dit beschrijft kNN, niet SVM.*
+- ✅ **B.** The SVM chooses the separating boundary with the largest possible margin to the nearest points of each class.  
+  *Goed: een SVM maximaliseert de marge tot de dichtstbijzijnde punten (support vectors).*
+- ✅ **C.** With 3 features, the separating hyperplane is a 2-dimensional plane.  
+  *Goed: in n dimensies is het hyperplane n − 1-dimensionaal, dus 2D bij 3 features.*
+- ▫️ **D.** An SVM can only be used when the data is linearly separable in the original feature space.  
+  *Fout: dankzij de kernel trick kan een SVM ook niet-lineaire grenzen leren.*
+- ✅ **E.** When data is not linearly separable, the kernel trick maps the data to a higher-dimensional space where a linear separation is possible.  
+  *Goed: de kernel trick maakt niet-lineair scheidbare data lineair scheidbaar in een hogere dimensie.*
+
+**Antwoord:** B, C, E
+
+**Uitleg:** Een SVM is een vectorruimtemodel dat het hyperplane met de grootste marge zoekt; in een n-dimensionale ruimte heeft dat hyperplane n − 1 dimensies (3 features → een 2D-vlak). Met de kernel trick (bijvoorbeeld een extra dimensie z = x² + y²) kan een SVM ook niet-lineair scheidbare data aan, dus D is fout. A beschrijft kNN, niet SVM.
+
+**Simpel gezegd:** Een SVM legt de breedst mogelijke 'straat' tussen twee groepen huizen. Kan dat niet met een rechte straat, dan til je de huizen in een extra dimensie op (kernel trick) zodat een plat vlak ze wél scheidt.
+
+*Bron: L02 slide 81–84*
+
+
+### N09 · SVM *(rekenvraag)*
+
+Class A points lie inside a circle around the origin, class B points outside it. Using the kernel trick from the lecture, an extra dimension z = x² + y² is added and the SVM learns the boundary z = 9. How is the point (2, 2) classified?
+
+
+- ▫️ **A.** z = 8 < 9 → class B  
+  *Fout: z = 8 < 9 ligt binnen de cirkel, en binnen is klasse A, niet B.*
+- ▫️ **B.** z = 16 > 9 → class B  
+  *Fout: (2 + 2)² = 16 kwadrateert de som in plaats van de losse termen.*
+- ▫️ **C.** z = 4 < 9 → class A  
+  *Fout: z = 4 vergeet dat je beide coördinaten moet kwadrateren en optellen.*
+- ✅ **D.** z = 8 < 9 → class A (inside the circle x² + y² = 9)  
+  *Goed: z = 4 + 4 = 8, en 8 < 9 betekent binnen de cirkel, dus klasse A.*
+
+**Antwoord:** D
+
+**Uitleg:** Door z = x² + y² toe te voegen worden punten dicht bij de oorsprong 'laag' en punten ver weg 'hoog', zodat het vlak z = k de klassen lineair scheidt. Terug in de originele ruimte is die grens de cirkel x² + y² = k (hier straal 3). Optie C vergeet te kwadrateren en optie B kwadrateert de som (2 + 2)² in plaats van de losse termen.
+
+**Simpel gezegd:** Denk aan een dartbord: z = x² + y² is de 'afstand tot de roos' in het kwadraat. Alles met z onder 9 ligt binnen de ring met straal 3, dus in de roos (klasse A).
+
+**Berekening:**
+
+- z = 2² + 2² = 4 + 4 = 8
+- 8 < 9 → binnen de cirkel x² + y² = 9 → **klasse A**
+
+*Bron: L02 slide 82–84*
+
+
+### N10 · Neurale netwerken *(rekenvraag)*
+
+A single neural unit has input x = (1, 2), weights w = (0.5, −1) and bias b = 1. What is z, and what is the output with a ReLU and with a sigmoid activation?
+
+
+- ✅ **A.** z = −0.5; ReLU = 0; sigmoid ≈ 0.38  
+  *Goed: z = −0.5, ReLU zet dat op 0 en de sigmoid geeft ongeveer 0.38.*
+- ▫️ **B.** z = 0.5; ReLU = 0.5; sigmoid ≈ 0.62  
+  *Fout: het teken van z is verkeerd; 0.5 − 2 + 1 = −0.5.*
+- ▫️ **C.** z = −0.5; ReLU = −0.5; sigmoid ≈ 0.38  
+  *Fout: ReLU laat geen negatieve waarden door; max(−0.5, 0) = 0.*
+- ▫️ **D.** z = −1.5; ReLU = 0; sigmoid ≈ 0.18  
+  *Fout: z = −1.5 vergeet de bias b = 1.*
+
+**Antwoord:** A
+
+**Uitleg:** Een neuron berekent eerst de gewogen som plus bias, z = w·x + b, en past daarna een niet-lineaire activatiefunctie toe. ReLU zet negatieve waarden op 0 (max(z, 0)); de sigmoid perst elke z tussen 0 en 1, met 0.5 precies bij z = 0 (de beslisgrens van logistische regressie). Optie C vergeet de ReLU toe te passen en optie D vergeet de bias.
+
+**Simpel gezegd:** Een neuron is een stemmachine: inputs × gewichten optellen, plus een 'startbonus' (bias). ReLU is een poortwachter die alleen positieve stemmen doorlaat; de sigmoid zet de score om in een kans tussen 0 en 1.
+
+**Berekening:**
+
+- z = 0.5·1 + (−1)·2 + 1 = 0.5 − 2 + 1 = **−0.5**
+- ReLU = max(−0.5, 0) = **0**
+- σ(−0.5) = 1 / (1 + e^0.5) = 1 / (1 + 1.649) ≈ **0.38**
+
+*Bron: L01 slide 41–42, L02 slide 86–87*
+
+
+### N11 · Neurale netwerken *(rekenvraag)*
+
+The XOR network from the lecture uses ReLU units: h₁ = ReLU(x₁ + x₂ + 0), h₂ = ReLU(x₁ + x₂ − 1), and output y = 1·h₁ − 2·h₂ + 0. What are the hidden vector h and the output y for the input [1, 1], and why is the hidden layer needed?
+
+
+- ✅ **A.** h = [2, 1], y = 0. The hidden layer maps [0, 1] and [1, 0] to the same point, which makes XOR linearly separable.  
+  *Goed: h = [2, 1] en y = 2 − 2 = 0, en de verborgen laag maakt XOR lineair scheidbaar.*
+- ▫️ **B.** h = [2, 1], y = 1. XOR of [1, 1] is true.  
+  *Fout: XOR van [1, 1] is juist 0 (niet beide tegelijk).*
+- ▫️ **C.** h = [1, 0], y = 1. The hidden layer copies the input.  
+  *Fout: h = [1, 0] hoort bij de inputs [0, 1] en [1, 0], niet bij [1, 1].*
+- ▫️ **D.** h = [2, 0], y = 2. ReLU sets h₂ to zero.  
+  *Fout: ReLU(1 + 1 − 1) = 1, dus h₂ is niet 0.*
+
+**Antwoord:** A
+
+**Uitleg:** XOR is niet lineair scheidbaar: geen rechte lijn scheidt [0,1] en [1,0] (output 1) van [0,0] en [1,1] (output 0), dus één neuron kan het niet. De verborgen laag maakt een nieuwe representatie waarin [0,1] en [1,0] allebei op [1,0] vallen, waarna de output-unit wél lineair kan scheiden. Voor [1,1] geeft dat h = [2,1] en y = 2 − 2 = 0, precies XOR.
+
+**Simpel gezegd:** XOR is 'óf koffie óf thee, maar niet allebei'. Eén rechte lijn kan dat niet scheiden. De verborgen laag maakt eerst nieuwe kenmerken ('minstens één drankje', 'allebei') waarna een simpele regel wél werkt.
+
+**Berekening:**
+
+- h₁ = ReLU(1 + 1 + 0) = 2
+- h₂ = ReLU(1 + 1 − 1) = 1
+- y = 1·2 − 2·1 + 0 = **0**
+- Ter controle: [0,0] → h=[0,0], y=0; [0,1] en [1,0] → h=[1,0], y=1.
+
+*Bron: L02 slide 88–92*
+
+
+### N12 · Neurale netwerken *(rekenvraag)*
+
+The output layer of a 3-class network produces the scores z = [3, 1, 0]. What is the softmax probability of the first class?
+
+
+- ▫️ **A.** 3  
+  *Fout: 3 is de ruwe score, geen kans (kansen liggen tussen 0 en 1).*
+- ✅ **B.** ≈ 0.844  
+  *Goed: e³ / (e³ + e¹ + e⁰) ≈ 20.09 / 23.80 ≈ 0.844.*
+- ▫️ **C.** ≈ 0.333  
+  *Fout: 1/3 zou gelden als alle scores gelijk waren.*
+- ▫️ **D.** 0.75  
+  *Fout: 3 / (3 + 1 + 0) normaliseert zonder exponent; dat is geen softmax.*
+
+**Antwoord:** B
+
+**Uitleg:** Softmax zet de ruwe output-scores om in een kansverdeling: exponentieer elke score en deel door de som van alle exponenten. Omdat de e-macht grote scores extra versterkt, krijgt klasse 1 ≈ 0.844 en niet 3/(3 + 1 + 0) = 0.75. Alle kansen samen zijn altijd 1.
+
+**Simpel gezegd:** Softmax is een talentenjacht waarbij de jury elke score 'opblaast' met e^x en daarna het percentage van de totale stemmen uitrekent. De favoriet krijgt een veel groter deel dan zijn ruwe score doet vermoeden.
+
+**Berekening:**
+
+- e³ ≈ 20.09, e¹ ≈ 2.72, e⁰ = 1
+- Som ≈ 23.80
+- softmax₁ = 20.09 / 23.80 ≈ **0.844** (de andere twee: 0.114 en 0.042)
+
+*Bron: L02 slide 94*
+
+
+### N13 · Neurale netwerken *(1 antwoord)*
+
+How is a feedforward neural network trained in a supervised setting?
+
+
+- ▫️ **A.** The softmax function is the loss function, and gradient descent only updates the output layer.  
+  *Fout: softmax is de output-functie, niet de loss, en alle lagen worden bijgewerkt.*
+- ▫️ **B.** The network passes outputs back to earlier layers (cycles), which is what 'feedforward' means.  
+  *Fout: feedforward betekent juist géén cycli.*
+- ▫️ **C.** The weights are always set by hand, as in the XOR example, and backpropagation is only used to make predictions.  
+  *Fout: alleen in het XOR-voorbeeld zijn de gewichten met de hand gekozen; normaal worden ze geleerd.*
+- ✅ **D.** A cross-entropy loss measures the distance between ŷ and y; gradient descent minimises it, and backpropagation computes the weight updates for all layers, even though the loss is only computed at the output.  
+  *Goed: loss (cross-entropy) meet de fout, gradient descent verkleint hem en backpropagation verdeelt de updates over alle lagen.*
+
+**Antwoord:** D
+
+**Uitleg:** Training zoekt gewichten W en biases b die ŷ zo dicht mogelijk bij de echte y brengen: cross-entropy loss meet het verschil, gradient descent minimaliseert die loss, en backpropagation verdeelt de fout efficiënt terug over alle lagen. In de XOR-slide waren de gewichten met de hand gekozen, maar normaal worden ze geleerd. 'Feedforward' betekent juist géén cycli, en softmax is de output-functie, niet de loss.
+
+**Simpel gezegd:** Trainen is als darten met feedback: je gooit (voorspelling), ziet hoe ver je ernaast zat (loss), en past je worp aan (gradient descent). Backpropagation vertelt elke spier in je arm hoeveel hij moet bijsturen.
+
+*Bron: L02 slide 93–97*
+
+
+## L03 · Missing Data, Evaluation & Data Collection
+
+
+### N14 · Missing data *(1 antwoord)*
+
+In an online salary survey, people with very high incomes skip the income question much more often than others. Which type of missing data is this?
+
+
+- ▫️ **A.** MAR  
+  *Fout: bij MAR hangt het ontbreken af van een ándere gemeten variabele, niet van de waarde zelf.*
+- ✅ **B.** MNAR  
+  *Goed: het ontbreken hangt af van de ontbrekende waarde zelf (hoog inkomen), dus MNAR.*
+- ▫️ **C.** A monotone missing value pattern  
+  *Fout: 'monotone' is een patroon in de data, geen verklaring waaróm iets ontbreekt.*
+- ▫️ **D.** MCAR  
+  *Fout: bij MCAR hangt het ontbreken nergens van af, maar hier wel van het inkomen.*
+
+**Antwoord:** B
+
+**Uitleg:** De kans op een ontbrekende waarde hangt hier af van de ontbrekende waarde zelf (een hoog inkomen), dus Missing Not At Random. Dat is het lastigste geval: imputatie met het gemiddelde onderschat dan systematisch de inkomens. Bij MAR hangt het ontbreken alleen af van andere, wél gemeten variabelen, en 'monotone' is een patroon, geen mechanisme.
+
+**Simpel gezegd:** Vraag op een feestje 'hoeveel verdien je?'. Juist de topverdieners zwijgen. Het gat in je data zit dus precies bij de hoge waarden, en dat kun je niet zomaar met het gemiddelde opvullen.
+
+*Bron: L03 slide 5–8*
+
+
+### N15 · Missing data *(1 antwoord)*
+
+Classify these three cases: (1) a lab robot loses 2% of the samples because of random power glitches; (2) in a survey on harassment at work, men and women respond at different rates, but within each gender the response does not depend on the answer; (3) patients drop out of a study because of severe side effects that are not measured.
+
+
+- ▫️ **A.** (1) MAR, (2) MCAR, (3) MNAR  
+  *Fout: een willekeurige stroomstoring is MCAR, niet MAR.*
+- ▫️ **B.** (1) MCAR, (2) MNAR, (3) MAR  
+  *Fout: geslacht is een gemeten variabele, dus case 2 is MAR, niet MNAR.*
+- ▫️ **C.** (1) MNAR, (2) MAR, (3) MCAR  
+  *Fout: de volgorde is precies omgedraaid voor case 1 en 3.*
+- ✅ **D.** (1) MCAR, (2) MAR, (3) MNAR  
+  *Goed: stroomstoring = puur toeval (MCAR), geslacht = andere variabele (MAR), bijwerkingen = de oorzaak zelf (MNAR).*
+
+**Antwoord:** D
+
+**Uitleg:** MCAR: het ontbreken is puur toeval (muntworp, stroomstoring). MAR: het ontbreken hangt alleen af van een andere gemeten variabele (geslacht), niet van de ontbrekende waarde zelf. MNAR: het ontbreken hangt af van de waarde zelf of van iets wat niet gemeten is (de bijwerkingen), en dat is het moeilijkst te corrigeren.
+
+**Simpel gezegd:** Ezelsbruggetje: MCAR = muntje (puur toeval), MAR = 'Andere variabele Regelt het' (bijvoorbeeld geslacht), MNAR = 'Niet Aan te Raden' om te negeren, want de waarde zelf veroorzaakt het gat.
+
+*Bron: L03 slide 6–8*
+
+
+### N16 · Missing data *(1 antwoord)*
+
+In a longitudinal study, a participant who drops out in month 3 has missing values for month 3 and all later months, and never returns. Which missing value pattern is this?
+
+
+- ▫️ **A.** Univariate  
+  *Fout: univariaat betekent dat maar één variabele missende waarden heeft.*
+- ▫️ **B.** Arbitrary  
+  *Fout: arbitrary is de restcategorie zonder vaste structuur.*
+- ▫️ **C.** MCAR  
+  *Fout: MCAR is een mechanisme, geen patroon.*
+- ✅ **D.** Monotone  
+  *Goed: na uitval ontbreekt alles daarna; dat is een monotoon patroon.*
+
+**Antwoord:** D
+
+**Uitleg:** Een monotoon patroon ontstaat als, zodra een variabele ontbreekt, alle volgende variabelen ook ontbreken; typisch bij uitval (drop-out). Univariaat betekent dat er maar in één variabele waarden ontbreken, en alles wat niet univariaat of monotoon is heet arbitrary. MCAR is een mechanisme (waaróm iets ontbreekt), geen patroon.
+
+**Simpel gezegd:** Monotoon is als een Netflix-serie waar iemand na aflevering 3 afhaakt: alle latere afleveringen zijn 'leeg'. Er komt niet ineens weer een gekeken aflevering 7 tussendoor.
+
+*Bron: L03 slide 9*
+
+
+### N17 · Imputatie *(meerdere antwoorden mogelijk)*
+
+Which statements about imputation methods are correct? (Select all that apply)
+
+
+- ✅ **A.** Replacing missing values by the mean is quick, but introduces artificial bias and shrinks the variance of the feature.  
+  *Goed: mean-imputatie is simpel, maar maakt de spreiding kunstmatig kleiner.*
+- ✅ **B.** Complete Case Analysis (listwise deletion) is easy, but can throw away a large part of the data.  
+  *Goed: CCA gooit hele rijen weg en verliest zo veel data.*
+- ▫️ **C.** Complete Case Analysis gives unbiased results when the data are MNAR.  
+  *Fout: bij MNAR geeft CCA juist vertekende resultaten.*
+- ▫️ **D.** Imputing the most frequent value only works for numerical features.  
+  *Fout: 'most frequent' (modus) is juist dé methode voor categorische features.*
+- ✅ **E.** Regression imputation predicts a missing value from the other observed variables, for example with kNN or a Random Forest.  
+  *Goed: regressie-imputatie schat de waarde uit de andere features (bijvoorbeeld met kNN).*
+- ✅ **F.** A Missing Indicator Variable keeps the information that a value was missing, at the cost of extra features.  
+  *Goed: MIV bewaart 'was missend' als extra feature, ten koste van meer features.*
+
+**Antwoord:** A, B, E, F
+
+**Uitleg:** CCA gebruikt alleen rijen zonder missende waarden en verliest dus veel informatie (en geeft bias als data niet MCAR zijn). Mean-, median- of mode-imputatie is simpel maar verlaagt de variantie en voegt kunstmatige bias toe. MIV voegt een vlag-feature (Xi_miss) toe zodat 'missend zijn' zelf informatie blijft, en regressie-imputatie gebruikt de andere features voor een slimmere schatting. 'Most frequent' (de modus) is juist dé methode voor categorische features.
+
+**Simpel gezegd:** Een leeg vakje in een enquête kun je: de hele enquête weggooien (CCA), het gemiddelde invullen (mean), een vlaggetje 'niet ingevuld' zetten (MIV), of slim gokken op basis van de andere antwoorden (regressie-imputatie).
+
+*Bron: L03 slide 10–14*
+
+
+### N18 · Hyperparameter tuning *(1 antwoord)*
+
+Which hyperparameter tuning approach builds a model of the objective from earlier evaluations and samples the next setting where the expected improvement is highest?
+
+
+- ▫️ **A.** Random Search  
+  *Fout: random search trekt willekeurige combinaties, ook zonder te leren.*
+- ▫️ **B.** Cross-validation  
+  *Fout: cross-validation is een evaluatiemethode, geen zoekstrategie.*
+- ✅ **C.** Bayesian Optimization  
+  *Goed: Bayesian optimization bouwt een model van eerdere resultaten en kiest slim het volgende punt.*
+- ▫️ **D.** Grid Search  
+  *Fout: grid search probeert alle combinaties systematisch, zonder te leren van eerdere resultaten.*
+
+**Antwoord:** C
+
+**Uitleg:** Bayesian Optimization leert van eerdere observaties: het bouwt een (surrogaat)model, kiest het volgende punt waar de expected improvement het hoogst is en werkt het model bij (bijvoorbeeld SMAC3). Grid search probeert systematisch alle combinaties en random search trekt willekeurige combinaties; beide leren niet van eerdere resultaten. Random search is vaak efficiënter dan grid search, omdat het per belangrijke hyperparameter meer verschillende waarden probeert.
+
+**Simpel gezegd:** Grid search is elk vakje van een schatkaart omspitten, random search is willekeurig graven, en Bayesian optimization graaft waar de eerdere vondsten op wijzen.
+
+*Bron: L03 slide 23–25*
+
+
+### N19 · Confusion matrix *(rekenvraag)*
+
+A fraud detector is tested on 1,000 transactions. What is the F1-score for the fraud class?
+
+| | Truth: fraud | Truth: no fraud |
+|---|---|---|
+| **Assigned: fraud** | 30 | 20 |
+| **Assigned: no fraud** | 10 | 940 |
+
+
+- ▫️ **A.** 0.60  
+  *Fout: 0.60 is alleen de precision (30/50).*
+- ▫️ **B.** 0.75  
+  *Fout: 0.75 is alleen de recall (30/40).*
+- ▫️ **C.** 0.97  
+  *Fout: 0.97 is de accuracy, gedomineerd door de 940 true negatives.*
+- ✅ **D.** ≈ 0.667  
+  *Goed: F1 = 2 · 0.6 · 0.75 / 1.35 ≈ 0.667.*
+
+**Antwoord:** D
+
+**Uitleg:** F1 is het harmonisch gemiddelde van precision en recall, en ligt daardoor dichter bij de laagste van de twee. Precision kijkt naar de rij (60% van de fraude-alarmen is terecht), recall naar de kolom (75% van de echte fraude wordt gevonden). 0.97 is de accuracy, die bij deze scheve verdeling vooral door de 940 true negatives komt.
+
+**Simpel gezegd:** F1 is als het eindcijfer voor een vak met twee deeltoetsen waarbij een onvoldoende zwaar weegt: met een 6 en een 7,5 kom je dichter bij de 6 uit. Je kunt een slechte precision niet compenseren met een hoge recall.
+
+**Berekening:**
+
+- Precision = 30 / (30 + 20) = 0.60
+- Recall = 30 / (30 + 10) = 0.75
+- F1 = 2 · 0.60 · 0.75 / (0.60 + 0.75) = 0.90 / 1.35 ≈ **0.667**
+
+*Bron: L03 slide 29–34*
+
+
+### N20 · Confusion matrix *(rekenvraag)*
+
+A spam filter gives the confusion matrix below. What is the precision for the no spam class?
+
+| | Truth: spam | Truth: no spam |
+|---|---|---|
+| **Assigned: spam** | 40 | 10 |
+| **Assigned: no spam** | 20 | 130 |
+
+
+- ▫️ **A.** 0.85  
+  *Fout: 0.85 is de accuracy ((40 + 130)/200).*
+- ▫️ **B.** 0.80  
+  *Fout: 0.80 is de precision van de spam-klasse (40/50).*
+- ✅ **C.** ≈ 0.867  
+  *Goed: rij 'Assigned: no spam': 130 / (20 + 130) ≈ 0.867.*
+- ▫️ **D.** ≈ 0.929  
+  *Fout: 130 / (10 + 130) is de recall van 'no spam' (kolom).*
+
+**Antwoord:** C
+
+**Uitleg:** Precision voor een klasse = van alles wat het model aan die klasse toewees, welk deel klopt. Voor 'no spam' is dat de rij 'Assigned: no spam': 130 / (20 + 130) ≈ 0.867. De instinker 130 / (10 + 130) ≈ 0.929 is de recall van 'no spam' (de kolom), 0.80 is de precision van spam en 0.85 de accuracy.
+
+**Simpel gezegd:** Precision van 'no spam' = 'als het filter zegt dat een mail veilig is, hoe vaak klopt dat?'. Van de 150 mails in je inbox zijn er 20 toch spam, dus 130/150.
+
+**Berekening:**
+
+- TP(no spam) = 130
+- FP(no spam) = 20 (spam die als no spam werd gemarkeerd)
+- Precision = 130 / 150 ≈ **0.867**
+
+*Bron: L03 slide 30–33*
+
+
+### N21 · Confusion matrix *(rekenvraag)*
+
+For the 3-class confusion matrix below (rows = predicted, columns = actual), what is the recall of class B?
+
+| | Actual A | Actual B | Actual C |
+|---|---|---|---|
+| **Predicted A** | 30 | 5 | 5 |
+| **Predicted B** | 10 | 40 | 10 |
+| **Predicted C** | 0 | 5 | 15 |
+
+
+- ▫️ **A.** ≈ 0.667  
+  *Fout: 40/60 is de precision van B (rij), niet de recall.*
+- ▫️ **B.** ≈ 0.708  
+  *Fout: 85/120 is de accuracy over alle klassen.*
+- ✅ **C.** 0.80  
+  *Goed: 40 van de 50 échte B's zijn als B voorspeld.*
+- ▫️ **D.** 0.50  
+  *Fout: 0.50 volgt uit geen enkele correcte formule.*
+
+**Antwoord:** C
+
+**Uitleg:** Recall van B = van alle échte B's (kolom Actual B: 5 + 40 + 5 = 50) heeft het model er 40 als B voorspeld: 40/50 = 0.80. 0.667 is de precision van B (rij Predicted B: 40/60) en 0.708 is de accuracy (diagonaal 85 gedeeld door 120).
+
+**Simpel gezegd:** In een multi-class matrix werkt het per klasse net als bij twee klassen: recall = diagonaalcel gedeeld door de kolomsom (alle echte B's), precision = diagonaalcel gedeeld door de rijsom (alles wat B genoemd werd).
+
+**Berekening:**
+
+- TP(B) = 40
+- Kolom Actual B = 5 + 40 + 5 = 50
+- Recall(B) = 40 / 50 = **0.80**
+
+*Bron: L04 slide 11–13*
+
+
+### N22 · Class imbalance *(rekenvraag)*
+
+Using the same fraud data (40 real frauds among 1,000 transactions), a dummy model always predicts 'no fraud'. What are its accuracy and its recall for the fraud class?
+
+
+- ✅ **A.** Accuracy = 0.96, recall = 0  
+  *Goed: 960 van de 1000 zijn goed (0.96), maar geen enkele fraude wordt gevonden (recall 0).*
+- ▫️ **B.** Accuracy = 0.04, recall = 0  
+  *Fout: 0.04 is het aandeel fraude, niet de accuracy.*
+- ▫️ **C.** Accuracy = 0.50, recall = 0.50  
+  *Fout: een model dat altijd hetzelfde zegt, haalt geen 50/50.*
+- ▫️ **D.** Accuracy = 0.96, recall = 1  
+  *Fout: recall 1 zou betekenen dat alle fraude gevonden is, maar het model vindt er geen.*
+
+**Antwoord:** A
+
+**Uitleg:** Bij class imbalance haalt een model dat altijd de meerderheidsklasse kiest al 96% accuracy, terwijl het geen enkele fraude vindt (recall 0). Daarom zeggen de slides dat accuracy bij ongebalanceerde klassen vaak geen geschikte maat is: gebruik precision en recall (of F1) per klasse.
+
+**Simpel gezegd:** Een rookmelder zonder batterij 'heeft het 99% van de dagen goed' (er is meestal geen brand), maar mist precies de ene keer dat het telt. Daarom is accuracy bij zeldzame gebeurtenissen misleidend.
+
+**Berekening:**
+
+- TP = 0, FN = 40, FP = 0, TN = 960
+- Accuracy = (0 + 960) / 1000 = **0.96**
+- Recall = 0 / (0 + 40) = **0**
+
+*Bron: L03 slide 27*
+
+
+### N23 · Ranking-evaluatie *(rekenvraag)*
+
+A product search engine is evaluated on 5 queries. Each query has exactly one correct product, which appears at rank 1, 3, 2, not in the top 5, and 1. What are accuracy@1 and success@3?
+
+
+- ▫️ **A.** accuracy@1 = 0.4, success@3 = 0.6  
+  *Fout: success@3 telt ook rank 3 mee, dus 4 van 5.*
+- ▫️ **B.** accuracy@1 = 0.2, success@3 = 0.8  
+  *Fout: twee queries hebben het juiste antwoord op plek 1, dus 2/5.*
+- ✅ **C.** accuracy@1 = 0.4, success@3 = 0.8  
+  *Goed: 2 van 5 op plek 1 (0.4) en 4 van 5 in de top 3 (0.8).*
+- ▫️ **D.** accuracy@1 = 0.6, success@3 = 1.0  
+  *Fout: één query heeft geen treffer in de top 5, dus nooit 1.0.*
+
+**Antwoord:** C
+
+**Uitleg:** accuracy@1 telt alleen een treffer als het juiste antwoord bovenaan staat; success@n telt een treffer als het juiste antwoord ergens in de top n staat. Rank 3 telt dus wel mee voor success@3 maar niet voor accuracy@1, en de query zonder treffer in de top 5 telt voor geen van beide.
+
+**Simpel gezegd:** accuracy@1 is 'staat het goede product bovenaan?'; success@3 is 'staat het op de eerste drie plekken, zodat de klant het ziet zonder te scrollen?'.
+
+**Berekening:**
+
+- Op plek 1: query 1 en 5 → 2/5 = **0.4**
+- In de top 3: ranks 1, 3, 2, 1 → 4/5 = **0.8**
+
+*Bron: L03 slide 44–46*
+
+
+### N24 · Ranking-evaluatie *(rekenvraag)*
+
+For the same 5 queries (correct answer at rank 1, 3, 2, not found, 1), what is the Mean Reciprocal Rank (MRR)?
+
+
+- ▫️ **A.** ≈ 0.708  
+  *Fout: 2.833 / 4 laat de query zonder treffer weg; die telt mee als 0.*
+- ▫️ **B.** 0.4  
+  *Fout: 0.4 is de accuracy@1.*
+- ▫️ **C.** 1.75  
+  *Fout: 1.75 is de gemiddelde rank, niet de gemiddelde reciprocal rank.*
+- ✅ **D.** ≈ 0.567  
+  *Goed: (1 + 1/3 + 1/2 + 0 + 1) / 5 ≈ 0.567.*
+
+**Antwoord:** D
+
+**Uitleg:** Per query is de reciprocal rank 1/R van de positie van het eerste juiste antwoord, en 0 als het niet gevonden is. MRR is het gemiddelde over álle queries, dus ook over die met RR = 0: (1 + 1/3 + 1/2 + 0 + 1) / 5 ≈ 0.567. De instinker 0.708 laat de gemiste query weg, en 1.75 is de gemiddelde rank.
+
+**Simpel gezegd:** Reciprocal rank is een beloning: plek 1 = 1 punt, plek 2 = ½, plek 3 = ⅓, niet gevonden = 0. MRR is je gemiddelde beloning over alle zoekopdrachten.
+
+**Berekening:**
+
+- RR: 1, 1/3, 1/2, 0, 1
+- Som = 2.833
+- MRR = 2.833 / 5 ≈ **0.567**
+
+*Bron: L03 slide 47–49*
+
+
+### N25 · Dataverzameling *(1 antwoord)*
+
+A company wants to train a classifier for 'attractive product photo' and uses Instagram likes as labels. According to the lecture, what are the typical advantages and disadvantages of such labelled user-generated content?
+
+
+- ▫️ **A.** The most reliable source of labels, because users are domain experts  
+  *Fout: gebruikers zijn geen experts; likes zijn vaak inconsistent.*
+- ✅ **B.** Potentially large and human-created, but noisy, possibly low-quality and only an indirect signal  
+  *Goed: veel en door mensen gemaakt, maar ruisig en een indirect signaal.*
+- ▫️ **C.** Reusable and allows comparison with others, but not available for every task  
+  *Fout: dit zijn de voor- en nadelen van benchmarkdata.*
+- ▫️ **D.** High-quality and well-defined, but never large  
+  *Fout: hoge kwaliteit en goed gedefinieerd past bij expert- of benchmarkdata, niet bij likes.*
+
+**Antwoord:** B
+
+**Uitleg:** Gelabelde user-generated content (likes, tags, captions) is potentieel groot en door mensen gemaakt, maar ruisig, inconsistent en een indirect signaal: een like betekent niet precies 'mooie productfoto'. Optie C beschrijft benchmarkdata, en hoge kwaliteit is het voordeel van expertlabels, die niet altijd beschikbaar zijn.
+
+**Simpel gezegd:** Een like op Instagram kan betekenen 'mooie foto', 'leuke vriend' of 'per ongeluk geklikt'. Je krijgt dus heel veel labels, maar ze meten niet precies wat jij wilt weten.
+
+*Bron: L03 slide 56–59*
+
+
+### N26 · Cohen's Kappa *(rekenvraag)*
+
+Two annotators labelled the same 100 items. What is Cohen's kappa, and how is it interpreted?
+
+| | A2: Yes | A2: No |
+|---|---|---|
+| **A1: Yes** | 30 | 10 |
+| **A1: No** | 10 | 50 |
+
+
+- ▫️ **A.** κ = 0.80: substantial agreement  
+  *Fout: 0.80 is Pr(a), de ruwe overeenstemming zonder correctie voor toeval.*
+- ▫️ **B.** κ ≈ 0.58: substantial agreement  
+  *Fout: 0.58 valt in 0.41–0.60 (moderate); substantial begint pas bij 0.61.*
+- ✅ **C.** κ ≈ 0.58: moderate agreement  
+  *Goed: κ = (0.80 − 0.52)/(1 − 0.52) ≈ 0.58, en dat valt in 0.41–0.60 = moderate.*
+- ▫️ **D.** κ = 0.52: moderate agreement  
+  *Fout: 0.52 is Pr(e), de verwachte toevallige overeenstemming.*
+
+**Antwoord:** C
+
+**Uitleg:** Kappa corrigeert de gemeten overeenstemming Pr(a) voor de overeenstemming die je puur door toeval zou verwachten, Pr(e). De annotators zijn het in 80% van de gevallen eens, maar een flink deel daarvan is toeval, dus κ ≈ 0.58: moderate agreement (0.41–0.60). De instinker 0.80 is alleen Pr(a), en 0.52 is Pr(e).
+
+**Simpel gezegd:** Twee docenten die allebei vaak een 6 geven, zijn het ook vaak eens zonder echt hetzelfde te vinden. Kappa trekt dat 'toevallig eens' eraf om te zien hoeveel ze écht overeenstemmen.
+
+**Berekening:**
+
+- Pr(a) = (30 + 50) / 100 = 0.80
+- A1 'yes' = 40/100 = 0.40; A2 'yes' = 40/100 = 0.40
+- Pr(e, yes) = 0.40 · 0.40 = 0.16; Pr(e, no) = 0.60 · 0.60 = 0.36 → Pr(e) = 0.52
+- κ = (0.80 − 0.52) / (1 − 0.52) = 0.28 / 0.48 ≈ **0.58** → moderate
+
+*Bron: L03 slide 65–72*
+
+
+### N27 · Cohen's Kappa *(rekenvraag)*
+
+Two annotators label 100 e-mails and agree on 80% of them. What are the chance agreement Pr(e) and κ, and why is κ much lower than 80%?
+
+| | A2: Spam | A2: No spam |
+|---|---|---|
+| **A1: Spam** | 10 | 10 |
+| **A1: No spam** | 10 | 70 |
+
+
+- ✅ **A.** Pr(e) = 0.68 and κ = 0.375 (fair): most items are 'no spam', so the annotators would often agree by chance alone.  
+  *Goed: Pr(e) = 0.04 + 0.64 = 0.68, dus κ = 0.12/0.32 = 0.375 (fair).*
+- ▫️ **B.** Pr(e) = 0.04 and κ ≈ 0.79: only the spam label counts for chance agreement.  
+  *Fout: Pr(e) moet ook de kans op samen 'no spam' meetellen.*
+- ▫️ **C.** Pr(e) = 0.68 and κ = 0.80: kappa equals the percentage of agreement.  
+  *Fout: kappa is niet hetzelfde als het percentage overeenstemming.*
+- ▫️ **D.** Pr(e) = 0.50 and κ = 0.60 (moderate): chance agreement is always 50% with two labels.  
+  *Fout: toevallige overeenstemming is alleen 50% als beide labels even vaak gekozen worden.*
+
+**Antwoord:** A
+
+**Uitleg:** Pr(e) is de kans dat de annotators het toevallig eens zijn, berekend uit hoe vaak elk van hen elk label kiest. Omdat beiden in 80% van de gevallen 'no spam' zeggen, is toevallige overeenstemming al 0.68, waardoor κ = (0.80 − 0.68) / (1 − 0.68) = 0.375 (fair). Optie B telt alleen Pr(e, spam) mee en vergeet Pr(e, no spam); optie D neemt ten onrechte aan dat toeval altijd 50% is.
+
+**Simpel gezegd:** Als 80% van alle mail 'no spam' is en beide annotators dat weten, zijn ze het al vaak eens door gewoon 'no spam' te roepen. Hun échte expertise zit alleen in het stukje boven dat toeval.
+
+**Berekening:**
+
+- Pr(a) = (10 + 70) / 100 = 0.80
+- A1 spam = 0.20, A2 spam = 0.20
+- Pr(e) = 0.20·0.20 + 0.80·0.80 = 0.04 + 0.64 = **0.68**
+- κ = (0.80 − 0.68) / 0.32 = **0.375** → fair agreement
+
+*Bron: L03 slide 66–72*
+
+
+## L04 · Statistical Concepts, XAI & Ethics
+
+
+### N28 · Class imbalance *(1 antwoord)*
+
+How does SMOTE handle class imbalance?
+
+
+- ▫️ **A.** It removes majority-class points at random.  
+  *Fout: willekeurig meerderheidspunten verwijderen is undersampling.*
+- ▫️ **B.** It switches to a classifier that is less sensitive to class imbalance.  
+  *Fout: een ander classificatiemodel kiezen is een aparte strategie.*
+- ✅ **C.** It creates synthetic minority-class points close to existing minority points in feature space (between near neighbours).  
+  *Goed: SMOTE maakt nieuwe, synthetische minderheidspunten tussen naaste buren.*
+- ▫️ **D.** It duplicates existing minority-class points exactly.  
+  *Fout: exact dupliceren is gewone oversampling, niet SMOTE.*
+
+**Antwoord:** C
+
+**Uitleg:** SMOTE (Synthetic Minority Over-sampling Technique) is een slimme vorm van oversampling: in plaats van minderheidspunten te kopiëren maakt het nieuwe, synthetische punten tussen bestaande minderheidspunten en hun naaste buren. Exact dupliceren (D) is naïeve oversampling, A is undersampling van de meerderheidsklasse, en B is de derde strategie uit de slides.
+
+**Simpel gezegd:** Je hebt maar 5 foto's van een zeldzame vogel. In plaats van ze te kopiëren 'tekent' SMOTE nieuwe vogels die tussen de bestaande in liggen, zodat het model meer gevarieerde voorbeelden ziet.
+
+*Bron: L04 slide 19*
+
+
+### N29 · Hyperparameters *(meerdere antwoorden mogelijk)*
+
+Which of the following are hyperparameters (chosen before training) rather than model parameters (learned from the data)? (Select all that apply)
+
+
+- ✅ **A.** The number of epochs of a neural network  
+  *Goed: het aantal epochs stel je vooraf in.*
+- ▫️ **B.** The weights and biases of a neural network  
+  *Fout: gewichten en biases leert het netwerk zelf uit de data.*
+- ✅ **C.** k in k-nearest neighbours  
+  *Goed: k bepaal je zelf voordat kNN voorspelt.*
+- ✅ **D.** The maximum depth of a decision tree  
+  *Goed: de maximale diepte kies je vooraf.*
+- ✅ **E.** The learning rate of gradient descent  
+  *Goed: de learning rate stel je vooraf in.*
+- ▫️ **F.** The learned coefficients β of a linear regression  
+  *Fout: de coëfficiënten β worden uit de data geschat.*
+
+**Antwoord:** A, C, D, E
+
+**Uitleg:** Hyperparameters horen bij de methode en kies je vóór het trainen (diepte van een boom, aantal epochs, k, learning rate); je optimaliseert ze met grid search, random search of Bayesian optimization plus cross-validation. Gewichten, biases en regressiecoëfficiënten zijn modelparameters: die leert het algoritme zelf uit de trainingsdata.
+
+**Simpel gezegd:** Hyperparameters zijn de knoppen op de oven (temperatuur, tijd) die jij instelt; modelparameters zijn wat er in de oven gebeurt met het deeg. Jij draait aan de knoppen, het model 'bakt' zelf zijn gewichten.
+
+*Bron: L04 slide 22–23*
+
+
+### N30 · ML-valkuilen *(1 antwoord)*
+
+A team spends two weeks tuning a deep neural network and reports that it beats logistic regression by 8 points. The logistic regression was run once with default settings. Which machine-learning trap is this?
+
+
+- ▫️ **A.** Tuning hyperparameters on the test set  
+  *Fout: er is niets op de testset getuned in dit scenario.*
+- ▫️ **B.** Class imbalance  
+  *Fout: class imbalance speelt hier geen rol.*
+- ▫️ **C.** Data leakage through preprocessing before the split  
+  *Fout: er wordt geen preprocessing vóór de split genoemd.*
+- ✅ **D.** A weak (un-optimised) baseline, which makes the improvement look bigger than it is  
+  *Goed: alleen het complexe model is getuned, dus de baseline is oneerlijk zwak.*
+
+**Antwoord:** D
+
+**Uitleg:** De slides noemen twee ML-valkuilen: je complexe methode optimaliseren maar de baseline vergeten (zwakke baselines zijn misleidend), en hyperparameters tunen op de testset. Hier is alleen het neurale netwerk getuned, dus de vergelijking is oneerlijk; tune de baseline met hetzelfde budget.
+
+**Simpel gezegd:** Een Formule 1-auto wint van een fiets met lekke band. Dat zegt weinig: vergelijk met een goed afgestelde fiets (getunede baseline) om te zien hoeveel winst je echt boekt.
+
+*Bron: L04 slide 23*
+
+
+### N31 · ML-valkuilen *(1 antwoord)*
+
+A student tries 50 hyperparameter settings, picks the one with the best score on the test set, and reports that score as the final performance. What is wrong, and what should be done instead?
+
+
+- ▫️ **A.** Nothing is wrong, as long as the test set is 20% of the data.  
+  *Fout: de grootte van de testset maakt het niet goed; hij is niet meer ongezien.*
+- ✅ **B.** The reported score is too optimistic, because the test set was used for model selection; tune with cross-validation on the training set and evaluate once on a held-out test set.  
+  *Goed: de testset is gebruikt om te kiezen, dus de score is te optimistisch.*
+- ▫️ **C.** They should have reported accuracy instead of F1.  
+  *Fout: de keuze van metriek lost het lekprobleem niet op.*
+- ▫️ **D.** The score is too pessimistic, because 50 settings is too few.  
+  *Fout: het effect is juist te optimistisch, niet te pessimistisch.*
+
+**Antwoord:** B
+
+**Uitleg:** Als je hyperparameters kiest op de testset, is die testset niet meer 'ongezien' en overschat je hoe goed het model generaliseert. Houd een testset (10–20%) apart, doe hyperparameter-optimalisatie met cross-validation op de trainset (bijvoorbeeld GridSearchCV) en evalueer pas aan het eind één keer op de testset.
+
+**Simpel gezegd:** Het is alsof je 50 keer het echte tentamen mag maken en dan je beste cijfer opgeeft. Oefen met proeftentamens (cross-validation) en maak het echte tentamen (testset) maar één keer.
+
+*Bron: L03 slide 22, L04 slide 23*
+
+
+### N32 · Cross-validation *(rekenvraag)*
+
+You have 1,000 labelled instances and use 10-fold cross-validation. How many instances are used for training in each fold, and how many models would leave-one-out cross-validation train?
+
+
+- ▫️ **A.** 100 training instances per fold; leave-one-out trains 10 models  
+  *Fout: 100 is de testgrootte per fold, niet de trainingsgrootte.*
+- ✅ **B.** 900 training instances per fold; leave-one-out trains 1,000 models  
+  *Goed: elke fold traint op 9/10 = 900, en leave-one-out maakt 1000 modellen.*
+- ▫️ **C.** 1,000 training instances per fold; leave-one-out trains 1,000 models  
+  *Fout: je kunt niet op alle 1000 trainen én testen in dezelfde fold.*
+- ▫️ **D.** 900 training instances per fold; leave-one-out trains 10 models  
+  *Fout: leave-one-out heeft evenveel folds als datapunten, dus 1000.*
+
+**Antwoord:** B
+
+**Uitleg:** Bij k-fold cross-validation splits je de data in k delen; elk deel is één keer testset en de andere k − 1 delen vormen samen de trainset. Leave-one-out is het extreme geval waarin elk datapunt één keer de testset is, dus evenveel folds (modellen) als datapunten. Cross-validation gebruik je vooral bij kleine datasets en voor hyperparameter-tuning.
+
+**Simpel gezegd:** Stel tien vrienden maken samen een quiz: elke ronde is één vriend de quizmaster (test) en spelen de andere negen (training). Bij leave-one-out is elke speler één keer quizmaster.
+
+**Berekening:**
+
+- Foldgrootte = 1000 / 10 = 100 (test)
+- Training per fold = 1000 − 100 = **900**
+- Leave-one-out: aantal folds = aantal datapunten = **1000** modellen
+
+*Bron: L03 slide 21, L04 slide 26–27*
+
+
+### N33 · XAI *(1 antwoord)*
+
+How is Grad-CAM, which highlights the image regions a CNN used for its prediction, best classified?
+
+
+- ▫️ **A.** Global and model-agnostic  
+  *Fout: Grad-CAM verklaart één afbeelding (lokaal) en werkt niet op elk model.*
+- ✅ **B.** Local and model-specific: it explains one prediction and needs the gradients and layers of a neural network  
+  *Goed: Grad-CAM verklaart één voorspelling en heeft de interne gradiënten van een netwerk nodig.*
+- ▫️ **C.** Local and model-agnostic, just like LIME  
+  *Fout: in tegenstelling tot LIME heeft Grad-CAM toegang tot het netwerk nodig.*
+- ▫️ **D.** Global and model-intrinsic, like the feature importances of a Random Forest  
+  *Fout: Random Forest-importances zijn globaal en intrinsiek; Grad-CAM is lokaal.*
+
+**Antwoord:** B
+
+**Uitleg:** Grad-CAM en saliency maps (pixel attribution) verklaren één specifieke voorspelling (lokaal) en gebruiken de interne gradiënten van een neuraal netwerk, dus ze werken niet op elk model. LIME en SHAP zijn model-agnostisch (ze behandelen het model als black box), terwijl de feature importances van een Random Forest een globale, model-intrinsieke uitleg zijn.
+
+**Simpel gezegd:** Grad-CAM legt een warmtekaart over een foto: 'hier keek het netwerk naar toen het zei: dit is een hond'. Dat werkt alleen bij netwerken waar je in de lagen kunt kijken.
+
+*Bron: L04 slide 32, 41–42*
+
+
+### N34 · XAI *(1 antwoord)*
+
+How does LIME explain a single prediction of a black-box model?
+
+
+- ▫️ **A.** It retrains the black-box model without each feature in turn.  
+  *Fout: LIME traint het black-boxmodel niet opnieuw.*
+- ▫️ **B.** It visualises the gradients of the last convolutional layer.  
+  *Fout: gradiënten van een convolutielaag is Grad-CAM.*
+- ✅ **C.** It perturbs the instance, observes how the black-box prediction changes, and fits a simple (sparse linear) model locally around that instance.  
+  *Goed: LIME verstoort de instantie en fit lokaal een simpel lineair model.*
+- ▫️ **D.** It averages the marginal contribution of each feature over all possible coalitions of features.  
+  *Fout: dit is de werking van Shapley values (SHAP).*
+
+**Antwoord:** C
+
+**Uitleg:** LIME (Local Interpretable Model-agnostic Explanations) maakt kleine variaties van één instantie, kijkt hoe de black box daarop reageert en past daar lokaal een simpel, interpreteerbaar (sparse lineair) model op. Optie D beschrijft Shapley values (SHAP) en optie B beschrijft Grad-CAM.
+
+**Simpel gezegd:** LIME is als een monteur die bij één auto steeds één knopje een beetje verdraait en kijkt wat er gebeurt. Zo leert hij welke knoppen bij déze auto het meest invloed hebben, zonder de motor open te maken.
+
+*Bron: L04 slide 33–35, 52*
+
+
+### N35 · Ethiek & FACT *(1 antwoord)*
+
+Match each problem to the FACT principle that is violated: (1) a bank rejects a loan and cannot tell the customer why; (2) a hiring model uses postcode as a proxy for ethnicity and rejects one group more often; (3) a hospital dataset with patient names is shared openly.
+
+
+- ▫️ **A.** (1) Transparency, (2) Accuracy, (3) Confidentiality  
+  *Fout: discriminatie via een proxy is een fairness-probleem, geen accuracy-probleem.*
+- ▫️ **B.** (1) Accuracy, (2) Fairness, (3) Transparency  
+  *Fout: een afwijzing zonder uitleg is geen accuracy-probleem, en gelekte data is geen transparency-probleem.*
+- ✅ **C.** (1) Transparency, (2) Fairness, (3) Confidentiality  
+  *Goed: geen uitleg = transparency, proxy-discriminatie = fairness, gelekte namen = confidentiality.*
+- ▫️ **D.** (1) Fairness, (2) Confidentiality, (3) Transparency  
+  *Fout: de principes zijn door elkaar gehusseld.*
+
+**Antwoord:** C
+
+**Uitleg:** FACT staat voor Fairness, Accuracy, Confidentiality en Transparency. Niet kunnen uitleggen waarom een lening wordt geweigerd is een transparantieprobleem, en indirecte discriminatie via een proxy-variabele is een fairnessprobleem (bias in data = bias in voorspellingen). Het openbaar delen van herleidbare patiëntgegevens schendt confidentiality (en de GDPR).
+
+**Simpel gezegd:** FACT als checklist: Fair (behandel je iedereen gelijk?), Accurate (klopt het?), Confidential (blijft privé privé?), Transparent (kun je uitleggen hoe?).
+
+*Bron: L04 slide 45–50*
+
+
+### N36 · Regelgeving *(1 antwoord)*
+
+Which statement about regulation is correct according to the lecture?
+
+
+- ▫️ **A.** Under the EU AI Act, black-box models never need an explanation as long as they are accurate.  
+  *Fout: de AI Act eist juist uitleg en transparantie bij risicovolle systemen.*
+- ✅ **B.** The EU AI Act is one reason why XAI matters: explanations of (high-risk) AI systems are increasingly required by law.  
+  *Goed: de slides noemen XAI 'required by legislation (EU AI Act)'.*
+- ▫️ **C.** The GDPR is mainly about making machine-learning models more accurate.  
+  *Fout: de GDPR gaat over privacy van persoonsgegevens, niet over modelnauwkeurigheid.*
+- ▫️ **D.** The GDPR mainly applies to anonymised open data, such as Westland Infra's energy-consumption data.  
+  *Fout: echt geanonimiseerde data vallen juist buiten de GDPR.*
+
+**Antwoord:** B
+
+**Uitleg:** De slides noemen XAI 'required by legislation (EU AI Act)': voor AI-systemen met een hoog risico moet je kunnen uitleggen hoe ze tot een beslissing komen. De GDPR (vernieuwd in 2018) gaat over dataprivacy: hoe persoonsgegevens worden opgeslagen en gebruikt. Echt geanonimiseerde data, zoals de open verbruiksdata van Westland Infra, vallen daar juist buiten.
+
+**Simpel gezegd:** De GDPR is het 'privacy-slot' op je persoonsgegevens; de EU AI Act is de 'bijsluiter-plicht' voor risicovolle AI. Een bank die met AI leningen beoordeelt, moet beide kunnen laten zien.
+
+*Bron: L04 slide 30, 50–51, 55–56*
+
+
+### N37 · XAI *(rekenvraag)*
+
+A house-price model has an average prediction (base value) of €300,000. For one house, SHAP gives: living area +€45,000, age −€20,000, distance to the centre −€10,000, garden +€5,000. What is the model's prediction for this house?
+
+
+- ▫️ **A.** €20,000  
+  *Fout: 20,000 is alleen de som van de SHAP-waarden, zonder de base value.*
+- ▫️ **B.** €380,000  
+  *Fout: de negatieve bijdragen zijn als positief opgeteld.*
+- ▫️ **C.** €350,000  
+  *Fout: de negatieve bijdragen zijn weggelaten.*
+- ✅ **D.** €320,000  
+  *Goed: 300,000 + 45,000 − 20,000 − 10,000 + 5,000 = 320,000.*
+
+**Antwoord:** D
+
+**Uitleg:** SHAP is additief: de voorspelling is precies de base value (gemiddelde voorspelling) plus de som van alle SHAP-waarden. Positieve waarden duwen de voorspelling omhoog, negatieve omlaag. Wie alle bijdragen positief optelt komt op €380.000 en wie de negatieve vergeet op €350.000; €20.000 is alleen de som van de bijdragen.
+
+**Simpel gezegd:** SHAP is een kassabon: je begint bij de gemiddelde prijs en elke feature telt een bedrag op of trekt het af. Onderaan staat precies de voorspelling van het model.
+
+**Berekening:**
+
+- Σ SHAP = 45,000 − 20,000 − 10,000 + 5,000 = 20,000
+- Voorspelling = 300,000 + 20,000 = **€320,000**
+
+*Bron: L04 slide 36–40*
+
+
+## L05 · Preprocessing
+
+
+### N38 · Featurematrices *(1 antwoord)*
+
+A term-document matrix has 50,000 columns (one per word), and each document contains on average 120 distinct words. How is this feature matrix best described?
+
+
+- ✅ **A.** High-dimensional and sparse  
+  *Goed: veel kolommen (hoog-dimensionaal) en bijna overal nullen (sparse).*
+- ▫️ **B.** Low-dimensional and sparse  
+  *Fout: 50,000 kolommen is niet laag-dimensionaal.*
+- ▫️ **C.** Low-dimensional and dense  
+  *Fout: 50,000 features is niet laag-dimensionaal, en de matrix is vooral leeg.*
+- ▫️ **D.** High-dimensional and dense  
+  *Fout: de matrix is hoog-dimensionaal maar niet dense: de meeste waarden zijn 0.*
+
+**Antwoord:** A
+
+**Uitleg:** Elke term is een dimensie, dus 50.000 features is hoog-dimensionaal; en omdat een document maar ongeveer 120 van die woorden bevat, is bijna elke waarde 0: een sparse matrix. Een handvol handgemaakte features (feature engineering) geeft juist laag-dimensionale, dense data.
+
+**Simpel gezegd:** Denk aan een bingokaart met 50.000 vakjes waarvan je er per document maar 120 afstreept. Bijna alles blijft leeg: dat is sparse.
+
+*Bron: L05 slide 7–8, 12*
+
+
+### N39 · Tekstpreprocessing *(1 antwoord)*
+
+Which option correctly shows stemming versus lemmatization of 'computers' and 'computing'?
+
+
+- ▫️ **A.** Stemming: computer, compute. Lemmatization: comput, comput.  
+  *Fout: hier zijn stemming en lemmatization precies omgedraaid.*
+- ▫️ **B.** Stemming removes stopwords; lemmatization lowercases the text.  
+  *Fout: stopwoorden verwijderen en lowercasen zijn aparte stappen.*
+- ▫️ **C.** Both give 'computer' for both words.  
+  *Fout: 'computing' wordt bij lemmatization 'compute', niet 'computer'.*
+- ✅ **D.** Stemming: comput, comput. Lemmatization: computer, compute.  
+  *Goed: stemming hakt af tot 'comput', lemmatization geeft de woordenboekvorm.*
+
+**Antwoord:** D
+
+**Uitleg:** Stemming hakt woorden met regels af tot een stam die geen bestaand woord hoeft te zijn (computers → comput). Lemmatization zoekt de woordenboekvorm (lemma): computers → computer, computing → compute. Stopwoorden verwijderen en lowercasing zijn aparte preprocessingstappen.
+
+**Simpel gezegd:** Stemming is een botte schaar die gewoon het einde afknipt ('comput'). Lemmatization is een woordenboek dat het nette basiswoord teruggeeft ('compute', 'computer').
+
+*Bron: L05 slide 17*
+
+
+### N40 · Tekstpreprocessing *(meerdere antwoorden mogelijk)*
+
+Which are standard pre-processing or feature-creation steps for text classification? (Select all that apply)
+
+
+- ✅ **A.** Lowercasing  
+  *Goed: lowercasing gebeurt bijna altijd.*
+- ▫️ **B.** Data augmentation by flipping and cropping  
+  *Fout: flippen en croppen is augmentatie voor beelden.*
+- ✅ **C.** Removing stopwords (optional)  
+  *Goed: stopwoorden verwijderen is een optionele stap.*
+- ▫️ **D.** Piecewise Aggregate Approximation (PAA)  
+  *Fout: PAA hoort bij tijdreeksen (SAX), niet bij tekst.*
+- ✅ **E.** Tokenization: splitting the text into words  
+  *Goed: tokenization is altijd de eerste stap.*
+- ✅ **F.** Adding bigrams such as 'not good' as extra features  
+  *Goed: bigrams als 'not good' zijn extra frasefeatures.*
+
+**Antwoord:** A, C, E, F
+
+**Uitleg:** Volgens de slides: tokenizen, (bijna altijd) lowercasen, optioneel stopwoorden verwijderen en stemmen of lemmatiseren, en eventueel frasen (n-grams) toevoegen; daarna term-gewichten zoals tf-idf berekenen. Bigrams vangen betekenis zoals 'not good', maar zijn sparser en vragen meer data. Flippen en croppen is beeldaugmentatie en PAA hoort bij tijdreeksen (SAX).
+
+**Simpel gezegd:** Tekst klaarmaken is als groenten snijden: eerst in stukjes (tokens), alles even groot (lowercase), de schillen weg (stopwoorden), en soms twee stukjes samen laten (bigrams zoals 'not good').
+
+*Bron: L05 slide 14–18*
+
+
+### N41 · TF-IDF *(rekenvraag)*
+
+A collection has 10,000 documents. The term 'refund' appears in 100 of them. In document d, 'refund' occurs 10 times. Using tf = 1 + log₁₀(count) and idf = log₁₀(N / df), what is the tf-idf of 'refund' in d?
+
+
+- ✅ **A.** 4  
+  *Goed: tf = 2 en idf = 2, dus tf-idf = 4.*
+- ▫️ **B.** 20  
+  *Fout: 20 = ruwe telling 10 × idf 2; je moet de log-tf gebruiken.*
+- ▫️ **C.** 1,000  
+  *Fout: 1,000 = 10 × 100 gebruikt geen logaritmes.*
+- ▫️ **D.** 2  
+  *Fout: 2 is alleen de idf (of alleen de tf).*
+
+**Antwoord:** A
+
+**Uitleg:** De log-tf zorgt ervoor dat 10 keer voorkomen niet 10 keer zo belangrijk is als 1 keer, en idf beloont zeldzame termen: hoe minder documenten de term bevatten, hoe hoger het gewicht. Wie de ruwe telling (10) met idf vermenigvuldigt komt op 20, precies wat de log-frequentie wil voorkomen; 2 is alleen de idf.
+
+**Simpel gezegd:** Een woord als 'refund' dat in weinig documenten staat is een goede zoekterm (hoge idf). Dat het 10 keer in jouw document staat telt mee, maar via de log: 10 keer is niet 10 keer zo belangrijk.
+
+**Berekening:**
+
+- idf = log₁₀(10,000 / 100) = log₁₀(100) = 2
+- tf = 1 + log₁₀(10) = 1 + 1 = 2
+- tf-idf = 2 · 2 = **4**
+
+*Bron: L05 slide 19–22*
+
+
+### N42 · TF-IDF *(rekenvraag)*
+
+In a collection of 1,000 documents, document d contains 'the' 20 times (the word appears in all 1,000 documents) and 'blockchain' 2 times (it appears in 10 documents). Which tf-idf values are correct?
+
+
+- ✅ **A.** tf-idf(the) = 0 and tf-idf(blockchain) ≈ 2.60  
+  *Goed: 'the' heeft idf 0, en 'blockchain' ≈ 1.301 × 2 ≈ 2.60.*
+- ▫️ **B.** tf-idf(the) = 0 and tf-idf(blockchain) = 4  
+  *Fout: 4 gebruikt de ruwe telling 2 in plaats van de log-tf 1.301.*
+- ▫️ **C.** tf-idf(the) = 20 and tf-idf(blockchain) = 2  
+  *Fout: ruwe tellingen zijn geen tf-idf-waarden.*
+- ▫️ **D.** tf-idf(the) ≈ 2.30 and tf-idf(blockchain) ≈ 1.30  
+  *Fout: hier is alleen de tf berekend, zonder idf.*
+
+**Antwoord:** A
+
+**Uitleg:** Een term die in elk document staat heeft idf = log₁₀(1) = 0 en dus tf-idf 0: hij helpt niet om documenten te onderscheiden, ook al komt hij 20 keer voor. Zeldzame termen krijgen juist een hoog gewicht. Optie D vergeet de idf, en optie B vermenigvuldigt de ruwe telling (2) met de idf in plaats van de log-tf.
+
+**Simpel gezegd:** 'the' staat in elke krant, dus het helpt je niet om een artikel te vinden (gewicht 0). 'blockchain' staat in weinig artikelen, dus als het erin staat, zegt het veel.
+
+**Berekening:**
+
+- the: idf = log₁₀(1000 / 1000) = 0 → tf-idf = **0**
+- blockchain: idf = log₁₀(1000 / 10) = 2; tf = 1 + log₁₀(2) ≈ 1.301
+- tf-idf ≈ 1.301 · 2 ≈ **2.60**
+
+*Bron: L05 slide 19–22*
+
+
+### N43 · CNN's *(rekenvraag)*
+
+A convolutional layer outputs the 4×4 feature map below. What is the result of 2×2 max pooling with stride 2?
+
+| | | | |
+|---|---|---|---|
+| 1 | 3 | 2 | 0 |
+| 4 | 2 | 1 | 1 |
+| 0 | 1 | 5 | 2 |
+| 2 | 2 | 3 | 4 |
+
+
+- ✅ **A.** [[4, 2], [2, 5]]  
+  *Goed: het maximum per 2×2-blok is 4, 2, 2 en 5.*
+- ▫️ **B.** [[4, 3], [2, 5]]  
+  *Fout: rechtsboven is max(2, 0, 1, 1) = 2, niet 3.*
+- ▫️ **C.** [[1, 0], [0, 2]]  
+  *Fout: dit zijn de minima per blok (min pooling).*
+- ▫️ **D.** [[2.5, 1], [1.25, 3.5]]  
+  *Fout: dit zijn de gemiddelden per blok (average pooling).*
+
+**Antwoord:** A
+
+**Uitleg:** Max pooling neemt per 2×2-blok de grootste waarde en halveert zo de breedte en hoogte van de feature map; dat maakt het netwerk kleiner en robuuster voor kleine verschuivingen. Daarvoor schuiven convolutielagen kleine filters (kernels) als sliding window over de pixels; een CNN leert die filters zelf, van simpele patronen (randen) naar complexe (vormen, objecten). Optie D is average pooling en C is min pooling.
+
+**Simpel gezegd:** Max pooling is een samenvatting per buurt: van elk blok van vier pixels onthoud je alleen de sterkste. De kaart wordt kleiner, maar de belangrijkste signalen blijven over.
+
+**Berekening:**
+
+- Linksboven [1, 3, 4, 2] → 4
+- Rechtsboven [2, 0, 1, 1] → 2
+- Linksonder [0, 1, 2, 2] → 2
+- Rechtsonder [5, 2, 3, 4] → 5
+- Resultaat **[[4, 2], [2, 5]]**
+
+*Bron: L05 slide 28–30*
+
+
+### N44 · Beeldpreprocessing *(meerdere antwoorden mogelijk)*
+
+Which statements about image preprocessing are correct? (Select all that apply)
+
+
+- ▫️ **A.** Adversarial examples are the standard way to enlarge the training set.  
+  *Fout: adversarial examples zijn bedoeld om te testen, niet om data aan te vullen.*
+- ✅ **B.** Adversarial examples add (almost) invisible noise to an image to investigate how robust a model is.  
+  *Goed: adversarial examples testen de robuustheid met bijna onzichtbare ruis.*
+- ▫️ **C.** You should also augment the test set, to increase the test score.  
+  *Fout: augmentatie hoort alleen bij de training; de testset blijft ongewijzigd.*
+- ✅ **D.** The one-pixel attack shows that changing a single pixel can fool a deep neural network.  
+  *Goed: de one-pixel attack laat zien hoe kwetsbaar netwerken kunnen zijn.*
+- ✅ **E.** Data augmentation makes the classifier more robust and increases the amount of training data.  
+  *Goed: augmentatie maakt het model robuuster en geeft meer trainingsdata.*
+- ✅ **F.** Flipping, slight rotation, random cropping and changing hue or contrast are forms of data augmentation.  
+  *Goed: dit zijn standaardvormen van data augmentation.*
+
+**Antwoord:** B, D, E, F
+
+**Uitleg:** Augmentatie voegt kunstmatige variatie toe aan de trainingsdata (een schaap blijft een schaap, ook gespiegeld, gekanteld of donkerder), zodat het model robuuster wordt en meer data heeft. Adversarial examples en de one-pixel attack zijn bedoeld om de robuustheid van een model te testen: een minieme verandering kan de voorspelling volledig omgooien. De testset augmenteren om de score op te krikken is valsspelen.
+
+**Simpel gezegd:** Augmentatie is een kind dat schapen leert herkennen op gespiegelde, donkere en scheve foto's. Een adversarial example is een strikvraag: één pixel veranderd en het netwerk zegt opeens 'struisvogel'.
+
+*Bron: L05 slide 31–33*
+
+
+### N45 · Tijdreeksen *(rekenvraag)*
+
+A sensor time series has 100 measurements. You use a sliding window of size 10 with step size 5 and compute the mean, min and max per window. How many windows (rows of features) do you get?
+
+
+- ▫️ **A.** 20  
+  *Fout: 100/5 = 20 vergeet dat het laatste venster volledig moet passen.*
+- ▫️ **B.** 91  
+  *Fout: 91 vensters krijg je bij stapgrootte 1.*
+- ✅ **C.** 19  
+  *Goed: (100 − 10)/5 + 1 = 19 vensters.*
+- ▫️ **D.** 10  
+  *Fout: 10 vensters krijg je alleen zonder overlap (stap 10).*
+
+**Antwoord:** C
+
+**Uitleg:** Een sliding window loopt met overlap over de reeks (stapgrootte kleiner dan venstergrootte) en berekent per venster features zoals mean, median, min en max. Het laatste venster moet nog volledig binnen de reeks passen, daarom tel je (n − w)/s + 1 vensters en niet n/s = 20. 10 zou gelden zonder overlap en 91 bij stapgrootte 1.
+
+**Simpel gezegd:** Schuif een raampje van 10 meetpunten steeds 5 stappen op over een lint van 100. Het raam start op 0, 5, 10, … tot 90; daarna past het niet meer. Tel de startposities: 19.
+
+**Berekening:**
+
+- (100 − 10) / 5 = 18
+- 18 + 1 = **19** vensters (start op 0, 5, 10, …, 90)
+
+*Bron: L05 slide 40–41*
+
+
+### N46 · Tijdreeksen: SAX *(rekenvraag)*
+
+Apply SAX to the time series [1, 3, 2, 4, 6, 8, 7, 5] with 4 PAA segments and these simplified breakpoints: a if value < 2.5, b if 2.5 ≤ value < 4.5, c if 4.5 ≤ value < 6.5, d if value ≥ 6.5. What is the SAX string?
+
+
+- ▫️ **A.** abcd  
+  *Fout: 'abcd' sorteert de letters; de volgorde in de tijd moet behouden blijven.*
+- ▫️ **B.** bbdc  
+  *Fout: het eerste segmentgemiddelde is 2, en dat is 'a', niet 'b'.*
+- ✅ **C.** abdc  
+  *Goed: PAA = [2, 3, 7, 6] en dat wordt a, b, d, c.*
+- ▫️ **D.** aacd  
+  *Fout: 'aacd' gebruikt losse meetpunten in plaats van segmentgemiddelden.*
+
+**Antwoord:** C
+
+**Uitleg:** SAX (Symbolic Aggregate approXimation) zet een tijdreeks in twee stappen om naar een string: eerst Piecewise Aggregate Approximation (het gemiddelde per segment), daarna wordt elk segmentgemiddelde via breakpoints een letter. In echte SAX wordt de reeks eerst z-genormaliseerd en liggen de breakpoints onder een normale verdeling; hier zijn ze vereenvoudigd. 'aacd' krijg je als je losse meetpunten gebruikt in plaats van gemiddelden.
+
+**Simpel gezegd:** SAX is een tijdreeks omzetten in een 'sms'-je: eerst elk stuk middelen (PAA), dan elk gemiddelde een letter geven (laag = a, hoog = d). Een hartslag wordt zo bijvoorbeeld 'abdc'.
+
+**Berekening:**
+
+- PAA: (1+3)/2 = 2, (2+4)/2 = 3, (6+8)/2 = 7, (7+5)/2 = 6 → [2, 3, 7, 6]
+- Letters: 2 → a, 3 → b, 7 → d, 6 → c
+- SAX-string: **abdc**
+
+*Bron: L05 slide 44*
+
+
+### N47 · Tijdreeksen *(1 antwoord)*
+
+What are shapelets in time-series analysis?
+
+
+- ✅ **A.** Short, informative subsequences of a time series that are characteristic for a class and can be used to classify or transform series  
+  *Goed: shapelets zijn korte, typerende stukjes van een tijdreeks.*
+- ▫️ **B.** The letters produced by SAX  
+  *Fout: letters zijn de output van SAX.*
+- ▫️ **C.** The principal components of a time series  
+  *Fout: principal components komen uit PCA.*
+- ▫️ **D.** Windows of fixed size that always overlap by 50%  
+  *Fout: dat beschrijft een sliding window.*
+
+**Antwoord:** A
+
+**Uitleg:** Shapelets zijn korte stukjes (subsequences) van een tijdreeks die typerend zijn voor een klasse, bijvoorbeeld een specifieke piekvorm bij een defecte machine. Met de juiste shapelets kun je reeksen classificeren of transformeren voor verdere analyse, maar ze vinden kost veel rekentijd. SAX-letters en sliding windows zijn andere technieken.
+
+**Simpel gezegd:** Een arts herkent een hartprobleem aan één typisch piekje in het ECG, niet aan de hele meting. Dat piekje is een shapelet.
+
+*Bron: L05 slide 42–43*
+
+
+### N48 · Tijdreeksen *(1 antwoord)*
+
+Why are recurrent neural networks (RNNs, LSTMs) well suited for time-series data?
+
+
+- ✅ **A.** They keep a hidden state that is passed from one time step to the next, so earlier measurements influence later outputs; LSTMs are designed to remember longer-term dependencies.  
+  *Goed: een RNN geeft een verborgen toestand door; een LSTM onthoudt langer.*
+- ▫️ **B.** They convert the time series into a string of letters.  
+  *Fout: een tijdreeks naar letters omzetten is SAX.*
+- ▫️ **C.** They have no cycles, so every time step is processed fully independently.  
+  *Fout: een RNN heeft juist een terugkoppeling (cyclus) over de tijd.*
+- ▫️ **D.** They slide convolution kernels over pixels, just like a CNN.  
+  *Fout: kernels over pixels is een CNN.*
+
+**Antwoord:** A
+
+**Uitleg:** Een RNN verwerkt de reeks stap voor stap en geeft een verborgen toestand (geheugen) door naar de volgende stap; die terugkoppeling is precies het verschil met een feedforward-netwerk. LSTM-cellen hebben gates waarmee ze informatie langer kunnen onthouden. Een string van letters maken is SAX, en kernels over pixels is een CNN.
+
+**Simpel gezegd:** Een RNN leest een zin zoals jij: woord voor woord, met in je hoofd wat er al gezegd is. Een LSTM is iemand met een goed notitieblok die ook onthoudt wat drie zinnen geleden stond.
+
+*Bron: L05 slide 45*
+
+
+### N49 · Feature normalisatie *(rekenvraag)*
+
+The feature 'age' has min 20, max 70, mean 40 and standard deviation 10 in the training set. For a customer aged 60, what are the min-max scaled value and the standardized (z-score) value?
+
+
+- ▫️ **A.** scaled = 0.4, standardized = 2.0  
+  *Fout: (60 − 40)/50 mengt het gemiddelde met het bereik.*
+- ✅ **B.** scaled = 0.8, standardized = 2.0  
+  *Goed: (60 − 20)/50 = 0.8 en (60 − 40)/10 = 2.0.*
+- ▫️ **C.** scaled = 0.8, standardized = 4.0  
+  *Fout: (60 − 20)/10 trekt het minimum af in plaats van het gemiddelde.*
+- ▫️ **D.** scaled ≈ 0.86, standardized = 2.0  
+  *Fout: 60/70 deelt door het maximum in plaats van door (max − min).*
+
+**Antwoord:** B
+
+**Uitleg:** Scaling (min-max) zet een feature lineair om naar [0, 1] met (x − min)/(max − min); standardization zet hem om naar gemiddelde 0 en standaarddeviatie 1 met (x − μ)/σ. Dat is nodig omdat features met grote getallen (vierkante meters) anders features met kleine getallen (aantal badkamers) overschaduwen, bijvoorbeeld bij afstanden in kNN. Optie D deelt door max in plaats van (max − min), en optie C trekt het minimum af in plaats van het gemiddelde.
+
+**Simpel gezegd:** Scaling = 'hoeveel procent van de weg tussen jongste en oudste klant zit je?' (80%). Standardization = 'hoeveel standaarddeviaties zit je boven het gemiddelde?' (2).
+
+**Berekening:**
+
+- Scaled = (60 − 20) / (70 − 20) = 40 / 50 = **0.8**
+- Standardized = (60 − 40) / 10 = **2.0**
+
+*Bron: L05 slide 49–50, L01 slide 40*
+
+
+### N50 · Dimensiereductie *(1 antwoord)*
+
+Which dimensionality reduction technique is supervised: it uses the class labels and looks for directions that maximise the separation between classes?
+
+
+- ▫️ **A.** PCA  
+  *Fout: PCA gebruikt geen labels en maximaliseert variantie.*
+- ✅ **B.** LDA (Linear Discriminant Analysis)  
+  *Goed: LDA gebruikt labels om de klassen maximaal te scheiden.*
+- ▫️ **C.** Autoencoder  
+  *Fout: een autoencoder leert zonder labels via reconstructie.*
+- ▫️ **D.** UMAP  
+  *Fout: UMAP is unsupervised, net als t-SNE.*
+- ▫️ **E.** t-SNE  
+  *Fout: t-SNE is unsupervised en bedoeld voor visualisatie.*
+
+**Antwoord:** B
+
+**Uitleg:** LDA lijkt op PCA, maar zoekt niet de richtingen met de meeste variantie: het gebruikt de labels om de klassen zo goed mogelijk te scheiden, en is dus supervised. PCA, t-SNE, UMAP en autoencoders gebruiken geen labels. t-SNE en UMAP houden vergelijkbare instanties dicht bij elkaar (vooral voor 2D-visualisatie, UMAP schaalt beter), en een autoencoder comprimeert via een bottleneck-laag.
+
+**Simpel gezegd:** PCA zoekt de richting waarin de data het meest uitwaaiert; LDA zoekt de richting waarin de groepen het best uit elkaar liggen. Alleen LDA weet welk punt bij welke groep hoort.
+
+*Bron: L05 slide 55–58*
+
+
+### N51 · Dimensiereductie *(meerdere antwoorden mogelijk)*
+
+Which of the following are feature projection / transformation methods (they create new features), as opposed to feature selection? (Select all that apply)
+
+
+- ▫️ **A.** Selecting the top-k features by mutual information  
+  *Fout: top-k op mutual information is selectie: je houdt bestaande features.*
+- ✅ **B.** PCA  
+  *Goed: PCA maakt nieuwe assen als combinatie van features.*
+- ▫️ **C.** Selecting features with a chi-square test  
+  *Fout: chi-square-selectie houdt bestaande features over.*
+- ✅ **D.** LDA  
+  *Goed: LDA projecteert op nieuwe assen die klassen scheiden.*
+- ✅ **E.** Non-negative matrix factorization (NMF)  
+  *Goed: NMF ontbindt de matrix in nieuwe, niet-negatieve componenten.*
+- ✅ **F.** Autoencoder  
+  *Goed: de bottleneck-laag van een autoencoder is een nieuwe representatie.*
+
+**Antwoord:** B, D, E, F
+
+**Uitleg:** Bij feature selection hou je een deel van de originele features over (top-k op mutual information of chi-square, of op frequentie). Bij projectie of transformatie maak je nieuwe features als combinaties van de oude: PCA, NMF, LDA, t-SNE/UMAP en de bottleneck van een autoencoder. Redenen voor dimensiereductie: minder rekencomplexiteit, minder overfitting en visualisatie in 2D of 3D.
+
+**Simpel gezegd:** Selectie is een team kiezen uit bestaande spelers; projectie is nieuwe 'superspelers' samenstellen uit stukjes van alle spelers. PCA, NMF, LDA en autoencoders maken superspelers.
+
+*Bron: L04 slide 18, L05 slide 52–58*
+
+
+## L06–L07 · Process Modelling & Process Mining
+
+
+### N52 · Bedrijfsprocessen *(1 antwoord)*
+
+A company's recruitment and payroll process is which type of business process?
+
+
+- ▫️ **A.** Operational process  
+  *Fout: operationele processen vormen de kernwaardestroom, zoals productie en verkoop.*
+- ▫️ **B.** Management process  
+  *Fout: managementprocessen sturen het geheel, zoals strategie en governance.*
+- ✅ **C.** Supporting process  
+  *Goed: recruitment en salarisadministratie ondersteunen de kern; supporting.*
+- ▫️ **D.** Production process  
+  *Fout: 'production process' is geen van de drie typen uit de slides.*
+
+**Antwoord:** C
+
+**Uitleg:** Supporting processes ondersteunen de kernactiviteiten, zoals HR, recruitment, accounting, klantenservice en ICT-support. Operational processes vormen de primaire waardestroom (inkoop, productie, marketing en verkoop), en management processes sturen het geheel (corporate governance, strategie).
+
+**Simpel gezegd:** In een bakkerij is brood bakken en verkopen operationeel, de boekhouding en het aannemen van personeel ondersteunend, en beslissen of je een tweede filiaal opent management.
+
+*Bron: L06 slide 5*
+
+
+### N53 · Procesmodellen *(1 antwoord)*
+
+A consultant draws a process model of how invoices SHOULD be handled under new compliance rules, before the change is implemented. Which function of a process model is this?
+
+
+- ✅ **A.** Prescriptive  
+  *Goed: een model van hoe het zou móeten is prescriptief.*
+- ▫️ **B.** Conformance checking  
+  *Fout: conformance checking is een process-miningtaak, geen modelfunctie.*
+- ▫️ **C.** Explanatory  
+  *Fout: explanatory legt uit waarom het proces zo is ingericht.*
+- ▫️ **D.** Descriptive  
+  *Fout: descriptief beschrijft wat er nú gebeurt.*
+
+**Antwoord:** A
+
+**Uitleg:** Een prescriptief model schrijft voor wat er zou móeten gebeuren. Een descriptief model beschrijft wat er werkelijk gebeurt (bijvoorbeeld ontdekt met process mining), en een explanatory model legt uit waarom het proces zo is ontworpen. Conformance checking is een process-miningtaak, geen functie van een model.
+
+**Simpel gezegd:** Descriptief = een foto van hoe het gaat, prescriptief = een recept van hoe het moet, explanatory = de uitleg waarom het recept zo is.
+
+*Bron: L06 slide 7*
+
+
+### N54 · Petri nets *(meerdere antwoorden mogelijk)*
+
+Which statements about the structure and behaviour of (classical) Petri nets are correct? (Select all that apply)
+
+
+- ✅ **A.** Tokens can represent physical objects, information objects, or the state or condition of a process.  
+  *Goed: tokens zijn objecten, informatie of een toestand/conditie.*
+- ✅ **B.** Firing is atomic, and when several transitions are enabled only one fires at a time.  
+  *Goed: vuren is atomair en er vuurt telkens één transitie.*
+- ▫️ **C.** The total number of tokens in a net always stays the same.  
+  *Fout: het aantal tokens kan veranderen bij ongelijke aantallen inputs en outputs.*
+- ✅ **D.** Arcs are directed and always connect a place to a transition or a transition to a place.  
+  *Goed: een Petri net is bipartiet; arcs gaan altijd place ↔ transitie.*
+- ✅ **E.** A place can hold zero or more tokens.  
+  *Goed: places kunnen nul of meer tokens bevatten.*
+- ▫️ **F.** An arc may connect two places directly.  
+  *Fout: twee places mogen nooit direct verbonden zijn.*
+
+**Antwoord:** A, B, D, E
+
+**Uitleg:** Een Petri net is bipartiet: arcs lopen altijd van place naar transitie of andersom, nooit place–place of transitie–transitie. Vuren is atomair en er vuurt telkens één transitie. Het aantal tokens kán veranderen als een transitie meer of minder output- dan input-places heeft, dus C is fout. Tokens stellen objecten, informatie of een toestand voor; places zijn passief (buffer, locatie, toestand) en transities actief (gebeurtenis, transformatie, transport).
+
+**Simpel gezegd:** Zie een Petri net als een bordspel: vakjes (places) met pionnen (tokens) en actiekaarten (transities). Je kunt nooit van vakje naar vakje zonder een actiekaart te spelen.
+
+*Bron: L06 slide 32–37, 55–58*
+
+
+### N55 · Enabling & firing *(rekenvraag)*
+
+In the net below, p1 holds 2 tokens and p2 holds 1 token. Transition t has input places p1 and p2 and output place p3. What is the marking after t fires once, and is t still enabled?
+
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 150" width="100%" style="max-width:330px" role="img" aria-label="Petri net: p1 with 2 tokens and p2 with 1 token are inputs of t; p3 is its output" font-family="system-ui, sans-serif"><defs><marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#a1a1a6"/></marker></defs><line x1="56.4" y1="49.6" x2="148.0" y2="75.2" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr1)"/><line x1="56.4" y1="110.4" x2="148.0" y2="84.8" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr1)"/><line x1="182.0" y1="80.0" x2="273.0" y2="80.0" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr1)"/><circle cx="40" cy="45" r="17" fill="none" stroke="#f5f5f7" stroke-width="1.8"/><circle cx="34" cy="45" r="4.5" fill="#f5f5f7"/><circle cx="46" cy="45" r="4.5" fill="#f5f5f7"/><text x="40" y="77" text-anchor="middle" font-size="12" fill="#a1a1a6">p1</text><circle cx="40" cy="115" r="17" fill="none" stroke="#f5f5f7" stroke-width="1.8"/><circle cx="40" cy="115" r="5" fill="#f5f5f7"/><text x="40" y="147" text-anchor="middle" font-size="12" fill="#a1a1a6">p2</text><circle cx="290" cy="80" r="17" fill="none" stroke="#f5f5f7" stroke-width="1.8"/><text x="290" y="112" text-anchor="middle" font-size="12" fill="#a1a1a6">p3</text><rect x="148" y="63" width="34" height="34" rx="3" fill="rgba(10,132,255,0.18)" stroke="#0a84ff" stroke-width="1.8"/><text x="165" y="85" text-anchor="middle" font-size="13" font-weight="600" fill="#f5f5f7">t</text></svg>
+
+
+- ▫️ **A.** [p1², p2, p3]; t can fire again, because firing does not consume tokens  
+  *Fout: vuren consumeert wél tokens uit de input-places.*
+- ▫️ **B.** [p1, p3]; t is still enabled, because p1 still holds a token  
+  *Fout: alle input-places moeten een token hebben, en p2 is leeg.*
+- ▫️ **C.** [p3]; all tokens are consumed  
+  *Fout: er wordt maar één token per input-place verbruikt, dus p1 houdt er één.*
+- ✅ **D.** [p1, p3]; t is no longer enabled, because p2 is empty  
+  *Goed: p1 2→1, p2 1→0, p3 0→1; daarna is p2 leeg en t niet meer enabled.*
+
+**Antwoord:** D
+
+**Uitleg:** Een enabled transitie consumeert precies één token uit élke input-place en produceert één token in élke output-place. Dat p1 daarna nog een token heeft is niet genoeg: voor enabling moet elke input-place een token hebben. Daarom kan t hier maar één keer vuren.
+
+**Simpel gezegd:** t is 'een broodje maken' met inputs brood (p1: 2 stuks) en kaas (p2: 1 plak). Na één broodje heb je nog 1 brood maar geen kaas meer, dus een tweede broodje kan niet.
+
+**Berekening:**
+
+- t is enabled: p1 = 2 ≥ 1 en p2 = 1 ≥ 1
+- Vuren: p1 2 → 1, p2 1 → 0, p3 0 → 1 → **[p1, p3]**
+- p2 is leeg → t is **niet** meer enabled
+
+*Bron: L06 slide 34–35*
+
+
+### N56 · Netstructuren *(1 antwoord)*
+
+Which pattern do transitions A and D form in this Petri net?
+
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 170" width="100%" style="max-width:560px" role="img" aria-label="Petri net: p0 to A; A to p1 and p2; p1 to B to p3; p2 to C to p4; p3 and p4 to D; D to p5. One token in p0" font-family="system-ui, sans-serif"><defs><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#a1a1a6"/></marker></defs><line x1="47.0" y1="80.0" x2="83.0" y2="80.0" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr2)"/><line x1="117.0" y1="69.1" x2="155.7" y2="44.2" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr2)"/><line x1="117.0" y1="90.9" x2="155.7" y2="115.8" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr2)"/><line x1="187.0" y1="35.0" x2="253.0" y2="35.0" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr2)"/><line x1="187.0" y1="125.0" x2="253.0" y2="125.0" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr2)"/><line x1="287.0" y1="35.0" x2="353.0" y2="35.0" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr2)"/><line x1="287.0" y1="125.0" x2="353.0" y2="125.0" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr2)"/><line x1="384.8" y1="43.3" x2="433.0" y2="70.4" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr2)"/><line x1="384.8" y1="116.7" x2="433.0" y2="89.6" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr2)"/><line x1="467.0" y1="80.0" x2="513.0" y2="80.0" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr2)"/><circle cx="30" cy="80" r="17" fill="none" stroke="#f5f5f7" stroke-width="1.8"/><circle cx="30" cy="80" r="5" fill="#f5f5f7"/><text x="30" y="112" text-anchor="middle" font-size="12" fill="#a1a1a6">p0</text><circle cx="170" cy="35" r="17" fill="none" stroke="#f5f5f7" stroke-width="1.8"/><text x="170" y="67" text-anchor="middle" font-size="12" fill="#a1a1a6">p1</text><circle cx="170" cy="125" r="17" fill="none" stroke="#f5f5f7" stroke-width="1.8"/><text x="170" y="157" text-anchor="middle" font-size="12" fill="#a1a1a6">p2</text><circle cx="370" cy="35" r="17" fill="none" stroke="#f5f5f7" stroke-width="1.8"/><text x="370" y="67" text-anchor="middle" font-size="12" fill="#a1a1a6">p3</text><circle cx="370" cy="125" r="17" fill="none" stroke="#f5f5f7" stroke-width="1.8"/><text x="370" y="157" text-anchor="middle" font-size="12" fill="#a1a1a6">p4</text><circle cx="530" cy="80" r="17" fill="none" stroke="#f5f5f7" stroke-width="1.8"/><text x="530" y="112" text-anchor="middle" font-size="12" fill="#a1a1a6">p5</text><rect x="83" y="63" width="34" height="34" rx="3" fill="rgba(10,132,255,0.18)" stroke="#0a84ff" stroke-width="1.8"/><text x="100" y="85" text-anchor="middle" font-size="13" font-weight="600" fill="#f5f5f7">A</text><rect x="253" y="18" width="34" height="34" rx="3" fill="rgba(10,132,255,0.18)" stroke="#0a84ff" stroke-width="1.8"/><text x="270" y="40" text-anchor="middle" font-size="13" font-weight="600" fill="#f5f5f7">B</text><rect x="253" y="108" width="34" height="34" rx="3" fill="rgba(10,132,255,0.18)" stroke="#0a84ff" stroke-width="1.8"/><text x="270" y="130" text-anchor="middle" font-size="13" font-weight="600" fill="#f5f5f7">C</text><rect x="433" y="63" width="34" height="34" rx="3" fill="rgba(10,132,255,0.18)" stroke="#0a84ff" stroke-width="1.8"/><text x="450" y="85" text-anchor="middle" font-size="13" font-weight="600" fill="#f5f5f7">D</text></svg>
+
+
+- ✅ **A.** A is an AND-split and D an AND-join: B and C can happen in parallel, in any order  
+  *Goed: A splitst in twee parallelle takken, D wacht op beide.*
+- ▫️ **B.** A is an XOR-split and D an XOR-join: either B or C happens  
+  *Fout: een XOR-split is één place met meerdere uitgaande arcs; hier heeft transitie A twee output-places.*
+- ▫️ **C.** A and D form an iteration (loop)  
+  *Fout: er loopt geen pijl terug, dus er is geen lus.*
+- ▫️ **D.** A and D form a mutual exclusion  
+  *Fout: er is geen gedeelde place die maar één token doorlaat.*
+
+**Antwoord:** A
+
+**Uitleg:** Transitie A heeft twee output-places, dus na het vuren krijgen zowel B als C een token: dat is parallelisme (AND-split). D heeft twee input-places en kan pas vuren als B én C klaar zijn (AND-join). Bij een XOR-split heeft één place meerdere uitgaande arcs naar verschillende transities, zodat er maar één van die transities kan vuren.
+
+**Simpel gezegd:** Na het bestellen (A) gaan de keuken (B) en de bar (C) tegelijk aan de slag. De ober (D) brengt pas alles naar tafel als eten én drinken klaar zijn: AND-split en AND-join.
+
+**Berekening:**
+
+- A heeft output-places p1 én p2 → na A krijgen beide een token → B en C zijn tegelijk enabled (AND-split)
+- D heeft input-places p3 én p4 → D is pas enabled als B én C hebben gevuurd (AND-join)
+
+*Bron: L06 slide 59–63*
+
+
+### N57 · Netstructuren *(1 antwoord)*
+
+In this net, place p1 has two outgoing arcs (to B and to C). What does this construct model, and how is it drawn in BPMN?
+
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 170" width="100%" style="max-width:560px" role="img" aria-label="Petri net: p0 to A to p1; p1 has arcs to B and to C; B and C both lead to p2; p2 to D to p3" font-family="system-ui, sans-serif"><defs><marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#a1a1a6"/></marker></defs><line x1="47.0" y1="80.0" x2="83.0" y2="80.0" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr3)"/><line x1="117.0" y1="80.0" x2="153.0" y2="80.0" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr3)"/><line x1="185.5" y1="73.0" x2="253.0" y2="42.6" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr3)"/><line x1="185.5" y1="87.0" x2="253.0" y2="117.3" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr3)"/><line x1="287.0" y1="42.6" x2="354.5" y2="73.0" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr3)"/><line x1="287.0" y1="117.3" x2="354.5" y2="87.0" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr3)"/><line x1="387.0" y1="80.0" x2="433.0" y2="80.0" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr3)"/><line x1="467.0" y1="80.0" x2="513.0" y2="80.0" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr3)"/><circle cx="30" cy="80" r="17" fill="none" stroke="#f5f5f7" stroke-width="1.8"/><circle cx="30" cy="80" r="5" fill="#f5f5f7"/><text x="30" y="112" text-anchor="middle" font-size="12" fill="#a1a1a6">p0</text><circle cx="170" cy="80" r="17" fill="none" stroke="#f5f5f7" stroke-width="1.8"/><text x="170" y="112" text-anchor="middle" font-size="12" fill="#a1a1a6">p1</text><circle cx="370" cy="80" r="17" fill="none" stroke="#f5f5f7" stroke-width="1.8"/><text x="370" y="112" text-anchor="middle" font-size="12" fill="#a1a1a6">p2</text><circle cx="530" cy="80" r="17" fill="none" stroke="#f5f5f7" stroke-width="1.8"/><text x="530" y="112" text-anchor="middle" font-size="12" fill="#a1a1a6">p3</text><rect x="83" y="63" width="34" height="34" rx="3" fill="rgba(10,132,255,0.18)" stroke="#0a84ff" stroke-width="1.8"/><text x="100" y="85" text-anchor="middle" font-size="13" font-weight="600" fill="#f5f5f7">A</text><rect x="253" y="18" width="34" height="34" rx="3" fill="rgba(10,132,255,0.18)" stroke="#0a84ff" stroke-width="1.8"/><text x="270" y="40" text-anchor="middle" font-size="13" font-weight="600" fill="#f5f5f7">B</text><rect x="253" y="108" width="34" height="34" rx="3" fill="rgba(10,132,255,0.18)" stroke="#0a84ff" stroke-width="1.8"/><text x="270" y="130" text-anchor="middle" font-size="13" font-weight="600" fill="#f5f5f7">C</text><rect x="433" y="63" width="34" height="34" rx="3" fill="rgba(10,132,255,0.18)" stroke="#0a84ff" stroke-width="1.8"/><text x="450" y="85" text-anchor="middle" font-size="13" font-weight="600" fill="#f5f5f7">D</text></svg>
+
+
+- ▫️ **A.** A choice (XOR-split); in BPMN a parallel gateway (diamond with +)  
+  *Fout: de semantiek klopt, maar de parallel gateway (+) hoort bij AND, niet bij XOR.*
+- ✅ **B.** A choice (XOR-split): only one of B or C fires; in BPMN an exclusive gateway (diamond with ×)  
+  *Goed: B en C concurreren om één token (XOR); in BPMN een exclusive gateway (×).*
+- ▫️ **C.** An iteration: B and C fire repeatedly  
+  *Fout: er loopt geen pijl terug van p2 naar p1, dus geen lus.*
+- ▫️ **D.** Parallelism: both B and C fire; in BPMN a parallel gateway (diamond with +)  
+  *Fout: met één token in p1 kan maar één van beide vuren, dus niet parallel.*
+
+**Antwoord:** B
+
+**Uitleg:** Het ene token in p1 kan maar door één transitie worden geconsumeerd: B en C concurreren om hetzelfde token, dus er gebeurt precies één van beide (XOR-split); p2 met twee inkomende arcs is de XOR-join. In BPMN teken je dat met een exclusive gateway (ruit met ×); een AND-split (transitie met meerdere output-places) wordt een parallel gateway (ruit met +).
+
+**Simpel gezegd:** Bij de kassa kies je óf pinnen (B) óf contant (C), nooit allebei. Eén token, twee deuren: dat is een XOR-keuze, in BPMN een ruit met ×.
+
+**Berekening:**
+
+- p1 krijgt na A één token
+- B en C hebben allebei p1 als enige input → beide enabled, maar wie vuurt pakt het token → de ander is daarna niet meer enabled
+- B en C leggen allebei een token in p2 → XOR-join
+
+*Bron: L06 slide 63, L07 slide 4–6*
+
+
+### N58 · Petri net eigenschappen *(meerdere antwoorden mogelijk)*
+
+Consider the net with places p1, p2, p3 and transitions t1: p1 → p2, t2: p2 → p3 and t3: p3 → p1. Initially p1 holds 2 tokens. Which statements are correct? (Select all that apply)
+
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 220" width="100%" style="max-width:330px" role="img" aria-label="Petri net cycle p1 to t1 to p2 to t2 to p3 to t3 back to p1, with 2 tokens in p1" font-family="system-ui, sans-serif"><defs><marker id="arr4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#a1a1a6"/></marker></defs><line x1="77.0" y1="60.0" x2="148.0" y2="60.0" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr4)"/><line x1="182.0" y1="60.0" x2="253.0" y2="60.0" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr4)"/><line x1="261.6" y1="74.8" x2="239.7" y2="113.0" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr4)"/><line x1="213.0" y1="144.4" x2="178.0" y2="174.0" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr4)"/><line x1="152.0" y1="174.0" x2="117.0" y2="144.4" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr4)"/><line x1="90.3" y1="113.0" x2="68.4" y2="74.8" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr4)"/><circle cx="60" cy="60" r="17" fill="none" stroke="#f5f5f7" stroke-width="1.8"/><circle cx="54" cy="60" r="4.5" fill="#f5f5f7"/><circle cx="66" cy="60" r="4.5" fill="#f5f5f7"/><text x="60" y="92" text-anchor="middle" font-size="12" fill="#a1a1a6">p1</text><circle cx="270" cy="60" r="17" fill="none" stroke="#f5f5f7" stroke-width="1.8"/><text x="270" y="92" text-anchor="middle" font-size="12" fill="#a1a1a6">p2</text><circle cx="165" cy="185" r="17" fill="none" stroke="#f5f5f7" stroke-width="1.8"/><text x="165" y="217" text-anchor="middle" font-size="12" fill="#a1a1a6">p3</text><rect x="148" y="43" width="34" height="34" rx="3" fill="rgba(10,132,255,0.18)" stroke="#0a84ff" stroke-width="1.8"/><text x="165" y="65" text-anchor="middle" font-size="13" font-weight="600" fill="#f5f5f7">t1</text><rect x="213" y="113" width="34" height="34" rx="3" fill="rgba(10,132,255,0.18)" stroke="#0a84ff" stroke-width="1.8"/><text x="230" y="135" text-anchor="middle" font-size="13" font-weight="600" fill="#f5f5f7">t2</text><rect x="83" y="113" width="34" height="34" rx="3" fill="rgba(10,132,255,0.18)" stroke="#0a84ff" stroke-width="1.8"/><text x="100" y="135" text-anchor="middle" font-size="13" font-weight="600" fill="#f5f5f7">t3</text></svg>
+
+
+- ✅ **A.** The net is 2-bounded.  
+  *Goed: beide tokens kunnen tegelijk in één place staan, maximaal 2.*
+- ▫️ **B.** The net is a WF-net.  
+  *Fout: er is geen bron-place zonder inputs en geen eind-place zonder outputs.*
+- ✅ **C.** The net is deadlock-free.  
+  *Goed: er is altijd minstens één transitie enabled.*
+- ▫️ **D.** The net is safe.  
+  *Fout: een place kan 2 tokens bevatten, dus niet 1-bounded.*
+- ✅ **E.** Transition t1 is live.  
+  *Goed: vanuit elke marking kan t1 weer enabled worden.*
+
+**Antwoord:** A, C, E
+
+**Uitleg:** Beide tokens kunnen tegelijk in dezelfde place staan, dus het net is 2-bounded maar niet safe (safe = 1-bounded). Omdat de tokens rondgaan, is er in elke bereikbare marking een transitie enabled (deadlock-free) en kun je t1 altijd opnieuw enabled maken (live). Een WF-net heeft één bron-place i zonder inputs en één eind-place o zonder outputs; deze cyclus heeft die niet.
+
+**Simpel gezegd:** Twee speelgoedtreintjes op een rond spoor met drie stations: ze rijden eindeloos rond (deadlock-free, live), en soms staan ze samen op één station (2-bounded, niet safe).
+
+**Berekening:**
+
+- Bereikbare markings (aantal tokens in p1, p2, p3): (2,0,0), (1,1,0), (1,0,1), (0,2,0), (0,1,1), (0,0,2)
+- Max tokens in één place = 2 → **2-bounded**, niet safe
+- In elke marking is minstens één transitie enabled → **deadlock-free**
+- Vanuit elke marking kan p1 weer een token krijgen → t1 is **live**
+
+*Bron: L06 slide 71*
+
+
+### N59 · Petri net eigenschappen *(meerdere antwoorden mogelijk)*
+
+Consider the WF-net i → a → p → b → o, with one token in i. Which statements are correct according to the definitions in the lecture? (Select all that apply)
+
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 100" width="100%" style="max-width:420px" role="img" aria-label="WF-net i to a to p to b to o, one token in i" font-family="system-ui, sans-serif"><defs><marker id="arr5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#a1a1a6"/></marker></defs><line x1="47.0" y1="45.0" x2="103.0" y2="45.0" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr5)"/><line x1="137.0" y1="45.0" x2="193.0" y2="45.0" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr5)"/><line x1="227.0" y1="45.0" x2="283.0" y2="45.0" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr5)"/><line x1="317.0" y1="45.0" x2="373.0" y2="45.0" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr5)"/><circle cx="30" cy="45" r="17" fill="none" stroke="#f5f5f7" stroke-width="1.8"/><circle cx="30" cy="45" r="5" fill="#f5f5f7"/><text x="30" y="77" text-anchor="middle" font-size="12" fill="#a1a1a6">i</text><circle cx="210" cy="45" r="17" fill="none" stroke="#f5f5f7" stroke-width="1.8"/><text x="210" y="77" text-anchor="middle" font-size="12" fill="#a1a1a6">p</text><circle cx="390" cy="45" r="17" fill="none" stroke="#f5f5f7" stroke-width="1.8"/><text x="390" y="77" text-anchor="middle" font-size="12" fill="#a1a1a6">o</text><rect x="103" y="28" width="34" height="34" rx="3" fill="rgba(10,132,255,0.18)" stroke="#0a84ff" stroke-width="1.8"/><text x="120" y="50" text-anchor="middle" font-size="13" font-weight="600" fill="#f5f5f7">a</text><rect x="283" y="28" width="34" height="34" rx="3" fill="rgba(10,132,255,0.18)" stroke="#0a84ff" stroke-width="1.8"/><text x="300" y="50" text-anchor="middle" font-size="13" font-weight="600" fill="#f5f5f7">b</text></svg>
+
+
+- ▫️ **A.** Transition a is live.  
+  *Fout: a kan maar één keer vuren en daarna nooit meer.*
+- ✅ **B.** The net is safe.  
+  *Goed: elke place bevat hooguit één token.*
+- ▫️ **C.** The net is deadlock-free.  
+  *Fout: in de eindmarking [o] is geen transitie meer enabled.*
+- ✅ **D.** The net is sound.  
+  *Goed: safe, proper completion, option to complete en geen dode transities.*
+
+**Antwoord:** B, D
+
+**Uitleg:** Het net is safe en sound: er staat nooit meer dan één token in een place, vanuit elke marking kun je [o] bereiken, dan is o de enige gemarkeerde place, en elke transitie kan vuren. Volgens de strikte definitie is het níet deadlock-free: in de eindmarking [o] is geen enkele transitie enabled (een dead state). En a is niet live, want na één keer vuren kan a nooit meer enabled worden.
+
+**Simpel gezegd:** Een simpele bestelling (bestellen → leveren) eindigt netjes en zonder rommel: dat is sound. Maar aan het eind gebeurt er niets meer, dus volgens de strikte definitie is er een 'deadlock' in de eindtoestand.
+
+**Berekening:**
+
+- Markings: [i] → [p] → [o]
+- Max 1 token per place → safe
+- [o] is altijd bereikbaar, en dan de enige marking → proper completion + option to complete; a en b vuren allebei → sound
+- In [o] is niets enabled → **niet** deadlock-free
+- a kan na [p] nooit meer enabled worden → **niet** live
+
+*Bron: L06 slide 53, 71; L07 slide 53*
+
+
+### N60 · Soundness *(meerdere antwoorden mogelijk)*
+
+Which conditions together define a sound WF-net in the lecture? (Select all that apply)
+
+
+- ✅ **A.** Option to complete: from any reachable marking, it is possible to reach the output place  
+  *Goed: option to complete hoort bij soundness.*
+- ▫️ **B.** The net must contain at least one loop  
+  *Fout: een lus is niet verplicht voor soundness.*
+- ✅ **C.** No dead transitions: every transition can fire in some reachable marking  
+  *Goed: geen dode transities hoort bij soundness.*
+- ✅ **D.** Proper completion: if the output place is marked, it is the only marked place  
+  *Goed: proper completion hoort bij soundness.*
+- ▫️ **E.** Every place holds a token in the initial marking  
+  *Fout: alleen de bron-place i heeft aan het begin een token.*
+- ✅ **F.** Safe: places cannot hold multiple tokens at the same time  
+  *Goed: safe hoort bij soundness.*
+
+**Antwoord:** A, C, D, F
+
+**Uitleg:** Een sound WF-net is safe, heeft proper completion (als o gemarkeerd is, is o de enige gemarkeerde place), heeft de option to complete (je kunt altijd het einde bereiken) en heeft geen dode transities. Een lus is niet verplicht, en in een WF-net begint alleen de bron-place i met een token.
+
+**Simpel gezegd:** Een sound proces is een goed georganiseerde verhuizing: nooit twee bankstellen op één plek (safe), je komt altijd aan (option to complete), aan het eind staat er niets meer in de oude woning (proper completion), en elke klus wordt minstens één keer gedaan (geen dode transities).
+
+**Berekening:**
+
+- Sound WF-net = safe + proper completion + option to complete + no dead transitions
+- Check per eis met de reachability graph
+
+*Bron: L07 slide 53*
+
+
+### N61 · Reachability graph *(rekenvraag)*
+
+For the AND-net in the figure (initial marking [p0]), how many different markings does the reachability graph contain, including the initial and the final marking?
+
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 170" width="100%" style="max-width:560px" role="img" aria-label="Petri net: p0 to A; A to p1 and p2; p1 to B to p3; p2 to C to p4; p3 and p4 to D; D to p5. One token in p0" font-family="system-ui, sans-serif"><defs><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#a1a1a6"/></marker></defs><line x1="47.0" y1="80.0" x2="83.0" y2="80.0" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr2)"/><line x1="117.0" y1="69.1" x2="155.7" y2="44.2" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr2)"/><line x1="117.0" y1="90.9" x2="155.7" y2="115.8" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr2)"/><line x1="187.0" y1="35.0" x2="253.0" y2="35.0" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr2)"/><line x1="187.0" y1="125.0" x2="253.0" y2="125.0" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr2)"/><line x1="287.0" y1="35.0" x2="353.0" y2="35.0" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr2)"/><line x1="287.0" y1="125.0" x2="353.0" y2="125.0" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr2)"/><line x1="384.8" y1="43.3" x2="433.0" y2="70.4" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr2)"/><line x1="384.8" y1="116.7" x2="433.0" y2="89.6" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr2)"/><line x1="467.0" y1="80.0" x2="513.0" y2="80.0" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr2)"/><circle cx="30" cy="80" r="17" fill="none" stroke="#f5f5f7" stroke-width="1.8"/><circle cx="30" cy="80" r="5" fill="#f5f5f7"/><text x="30" y="112" text-anchor="middle" font-size="12" fill="#a1a1a6">p0</text><circle cx="170" cy="35" r="17" fill="none" stroke="#f5f5f7" stroke-width="1.8"/><text x="170" y="67" text-anchor="middle" font-size="12" fill="#a1a1a6">p1</text><circle cx="170" cy="125" r="17" fill="none" stroke="#f5f5f7" stroke-width="1.8"/><text x="170" y="157" text-anchor="middle" font-size="12" fill="#a1a1a6">p2</text><circle cx="370" cy="35" r="17" fill="none" stroke="#f5f5f7" stroke-width="1.8"/><text x="370" y="67" text-anchor="middle" font-size="12" fill="#a1a1a6">p3</text><circle cx="370" cy="125" r="17" fill="none" stroke="#f5f5f7" stroke-width="1.8"/><text x="370" y="157" text-anchor="middle" font-size="12" fill="#a1a1a6">p4</text><circle cx="530" cy="80" r="17" fill="none" stroke="#f5f5f7" stroke-width="1.8"/><text x="530" y="112" text-anchor="middle" font-size="12" fill="#a1a1a6">p5</text><rect x="83" y="63" width="34" height="34" rx="3" fill="rgba(10,132,255,0.18)" stroke="#0a84ff" stroke-width="1.8"/><text x="100" y="85" text-anchor="middle" font-size="13" font-weight="600" fill="#f5f5f7">A</text><rect x="253" y="18" width="34" height="34" rx="3" fill="rgba(10,132,255,0.18)" stroke="#0a84ff" stroke-width="1.8"/><text x="270" y="40" text-anchor="middle" font-size="13" font-weight="600" fill="#f5f5f7">B</text><rect x="253" y="108" width="34" height="34" rx="3" fill="rgba(10,132,255,0.18)" stroke="#0a84ff" stroke-width="1.8"/><text x="270" y="130" text-anchor="middle" font-size="13" font-weight="600" fill="#f5f5f7">C</text><rect x="433" y="63" width="34" height="34" rx="3" fill="rgba(10,132,255,0.18)" stroke="#0a84ff" stroke-width="1.8"/><text x="450" y="85" text-anchor="middle" font-size="13" font-weight="600" fill="#f5f5f7">D</text></svg>
+
+
+- ▫️ **A.** 5  
+  *Fout: 5 telt maar één volgorde van B en C.*
+- ▫️ **B.** 7  
+  *Fout: er zijn geen zeven verschillende bereikbare markings.*
+- ▫️ **C.** 4  
+  *Fout: 4 laat beide tussenmarkings na A weg.*
+- ✅ **D.** 6  
+  *Goed: [p0], [p1,p2], [p2,p3], [p1,p4], [p3,p4] en [p5].*
+
+**Antwoord:** D
+
+**Uitleg:** Een reachability graph heeft één knoop per bereikbare marking en één pijl per transitie die vuurt. Door het parallellisme kunnen B en C in beide volgordes vuren, wat twee tussenmarkings oplevert die samenkomen in [p3, p4]. Wie maar één volgorde volgt, telt er 5.
+
+**Simpel gezegd:** Twee vrienden (B en C) moeten elk één taak doen voordat jullie vertrekken (D). Ofwel B is eerst klaar, ofwel C: twee verschillende tussentoestanden, die samenkomen als beiden klaar zijn.
+
+**Berekening:**
+
+- [p0] —A→ [p1, p2]
+- [p1, p2] —B→ [p2, p3] en —C→ [p1, p4]
+- [p2, p3] —C→ [p3, p4] en [p1, p4] —B→ [p3, p4]
+- [p3, p4] —D→ [p5]
+- Markings: [p0], [p1,p2], [p2,p3], [p1,p4], [p3,p4], [p5] = **6** (met 6 pijlen)
+
+*Bron: L06 slide 49–53*
+
+
+### N62 · Reachability graph *(rekenvraag)*
+
+For the same AND-net (initial marking [p0]), which marking is NOT reachable?
+
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 170" width="100%" style="max-width:560px" role="img" aria-label="Petri net: p0 to A; A to p1 and p2; p1 to B to p3; p2 to C to p4; p3 and p4 to D; D to p5. One token in p0" font-family="system-ui, sans-serif"><defs><marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#a1a1a6"/></marker></defs><line x1="47.0" y1="80.0" x2="83.0" y2="80.0" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr2)"/><line x1="117.0" y1="69.1" x2="155.7" y2="44.2" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr2)"/><line x1="117.0" y1="90.9" x2="155.7" y2="115.8" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr2)"/><line x1="187.0" y1="35.0" x2="253.0" y2="35.0" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr2)"/><line x1="187.0" y1="125.0" x2="253.0" y2="125.0" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr2)"/><line x1="287.0" y1="35.0" x2="353.0" y2="35.0" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr2)"/><line x1="287.0" y1="125.0" x2="353.0" y2="125.0" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr2)"/><line x1="384.8" y1="43.3" x2="433.0" y2="70.4" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr2)"/><line x1="384.8" y1="116.7" x2="433.0" y2="89.6" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr2)"/><line x1="467.0" y1="80.0" x2="513.0" y2="80.0" stroke="#a1a1a6" stroke-width="1.6" marker-end="url(#arr2)"/><circle cx="30" cy="80" r="17" fill="none" stroke="#f5f5f7" stroke-width="1.8"/><circle cx="30" cy="80" r="5" fill="#f5f5f7"/><text x="30" y="112" text-anchor="middle" font-size="12" fill="#a1a1a6">p0</text><circle cx="170" cy="35" r="17" fill="none" stroke="#f5f5f7" stroke-width="1.8"/><text x="170" y="67" text-anchor="middle" font-size="12" fill="#a1a1a6">p1</text><circle cx="170" cy="125" r="17" fill="none" stroke="#f5f5f7" stroke-width="1.8"/><text x="170" y="157" text-anchor="middle" font-size="12" fill="#a1a1a6">p2</text><circle cx="370" cy="35" r="17" fill="none" stroke="#f5f5f7" stroke-width="1.8"/><text x="370" y="67" text-anchor="middle" font-size="12" fill="#a1a1a6">p3</text><circle cx="370" cy="125" r="17" fill="none" stroke="#f5f5f7" stroke-width="1.8"/><text x="370" y="157" text-anchor="middle" font-size="12" fill="#a1a1a6">p4</text><circle cx="530" cy="80" r="17" fill="none" stroke="#f5f5f7" stroke-width="1.8"/><text x="530" y="112" text-anchor="middle" font-size="12" fill="#a1a1a6">p5</text><rect x="83" y="63" width="34" height="34" rx="3" fill="rgba(10,132,255,0.18)" stroke="#0a84ff" stroke-width="1.8"/><text x="100" y="85" text-anchor="middle" font-size="13" font-weight="600" fill="#f5f5f7">A</text><rect x="253" y="18" width="34" height="34" rx="3" fill="rgba(10,132,255,0.18)" stroke="#0a84ff" stroke-width="1.8"/><text x="270" y="40" text-anchor="middle" font-size="13" font-weight="600" fill="#f5f5f7">B</text><rect x="253" y="108" width="34" height="34" rx="3" fill="rgba(10,132,255,0.18)" stroke="#0a84ff" stroke-width="1.8"/><text x="270" y="130" text-anchor="middle" font-size="13" font-weight="600" fill="#f5f5f7">C</text><rect x="433" y="63" width="34" height="34" rx="3" fill="rgba(10,132,255,0.18)" stroke="#0a84ff" stroke-width="1.8"/><text x="450" y="85" text-anchor="middle" font-size="13" font-weight="600" fill="#f5f5f7">D</text></svg>
+
+
+- ▫️ **A.** [p5]  
+  *Fout: [p5] is de eindmarking en is bereikbaar.*
+- ▫️ **B.** [p1, p4]  
+  *Fout: [p1, p4] is bereikbaar (C vuurt eerst).*
+- ✅ **C.** [p1, p3]  
+  *Goed: p1 en p3 liggen op dezelfde tak; die kunnen nooit tegelijk een token hebben.*
+- ▫️ **D.** [p2, p3]  
+  *Fout: [p2, p3] is bereikbaar (B vuurt eerst).*
+
+**Antwoord:** C
+
+**Uitleg:** p1 en p3 zijn twee toestanden van dezelfde tak (vóór en ná B): als B vuurt, verdwijnt het token uit p1 en verschijnt het in p3, dus ze kunnen nooit tegelijk een token hebben. De andere markings komen allemaal voor in de reachability graph.
+
+**Simpel gezegd:** Een pakketje ligt óf nog op het sorteercentrum (p1) óf al bij de klant (p3), nooit op beide plekken tegelijk. In elke tak staat steeds precies één token.
+
+**Berekening:**
+
+- Bereikbaar: [p0], [p1,p2], [p2,p3], [p1,p4], [p3,p4], [p5]
+- **[p1, p3]** staat er niet bij: dat zou twee tokens in de bovenste tak betekenen.
+
+*Bron: L06 slide 49–53*
+
+
+### N63 · Reachability graph *(rekenvraag)*
+
+Two traffic lights each have places red, green and orange, with transitions red→green, green→orange and orange→red; both start at red. A shared place x with one token is consumed by each red→green transition and produced by each orange→red transition. How many reachable markings are there with place x, and how many without it?
+
+
+- ✅ **A.** 5 with x, 9 without x  
+  *Goed: met x hooguit één licht niet-rood (5 markings), zonder x 3 × 3 = 9.*
+- ▫️ **B.** 3 with x, 6 without x  
+  *Fout: 3 en 6 komen niet uit de combinaties van twee lichten met drie kleuren.*
+- ▫️ **C.** 4 with x, 9 without x  
+  *Fout: met x zijn het er 5: rood/rood plus vier toestanden waarin één licht groen of oranje is.*
+- ▫️ **D.** 9 with x, 9 without x  
+  *Fout: met x zijn combinaties zoals groen/groen juist uitgesloten.*
+
+**Antwoord:** A
+
+**Uitleg:** Place x werkt als mutex: een licht kan alleen op groen als het token in x ligt, en geeft het pas terug als het weer op rood springt. Zo sluit je de gevaarlijke toestanden uit waarin beide lichten tegelijk groen of oranje zijn (mutual exclusion). Zonder x zijn de lichten onafhankelijk: 3 × 3 = 9 combinaties.
+
+**Simpel gezegd:** Place x is de 'praatstok' op een kruispunt: alleen wie hem vasthoudt, mag op groen. Zo kunnen nooit beide richtingen tegelijk groen krijgen.
+
+**Berekening:**
+
+- Zonder x: 3 · 3 = **9**
+- Met x: (rood, rood), (groen, rood), (oranje, rood), (rood, groen), (rood, oranje) = **5**
+
+*Bron: L06 slide 41–48, 66–67*
+
+
+### N64 · BPMN *(meerdere antwoorden mogelijk)*
+
+Which translations between BPMN and Petri nets are correct? (Select all that apply)
+
+
+- ▫️ **A.** An exclusive gateway becomes a transition with several output places  
+  *Fout: een transitie met meerdere output-places is een AND-split, geen XOR.*
+- ✅ **B.** A BPMN activity (rounded rectangle) becomes a (labelled) transition  
+  *Goed: activiteiten worden transities.*
+- ✅ **C.** The start event (thin circle) corresponds to the source place i that holds the initial token  
+  *Goed: het startevent hoort bij de bron-place i met het begin-token.*
+- ✅ **D.** A parallel gateway (diamond with +) used as a split becomes a transition with several output places (AND-split)  
+  *Goed: een AND-split is een transitie met meerdere output-places.*
+- ✅ **E.** An exclusive gateway (diamond with ×) used as a split becomes a place with several outgoing arcs (XOR-split)  
+  *Goed: een XOR-split is een place met meerdere uitgaande arcs.*
+- ▫️ **F.** A sequence flow (solid arrow) becomes a token  
+  *Fout: een sequence flow wordt een arc (met eventueel een place), geen token.*
+
+**Antwoord:** B, C, D, E
+
+**Uitleg:** Activiteiten zijn de actieve elementen en worden transities; de start- en eindevents horen bij de bron-place i en eind-place o van een WF-net. Een AND-gateway is een transitie die tegelijk tokens naar meerdere places stuurt, en een XOR-gateway een place waaruit maar één van meerdere transities het token kan pakken. Een sequence flow wordt een arc (eventueel met een tussenliggende place), geen token.
+
+**Simpel gezegd:** BPMN is de 'presentatieversie' voor managers, een Petri net de 'technische tekening'. Ruit met + = alles tegelijk (AND), ruit met × = één van de opties (XOR), afgeronde rechthoek = een taak (transitie).
+
+*Bron: L07 slide 3–7, 13*
+
+
+### N65 · Play-In / Play-Out / Replay *(1 antwoord)*
+
+Match the terms: (1) building a process model from an event log; (2) generating example traces by 'playing' a model, for example in a simulation; (3) running the traces of a real log through a model to check conformance or add frequencies and times.
+
+
+- ▫️ **A.** (1) Play-Out, (2) Play-In, (3) Replay  
+  *Fout: Play-In en Play-Out zijn omgedraaid.*
+- ▫️ **B.** (1) Replay, (2) Play-Out, (3) Play-In  
+  *Fout: Replay en Play-In zijn omgedraaid.*
+- ✅ **C.** (1) Play-In, (2) Play-Out, (3) Replay  
+  *Goed: log → model is Play-In, model → gedrag is Play-Out, log op model is Replay.*
+- ▫️ **D.** (1) Play-In, (2) Replay, (3) Play-Out  
+  *Fout: Replay en Play-Out zijn omgedraaid.*
+
+**Antwoord:** C
+
+**Uitleg:** Play-In leidt een model af uit voorbeeldgedrag (process discovery), Play-Out genereert gedrag uit een model (simulatie of een workflow-engine), en Replay speelt een echte log af op een model. Replay gebruik je voor conformance checking, het repareren van modellen, het toevoegen van frequenties en tijden, en voor voorspellingen (operational support).
+
+**Simpel gezegd:** Play-In: een recept afleiden door te kijken hoe mensen koken. Play-Out: volgens het recept zelf gaan koken. Replay: iemands kookfilmpje naast het recept leggen om te zien waar hij afwijkt.
+
+*Bron: L07 slide 23–26*
+
+
+### N66 · Event logs & XES *(meerdere antwoorden mogelijk)*
+
+Which statements about event logs, XES and dotted charts are correct? (Select all that apply)
+
+
+- ✅ **A.** In a dotted chart, the horizontal axis shows time, each row is a case, and the colour indicates the activity  
+  *Goed: tijd horizontaal, cases verticaal, kleur per activiteit.*
+- ✅ **B.** A dotted chart can show absolute or relative time  
+  *Goed: een dotted chart kan absolute of relatieve tijd tonen.*
+- ✅ **C.** XES (eXtensible Event Stream) is the IEEE standard format for storing event logs, supported by tools such as ProM  
+  *Goed: XES is de IEEE-standaard voor event logs, ondersteund door ProM.*
+- ▫️ **D.** XES is a process modelling notation, like BPMN  
+  *Fout: XES is een opslagformaat voor logs, geen modelleertaal.*
+- ▫️ **E.** An event log contains negative examples: behaviour that is not allowed  
+  *Fout: een event log bevat alleen positieve voorbeelden.*
+- ✅ **F.** Each event relates to precisely one case, and the events within a case are ordered  
+  *Goed: elk event hoort bij precies één case, en binnen een case zijn events geordend.*
+
+**Antwoord:** A, B, C, F
+
+**Uitleg:** Een event log groepeert events per case (bijvoorbeeld één klantklacht); elk event hoort bij precies één case en heeft attributen als activiteit, tijd, resource en kosten. XES is het standaard opslagformaat voor zulke logs (IEEE, opvolger van MXML), en een dotted chart zet cases tegen de tijd met kleur per activiteit. XES is geen modelleertaal, en een event log bevat alleen positieve voorbeelden; dat is juist een van de redenen waarom process mining lastig is.
+
+**Simpel gezegd:** Een event log is het 'logboek' van een pakketdienst: per pakketje (case) alle scans in volgorde, met tijd en medewerker. XES is het standaardformaat van dat logboek, en een dotted chart zet alle pakketjes als stippellijnen op een tijdlijn.
+
+*Bron: L07 slide 28–42, 93*
+
+
+### N67 · α-algoritme *(meerdere antwoorden mogelijk)*
+
+For the event log L = [⟨a,b,c,f⟩³, ⟨a,c,b,f⟩², ⟨a,d,e,f⟩⁴], which log-based ordering relations are correct? (Select all that apply)
+
+
+- ✅ **A.** d → e  
+  *Goed: d > e maar nooit e > d, dus d → e.*
+- ▫️ **B.** a → f  
+  *Fout: a en f staan nooit direct achter elkaar, dus a # f.*
+- ✅ **C.** b ∥ c  
+  *Goed: b > c en c > b, dus b ∥ c.*
+- ✅ **D.** b # e  
+  *Goed: b en e volgen elkaar nooit direct op, dus b # e.*
+- ✅ **E.** a > b  
+  *Goed: in ⟨a,b,c,f⟩ volgt b direct op a.*
+- ▫️ **F.** e → d  
+  *Fout: de causaliteit loopt van d naar e, niet andersom.*
+
+**Antwoord:** A, C, D, E
+
+**Uitleg:** Kijk eerst naar directe opvolging (>): b staat direct voor c én c direct voor b, dus b ∥ c. d > e maar nooit e > d, dus d → e (causaal), en b en e volgen elkaar nooit direct op, dus b # e. a en f staan nooit direct achter elkaar, dus a # f en niet a → f.
+
+**Simpel gezegd:** Kijk naar wie direct achter wie in de rij staat. Staan b en c in beide volgordes, dan doen ze het 'tegelijk' (∥). Staat d altijd vóór e, dan is d de oorzaak (→). Staan ze nooit naast elkaar, dan hebben ze niets met elkaar te maken (#).
+
+**Berekening:**
+
+- Directe opvolging (>): a>b, a>c, a>d, b>c, c>b, b>f, c>f, d>e, e>f
+- Footprint: a→b, a→c, a→d, b→f, c→f, d→e, e→f, **b∥c**, alle andere paren #
+
+
+*Bron: L07 slide 59–63*
+
+
+### N68 · α-algoritme *(rekenvraag)*
+
+Apply the α-algorithm to the same log L = [⟨a,b,c,f⟩³, ⟨a,c,b,f⟩², ⟨a,d,e,f⟩⁴]. How many places does the resulting Petri net α(L) have, including the input place iL and the output place oL?
+
+
+- ✅ **A.** 7  
+  *Goed: 5 maximale pairs in Y_L plus iL en oL = 7.*
+- ▫️ **B.** 13  
+  *Fout: 13 telt alle 11 pairs uit X_L in plaats van alleen de maximale.*
+- ▫️ **C.** 5  
+  *Fout: 5 vergeet de input-place iL en de output-place oL.*
+- ▫️ **D.** 6  
+  *Fout: 6 vergeet één van de maximale pairs of één van iL/oL.*
+
+**Antwoord:** A
+
+**Uitleg:** Elke maximale pair (A, B) in Y_L wordt precies één place, met arcs vanuit alle transities in A en naar alle transities in B; daarna komen er nog een input-place iL en een output-place oL bij. b en c staan nooit samen in één set omdat ze parallel zijn (b ∥ c). Wie alle niet-maximale pairs uit X_L meetelt komt op 13, en wie iL en oL vergeet op 5.
+
+**Simpel gezegd:** Elke maximale 'overdrachtsregel' (van groep A naar groep B) wordt één wachtruimte (place) in het net. Tel die wachtruimtes en vergeet de voordeur (iL) en achterdeur (oL) niet.
+
+**Berekening:**
+
+- Directe opvolging (>): a>b, a>c, a>d, b>c, c>b, b>f, c>f, d>e, e>f
+- Footprint: a→b, a→c, a→d, b→f, c→f, d→e, e→f, **b∥c**, alle andere paren #
+- T_L = {a, b, c, d, e, f}, T_I = {a}, T_O = {f}
+- X_L (11 pairs): ({a},{b}), ({a},{c}), ({a},{d}), ({a},{b,d}), ({a},{c,d}), ({b},{f}), ({c},{f}), ({e},{f}), ({b,e},{f}), ({c,e},{f}), ({d},{e})
+- Y_L (maximaal): ({a},{b,d}), ({a},{c,d}), ({d},{e}), ({b,e},{f}), ({c,e},{f}) → 5
+- Places = 5 + iL + oL = **7**
+
+*Bron: L07 slide 65–73*
+
+
+### N69 · α-algoritme *(rekenvraag)*
+
+For the same log L = [⟨a,b,c,f⟩³, ⟨a,c,b,f⟩², ⟨a,d,e,f⟩⁴], which pair belongs to Y_L (the set of maximal pairs)?
+
+
+- ✅ **A.** ({a}, {b, d})  
+  *Goed: a → b, a → d en b # d, en het pair is niet verder uit te breiden.*
+- ▫️ **B.** ({a}, {b})  
+  *Fout: ({a}, {b}) zit in X_L, maar ({a}, {b, d}) is groter, dus niet maximaal.*
+- ▫️ **C.** ({b, c}, {f})  
+  *Fout: b ∥ c, en elementen binnen A moeten # zijn.*
+- ▫️ **D.** ({a}, {b, c})  
+  *Fout: b ∥ c, en elementen binnen B moeten # zijn.*
+
+**Antwoord:** A
+
+**Uitleg:** Een pair (A, B) zit in X_L als elke activiteit in A causaal vóór elke activiteit in B staat, en de activiteiten binnen A en binnen B onderling # zijn. ({a}, {b}) zit wel in X_L, maar is niet maximaal omdat ({a}, {b, d}) groter is; Y_L bevat alleen de maximale pairs. b en c mogen nooit samen in één set, omdat ze parallel (∥) zijn en dus niet #.
+
+**Simpel gezegd:** Een place in α(L) zegt: 'na a komt óf b óf d'. Daarom mogen in één set alleen activiteiten staan die elkaar uitsluiten (#), en je neemt steeds de grootst mogelijke set.
+
+**Berekening:**
+
+- Directe opvolging (>): a>b, a>c, a>d, b>c, c>b, b>f, c>f, d>e, e>f
+- Footprint: a→b, a→c, a→d, b→f, c→f, d→e, e→f, **b∥c**, alle andere paren #
+- ({a},{b,d}): a→b, a→d en b#d ✓, en niet uit te breiden → **in Y_L**
+- ({a},{b}) ⊂ ({a},{b,d}) → niet maximaal
+- {b, c}: b∥c, niet # → niet toegestaan
+
+*Bron: L07 slide 66–71*
+
+
+### N70 · Kwaliteit van procesmodellen *(1 antwoord)*
+
+Two discovered models for the same event log: model 1 is a 'flower model' that allows any activity in any order; model 2 lists exactly the observed traces as separate paths. Which assessment is correct?
+
+
+- ▫️ **A.** Both models are ideal, because they can replay every trace in the log.  
+  *Fout: perfecte fitness alleen maakt een model nog niet goed.*
+- ✅ **B.** Model 1 has perfect fitness but very poor precision (underfitting); model 2 has high fitness and precision but poor generalization (overfitting) and is not simple.  
+  *Goed: flower = underfitting (fitness 1, slechte precision); exacte traces = overfitting.*
+- ▫️ **C.** Model 1 has perfect precision; model 2 has perfect generalization.  
+  *Fout: het flower model heeft juist de slechtste precision.*
+- ▫️ **D.** Both models have poor fitness.  
+  *Fout: beide modellen kunnen alle traces in de log afspelen, dus fitness is hoog.*
+
+**Antwoord:** B
+
+**Uitleg:** Het flower model kan elke trace afspelen (fitness = 1), maar staat ook allerlei gedrag toe dat nooit is gezien, dus de precision is slecht (underfitting). Een model dat alleen exact de geziene traces toestaat is precies maar generaliseert niet naar nieuw, plausibel gedrag (overfitting) en wordt bovendien groot en complex. Een goed model balanceert de vier eisen: fitness, precision, generalization en simplicity.
+
+**Simpel gezegd:** Het flower model is een menukaart waarop 'alles in elke volgorde' staat: niets is fout, maar je weet ook niets. Het andere model is een lijst van alle bestellingen van gisteren: precies, maar morgen bestelt iemand iets nieuws.
+
+*Bron: L07 slide 58, 81–92*
+
+
+### N71 · Noise & incompleteness *(1 antwoord)*
+
+Case A: a few traces show 'pay compensation' before 'register request' because of a logging error. Case B: the log contains only 20 traces, so some valid orderings of parallel activities were never recorded. What are these?
+
+
+- ▫️ **A.** A = incompleteness, B = noise  
+  *Fout: de definities zijn omgedraaid.*
+- ✅ **B.** A = noise, B = incompleteness  
+  *Goed: foutieve registraties zijn noise; te weinig traces is incompleteness.*
+- ▫️ **C.** Both are noise  
+  *Fout: ontbrekende volgordes door een te kleine log zijn geen noise maar incompleteness.*
+- ▫️ **D.** Both are examples of underfitting  
+  *Fout: underfitting is een eigenschap van een model, niet van de log.*
+
+**Antwoord:** B
+
+**Uitleg:** Noise is zeldzaam, niet-representatief gedrag in de log (zoals foutieve registraties) dat je niet in je model wilt. Incompleteness betekent dat de log te weinig gedrag bevat om alle onderliggende structuren te ontdekken; bij parallelle activiteiten groeit het aantal mogelijke volgordes snel. Discovery-algoritmen nemen aan dat de log een representatieve steekproef is, en beide fenomenen verstoren dat.
+
+**Simpel gezegd:** Noise is een tikfout in het logboek ('betaald vóór geregistreerd'). Incompleteness is een logboek dat maar één week beslaat, zodat zeldzame maar normale routes er nog niet in staan.
+
+*Bron: L07 slide 80*
+
+
+## Papers · Utts (2003) & Jordan & Mitchell (2015)
+
+
+### N72 · Utts: oorzaak & gevolg *(1 antwoord)*
+
+Headline: 'Coffee drinkers live longer, study of 400,000 adults finds.' The study was observational. Which conclusion is justified?
+
+
+- ▫️ **A.** The result must be wrong, because observational studies are always biased.  
+  *Fout: observationeel onderzoek is niet per se fout, het laat alleen geen causale conclusie toe.*
+- ▫️ **B.** Drinking more coffee will make you live longer, because the sample is very large.  
+  *Fout: een grote steekproef lost confounding niet op.*
+- ▫️ **C.** Causation is proven because the effect is statistically significant.  
+  *Fout: significantie bewijst geen oorzaak-gevolgrelatie.*
+- ✅ **D.** Coffee drinking is associated with a longer life, but we cannot conclude that it causes it: confounders such as health, income or lifestyle may explain the link.  
+  *Goed: observationeel onderzoek toont een verband, maar confounders kunnen het verklaren.*
+
+**Antwoord:** D
+
+**Uitleg:** Alleen een (groot) gerandomiseerd experiment laat een causale conclusie toe; bij een observationeel onderzoek kunnen confounding variables zowel het koffiedrinken als de levensduur beïnvloeden. Een grote steekproef of significantie lost dat niet op. Utts' voorbeeld is 'Prayer can lower blood pressure', waarbij gezondere mensen ook simpelweg vaker naar de kerk kunnen gaan.
+
+**Simpel gezegd:** In zomers worden meer ijsjes verkocht én verdrinken meer mensen. IJs veroorzaakt geen verdrinking: het warme weer (confounder) zit achter allebei.
+
+*Bron: Utts (2003) §3*
+
+
+### N73 · Utts: praktische significantie *(1 antwoord)*
+
+A study of 507,125 military recruits finds a highly significant difference in height between recruits born in spring and in autumn: 0.6 cm. The headline says 'Spring birthday confers height advantage'. What is the main issue?
+
+
+- ▫️ **A.** The study had too little power to detect the difference.  
+  *Fout: met 507,125 rekruten is de power juist enorm.*
+- ▫️ **B.** A difference of 0.6 cm can never be statistically significant.  
+  *Fout: met zo'n grote steekproef kan een klein verschil wel degelijk significant zijn.*
+- ✅ **C.** With a very large sample even a tiny difference becomes statistically significant; 0.6 cm has little practical importance.  
+  *Goed: bij een half miljoen mensen wordt zelfs 0.6 cm significant, maar praktisch is het onbelangrijk.*
+- ▫️ **D.** This is an example of confusion of the inverse.  
+  *Fout: confusion of the inverse gaat over omgedraaide conditionele kansen.*
+
+**Antwoord:** C
+
+**Uitleg:** Statistische significantie zegt alleen dat een verschil waarschijnlijk niet op toeval berust, niet dat het groot of belangrijk is. Met een half miljoen rekruten wordt zelfs 0.6 cm significant, maar dat is in de praktijk geen 'height advantage'. Lage power speelt juist bij kleine steekproeven.
+
+**Simpel gezegd:** Een nieuwe tandpasta maakt tanden 'significant witter' in een studie met 100.000 mensen, maar het verschil is met het blote oog niet te zien. Significant betekent 'waarschijnlijk echt', niet 'belangrijk'.
+
+*Bron: Utts (2003) §4*
+
+
+### N74 · Utts: lage power *(1 antwoord)*
+
+A small pilot study with 40 participants finds no statistically significant effect of a new sales training, and the newspaper writes 'Training has no effect'. What is the problem?
+
+
+- ✅ **A.** 'No significant effect' is not the same as 'no effect': with a small sample the power is low, so a real effect may be missed; look at the (wide) confidence interval.  
+  *Goed: niet significant bij een kleine steekproef betekent vaak 'te weinig power', niet 'geen effect'.*
+- ▫️ **B.** The study is biased because the questions were badly worded.  
+  *Fout: er wordt niets gezegd over slecht geformuleerde vragen.*
+- ▫️ **C.** The effect is significant but not practically important.  
+  *Fout: dit gaat over het omgekeerde probleem (te grote steekproef).*
+- ▫️ **D.** The study proves the training is useless, because p > 0.05.  
+  *Fout: p > 0.05 bewijst niet dat er geen effect is.*
+
+**Antwoord:** A
+
+**Uitleg:** Een kleine steekproef heeft weinig power: ook als er een echt effect is, wordt het vaak niet significant. Kijk daarom naar de steekproefgrootte en het betrouwbaarheidsinterval; een breed interval betekent 'we weten het niet', niet 'geen effect'. Utts' voorbeeld: de mammografie-studie bij vrouwen van 40–49 meldde 'geen reductie', terwijl het interval (0.85–1.39) zowel winst als verlies toeliet.
+
+**Simpel gezegd:** Als je met een vergrootglas naar sterren zoekt en er geen ziet, bewijst dat niet dat er geen sterren zijn; je instrument was te zwak. Een kleine studie is zo'n vergrootglas.
+
+*Bron: Utts (2003) §5*
+
+
+### N75 · Utts: survey bias *(1 antwoord)*
+
+A Gallup poll found 68% in favour of teaching creationism 'ALONG WITH evolution' but only 40% 'INSTEAD OF evolution'. In another survey, asking about dating frequency before 'How happy are you with life in general?' made the two answers strongly related. What do these examples show?
+
+
+- ▫️ **A.** The sample sizes were too small.  
+  *Fout: Gallup ondervroeg meer dan 1,000 mensen; de steekproef is niet het probleem.*
+- ▫️ **B.** Coincidences are more common than people think.  
+  *Fout: toevalligheden hebben niets met enquêtevragen te maken.*
+- ▫️ **C.** Average is not the same as normal.  
+  *Fout: gemiddeld versus normaal gaat over natuurlijke variatie.*
+- ✅ **D.** The wording and the order of survey questions can strongly bias the results.  
+  *Goed: formulering en volgorde van vragen sturen de antwoorden.*
+
+**Antwoord:** D
+
+**Uitleg:** Kleine verschillen in formulering ('along with' versus 'instead of') geven totaal andere percentages, die elk kamp naar zijn hand kan zetten. En de volgorde van vragen beïnvloedt hoe mensen een latere vraag interpreteren ('gegeven wat je net over daten zei, hoe gelukkig ben je?'). Andere bronnen van bias zijn volunteer response en sociaal wenselijke antwoorden.
+
+**Simpel gezegd:** 'Wil je een gratis dessert erbij?' krijgt meer ja dan 'Wil je een dessert in plaats van je hoofdgerecht?'. Zelfde dessert, andere formulering, ander antwoord.
+
+*Bron: Utts (2003) §6*
+
+
+### N76 · Utts: toevalligheden *(rekenvraag)*
+
+An event has a one-in-a-million chance of happening to a given person on a given day. With about 6 billion people in the world, roughly how many people experience it every day?
+
+
+- ▫️ **A.** About 1  
+  *Fout: 1 zou gelden voor 1 miljoen mensen, niet 6 miljard.*
+- ✅ **B.** About 6,000  
+  *Goed: 6 miljard × 1/1.000.000 = 6.000 mensen per dag.*
+- ▫️ **C.** About 600,000  
+  *Fout: 600,000 is honderd keer te veel.*
+- ▫️ **D.** About 6  
+  *Fout: 6 is duizend keer te weinig.*
+
+**Antwoord:** B
+
+**Uitleg:** Een gebeurtenis die voor één persoon extreem onwaarschijnlijk is, gebeurt bij zoveel mensen toch dagelijks duizenden keren. De vraag 'wat is de kans dat dit precies mij overkomt' is de verkeerde; relevant is 'wat is de kans dat iets vergelijkbaars ergens iemand overkomt'. Zo is de kans dat iemand in de VS binnen zeven jaar twee keer een staatsloterij wint ongeveer fifty-fifty.
+
+**Simpel gezegd:** De kans dat jij vandaag een oude klasgenoot tegenkomt in een buitenlandse stad is klein. De kans dat íémand op de wereld dat vandaag overkomt is bijna 100%.
+
+**Berekening:**
+
+- n · p = 6,000,000,000 × 1/1,000,000 = **6,000** mensen per dag
+
+*Bron: Utts (2003) §7*
+
+
+### N77 · Utts: confusion of the inverse *(rekenvraag)*
+
+A disease affects 2% of a population. A test detects 90% of sick people and gives a false positive for 5% of healthy people. A random person tests positive. What is the probability that this person actually has the disease?
+
+
+- ▫️ **A.** 95%  
+  *Fout: 95% is de specificiteit (1 − 5%), niet de gevraagde kans.*
+- ▫️ **B.** 2%  
+  *Fout: 2% is de prevalentie vóór de test; een positieve test verhoogt de kans.*
+- ✅ **C.** ≈ 27%  
+  *Goed: 180 echt-positieven van de 670 positieven ≈ 27%.*
+- ▫️ **D.** 90%  
+  *Fout: 90% is P(positief | ziek), de omgekeerde kans: confusion of the inverse.*
+
+**Antwoord:** C
+
+**Uitleg:** Veel mensen (en artsen) verwarren P(ziek | positief) met P(positief | ziek) = 90%: dat is confusion of the inverse. Omdat de ziekte zeldzaam is, zijn er veel meer gezonde mensen, en hun 5% vals-positieven (490) is groter dan het aantal zieken met een positieve test (180). In Utts' mammografievoorbeeld was het juiste antwoord maar 7.5%, terwijl de meeste artsen ongeveer 75% gokten.
+
+**Simpel gezegd:** Een inbraakalarm dat bijna nooit een inbraak mist, maar ook af en toe bij een kat afgaat. Omdat er veel meer katten dan inbrekers zijn, is een alarm meestal een kat.
+
+**Berekening:**
+
+| | Test + | Test − | Totaal |
+|---|---|---|---|
+| Ziek | 180 | 20 | 200 |
+| Gezond | 490 | 9,310 | 9,800 |
+| Totaal | 670 | 9,330 | 10,000 |
+
+P(ziek | +) = 180 / 670 ≈ **0.269 ≈ 27%**
+
+*Bron: Utts (2003) §8*
+
+
+### N78 · Utts: gemiddeld vs. normaal *(1 antwoord)*
+
+A company blames an odour problem on 'abnormal' rainfall: 170% of the average. Over 1951–1997, the five-number summary of yearly rainfall (in inches) is 6.1, 12.1, 16.7, 25.4, 37.4, and this year had 29.7 inches. What is the flaw in the reasoning?
+
+
+- ▫️ **A.** 29.7 inches is an outlier, so the rainfall was indeed abnormal.  
+  *Fout: 29.7 ligt onder het historische maximum van 37.4 en is geen uitschieter.*
+- ✅ **B.** Average is not the same as normal: rainfall naturally varies a lot, and 29.7 inches is well within the normal range.  
+  *Goed: 29.7 ligt tussen Q3 en het maximum, dus binnen het normale bereik.*
+- ▫️ **C.** The data are observational, so no conclusion at all is possible.  
+  *Fout: je kunt prima beschrijven of een waarde binnen het gebruikelijke bereik valt.*
+- ▫️ **D.** The median should have been used instead of the five-number summary.  
+  *Fout: de mediaan alleen verandert niets aan de conclusie; het gaat om de spreiding.*
+
+**Antwoord:** B
+
+**Uitleg:** Natuurlijke variabiliteit hoort bij 'normaal': 29.7 inch ligt tussen het derde kwartiel (25.4) en het maximum (37.4) van de afgelopen decennia. Dat het 170% van het gemiddelde is, maakt het nog niet abnormaal; 'gemiddeld' is één getal, 'normaal' is een bereik.
+
+**Simpel gezegd:** Je lengte is 'normaal' als je 1,85 m bent, ook al is het gemiddelde 1,80 m. Normaal is een bereik, gemiddeld is één punt.
+
+*Bron: Utts (2003) §9*
+
+
+### N79 · Jordan & Mitchell: paradigma's *(1 antwoord)*
+
+A system learns to play a video game. It is never told the correct move; it only receives a reward or penalty after its actions. Which machine-learning paradigm is this?
+
+
+- ▫️ **A.** Supervised learning  
+  *Fout: supervised learning krijgt voor elke input het juiste antwoord.*
+- ✅ **B.** Reinforcement learning  
+  *Goed: alleen een beloning of straf, niet de juiste actie: reinforcement learning.*
+- ▫️ **C.** Semi-supervised learning  
+  *Fout: semi-supervised combineert gelabelde en ongelabelde data.*
+- ▫️ **D.** Unsupervised learning  
+  *Fout: unsupervised learning krijgt helemaal geen feedback.*
+
+**Antwoord:** B
+
+**Uitleg:** Bij reinforcement learning zit de informatie tussen supervised en unsupervised in: het systeem krijgt alleen een signaal of een actie goed of fout was, niet wat de juiste actie was. Supervised learning heeft voor elke input het juiste antwoord (label), unsupervised learning heeft geen labels, en semi-supervised combineert gelabelde met ongelabelde data.
+
+**Simpel gezegd:** Een hond leren zitten: je zegt niet precies hoe hij zijn spieren moet bewegen, je geeft alleen een snoepje als het goed gaat. Dat is reinforcement learning.
+
+*Bron: Jordan & Mitchell (2015)*
+
+
+### N80 · Jordan & Mitchell: paradigma's *(1 antwoord)*
+
+A model for classifying medical images may choose which unlabelled images it sends to a radiologist for labelling, so that it learns the most from as few labels as possible. Which learning setting is this?
+
+
+- ✅ **A.** Active learning  
+  *Goed: het model kiest zelf welke voorbeelden het laat labelen: active learning.*
+- ▫️ **B.** Reinforcement learning  
+  *Fout: reinforcement learning leert van beloningen voor acties.*
+- ▫️ **C.** Unsupervised learning  
+  *Fout: er worden wel labels gebruikt, dus niet unsupervised.*
+- ▫️ **D.** Semi-supervised learning  
+  *Fout: semi-supervised gebruikt ongelabelde data, maar kiest niet zelf wat er gelabeld wordt.*
+
+**Antwoord:** A
+
+**Uitleg:** Bij active learning mag het algoritme zelf datapunten kiezen en de 'trainer' (hier de radioloog) gericht om het label vragen. Semi-supervised learning gebruikt gelabelde én ongelabelde data samen, maar kiest niet zelf wat er gelabeld wordt; reinforcement learning leert van beloningen voor acties.
+
+**Simpel gezegd:** Active learning is een student die de docent alleen de vragen stelt waar hij echt over twijfelt, in plaats van het hele boek uitgelegd te krijgen.
+
+*Bron: Jordan & Mitchell (2015)*
+
+
+### N81 · Jordan & Mitchell: causaliteit & privacy *(1 antwoord)*
+
+According to Jordan & Mitchell, what do causal modeling and differential privacy aim at?
+
+
+- ▫️ **A.** Causal modeling maximises predictive accuracy; differential privacy removes names from the data.  
+  *Fout: namen weghalen is geen differential privacy, en causal modeling gaat niet om maximale accuracy.*
+- ✅ **B.** Causal modeling goes beyond predictive relations to find which variables causally influence others; differential privacy ensures an observer of the output cannot reliably infer whether a particular individual supplied data.  
+  *Goed: causal modeling zoekt echte oorzaken; differential privacy beschermt individuen in de output.*
+- ▫️ **C.** Both are methods to make recommendation systems faster.  
+  *Fout: geen van beide gaat over de snelheid van recommenders.*
+- ▫️ **D.** Causal modeling finds as many correlations as possible; differential privacy encrypts all data.  
+  *Fout: correlaties verzamelen is geen causal modeling, en differential privacy is geen encryptie.*
+
+**Antwoord:** B
+
+**Uitleg:** Causal modeling probeert verder te gaan dan voorspellende verbanden: welke variabelen beïnvloeden andere écht? Differential privacy definieert een probabilistisch kanaal tussen data en buitenwereld, zodat je uit de output niet betrouwbaar kunt afleiden of een specifiek persoon in de data zat. Dat levert een afweging op tussen privacy en nauwkeurigheid; alleen namen weghalen is géén differential privacy.
+
+**Simpel gezegd:** Causal modeling vraagt 'werkt dit medicijn écht?' in plaats van 'nemen gezonde mensen het vaker?'. Differential privacy voegt zoveel ruis toe dat niemand kan zien of jóuw gegevens in de statistiek zitten.
+
+*Bron: Jordan & Mitchell (2015)*
+
+
+### N82 · Jordan & Mitchell: PAC learning *(1 antwoord)*
+
+What does the 'probably approximately correct' (PAC) learning framework study?
+
+
+- ▫️ **A.** A clustering algorithm for unlabelled data  
+  *Fout: PAC is een theoretisch kader, geen clusteralgoritme.*
+- ✅ **B.** How error rates, training-set size and other parameters of a learning algorithm relate when the computation must run in polynomial time  
+  *Goed: PAC koppelt foutkans, datahoeveelheid en complexiteit aan een polynomiaal rekenbudget.*
+- ▫️ **C.** A visualisation method for high-dimensional data  
+  *Fout: PAC is geen visualisatiemethode.*
+- ▫️ **D.** A method to collect labels through crowdsourcing  
+  *Fout: PAC heeft niets met crowdsourcing te maken.*
+
+**Antwoord:** B
+
+**Uitleg:** PAC learning is een theoretisch kader dat statistische grootheden (foutkans, aantal datapunten, complexiteit van de hypotheseklasse) koppelt aan rekenkracht: wat kun je leren binnen een polynomiaal tijdsbudget? 'Probably' slaat op een hoge kans en 'approximately correct' op een kleine fout. Het is geen algoritme, labelmethode of visualisatie.
+
+**Simpel gezegd:** PAC beantwoordt 'hoeveel voorbeelden heb ik nodig om met 95% zekerheid (probably) een model met hooguit 5% fout (approximately correct) te leren, in redelijke tijd?'.
+
+*Bron: Jordan & Mitchell (2015)*
+
+
+### N83 · Jordan & Mitchell: recommenders *(1 antwoord)*
+
+Which description of a recommendation system matches the paper?
+
+
+- ✅ **A.** A machine-learning system based on data that link users to items (purchases, ratings, clicks), which predicts which other items a user will like, for example with collaborative filtering  
+  *Goed: een recommender leert uit gebruiker–item-data welke items iemand leuk zal vinden.*
+- ▫️ **B.** A rule-based expert system that works without any data  
+  *Fout: een recommender is juist datagedreven, geen regelsysteem.*
+- ▫️ **C.** A system that ranks users by their privacy risk  
+  *Fout: het rangschikt items voor gebruikers, geen gebruikers op privacyrisico.*
+- ▫️ **D.** A reinforcement-learning agent that plays games against users  
+  *Fout: een recommender speelt geen spellen tegen gebruikers.*
+
+**Antwoord:** A
+
+**Uitleg:** Een recommender systeem leert uit gegevens die gebruikers koppelen aan items (aankopen, ratings, kliks) en voorspelt welke andere items een gebruiker waarschijnlijk interessant vindt, vaak door patronen van vergelijkbare gebruikers te benutten (collaborative filtering). Netflix en Amazon zijn klassieke voorbeelden; het is een datagedreven ML-systeem, geen regelsysteem.
+
+**Simpel gezegd:** Netflix ziet dat mensen die net als jij 'Breaking Bad' keken ook 'Ozark' leuk vonden, en raadt jou dat dus aan. Dat is collaborative filtering.
+
+*Bron: Jordan & Mitchell (2015)*
