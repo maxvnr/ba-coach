@@ -38,13 +38,22 @@ export default function Study({ state, setState, forced }) {
     setState((s) => applyResult(s, q.id, result).state);
     setOutcome({ result, msg: o.msg });
   };
+  /** "Geen idee": reveal the answer, count it as wrong so it comes back after 2 questions. */
+  const giveUp = () => {
+    if (!q || outcome) return;
+    const result = { ...grade(q, []), unknown: true };
+    setSelected([]);
+    setState((s) => applyResult(s, q.id, result).state);
+    setOutcome({ result, msg: "Geen probleem: lees de uitleg goed. Deze vraag komt na 2 andere vragen terug, dan probeer je het zelf." });
+  };
   const next = () => open(pickNext(state, filter, cur?.id));
 
   useEffect(() => {
     const onKey = (e) => {
       if (["TEXTAREA", "INPUT"].includes(document.activeElement?.tagName) || e.ctrlKey || e.metaKey || e.altKey || !q) return;
       const n = Number(e.key);
-      if (!outcome && n >= 1 && n <= q.options.length) { e.preventDefault(); toggle(q.options[n - 1].id); }
+      if (!outcome && e.key === "0") { e.preventDefault(); giveUp(); }
+      else if (!outcome && n >= 1 && n <= q.options.length) { e.preventDefault(); toggle(q.options[n - 1].id); }
       else if (e.key === "Enter") { e.preventDefault(); outcome ? next() : submit(); }
       else if (outcome && (e.key === "n" || e.key === "N")) { e.preventDefault(); next(); }
     };
@@ -81,8 +90,9 @@ export default function Study({ state, setState, forced }) {
             {!outcome ? (
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <Btn onClick={submit} disabled={!selected.length}>Inleveren</Btn>
+                <Btn variant="secondary" onClick={giveUp}>Geen idee</Btn>
                 <span className="text-[13px] text-fg-3">
-                  {isMulti(q) ? "Kies alle juiste opties." : "Kies één optie."} <Kbd>1</Kbd>–<Kbd>{q.options.length}</Kbd> om te kiezen, <Kbd>Enter</Kbd> om in te leveren
+                  {isMulti(q) ? "Kies alle juiste opties." : "Kies één optie."} <Kbd>1</Kbd>–<Kbd>{q.options.length}</Kbd> kiezen, <Kbd>Enter</Kbd> inleveren, <Kbd>0</Kbd> geen idee
                 </span>
               </div>
             ) : (
@@ -103,9 +113,10 @@ export default function Study({ state, setState, forced }) {
 }
 
 export function ResultBanner({ q, result, msg }) {
-  const tone = result.exact ? "bg-ok/12 text-ok ring-ok/30" : result.partial ? "bg-warn/12 text-warn ring-warn/30" : "bg-bad/12 text-red-term ring-bad/30";
-  const title = result.exact ? "Goed!" : result.partial ? "Deels goed" : "Helaas, fout";
-  const detail = isMulti(q) && !result.exact
+  const tone = result.unknown ? "bg-accent/10 text-accent ring-accent/30"
+    : result.exact ? "bg-ok/12 text-ok ring-ok/30" : result.partial ? "bg-warn/12 text-warn ring-warn/30" : "bg-bad/12 text-red-term ring-bad/30";
+  const title = result.unknown ? `Geen idee: het juiste antwoord is ${q.correct.join(" + ")}` : result.exact ? "Goed!" : result.partial ? "Deels goed" : "Helaas, fout";
+  const detail = isMulti(q) && !result.exact && !result.unknown
     ? ` ${result.hits} van ${q.correct.length} juiste opties gekozen${result.wrong ? `, ${result.wrong} instinker${result.wrong > 1 ? "s" : ""} aangevinkt` : ""}.`
     : "";
   return (
