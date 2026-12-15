@@ -18,9 +18,9 @@ export function defaultState() {
       { id: "dinner", label: "Dinner", start: "18:30", min: 45 },
     ],
     readyMin: 30, // breakfast and getting ready on the exam morning
-    travelMin: 70, // door to exam room: bike to Delft station, train, walk in Leiden, buffer
+    travelMin: 45, // door to exam room: bike to Delft station, train, walk in Leiden
     travelLabel: "Travel Delft → Leiden",
-    chats: {}, mockHistory: [], startedAt: Date.now(), settingsV: 3,
+    chats: {}, mockHistory: [], startedAt: Date.now(), settingsV: 4,
   };
 }
 
@@ -36,14 +36,20 @@ export function loadState() {
 
 /**
  * v3 (v2 never ran because of a merge-order bug): the exam is at 12:00, not 09:00, and the alarm moved to 08:30.
+ * v4: travel 70 → 45 min.
  * Only touches values that still hold the old defaults.
  */
 function migrate(s) {
-  if ((s.settingsV ?? 1) >= 3) return s;
-  const out = { ...s, settingsV: 3 };
-  const d = new Date(s.examAt);
-  if (s.examAt && d.getHours() === 9 && d.getMinutes() === 0) { d.setHours(12); out.examAt = d.getTime(); }
-  if (s.wakeTime === "07:00") out.wakeTime = "08:30";
+  const v = s.settingsV ?? 1;
+  if (v >= 4) return s;
+  const out = { ...s, settingsV: 4 };
+  if (v < 3) {
+    const d = new Date(s.examAt);
+    if (s.examAt && d.getHours() === 9 && d.getMinutes() === 0) { d.setHours(12); out.examAt = d.getTime(); }
+    if (s.wakeTime === "07:00") out.wakeTime = "08:30";
+  }
+  // v4: you leave for Leiden at 11:15, so 45 min door to exam room instead of 70.
+  if ((s.travelMin ?? 70) === 70) out.travelMin = 45;
   return out;
 }
 
@@ -174,13 +180,20 @@ export function markLearned(state, id) {
   return { ...state, items: { ...state.items, [id]: { ...prev, learned: true } } };
 }
 
-/** The 5 lowest-mastery questions not yet practised since waking up. */
+const lastSeen = (p) => (p.history || []).at(-1)?.ts ?? 0;
+
+/**
+ * Exam morning: every exam question once more, also the exam-ready ones.
+ * Weak questions first (lowest mastery), then the rest by how long ago you last saw them.
+ */
 export function morningQueue(state, items, now = Date.now()) {
   const { wake, exam } = dayTimes(state);
   if (now < wake || now >= exam) return [];
   const P = (i) => progressOf(state, i.id);
-  const lowest = items.exam.filter((i) => P(i).mastery != null).sort((a, b) => P(a).mastery - P(b).mastery).slice(0, 5);
-  return lowest.filter((i) => ((P(i).history || []).at(-1)?.ts ?? 0) < wake);
+  const todo = items.exam.filter((i) => lastSeen(P(i)) < wake);
+  const weak = todo.filter((i) => statusOf(P(i)) === "weak").sort((a, b) => (P(a).mastery ?? 0) - (P(b).mastery ?? 0));
+  const rest = todo.filter((i) => statusOf(P(i)) !== "weak").sort((a, b) => lastSeen(P(a)) - lastSeen(P(b)));
+  return [...weak, ...rest];
 }
 
 /** Decide the next item. Returns {id, mode, reason} or null when everything is exam-ready. */
@@ -197,8 +210,14 @@ export function pickNext(state, items, currentId, now = Date.now()) {
   const bonusOpen = bonusAllowed ? open(items.bonus) : [];
   const unseenBonus = bonusAllowed ? items.bonus.filter((i) => S(i) === "new") : [];
 
+  const morning = morningQueue(state, items, now);
+  const morningDone = items.exam.length - morning.length;
+  const { wake } = dayTimes(state);
+  const tries = (i) => (P(i).history || []).filter((h) => h.ts >= wake).length;
   const tiers = [
-    [morningQueue(state, items, now), "Morning round"],
+    // A question that scored < 6 this morning gets one more go after 2 others.
+    [morning.length ? examOpen.filter((i) => S(i) === "weak" && due(i) && tries(i) === 1).sort(byDue) : [], "Weak question is back"],
+    [morning, `Morning round · ${morningDone + 1} of ${items.exam.length}`],
     // All new exam questions first; reviews wait until every question has been seen once.
     [unseenExam, "New question"],
     [examOpen.filter((i) => S(i) === "weak" && due(i)).sort(byDue), "Weak question is back"],

@@ -110,6 +110,8 @@ function allocate(tasks, from, busy) {
   return { segments, end: t };
 }
 
+const mode0 = (now, wake, exam) => (now >= wake && now < exam ? "morning" : "other");
+
 /** Blocks on the clock from now until the exam, plus one line of advice. */
 export function dayPlan(state, items, stats, now = Date.now()) {
   const { exam, wake, bed } = dayTimes(state);
@@ -119,7 +121,11 @@ export function dayPlan(state, items, stats, now = Date.now()) {
   const depart = exam - (state.travelMin ?? 0) * MIN;
   const readyEnd = Math.min(wake + (state.readyMin ?? 0) * MIN, depart);
   const morningStart = Math.max(now, readyEnd);
-  const morningLen = Math.min(5 * work.pace.reviewMin + 5, Math.max(0, (depart - morningStart) / MIN));
+  // Morning round: all 20 once more, until it's time to leave.
+  const morningLeft = mode0(now, wake, exam) === "morning" ? morningQueue(state, items, now).length : items.exam.length;
+  const morningAvail = Math.max(0, (depart - morningStart) / MIN);
+  const morningLen = Math.min(morningLeft * work.pace.reviewMin, morningAvail);
+  const morningFit = Math.min(morningLeft, Math.floor(morningAvail / work.pace.reviewMin));
   let mode, advice, slackMin = null;
 
   if (now < bed) {
@@ -160,17 +166,21 @@ export function dayPlan(state, items, stats, now = Date.now()) {
     advice = { tone: "bad", text: `Past bedtime → sleep now. Morning round at ${fmtTime(readyEnd)}.` };
   } else if (now < exam) {
     mode = "morning";
-    const left = morningQueue(state, items, now).length;
+    const perQ = morningLeft ? morningAvail / morningLeft : 0;
     advice = now >= depart
       ? { tone: "ok", text: "Time to go → put the app away. You've got this." }
-      : { tone: "ok", text: `${left ? `Morning round → ${left} weakest questions.` : "Round done → read the cheat sheet."} Leave at ${fmtTime(depart)}.` };
+      : !morningLeft
+        ? { tone: "good", text: `Round done → weak ones again, then the cheat sheet. Leave at ${fmtTime(depart)}.` }
+        : morningFit >= morningLeft
+          ? { tone: "good", text: `${morningLeft} questions left, ~${perQ.toFixed(1)} min each. Leave at ${fmtTime(depart)}.` }
+          : { tone: "bad", text: `${morningLeft} left, ~${morningFit} fit at your pace → keep answers short (~${perQ.toFixed(1)} min each). Weakest and oldest come first.` };
   } else {
     mode = "after";
     advice = { tone: "ok", text: "Exam time passed. Set a new one in Settings." };
   }
   if (mode !== "after") {
     if ((state.readyMin ?? 0) > 0 && now < readyEnd) blocks.push({ key: "fixed", label: "Breakfast & get ready", detail: `${state.readyMin} min`, start: Math.max(now, wake), end: readyEnd });
-    if (morningLen >= 1) blocks.push({ key: "morning", label: "Morning round", detail: "5 weakest", start: morningStart, end: morningStart + morningLen * MIN });
+    if (morningLen >= 1) blocks.push({ key: "morning", label: "Morning round", detail: `all ${items.exam.length} · weak & oldest first`, start: morningStart, end: morningStart + morningLen * MIN });
     if ((state.travelMin ?? 0) > 0 && now < exam) blocks.push({ key: "fixed", label: state.travelLabel || "Travel to exam", detail: `leave ${fmtTime(depart)}`, start: Math.max(now, depart), end: exam });
     blocks.push({ key: "exam", label: "Exam", detail: "", start: exam, end: exam });
     if (mode !== "morning" && morningLen < 5) {
