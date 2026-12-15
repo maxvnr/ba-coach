@@ -381,8 +381,8 @@ e("N32", ["Goed: elke fold traint op 9/10 = 900, en leave-one-out maakt 1000 mod
           "Fout: leave-one-out heeft evenveel folds als datapunten, dus 1000.",
           "Fout: je kunt niet op alle 1000 trainen én testen in dezelfde fold."],
   "Stel tien vrienden maken samen een quiz: elke ronde is één vriend de quizmaster (test) en spelen de andere negen (training). Bij leave-one-out is elke speler één keer quizmaster.")
-e("N33", ["Goed: Grad-CAM verklaart één voorspelling en heeft de interne gradiënten van een netwerk nodig.",
-          "Fout: Grad-CAM verklaart één afbeelding (lokaal) en werkt niet op elk model.",
+e("N33", ["Goed: Grad-CAM verklaart één voorspelling met de eigen gradiënten van het netwerk; op de slide staat het bij model intrinsic / local.",
+          "Fout: Grad-CAM verklaart één afbeelding (lokaal) en werkt niet als black box op elk model.",
           "Fout: in tegenstelling tot LIME heeft Grad-CAM toegang tot het netwerk nodig.",
           "Fout: Random Forest-importances zijn globaal en intrinsiek; Grad-CAM is lokaal."],
   "Grad-CAM legt een warmtekaart over een foto: 'hier keek het netwerk naar toen het zei: dit is een hond'. Dat werkt alleen bij netwerken waar je in de lagen kunt kijken.")

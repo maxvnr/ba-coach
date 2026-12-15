@@ -107,6 +107,13 @@ def xor(c):
     return [h1, h2, y]
 
 
+def perceptron_fn(w, b):
+    """Name the logical function a step unit (1 if w·x + b > 0) computes on {0,1}²."""
+    table = tuple(int(w[0] * x1 + w[1] * x2 + b > 0) for x1 in (0, 1) for x2 in (0, 1))
+    names = {(0, 0, 0, 1): "AND", (0, 1, 1, 1): "OR", (0, 1, 1, 0): "XOR", (1, 1, 1, 0): "NAND", (1, 0, 0, 0): "NOR"}
+    return names.get(table, str(table))
+
+
 def softmax(c):
     e = [math.exp(v) for v in c["z"]]
     return e[c["i"]] / sum(e)
@@ -327,6 +334,21 @@ def compute(c):
         tp = c["prevalence"] * c["sensitivity"]
         fp = (1 - c["prevalence"]) * c["fpr"]
         return tp / (tp + fp)
+    if k == "logistic":
+        z = sum(w * x for w, x in zip(c["w"], c["x"])) + c["b"]
+        p = sigmoid(z)
+        return [p, 1 if p > 0.5 else 0]
+    if k == "perceptron":
+        return [perceptron_fn(c["w"], b) for b in c["biases"]]
+    if k == "mse":
+        mse = sum((a - b) ** 2 for a, b in zip(c["yhat"], c["y"])) / len(c["y"])
+        return [mse, math.sqrt(mse)]
+    if k == "petri_maxfire":
+        m, n = c["marking"], 0
+        while (en := enabled(c["net"], m)):
+            assert len(en) == 1, "only defined for a single transition"
+            m, n = fire(c["net"], m, en[0]), n + 1
+        return [n, mkey(m)]
     if k == "petri_fire":
         m = c["marking"]
         for t in c["fire"]:
@@ -354,6 +376,15 @@ def truth_of(q):
         if c.get("output") == "places":
             return [close(o["val"], a["places"]) for o in q["options"]], f"{a['places']} places, |X_L|={len(a['XL'])}, |Y_L|={len(a['YL'])}"
         return [alpha_claim(a, o["claim"]) for o in q["options"]], f"Y_L={[(sorted(A), sorted(B)) for A, B in a['YL']]}"
+    if k == "petri_states":
+        seen, edges = reach(c["net"], c["marking"])
+        dead = {x for x in seen if not edges[x]}
+        home = {x for x in seen if all(can_reach(edges, y, lambda z, x=x: z == x) for y in seen)}
+
+        def holds(claim):
+            (key, m), = claim.items()
+            return m in (dead if key == "dead" else home)
+        return [holds(o["claim"]) for o in q["options"]], f"dead={sorted(dead)}, home={sorted(home)}"
     if k == "unreachable":
         seen, _ = reach(c["net"], c["marking"])
         return [o["val"] not in seen for o in q["options"]], f"reachable: {sorted(seen)}"

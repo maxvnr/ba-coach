@@ -762,10 +762,10 @@ Q("N32", "L04", "Cross-validation", "calc",
 
 Q("N33", "L04", "XAI", "single",
   "How is Grad-CAM, which highlights the image regions a CNN used for its prediction, best classified?",
-  ["Local and model-specific: it explains one prediction and needs the gradients and layers of a neural network",
+  ["Local and model-intrinsic (model-specific): it explains one prediction using the gradients and layers of the neural network itself",
    "Global and model-agnostic", "Local and model-agnostic, just like LIME",
    "Global and model-intrinsic, like the feature importances of a Random Forest"], "A",
-  "Grad-CAM en saliency maps (pixel attribution) verklaren één specifieke voorspelling (lokaal) en gebruiken de interne gradiënten van een neuraal netwerk, dus ze werken niet op elk model. "
+  "Grad-CAM en saliency maps (pixel attribution) verklaren één specifieke voorspelling (lokaal) en gebruiken de interne gradiënten van het neurale netwerk zelf; op de slide 'Types of XAI' staat Grad-CAM daarom in het vak model intrinsic / local. "
   "LIME en SHAP zijn model-agnostisch (ze behandelen het model als black box), terwijl de feature importances van een Random Forest een globale, model-intrinsieke uitleg zijn.",
   ref="L04 slide 32, 41–42")
 
@@ -1382,8 +1382,14 @@ def shuffle_options():
 def main():
     ids = [q["id"] for q in QUESTIONS]
     assert len(ids) == len(set(ids)), "duplicate ids"
+    import coverage_questions
+    coverage_questions.add(Q, O, fig, {"NET_SEQ": NET_SEQ, "FIG_SEQ": FIG_SEQ})
     enrich()
     shuffle_options()
+    import re
+    for q in QUESTIONS:  # lecture tag for per-lecture reporting
+        m = re.search(r"\bL0(\d)", q["ref"])
+        q["lecture"] = f"L0{m.group(1)}" if m else q["module"]
     data = {"version": 1, "course": "Business Analytics (Leiden, 2026-2027)", "modules": MODULE_ORDER, "module_names": MODULE_NAME,
             "questions": QUESTIONS}
     (ROOT / "data").mkdir(exist_ok=True)

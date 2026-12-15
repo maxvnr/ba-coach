@@ -59,7 +59,8 @@
     "C": "Fout: zonder uitschieters zijn mean en median ongeveer gelijk; dan is de mediaan niet extra informatief.",
     "D": "Fout: bij scheve data met uitschieters is de mediaan juist wél informatiever."
    },
-   "simple_example": "Tien mensen in een café verdienen €3.000; dan loopt een miljardair binnen. Het gemiddelde inkomen schiet naar miljoenen, de mediaan blijft €3.000. Ezelsbruggetje: de mediaan 'staat in het midden van de rij' en trekt zich niets aan van één reus achteraan."
+   "simple_example": "Tien mensen in een café verdienen €3.000; dan loopt een miljardair binnen. Het gemiddelde inkomen schiet naar miljoenen, de mediaan blijft €3.000. Ezelsbruggetje: de mediaan 'staat in het midden van de rij' en trekt zich niets aan van één reus achteraan.",
+   "lecture": "L01"
   },
   {
    "id": "W02",
@@ -103,7 +104,8 @@
     "C": "Fout: 120 + 100 + 60 + 35 + 10 = 325, dus het totaal klopt.",
     "D": "Goed: er staan geen labels of schaalwaarden op de y-as."
    },
-   "simple_example": "Stel dat je je weekuitgaven per dag in een grafiek zet en daarnaast een staaf 'hele week'. Die laatste staaf is zo hoog dat alle dagen piepklein lijken, terwijl hij iets totaal anders meet. Totalen horen in een apart getal of een aparte grafiek."
+   "simple_example": "Stel dat je je weekuitgaven per dag in een grafiek zet en daarnaast een staaf 'hele week'. Die laatste staaf is zo hoog dat alle dagen piepklein lijken, terwijl hij iets totaal anders meet. Totalen horen in een apart getal of een aparte grafiek.",
+   "lecture": "L02"
   },
   {
    "id": "W03",
@@ -160,7 +162,8 @@
     "B": "Goed: 10 van de 20 echte katten zijn gevonden, dus recall = 1/2.",
     "C": "Fout: recall 1 zou betekenen dat geen enkele kat als hond is geclassificeerd, maar dat gebeurde 10 keer."
    },
-   "simple_example": "Denk aan een zoekhond die katten moet vinden: recall is 'hoeveel van alle katten in het huis heb je gevonden?'. Er waren er 20, hij vond er 10, dus de helft. Ezelsbruggetje: Recall = Real (kolom van de echte klasse)."
+   "simple_example": "Denk aan een zoekhond die katten moet vinden: recall is 'hoeveel van alle katten in het huis heb je gevonden?'. Er waren er 20, hij vond er 10, dus de helft. Ezelsbruggetje: Recall = Real (kolom van de echte klasse).",
+   "lecture": "L03"
   },
   {
    "id": "W04",
@@ -209,7 +212,8 @@
     "B": "Fout: dit is TP/(TP+FN), de recall (kolom), niet de precision.",
     "C": "Goed: rij 'Predicted 1' geeft 52 goed van 64 voorspellingen, dus 0.8125."
    },
-   "simple_example": "Precision is 'als het alarm afgaat, hoe vaak klopt het dan?'. Het model riep 64 keer 'label 1' en had 52 keer gelijk. Ezelsbruggetje: Precision = Predicted (rij van wat het model zei)."
+   "simple_example": "Precision is 'als het alarm afgaat, hoe vaak klopt het dan?'. Het model riep 64 keer 'label 1' en had 52 keer gelijk. Ezelsbruggetje: Precision = Predicted (rij van wat het model zei).",
+   "lecture": "L03"
   },
   {
    "id": "W05",
@@ -258,7 +262,8 @@
     "B": "Goed: van de 60 echte items met label 1 zijn er 52 gevonden, dus ≈ 0.866.",
     "C": "Fout: dit is TP/(TP+FP), de precision (rij), al staat er 'Recall' voor."
    },
-   "simple_example": "Recall is 'van alle echte gevallen, hoeveel heb je er gevangen?'. Een visnet dat 52 van de 60 vissen vangt heeft recall 0.87, los van hoeveel rommel er nog meer in het net zit."
+   "simple_example": "Recall is 'van alle echte gevallen, hoeveel heb je er gevangen?'. Een visnet dat 52 van de 60 vissen vangt heeft recall 0.87, los van hoeveel rommel er nog meer in het net zit.",
+   "lecture": "L03"
   },
   {
    "id": "W06",
@@ -301,7 +306,8 @@
     "C": "Goed: dit is géén voordeel, want voor veel specifieke taken bestaat er geen benchmark.",
     "D": "Fout: vergelijken met anderen is precies wat benchmarks mogelijk maken."
    },
-   "simple_example": "Een benchmark is als een gestandaardiseerd examen: iedereen maakt dezelfde toets, dus je kunt scores vergelijken. Maar voor het specifieke probleem van jouw bedrijf (bijvoorbeeld klachten over jouw product) bestaat zo'n examen meestal niet."
+   "simple_example": "Een benchmark is als een gestandaardiseerd examen: iedereen maakt dezelfde toets, dus je kunt scores vergelijken. Maar voor het specifieke probleem van jouw bedrijf (bijvoorbeeld klachten over jouw product) bestaat zo'n examen meestal niet.",
+   "lecture": "L03"
   },
   {
    "id": "W07",
@@ -351,7 +357,8 @@
     "D": "Goed: röntgenfoto's zijn beelddata, dus ongestructureerd.",
     "E": "Goed: sensordata zijn tijdreeksen en vallen in de slides onder ongestructureerd."
    },
-   "simple_example": "Gestructureerd is een Excel-achtige tabel met vaste kolommen en relaties, zoals een klantendatabase. Ongestructureerd is alles wat je eerst moet 'vertalen' naar getallen: een e-mail, een foto, een spraakbericht of het trillingssignaal van een brug."
+   "simple_example": "Gestructureerd is een Excel-achtige tabel met vaste kolommen en relaties, zoals een klantendatabase. Ongestructureerd is alles wat je eerst moet 'vertalen' naar getallen: een e-mail, een foto, een spraakbericht of het trillingssignaal van een brug.",
+   "lecture": "L01"
   },
   {
    "id": "W08",
@@ -400,7 +407,8 @@
     "D": "Fout: LDA is een supervised dimensiereductietechniek.",
     "E": "Fout: t-SNE en LDA horen er niet bij, dus 'All of the above' klopt niet."
    },
-   "simple_example": "Normaliseren is alle features in dezelfde 'munteenheid' zetten. Huisoppervlak in m² (50–300) en aantal badkamers (1–3) kun je anders niet eerlijk vergelijken; na scaling liggen beide tussen 0 en 1."
+   "simple_example": "Normaliseren is alle features in dezelfde 'munteenheid' zetten. Huisoppervlak in m² (50–300) en aantal badkamers (1–3) kun je anders niet eerlijk vergelijken; na scaling liggen beide tussen 0 en 1.",
+   "lecture": "L05"
   },
   {
    "id": "W09",
@@ -443,7 +451,8 @@
     "C": "Fout: het zijn vier keer dezelfde techniek (scatterplot), alleen met andere data.",
     "D": "Fout: PCA zou nieuwe assen tonen; hier zie je gewone x-y-scatterplots."
    },
-   "simple_example": "Vier klassen halen allemaal precies een 7 gemiddeld, maar in de ene klas heeft iedereen een 7 en in de andere de helft een 4 en de helft een 10. Dezelfde samenvatting, totaal andere werkelijkheid: kijk dus altijd naar de grafiek."
+   "simple_example": "Vier klassen halen allemaal precies een 7 gemiddeld, maar in de ene klas heeft iedereen een 7 en in de andere de helft een 4 en de helft een 10. Dezelfde samenvatting, totaal andere werkelijkheid: kijk dus altijd naar de grafiek.",
+   "lecture": "L01"
   },
   {
    "id": "W10",
@@ -493,7 +502,8 @@
     "D": "Goed: 'Categories are containers' is een metafoor (groepen tekenen als vakjes of omkaderingen).",
     "E": "Goed: 'Control is up' is een metafoor (wie bovenaan staat, heeft de leiding)."
    },
-   "simple_example": "Denk aan een organogram: de baas staat bovenaan (Control is Up) en afdelingen zijn vakjes (Categories are Containers). Je begrijpt het zonder uitleg, omdat het aansluit bij hoe we over de wereld denken."
+   "simple_example": "Denk aan een organogram: de baas staat bovenaan (Control is Up) en afdelingen zijn vakjes (Categories are Containers). Je begrijpt het zonder uitleg, omdat het aansluit bij hoe we over de wereld denken.",
+   "lecture": "L01"
   },
   {
    "id": "W11",
@@ -536,7 +546,8 @@
     "C": "Fout: een KPI is geen trainingstechniek voor modellen.",
     "D": "Goed: een KPI meet de prestaties van (een deel van) een organisatie."
    },
-   "simple_example": "Een KPI is een dashboardmeter voor het bedrijf, zoals 'gemiddelde wachttijd aan de klantenservice' of 'omzet per maand'. Ezelsbruggetje: KPI = de 'cijferlijst' van een afdeling."
+   "simple_example": "Een KPI is een dashboardmeter voor het bedrijf, zoals 'gemiddelde wachttijd aan de klantenservice' of 'omzet per maand'. Ezelsbruggetje: KPI = de 'cijferlijst' van een afdeling.",
+   "lecture": "L01"
   },
   {
    "id": "W12",
@@ -584,7 +595,8 @@
     "D": "Fout: het label is een categorie, geen continu getal.",
     "E": "Fout: er zijn labels beschikbaar, dus het is supervised, geen clustering."
    },
-   "simple_example": "Een postsorteermachine leest een handgeschreven cijfer en moet het in één van tien bakjes (0–9) leggen. Eén bakje per brief = multi-class. Zou een brief in meerdere bakjes tegelijk mogen, dan was het multi-label."
+   "simple_example": "Een postsorteermachine leest een handgeschreven cijfer en moet het in één van tien bakjes (0–9) leggen. Eén bakje per brief = multi-class. Zou een brief in meerdere bakjes tegelijk mogen, dan was het multi-label.",
+   "lecture": "L02"
   },
   {
    "id": "W13",
@@ -627,7 +639,8 @@
     "C": "Fout: verzonnen; de rankingmaat uit het vak heet MRR (Mean Reciprocal Rank).",
     "D": "Fout: een grapje; MCAR is geen auto."
    },
-   "simple_example": "MCAR is alsof de koffie omvalt over willekeurige vakjes van een enquêteformulier. Welke vakjes nat worden heeft niets met de antwoorden te maken, dus het ontbreken is pure pech."
+   "simple_example": "MCAR is alsof de koffie omvalt over willekeurige vakjes van een enquêteformulier. Welke vakjes nat worden heeft niets met de antwoorden te maken, dus het ontbreken is pure pech.",
+   "lecture": "L03"
   },
   {
    "id": "W14",
@@ -670,7 +683,8 @@
     "C": "Fout: globale methoden zoals SHAP (gemiddeld) werken op elk model, niet alleen op lineaire.",
     "D": "Fout: een uitleg die voor alle instanties geldt, is juist globaal."
    },
-   "simple_example": "Globaal: 'Bij deze bank telt inkomen gemiddeld het zwaarst mee bij leningen.' Lokaal: 'Jóuw lening werd afgewezen vooral door je korte arbeidscontract.' Het ene gaat over het model, het andere over jou."
+   "simple_example": "Globaal: 'Bij deze bank telt inkomen gemiddeld het zwaarst mee bij leningen.' Lokaal: 'Jóuw lening werd afgewezen vooral door je korte arbeidscontract.' Het ene gaat over het model, het andere over jou.",
+   "lecture": "L04"
   },
   {
    "id": "W15",
@@ -713,7 +727,8 @@
     "C": "Goed: precision is een classificatiemaat en past niet bij continue voorspellingen.",
     "D": "Fout: MAE (gemiddelde absolute fout) is een standaard regressiemaat."
    },
-   "simple_example": "Bij een huisprijsvoorspelling vraag je 'hoeveel euro zat ik ernaast?' (MAE, RMSE), niet 'hoeveel van mijn alarmen waren terecht?' (precision). Regressie = afstand tot het echte getal."
+   "simple_example": "Bij een huisprijsvoorspelling vraag je 'hoeveel euro zat ik ernaast?' (MAE, RMSE), niet 'hoeveel van mijn alarmen waren terecht?' (precision). Regressie = afstand tot het echte getal.",
+   "lecture": "L03"
   },
   {
    "id": "W16",
@@ -756,7 +771,8 @@
     "C": "Fout: snel uitrollen zegt niets over transparantie en kan het zelfs verminderen.",
     "D": "Fout: complexiteit boven begrijpelijkheid maakt een model juist minder transparant."
    },
-   "simple_example": "Transparantie is als een bijsluiter bij een medicijn: je ziet wat erin zit en hoe het werkt. Een model zonder documentatie is een pil zonder bijsluiter."
+   "simple_example": "Transparantie is als een bijsluiter bij een medicijn: je ziet wat erin zit en hoe het werkt. Een model zonder documentatie is een pil zonder bijsluiter.",
+   "lecture": "L04"
   },
   {
    "id": "W17",
@@ -809,7 +825,8 @@
     "E": "Fout: regressie voorspelt een continu getal.",
     "F": "Fout: ranking sorteert items; hier krijgt elk bericht een label."
    },
-   "simple_example": "Een spamfilter is een portier met twee deuren: 'inbox' of 'spambox'. Elke mail gaat door precies één deur, dus binary classification."
+   "simple_example": "Een spamfilter is een portier met twee deuren: 'inbox' of 'spambox'. Elke mail gaat door precies één deur, dus binary classification.",
+   "lecture": "L02"
   },
   {
    "id": "W18",
@@ -852,7 +869,8 @@
     "C": "Fout: synthetische data maken doet SMOTE, niet SHAP.",
     "D": "Fout: dimensiereductie doen PCA en t-SNE, niet SHAP."
    },
-   "simple_example": "Drie vrienden delen een taxirit; Shapley values bepalen eerlijk wie hoeveel moet betalen op basis van ieders bijdrage. SHAP doet hetzelfde met features: welke feature 'betaalt' hoeveel van de voorspelling?"
+   "simple_example": "Drie vrienden delen een taxirit; Shapley values bepalen eerlijk wie hoeveel moet betalen op basis van ieders bijdrage. SHAP doet hetzelfde met features: welke feature 'betaalt' hoeveel van de voorspelling?",
+   "lecture": "L04"
   },
   {
    "id": "W19",
@@ -912,7 +930,8 @@
     "F": "Fout: Gaussian Process Regression is een voorspelmodel.",
     "G": "Fout: een SVM is een classificatiemodel, geen uitlegmethode."
    },
-   "simple_example": "XAI-methoden beantwoorden 'waarom zei het model dit?'. SHAP, LIME en feature importances geven dat antwoord; PCA, SVM en GPR zijn gereedschap om data te verwerken of te voorspellen."
+   "simple_example": "XAI-methoden beantwoorden 'waarom zei het model dit?'. SHAP, LIME en feature importances geven dat antwoord; PCA, SVM en GPR zijn gereedschap om data te verwerken of te voorspellen.",
+   "lecture": "L04"
   },
   {
    "id": "W20",
@@ -955,7 +974,8 @@
     "C": "Goed: geen as en geen getallen, dus de balklengtes zijn puur illustratief en suggereren een kwantiteit.",
     "D": "Fout: de grafiek suggereert getallen die er niet zijn, dat is misleidend."
    },
-   "simple_example": "Het is alsof iemand met handgebaren laat zien 'zóveel, zóveel en zóóóveel', maar nooit een getal noemt. Het lijkt een meting, maar het is decoratie."
+   "simple_example": "Het is alsof iemand met handgebaren laat zien 'zóveel, zóveel en zóóóveel', maar nooit een getal noemt. Het lijkt een meting, maar het is decoratie.",
+   "lecture": "L02"
   },
   {
    "id": "W21",
@@ -1008,7 +1028,8 @@
     "E": "Fout: een neuraal netwerk leert gewichten, dus model-based.",
     "F": "Fout: PCA is dimensiereductie, geen classificatiemethode."
    },
-   "simple_example": "kNN werkt zoals wanneer je een nieuwe buurt inschat: 'de drie dichtstbijzijnde huizen zijn duur, dus dit huis ook'. Je onthoudt alle voorbeelden in plaats van een regel te leren."
+   "simple_example": "kNN werkt zoals wanneer je een nieuwe buurt inschat: 'de drie dichtstbijzijnde huizen zijn duur, dus dit huis ook'. Je onthoudt alle voorbeelden in plaats van een regel te leren.",
+   "lecture": "L02"
   },
   {
    "id": "W22",
@@ -1062,7 +1083,8 @@
     "E": "Fout: in de slides wordt de contiguity hypothesis niet aan ANN gekoppeld.",
     "F": "Fout: in de slides wordt de contiguity hypothesis niet aan logistische regressie gekoppeld."
    },
-   "simple_example": "De contiguity hypothesis is 'soort zoekt soort': katten liggen in de feature-ruimte in één gebied bij elkaar, honden in een ander. kNN en SVM rekenen erop dat zulke aaneengesloten gebieden bestaan."
+   "simple_example": "De contiguity hypothesis is 'soort zoekt soort': katten liggen in de feature-ruimte in één gebied bij elkaar, honden in een ander. kNN en SVM rekenen erop dat zulke aaneengesloten gebieden bestaan.",
+   "lecture": "L02"
   },
   {
    "id": "W23",
@@ -1105,7 +1127,8 @@
     "C": "Fout: de fouten moeten juist onafhankelijk (ongecorreleerd) zijn.",
     "D": "Fout: bij regressie is Y continu; een discrete Y vraagt om classificatie."
    },
-   "simple_example": "Hoe meer m², hoe hoger de huisprijs, ongeveer langs een rechte lijn: dat is lineair. Voor iets als 'groei die eerst snel en dan steeds langzamer gaat' is een rechte lijn de verkeerde vorm."
+   "simple_example": "Hoe meer m², hoe hoger de huisprijs, ongeveer langs een rechte lijn: dat is lineair. Voor iets als 'groei die eerst snel en dan steeds langzamer gaat' is een rechte lijn de verkeerde vorm.",
+   "lecture": "L01"
   },
   {
    "id": "W24",
@@ -1149,7 +1172,8 @@
     "C": "Goed: question-driven is het andere paradigma (begin bij een hypothese).",
     "D": "Fout: 'curiosity-driven research' wordt in het vak niet als paradigma genoemd."
    },
-   "simple_example": "Question-driven is een detective met een verdachte die bewijs zoekt. Data-driven is een detective die eerst alle camerabeelden bekijkt en dan pas ziet wie verdacht is."
+   "simple_example": "Question-driven is een detective met een verdachte die bewijs zoekt. Data-driven is een detective die eerst alle camerabeelden bekijkt en dan pas ziet wie verdacht is.",
+   "lecture": "L01"
   },
   {
    "id": "W25",
@@ -1192,7 +1216,8 @@
     "C": "Fout: een A/B-test toetst een vooraf gestelde vraag, dus question-driven.",
     "D": "Fout: interviews met experts zijn kwalitatief onderzoek, geen data-driven analyse."
    },
-   "simple_example": "Albert Heijn kijkt in de kassadata en ontdekt dat chips en bier vaak samen worden gekocht, zonder dat iemand dat had bedacht. Dat is data-driven: de data brengen de vraag."
+   "simple_example": "Albert Heijn kijkt in de kassadata en ontdekt dat chips en bier vaak samen worden gekocht, zonder dat iemand dat had bedacht. Dat is data-driven: de data brengen de vraag.",
+   "lecture": "L01"
   },
   {
    "id": "W26",
@@ -1235,7 +1260,8 @@
     "C": "Goed: een boxplot tekent uitschieters als losse punten buiten de whiskers.",
     "D": "Fout: een taartdiagram toont aandelen, geen uitschieters."
    },
-   "simple_example": "Een boxplot is als een klassenfoto waar de 'gewone' leerlingen in het blok staan en de uitzonderingen als losse stipjes ernaast. Die stipjes zijn je outliers."
+   "simple_example": "Een boxplot is als een klassenfoto waar de 'gewone' leerlingen in het blok staan en de uitzonderingen als losse stipjes ernaast. Die stipjes zijn je outliers.",
+   "lecture": "L01"
   },
   {
    "id": "W27",
@@ -1278,7 +1304,8 @@
     "C": "Goed: een dendrogram toont hoe hiërarchische clustering clusters stap voor stap samenvoegt.",
     "D": "Fout: beslisgrenzen teken je in een scatterplot van de feature-ruimte."
    },
-   "simple_example": "Een dendrogram is een stamboom voor data: onderaan staan losse punten, en hoe hoger je komt, hoe meer 'families' samensmelten tot grotere groepen."
+   "simple_example": "Een dendrogram is een stamboom voor data: onderaan staan losse punten, en hoe hoger je komt, hoe meer 'families' samensmelten tot grotere groepen.",
+   "lecture": "L02"
   },
   {
    "id": "W28",
@@ -1321,7 +1348,8 @@
     "C": "Fout: dit beschrijft places (cirkels), de passieve elementen.",
     "D": "Fout: de controlestroom ontstaat door tokens die over arcs bewegen, niet door de transitie zelf."
    },
-   "simple_example": "In een restaurant zijn de tafels en de keukenbalie de places (waar dingen liggen of wachten) en zijn 'koken', 'opdienen' en 'afrekenen' de transities (wat er gebeurt). Rechthoek = actie."
+   "simple_example": "In een restaurant zijn de tafels en de keukenbalie de places (waar dingen liggen of wachten) en zijn 'koken', 'opdienen' en 'afrekenen' de transities (wat er gebeurt). Rechthoek = actie.",
+   "lecture": "L06"
   },
   {
    "id": "W29",
@@ -1364,7 +1392,8 @@
     "C": "Goed: een transitie is enabled als elke input-place minstens één token heeft.",
     "D": "Fout: enabling hangt af van de huidige marking, niet van een eindtoestand."
    },
-   "simple_example": "Een taart bakken kan pas als je eieren én bloem én suiker hebt (elke input-place een token). Heb je alleen eieren, dan gebeurt er niets. Na het bakken zijn de ingrediënten op en staat er een taart (output)."
+   "simple_example": "Een taart bakken kan pas als je eieren én bloem én suiker hebt (elke input-place een token). Heb je alleen eieren, dan gebeurt er niets. Na het bakken zijn de ingrediënten op en staat er een taart (output).",
+   "lecture": "L06"
   },
   {
    "id": "W30",
@@ -1407,7 +1436,8 @@
     "C": "Fout: generalization gaat over overfitting voorkomen, niet underfitting.",
     "D": "Goed: precision verbiedt gedrag dat niets met de log te maken heeft, tegen underfitting."
    },
-   "simple_example": "Een routebeschrijving 'je mag elke straat in elke volgorde nemen' brengt je altijd aan (perfecte fitness), maar is waardeloos: veel te weinig precisie. Precision zegt: sta alleen toe wat lijkt op wat er echt gebeurt."
+   "simple_example": "Een routebeschrijving 'je mag elke straat in elke volgorde nemen' brengt je altijd aan (perfecte fitness), maar is waardeloos: veel te weinig precisie. Precision zegt: sta alleen toe wat lijkt op wat er echt gebeurt.",
+   "lecture": "L07"
   },
   {
    "id": "W31",
@@ -1450,7 +1480,8 @@
     "C": "Fout: enhancement is een van de drie typen (model verrijken met log-info).",
     "D": "Goed: process automation (zoals RPA) is geen type process mining."
    },
-   "simple_example": "Ezelsbruggetje D-C-E: Discovery (tekenen hoe het gaat), Conformance (controleren of het gaat zoals gepland), Enhancement (verbeteren met extra info zoals wachttijden). Automatiseren is een ander vak."
+   "simple_example": "Ezelsbruggetje D-C-E: Discovery (tekenen hoe het gaat), Conformance (controleren of het gaat zoals gepland), Enhancement (verbeteren met extra info zoals wachttijden). Automatiseren is een ander vak.",
+   "lecture": "L06"
   },
   {
    "id": "W32",
@@ -1493,7 +1524,8 @@
     "C": "Fout: resttijd voorspellen is operational support / enhancement.",
     "D": "Fout: resourceoptimalisatie hoort bij enhancement en procesverbetering."
    },
-   "simple_example": "Het protocol zegt 'eerst betalen, dan leveren'. Conformance checking kijkt in de log of het magazijn ooit levert vóór de betaling binnen is. Het is een audit: klopt de praktijk met het boekje?"
+   "simple_example": "Het protocol zegt 'eerst betalen, dan leveren'. Conformance checking kijkt in de log of het magazijn ooit levert vóór de betaling binnen is. Het is een audit: klopt de praktijk met het boekje?",
+   "lecture": "L06"
   },
   {
    "id": "W33",
@@ -1536,7 +1568,8 @@
     "C": "Goed: huisprijzen voorspellen uit gelabelde voorbeelden met bekende prijzen is supervised.",
     "D": "Fout: association rule mining zoekt patronen zonder labels, dus unsupervised."
    },
-   "simple_example": "Supervised learning is leren met een antwoordenblad: je ziet duizend huizen mét verkoopprijs en leert daaruit de prijs van een nieuw huis te schatten."
+   "simple_example": "Supervised learning is leren met een antwoordenblad: je ziet duizend huizen mét verkoopprijs en leert daaruit de prijs van een nieuw huis te schatten.",
+   "lecture": "L04"
   },
   {
    "id": "W34",
@@ -1579,7 +1612,8 @@
     "C": "Fout: feature selection is een aparte stap (bijvoorbeeld met mutual information).",
     "D": "Fout: class imbalance los je op met over- of undersampling (zoals SMOTE)."
    },
-   "simple_example": "Cross-validation is als een student die niet één, maar tien verschillende proeftentamens maakt. Het gemiddelde cijfer zegt veel betrouwbaarder hoe goed je echt bent dan één toevallig makkelijk tentamen."
+   "simple_example": "Cross-validation is als een student die niet één, maar tien verschillende proeftentamens maakt. Het gemiddelde cijfer zegt veel betrouwbaarder hoe goed je echt bent dan één toevallig makkelijk tentamen.",
+   "lecture": "L03"
   },
   {
    "id": "W35",
@@ -1622,7 +1656,8 @@
     "C": "Goed: het model leert de trainingsdata (met ruis) uit het hoofd en faalt op nieuwe data.",
     "D": "Fout: te simpel zijn is underfitting."
    },
-   "simple_example": "Overfitting is een student die de antwoorden van het oefententamen uit het hoofd leert. Bij precies dezelfde vragen scoort hij een 10, maar bij nieuwe vragen op het echte tentamen zakt hij."
+   "simple_example": "Overfitting is een student die de antwoorden van het oefententamen uit het hoofd leert. Bij precies dezelfde vragen scoort hij een 10, maar bij nieuwe vragen op het echte tentamen zakt hij.",
+   "lecture": "L04"
   },
   {
    "id": "W36",
@@ -1665,7 +1700,8 @@
     "C": "Fout: k-means is een clusteralgoritme, geen dimensiereductie.",
     "D": "Fout: beslisbomen zijn classificatie- of regressiemodellen."
    },
-   "simple_example": "PCA is als een foto van een 3D-object vanuit de hoek waarin je de meeste vorm ziet. Je verliest één dimensie, maar behoudt zoveel mogelijk van het verschil tussen de punten."
+   "simple_example": "PCA is als een foto van een 3D-object vanuit de hoek waarin je de meeste vorm ziet. Je verliest één dimensie, maar behoudt zoveel mogelijk van het verschil tussen de punten.",
+   "lecture": "L05"
   },
   {
    "id": "W37",
@@ -1708,7 +1744,8 @@
     "C": "Fout: scaling kan prima grote datasets aan.",
     "D": "Fout: de testset hoeft niet hetzelfde gemiddelde te hebben; hij moet juist ongezien blijven."
    },
-   "simple_example": "Het is alsof je tijdens het leren al het gemiddelde cijfer van het echte tentamen kent. Je 'oefenscore' wordt dan te mooi. Bereken het gemiddelde voor scaling dus alleen op je eigen oefenmateriaal (de trainset)."
+   "simple_example": "Het is alsof je tijdens het leren al het gemiddelde cijfer van het echte tentamen kent. Je 'oefenscore' wordt dan te mooi. Bereken het gemiddelde voor scaling dus alleen op je eigen oefenmateriaal (de trainset).",
+   "lecture": "L03"
   },
   {
    "id": "N01",
@@ -1751,7 +1788,8 @@
     "C": "Fout: een taartdiagram is slechter leesbaar en lost de vertekening niet op.",
     "D": "Goed: de as begint bij 33, waardoor een klein verschil enorm lijkt."
    },
-   "simple_example": "Twee mensen van 1,78 m en 1,80 m. Als je de meetlat bij 1,77 m laat beginnen, lijkt de tweede drie keer zo lang. Staven moeten bij nul beginnen."
+   "simple_example": "Twee mensen van 1,78 m en 1,80 m. Als je de meetlat bij 1,77 m laat beginnen, lijkt de tweede drie keer zo lang. Staven moeten bij nul beginnen.",
+   "lecture": "L02"
   },
   {
    "id": "N02",
@@ -1802,7 +1840,8 @@
     "C": "Fout: 2× klopt alleen als je maar één dimensie (de hoogte) schaalt.",
     "D": "Fout: √2 zou kloppen als je de oppervlakte (niet de zijden) had verdubbeld."
    },
-   "simple_example": "Een pizza met twee keer zo grote diameter heeft vier keer zoveel pizza. Zo werkt het ook met iconen: twee keer zo hoog én breed is vier keer zoveel 'inkt'."
+   "simple_example": "Een pizza met twee keer zo grote diameter heeft vier keer zoveel pizza. Zo werkt het ook met iconen: twee keer zo hoog én breed is vier keer zoveel 'inkt'.",
+   "lecture": "L02"
   },
   {
    "id": "N03",
@@ -1852,7 +1891,8 @@
     "D": "Goed: grote, dunbevolkte regio's domineren het kaartbeeld terwijl er weinig mensen wonen.",
     "E": "Goed: perspectief laat voorste taartpunten groter lijken dan ze zijn."
    },
-   "simple_example": "Op een verkiezingskaart van de VS lijkt het hele land rood, omdat lege staten als Wyoming veel oppervlakte hebben. Maar er wonen meer mensen in een paar kleine, blauwe stedelijke gebieden. Oppervlakte is geen aantal mensen."
+   "simple_example": "Op een verkiezingskaart van de VS lijkt het hele land rood, omdat lege staten als Wyoming veel oppervlakte hebben. Maar er wonen meer mensen in een paar kleine, blauwe stedelijke gebieden. Oppervlakte is geen aantal mensen.",
+   "lecture": "L02"
   },
   {
    "id": "N04",
@@ -1935,7 +1975,8 @@
     "C": "Fout: het is precies andersom: A wint in de groepen, B in totaal.",
     "D": "Goed: A wint in beide subgroepen, B wint in totaal; dat is Simpson's paradox."
    },
-   "simple_example": "Een topchirurg krijgt de zwaarste patiënten en heeft daardoor gemiddeld meer sterfgevallen dan een beginner met lichte gevallen, terwijl hij per type operatie beter is. Vergelijk dus binnen groepen."
+   "simple_example": "Een topchirurg krijgt de zwaarste patiënten en heeft daardoor gemiddeld meer sterfgevallen dan een beginner met lichte gevallen, terwijl hij per type operatie beter is. Vergelijk dus binnen groepen.",
+   "lecture": "L01"
   },
   {
    "id": "N05",
@@ -1991,7 +2032,8 @@
     "E": "Fout: absolute aantallen op een choropleth tonen vooral bevolkingsdichtheid; normaliseer per inwoner.",
     "F": "Goed: een violin plot toont de volledige vorm van een verdeling, ook twee pieken."
    },
-   "simple_example": "Kies de grafiek bij de vraag: 'hoe ziet de verdeling eruit?' → violin/boxplot; 'waar stroomt het heen?' → Sankey/chord; 'wat is het deel van het geheel?' → treemap; 'hoe zit het per regio?' → choropleth met per-inwonercijfers."
+   "simple_example": "Kies de grafiek bij de vraag: 'hoe ziet de verdeling eruit?' → violin/boxplot; 'waar stroomt het heen?' → Sankey/chord; 'wat is het deel van het geheel?' → treemap; 'hoe zit het per regio?' → choropleth met per-inwonercijfers.",
+   "lecture": "L02"
   },
   {
    "id": "N06",
@@ -2034,7 +2076,8 @@
     "C": "Fout: niet meetbaar en niet realistisch.",
     "D": "Goed: specifiek, meetbaar (uren), realistisch en met een deadline."
    },
-   "simple_example": "'Ik wil fitter worden' is geen SMART-doel; 'ik wil op 1 maart 5 km hardlopen binnen 30 minuten' wel. Een KPI werkt hetzelfde: getal, eenheid en datum."
+   "simple_example": "'Ik wil fitter worden' is geen SMART-doel; 'ik wil op 1 maart 5 km hardlopen binnen 30 minuten' wel. Een KPI werkt hetzelfde: getal, eenheid en datum.",
+   "lecture": "L01"
   },
   {
    "id": "N07",
@@ -2118,7 +2161,8 @@
     "C": "Fout: 3-NN geeft 'stay', en kNN leert geen model.",
     "D": "Goed: 2 van de 3 dichtstbijzijnde buren zijn 'stay', en kNN is example-based."
    },
-   "simple_example": "Je verhuist en vraagt de drie dichtstbijzijnde buren of ze hun energiecontract opzeggen. Twee zeggen 'nee', dus je gokt dat jij ook blijft. Met meer buren (k = 5) kan de uitkomst omslaan."
+   "simple_example": "Je verhuist en vraagt de drie dichtstbijzijnde buren of ze hun energiecontract opzeggen. Twee zeggen 'nee', dus je gokt dat jij ook blijft. Met meer buren (k = 5) kan de uitkomst omslaan.",
+   "lecture": "L02"
   },
   {
    "id": "N08",
@@ -2168,7 +2212,8 @@
     "D": "Fout: dankzij de kernel trick kan een SVM ook niet-lineaire grenzen leren.",
     "E": "Goed: de kernel trick maakt niet-lineair scheidbare data lineair scheidbaar in een hogere dimensie."
    },
-   "simple_example": "Een SVM legt de breedst mogelijke 'straat' tussen twee groepen huizen. Kan dat niet met een rechte straat, dan til je de huizen in een extra dimensie op (kernel trick) zodat een plat vlak ze wél scheidt."
+   "simple_example": "Een SVM legt de breedst mogelijke 'straat' tussen twee groepen huizen. Kan dat niet met een rechte straat, dan til je de huizen in een extra dimensie op (kernel trick) zodat een plat vlak ze wél scheidt.",
+   "lecture": "L02"
   },
   {
    "id": "N09",
@@ -2236,7 +2281,8 @@
     "C": "Fout: z = 4 vergeet dat je beide coördinaten moet kwadrateren en optellen.",
     "D": "Goed: z = 4 + 4 = 8, en 8 < 9 betekent binnen de cirkel, dus klasse A."
    },
-   "simple_example": "Denk aan een dartbord: z = x² + y² is de 'afstand tot de roos' in het kwadraat. Alles met z onder 9 ligt binnen de ring met straal 3, dus in de roos (klasse A)."
+   "simple_example": "Denk aan een dartbord: z = x² + y² is de 'afstand tot de roos' in het kwadraat. Alles met z onder 9 ligt binnen de ring met straal 3, dus in de roos (klasse A).",
+   "lecture": "L02"
   },
   {
    "id": "N10",
@@ -2310,7 +2356,8 @@
     "C": "Fout: ReLU laat geen negatieve waarden door; max(−0.5, 0) = 0.",
     "D": "Fout: z = −1.5 vergeet de bias b = 1."
    },
-   "simple_example": "Een neuron is een stemmachine: inputs × gewichten optellen, plus een 'startbonus' (bias). ReLU is een poortwachter die alleen positieve stemmen doorlaat; de sigmoid zet de score om in een kans tussen 0 en 1."
+   "simple_example": "Een neuron is een stemmachine: inputs × gewichten optellen, plus een 'startbonus' (bias). ReLU is een poortwachter die alleen positieve stemmen doorlaat; de sigmoid zet de score om in een kans tussen 0 en 1.",
+   "lecture": "L01"
   },
   {
    "id": "N11",
@@ -2379,7 +2426,8 @@
     "C": "Fout: h = [1, 0] hoort bij de inputs [0, 1] en [1, 0], niet bij [1, 1].",
     "D": "Fout: ReLU(1 + 1 − 1) = 1, dus h₂ is niet 0."
    },
-   "simple_example": "XOR is 'óf koffie óf thee, maar niet allebei'. Eén rechte lijn kan dat niet scheiden. De verborgen laag maakt eerst nieuwe kenmerken ('minstens één drankje', 'allebei') waarna een simpele regel wél werkt."
+   "simple_example": "XOR is 'óf koffie óf thee, maar niet allebei'. Eén rechte lijn kan dat niet scheiden. De verborgen laag maakt eerst nieuwe kenmerken ('minstens één drankje', 'allebei') waarna een simpele regel wél werkt.",
+   "lecture": "L02"
   },
   {
    "id": "N12",
@@ -2434,7 +2482,8 @@
     "C": "Fout: 1/3 zou gelden als alle scores gelijk waren.",
     "D": "Fout: 3 / (3 + 1 + 0) normaliseert zonder exponent; dat is geen softmax."
    },
-   "simple_example": "Softmax is een talentenjacht waarbij de jury elke score 'opblaast' met e^x en daarna het percentage van de totale stemmen uitrekent. De favoriet krijgt een veel groter deel dan zijn ruwe score doet vermoeden."
+   "simple_example": "Softmax is een talentenjacht waarbij de jury elke score 'opblaast' met e^x en daarna het percentage van de totale stemmen uitrekent. De favoriet krijgt een veel groter deel dan zijn ruwe score doet vermoeden.",
+   "lecture": "L02"
   },
   {
    "id": "N13",
@@ -2477,7 +2526,8 @@
     "C": "Fout: alleen in het XOR-voorbeeld zijn de gewichten met de hand gekozen; normaal worden ze geleerd.",
     "D": "Goed: loss (cross-entropy) meet de fout, gradient descent verkleint hem en backpropagation verdeelt de updates over alle lagen."
    },
-   "simple_example": "Trainen is als darten met feedback: je gooit (voorspelling), ziet hoe ver je ernaast zat (loss), en past je worp aan (gradient descent). Backpropagation vertelt elke spier in je arm hoeveel hij moet bijsturen."
+   "simple_example": "Trainen is als darten met feedback: je gooit (voorspelling), ziet hoe ver je ernaast zat (loss), en past je worp aan (gradient descent). Backpropagation vertelt elke spier in je arm hoeveel hij moet bijsturen.",
+   "lecture": "L02"
   },
   {
    "id": "N14",
@@ -2520,7 +2570,8 @@
     "C": "Fout: 'monotone' is een patroon in de data, geen verklaring waaróm iets ontbreekt.",
     "D": "Fout: bij MCAR hangt het ontbreken nergens van af, maar hier wel van het inkomen."
    },
-   "simple_example": "Vraag op een feestje 'hoeveel verdien je?'. Juist de topverdieners zwijgen. Het gat in je data zit dus precies bij de hoge waarden, en dat kun je niet zomaar met het gemiddelde opvullen."
+   "simple_example": "Vraag op een feestje 'hoeveel verdien je?'. Juist de topverdieners zwijgen. Het gat in je data zit dus precies bij de hoge waarden, en dat kun je niet zomaar met het gemiddelde opvullen.",
+   "lecture": "L03"
   },
   {
    "id": "N15",
@@ -2563,7 +2614,8 @@
     "C": "Fout: de volgorde is precies omgedraaid voor case 1 en 3.",
     "D": "Goed: stroomstoring = puur toeval (MCAR), geslacht = andere variabele (MAR), bijwerkingen = de oorzaak zelf (MNAR)."
    },
-   "simple_example": "Ezelsbruggetje: MCAR = muntje (puur toeval), MAR = 'Andere variabele Regelt het' (bijvoorbeeld geslacht), MNAR = 'Niet Aan te Raden' om te negeren, want de waarde zelf veroorzaakt het gat."
+   "simple_example": "Ezelsbruggetje: MCAR = muntje (puur toeval), MAR = 'Andere variabele Regelt het' (bijvoorbeeld geslacht), MNAR = 'Niet Aan te Raden' om te negeren, want de waarde zelf veroorzaakt het gat.",
+   "lecture": "L03"
   },
   {
    "id": "N16",
@@ -2606,7 +2658,8 @@
     "C": "Fout: MCAR is een mechanisme, geen patroon.",
     "D": "Goed: na uitval ontbreekt alles daarna; dat is een monotoon patroon."
    },
-   "simple_example": "Monotoon is als een Netflix-serie waar iemand na aflevering 3 afhaakt: alle latere afleveringen zijn 'leeg'. Er komt niet ineens weer een gekeken aflevering 7 tussendoor."
+   "simple_example": "Monotoon is als een Netflix-serie waar iemand na aflevering 3 afhaakt: alle latere afleveringen zijn 'leeg'. Er komt niet ineens weer een gekeken aflevering 7 tussendoor.",
+   "lecture": "L03"
   },
   {
    "id": "N17",
@@ -2662,7 +2715,8 @@
     "E": "Goed: regressie-imputatie schat de waarde uit de andere features (bijvoorbeeld met kNN).",
     "F": "Goed: MIV bewaart 'was missend' als extra feature, ten koste van meer features."
    },
-   "simple_example": "Een leeg vakje in een enquête kun je: de hele enquête weggooien (CCA), het gemiddelde invullen (mean), een vlaggetje 'niet ingevuld' zetten (MIV), of slim gokken op basis van de andere antwoorden (regressie-imputatie)."
+   "simple_example": "Een leeg vakje in een enquête kun je: de hele enquête weggooien (CCA), het gemiddelde invullen (mean), een vlaggetje 'niet ingevuld' zetten (MIV), of slim gokken op basis van de andere antwoorden (regressie-imputatie).",
+   "lecture": "L03"
   },
   {
    "id": "N18",
@@ -2705,7 +2759,8 @@
     "C": "Goed: Bayesian optimization bouwt een model van eerdere resultaten en kiest slim het volgende punt.",
     "D": "Fout: grid search probeert alle combinaties systematisch, zonder te leren van eerdere resultaten."
    },
-   "simple_example": "Grid search is elk vakje van een schatkaart omspitten, random search is willekeurig graven, en Bayesian optimization graaft waar de eerdere vondsten op wijzen."
+   "simple_example": "Grid search is elk vakje van een schatkaart omspitten, random search is willekeurig graven, en Bayesian optimization graaft waar de eerdere vondsten op wijzen.",
+   "lecture": "L03"
   },
   {
    "id": "N19",
@@ -2768,7 +2823,8 @@
     "C": "Fout: 0.97 is de accuracy, gedomineerd door de 940 true negatives.",
     "D": "Goed: F1 = 2 · 0.6 · 0.75 / 1.35 ≈ 0.667."
    },
-   "simple_example": "F1 is als het eindcijfer voor een vak met twee deeltoetsen waarbij een onvoldoende zwaar weegt: met een 6 en een 7,5 kom je dichter bij de 6 uit. Je kunt een slechte precision niet compenseren met een hoge recall."
+   "simple_example": "F1 is als het eindcijfer voor een vak met twee deeltoetsen waarbij een onvoldoende zwaar weegt: met een 6 en een 7,5 kom je dichter bij de 6 uit. Je kunt een slechte precision niet compenseren met een hoge recall.",
+   "lecture": "L03"
   },
   {
    "id": "N20",
@@ -2831,7 +2887,8 @@
     "C": "Goed: rij 'Assigned: no spam': 130 / (20 + 130) ≈ 0.867.",
     "D": "Fout: 130 / (10 + 130) is de recall van 'no spam' (kolom)."
    },
-   "simple_example": "Precision van 'no spam' = 'als het filter zegt dat een mail veilig is, hoe vaak klopt dat?'. Van de 150 mails in je inbox zijn er 20 toch spam, dus 130/150."
+   "simple_example": "Precision van 'no spam' = 'als het filter zegt dat een mail veilig is, hoe vaak klopt dat?'. Van de 150 mails in je inbox zijn er 20 toch spam, dus 130/150.",
+   "lecture": "L03"
   },
   {
    "id": "N21",
@@ -2901,7 +2958,8 @@
     "C": "Goed: 40 van de 50 échte B's zijn als B voorspeld.",
     "D": "Fout: 0.50 volgt uit geen enkele correcte formule."
    },
-   "simple_example": "In een multi-class matrix werkt het per klasse net als bij twee klassen: recall = diagonaalcel gedeeld door de kolomsom (alle echte B's), precision = diagonaalcel gedeeld door de rijsom (alles wat B genoemd werd)."
+   "simple_example": "In een multi-class matrix werkt het per klasse net als bij twee klassen: recall = diagonaalcel gedeeld door de kolomsom (alle echte B's), precision = diagonaalcel gedeeld door de rijsom (alles wat B genoemd werd).",
+   "lecture": "L04"
   },
   {
    "id": "N22",
@@ -2977,7 +3035,8 @@
     "C": "Fout: een model dat altijd hetzelfde zegt, haalt geen 50/50.",
     "D": "Fout: recall 1 zou betekenen dat alle fraude gevonden is, maar het model vindt er geen."
    },
-   "simple_example": "Een rookmelder zonder batterij 'heeft het 99% van de dagen goed' (er is meestal geen brand), maar mist precies de ene keer dat het telt. Daarom is accuracy bij zeldzame gebeurtenissen misleidend."
+   "simple_example": "Een rookmelder zonder batterij 'heeft het 99% van de dagen goed' (er is meestal geen brand), maar mist precies de ene keer dat het telt. Daarom is accuracy bij zeldzame gebeurtenissen misleidend.",
+   "lecture": "L03"
   },
   {
    "id": "N23",
@@ -3049,7 +3108,8 @@
     "C": "Goed: 2 van 5 op plek 1 (0.4) en 4 van 5 in de top 3 (0.8).",
     "D": "Fout: één query heeft geen treffer in de top 5, dus nooit 1.0."
    },
-   "simple_example": "accuracy@1 is 'staat het goede product bovenaan?'; success@3 is 'staat het op de eerste drie plekken, zodat de klant het ziet zonder te scrollen?'."
+   "simple_example": "accuracy@1 is 'staat het goede product bovenaan?'; success@3 is 'staat het op de eerste drie plekken, zodat de klant het ziet zonder te scrollen?'.",
+   "lecture": "L03"
   },
   {
    "id": "N24",
@@ -3108,7 +3168,8 @@
     "C": "Fout: 1.75 is de gemiddelde rank, niet de gemiddelde reciprocal rank.",
     "D": "Goed: (1 + 1/3 + 1/2 + 0 + 1) / 5 ≈ 0.567."
    },
-   "simple_example": "Reciprocal rank is een beloning: plek 1 = 1 punt, plek 2 = ½, plek 3 = ⅓, niet gevonden = 0. MRR is je gemiddelde beloning over alle zoekopdrachten."
+   "simple_example": "Reciprocal rank is een beloning: plek 1 = 1 punt, plek 2 = ½, plek 3 = ⅓, niet gevonden = 0. MRR is je gemiddelde beloning over alle zoekopdrachten.",
+   "lecture": "L03"
   },
   {
    "id": "N25",
@@ -3151,7 +3212,8 @@
     "C": "Fout: dit zijn de voor- en nadelen van benchmarkdata.",
     "D": "Fout: hoge kwaliteit en goed gedefinieerd past bij expert- of benchmarkdata, niet bij likes."
    },
-   "simple_example": "Een like op Instagram kan betekenen 'mooie foto', 'leuke vriend' of 'per ongeluk geklikt'. Je krijgt dus heel veel labels, maar ze meten niet precies wat jij wilt weten."
+   "simple_example": "Een like op Instagram kan betekenen 'mooie foto', 'leuke vriend' of 'per ongeluk geklikt'. Je krijgt dus heel veel labels, maar ze meten niet precies wat jij wilt weten.",
+   "lecture": "L03"
   },
   {
    "id": "N26",
@@ -3226,7 +3288,8 @@
     "C": "Goed: κ = (0.80 − 0.52)/(1 − 0.52) ≈ 0.58, en dat valt in 0.41–0.60 = moderate.",
     "D": "Fout: 0.52 is Pr(e), de verwachte toevallige overeenstemming."
    },
-   "simple_example": "Twee docenten die allebei vaak een 6 geven, zijn het ook vaak eens zonder echt hetzelfde te vinden. Kappa trekt dat 'toevallig eens' eraf om te zien hoeveel ze écht overeenstemmen."
+   "simple_example": "Twee docenten die allebei vaak een 6 geven, zijn het ook vaak eens zonder echt hetzelfde te vinden. Kappa trekt dat 'toevallig eens' eraf om te zien hoeveel ze écht overeenstemmen.",
+   "lecture": "L03"
   },
   {
    "id": "N27",
@@ -3301,7 +3364,8 @@
     "C": "Fout: kappa is niet hetzelfde als het percentage overeenstemming.",
     "D": "Fout: toevallige overeenstemming is alleen 50% als beide labels even vaak gekozen worden."
    },
-   "simple_example": "Als 80% van alle mail 'no spam' is en beide annotators dat weten, zijn ze het al vaak eens door gewoon 'no spam' te roepen. Hun échte expertise zit alleen in het stukje boven dat toeval."
+   "simple_example": "Als 80% van alle mail 'no spam' is en beide annotators dat weten, zijn ze het al vaak eens door gewoon 'no spam' te roepen. Hun échte expertise zit alleen in het stukje boven dat toeval.",
+   "lecture": "L03"
   },
   {
    "id": "N28",
@@ -3344,7 +3408,8 @@
     "C": "Goed: SMOTE maakt nieuwe, synthetische minderheidspunten tussen naaste buren.",
     "D": "Fout: exact dupliceren is gewone oversampling, niet SMOTE."
    },
-   "simple_example": "Je hebt maar 5 foto's van een zeldzame vogel. In plaats van ze te kopiëren 'tekent' SMOTE nieuwe vogels die tussen de bestaande in liggen, zodat het model meer gevarieerde voorbeelden ziet."
+   "simple_example": "Je hebt maar 5 foto's van een zeldzame vogel. In plaats van ze te kopiëren 'tekent' SMOTE nieuwe vogels die tussen de bestaande in liggen, zodat het model meer gevarieerde voorbeelden ziet.",
+   "lecture": "L04"
   },
   {
    "id": "N29",
@@ -3400,7 +3465,8 @@
     "E": "Goed: de learning rate stel je vooraf in.",
     "F": "Fout: de coëfficiënten β worden uit de data geschat."
    },
-   "simple_example": "Hyperparameters zijn de knoppen op de oven (temperatuur, tijd) die jij instelt; modelparameters zijn wat er in de oven gebeurt met het deeg. Jij draait aan de knoppen, het model 'bakt' zelf zijn gewichten."
+   "simple_example": "Hyperparameters zijn de knoppen op de oven (temperatuur, tijd) die jij instelt; modelparameters zijn wat er in de oven gebeurt met het deeg. Jij draait aan de knoppen, het model 'bakt' zelf zijn gewichten.",
+   "lecture": "L04"
   },
   {
    "id": "N30",
@@ -3443,7 +3509,8 @@
     "C": "Fout: er wordt geen preprocessing vóór de split genoemd.",
     "D": "Goed: alleen het complexe model is getuned, dus de baseline is oneerlijk zwak."
    },
-   "simple_example": "Een Formule 1-auto wint van een fiets met lekke band. Dat zegt weinig: vergelijk met een goed afgestelde fiets (getunede baseline) om te zien hoeveel winst je echt boekt."
+   "simple_example": "Een Formule 1-auto wint van een fiets met lekke band. Dat zegt weinig: vergelijk met een goed afgestelde fiets (getunede baseline) om te zien hoeveel winst je echt boekt.",
+   "lecture": "L04"
   },
   {
    "id": "N31",
@@ -3486,7 +3553,8 @@
     "C": "Fout: de keuze van metriek lost het lekprobleem niet op.",
     "D": "Fout: het effect is juist te optimistisch, niet te pessimistisch."
    },
-   "simple_example": "Het is alsof je 50 keer het echte tentamen mag maken en dan je beste cijfer opgeeft. Oefen met proeftentamens (cross-validation) en maak het echte tentamen (testset) maar één keer."
+   "simple_example": "Het is alsof je 50 keer het echte tentamen mag maken en dan je beste cijfer opgeeft. Oefen met proeftentamens (cross-validation) en maak het echte tentamen (testset) maar één keer.",
+   "lecture": "L03"
   },
   {
    "id": "N32",
@@ -3549,7 +3617,8 @@
     "C": "Fout: je kunt niet op alle 1000 trainen én testen in dezelfde fold.",
     "D": "Fout: leave-one-out heeft evenveel folds als datapunten, dus 1000."
    },
-   "simple_example": "Stel tien vrienden maken samen een quiz: elke ronde is één vriend de quizmaster (test) en spelen de andere negen (training). Bij leave-one-out is elke speler één keer quizmaster."
+   "simple_example": "Stel tien vrienden maken samen een quiz: elke ronde is één vriend de quizmaster (test) en spelen de andere negen (training). Bij leave-one-out is elke speler één keer quizmaster.",
+   "lecture": "L03"
   },
   {
    "id": "N33",
@@ -3568,7 +3637,7 @@
     },
     {
      "id": "B",
-     "text": "Local and model-specific: it explains one prediction and needs the gradients and layers of a neural network"
+     "text": "Local and model-intrinsic (model-specific): it explains one prediction using the gradients and layers of the neural network itself"
     },
     {
      "id": "C",
@@ -3582,17 +3651,18 @@
    "correct": [
     "B"
    ],
-   "explanation": "Grad-CAM en saliency maps (pixel attribution) verklaren één specifieke voorspelling (lokaal) en gebruiken de interne gradiënten van een neuraal netwerk, dus ze werken niet op elk model. LIME en SHAP zijn model-agnostisch (ze behandelen het model als black box), terwijl de feature importances van een Random Forest een globale, model-intrinsieke uitleg zijn.",
+   "explanation": "Grad-CAM en saliency maps (pixel attribution) verklaren één specifieke voorspelling (lokaal) en gebruiken de interne gradiënten van het neurale netwerk zelf; op de slide 'Types of XAI' staat Grad-CAM daarom in het vak model intrinsic / local. LIME en SHAP zijn model-agnostisch (ze behandelen het model als black box), terwijl de feature importances van een Random Forest een globale, model-intrinsieke uitleg zijn.",
    "hint": null,
    "steps": null,
    "check": null,
    "option_feedback": {
-    "A": "Fout: Grad-CAM verklaart één afbeelding (lokaal) en werkt niet op elk model.",
-    "B": "Goed: Grad-CAM verklaart één voorspelling en heeft de interne gradiënten van een netwerk nodig.",
+    "A": "Fout: Grad-CAM verklaart één afbeelding (lokaal) en werkt niet als black box op elk model.",
+    "B": "Goed: Grad-CAM verklaart één voorspelling met de eigen gradiënten van het netwerk; op de slide staat het bij model intrinsic / local.",
     "C": "Fout: in tegenstelling tot LIME heeft Grad-CAM toegang tot het netwerk nodig.",
     "D": "Fout: Random Forest-importances zijn globaal en intrinsiek; Grad-CAM is lokaal."
    },
-   "simple_example": "Grad-CAM legt een warmtekaart over een foto: 'hier keek het netwerk naar toen het zei: dit is een hond'. Dat werkt alleen bij netwerken waar je in de lagen kunt kijken."
+   "simple_example": "Grad-CAM legt een warmtekaart over een foto: 'hier keek het netwerk naar toen het zei: dit is een hond'. Dat werkt alleen bij netwerken waar je in de lagen kunt kijken.",
+   "lecture": "L04"
   },
   {
    "id": "N34",
@@ -3635,7 +3705,8 @@
     "C": "Goed: LIME verstoort de instantie en fit lokaal een simpel lineair model.",
     "D": "Fout: dit is de werking van Shapley values (SHAP)."
    },
-   "simple_example": "LIME is als een monteur die bij één auto steeds één knopje een beetje verdraait en kijkt wat er gebeurt. Zo leert hij welke knoppen bij déze auto het meest invloed hebben, zonder de motor open te maken."
+   "simple_example": "LIME is als een monteur die bij één auto steeds één knopje een beetje verdraait en kijkt wat er gebeurt. Zo leert hij welke knoppen bij déze auto het meest invloed hebben, zonder de motor open te maken.",
+   "lecture": "L04"
   },
   {
    "id": "N35",
@@ -3678,7 +3749,8 @@
     "C": "Goed: geen uitleg = transparency, proxy-discriminatie = fairness, gelekte namen = confidentiality.",
     "D": "Fout: de principes zijn door elkaar gehusseld."
    },
-   "simple_example": "FACT als checklist: Fair (behandel je iedereen gelijk?), Accurate (klopt het?), Confidential (blijft privé privé?), Transparent (kun je uitleggen hoe?)."
+   "simple_example": "FACT als checklist: Fair (behandel je iedereen gelijk?), Accurate (klopt het?), Confidential (blijft privé privé?), Transparent (kun je uitleggen hoe?).",
+   "lecture": "L04"
   },
   {
    "id": "N36",
@@ -3721,7 +3793,8 @@
     "C": "Fout: de GDPR gaat over privacy van persoonsgegevens, niet over modelnauwkeurigheid.",
     "D": "Fout: echt geanonimiseerde data vallen juist buiten de GDPR."
    },
-   "simple_example": "De GDPR is het 'privacy-slot' op je persoonsgegevens; de EU AI Act is de 'bijsluiter-plicht' voor risicovolle AI. Een bank die met AI leningen beoordeelt, moet beide kunnen laten zien."
+   "simple_example": "De GDPR is het 'privacy-slot' op je persoonsgegevens; de EU AI Act is de 'bijsluiter-plicht' voor risicovolle AI. Een bank die met AI leningen beoordeelt, moet beide kunnen laten zien.",
+   "lecture": "L04"
   },
   {
    "id": "N37",
@@ -3777,7 +3850,8 @@
     "C": "Fout: de negatieve bijdragen zijn weggelaten.",
     "D": "Goed: 300,000 + 45,000 − 20,000 − 10,000 + 5,000 = 320,000."
    },
-   "simple_example": "SHAP is een kassabon: je begint bij de gemiddelde prijs en elke feature telt een bedrag op of trekt het af. Onderaan staat precies de voorspelling van het model."
+   "simple_example": "SHAP is een kassabon: je begint bij de gemiddelde prijs en elke feature telt een bedrag op of trekt het af. Onderaan staat precies de voorspelling van het model.",
+   "lecture": "L04"
   },
   {
    "id": "N38",
@@ -3820,7 +3894,8 @@
     "C": "Fout: 50,000 features is niet laag-dimensionaal, en de matrix is vooral leeg.",
     "D": "Fout: de matrix is hoog-dimensionaal maar niet dense: de meeste waarden zijn 0."
    },
-   "simple_example": "Denk aan een bingokaart met 50.000 vakjes waarvan je er per document maar 120 afstreept. Bijna alles blijft leeg: dat is sparse."
+   "simple_example": "Denk aan een bingokaart met 50.000 vakjes waarvan je er per document maar 120 afstreept. Bijna alles blijft leeg: dat is sparse.",
+   "lecture": "L05"
   },
   {
    "id": "N39",
@@ -3863,7 +3938,8 @@
     "C": "Fout: 'computing' wordt bij lemmatization 'compute', niet 'computer'.",
     "D": "Goed: stemming hakt af tot 'comput', lemmatization geeft de woordenboekvorm."
    },
-   "simple_example": "Stemming is een botte schaar die gewoon het einde afknipt ('comput'). Lemmatization is een woordenboek dat het nette basiswoord teruggeeft ('compute', 'computer')."
+   "simple_example": "Stemming is een botte schaar die gewoon het einde afknipt ('comput'). Lemmatization is een woordenboek dat het nette basiswoord teruggeeft ('compute', 'computer').",
+   "lecture": "L05"
   },
   {
    "id": "N40",
@@ -3919,7 +3995,8 @@
     "E": "Goed: tokenization is altijd de eerste stap.",
     "F": "Goed: bigrams als 'not good' zijn extra frasefeatures."
    },
-   "simple_example": "Tekst klaarmaken is als groenten snijden: eerst in stukjes (tokens), alles even groot (lowercase), de schillen weg (stopwoorden), en soms twee stukjes samen laten (bigrams zoals 'not good')."
+   "simple_example": "Tekst klaarmaken is als groenten snijden: eerst in stukjes (tokens), alles even groot (lowercase), de schillen weg (stopwoorden), en soms twee stukjes samen laten (bigrams zoals 'not good').",
+   "lecture": "L05"
   },
   {
    "id": "N41",
@@ -3975,7 +4052,8 @@
     "C": "Fout: 1,000 = 10 × 100 gebruikt geen logaritmes.",
     "D": "Fout: 2 is alleen de idf (of alleen de tf)."
    },
-   "simple_example": "Een woord als 'refund' dat in weinig documenten staat is een goede zoekterm (hoge idf). Dat het 10 keer in jouw document staat telt mee, maar via de log: 10 keer is niet 10 keer zo belangrijk."
+   "simple_example": "Een woord als 'refund' dat in weinig documenten staat is een goede zoekterm (hoge idf). Dat het 10 keer in jouw document staat telt mee, maar via de log: 10 keer is niet 10 keer zo belangrijk.",
+   "lecture": "L05"
   },
   {
    "id": "N42",
@@ -4047,7 +4125,8 @@
     "C": "Fout: ruwe tellingen zijn geen tf-idf-waarden.",
     "D": "Fout: hier is alleen de tf berekend, zonder idf."
    },
-   "simple_example": "'the' staat in elke krant, dus het helpt je niet om een artikel te vinden (gewicht 0). 'blockchain' staat in weinig artikelen, dus als het erin staat, zegt het veel."
+   "simple_example": "'the' staat in elke krant, dus het helpt je niet om een artikel te vinden (gewicht 0). 'blockchain' staat in weinig artikelen, dus als het erin staat, zegt het veel.",
+   "lecture": "L05"
   },
   {
    "id": "N43",
@@ -4159,7 +4238,8 @@
     "C": "Fout: dit zijn de minima per blok (min pooling).",
     "D": "Fout: dit zijn de gemiddelden per blok (average pooling)."
    },
-   "simple_example": "Max pooling is een samenvatting per buurt: van elk blok van vier pixels onthoud je alleen de sterkste. De kaart wordt kleiner, maar de belangrijkste signalen blijven over."
+   "simple_example": "Max pooling is een samenvatting per buurt: van elk blok van vier pixels onthoud je alleen de sterkste. De kaart wordt kleiner, maar de belangrijkste signalen blijven over.",
+   "lecture": "L05"
   },
   {
    "id": "N44",
@@ -4215,7 +4295,8 @@
     "E": "Goed: augmentatie maakt het model robuuster en geeft meer trainingsdata.",
     "F": "Goed: dit zijn standaardvormen van data augmentation."
    },
-   "simple_example": "Augmentatie is een kind dat schapen leert herkennen op gespiegelde, donkere en scheve foto's. Een adversarial example is een strikvraag: één pixel veranderd en het netwerk zegt opeens 'struisvogel'."
+   "simple_example": "Augmentatie is een kind dat schapen leert herkennen op gespiegelde, donkere en scheve foto's. Een adversarial example is een strikvraag: één pixel veranderd en het netwerk zegt opeens 'struisvogel'.",
+   "lecture": "L05"
   },
   {
    "id": "N45",
@@ -4267,7 +4348,8 @@
     "C": "Goed: (100 − 10)/5 + 1 = 19 vensters.",
     "D": "Fout: 10 vensters krijg je alleen zonder overlap (stap 10)."
    },
-   "simple_example": "Schuif een raampje van 10 meetpunten steeds 5 stappen op over een lint van 100. Het raam start op 0, 5, 10, … tot 90; daarna past het niet meer. Tel de startposities: 19."
+   "simple_example": "Schuif een raampje van 10 meetpunten steeds 5 stappen op over een lint van 100. Het raam start op 0, 5, 10, … tot 90; daarna past het niet meer. Tel de startposities: 19.",
+   "lecture": "L05"
   },
   {
    "id": "N46",
@@ -4333,7 +4415,8 @@
     "C": "Goed: PAA = [2, 3, 7, 6] en dat wordt a, b, d, c.",
     "D": "Fout: 'aacd' gebruikt losse meetpunten in plaats van segmentgemiddelden."
    },
-   "simple_example": "SAX is een tijdreeks omzetten in een 'sms'-je: eerst elk stuk middelen (PAA), dan elk gemiddelde een letter geven (laag = a, hoog = d). Een hartslag wordt zo bijvoorbeeld 'abdc'."
+   "simple_example": "SAX is een tijdreeks omzetten in een 'sms'-je: eerst elk stuk middelen (PAA), dan elk gemiddelde een letter geven (laag = a, hoog = d). Een hartslag wordt zo bijvoorbeeld 'abdc'.",
+   "lecture": "L05"
   },
   {
    "id": "N47",
@@ -4376,7 +4459,8 @@
     "C": "Fout: principal components komen uit PCA.",
     "D": "Fout: dat beschrijft een sliding window."
    },
-   "simple_example": "Een arts herkent een hartprobleem aan één typisch piekje in het ECG, niet aan de hele meting. Dat piekje is een shapelet."
+   "simple_example": "Een arts herkent een hartprobleem aan één typisch piekje in het ECG, niet aan de hele meting. Dat piekje is een shapelet.",
+   "lecture": "L05"
   },
   {
    "id": "N48",
@@ -4419,7 +4503,8 @@
     "C": "Fout: een RNN heeft juist een terugkoppeling (cyclus) over de tijd.",
     "D": "Fout: kernels over pixels is een CNN."
    },
-   "simple_example": "Een RNN leest een zin zoals jij: woord voor woord, met in je hoofd wat er al gezegd is. Een LSTM is iemand met een goed notitieblok die ook onthoudt wat drie zinnen geleden stond."
+   "simple_example": "Een RNN leest een zin zoals jij: woord voor woord, met in je hoofd wat er al gezegd is. Een LSTM is iemand met een goed notitieblok die ook onthoudt wat drie zinnen geleden stond.",
+   "lecture": "L05"
   },
   {
    "id": "N49",
@@ -4485,7 +4570,8 @@
     "C": "Fout: (60 − 20)/10 trekt het minimum af in plaats van het gemiddelde.",
     "D": "Fout: 60/70 deelt door het maximum in plaats van door (max − min)."
    },
-   "simple_example": "Scaling = 'hoeveel procent van de weg tussen jongste en oudste klant zit je?' (80%). Standardization = 'hoeveel standaarddeviaties zit je boven het gemiddelde?' (2)."
+   "simple_example": "Scaling = 'hoeveel procent van de weg tussen jongste en oudste klant zit je?' (80%). Standardization = 'hoeveel standaarddeviaties zit je boven het gemiddelde?' (2).",
+   "lecture": "L05"
   },
   {
    "id": "N50",
@@ -4533,7 +4619,8 @@
     "D": "Fout: UMAP is unsupervised, net als t-SNE.",
     "E": "Fout: t-SNE is unsupervised en bedoeld voor visualisatie."
    },
-   "simple_example": "PCA zoekt de richting waarin de data het meest uitwaaiert; LDA zoekt de richting waarin de groepen het best uit elkaar liggen. Alleen LDA weet welk punt bij welke groep hoort."
+   "simple_example": "PCA zoekt de richting waarin de data het meest uitwaaiert; LDA zoekt de richting waarin de groepen het best uit elkaar liggen. Alleen LDA weet welk punt bij welke groep hoort.",
+   "lecture": "L05"
   },
   {
    "id": "N51",
@@ -4589,7 +4676,8 @@
     "E": "Goed: NMF ontbindt de matrix in nieuwe, niet-negatieve componenten.",
     "F": "Goed: de bottleneck-laag van een autoencoder is een nieuwe representatie."
    },
-   "simple_example": "Selectie is een team kiezen uit bestaande spelers; projectie is nieuwe 'superspelers' samenstellen uit stukjes van alle spelers. PCA, NMF, LDA en autoencoders maken superspelers."
+   "simple_example": "Selectie is een team kiezen uit bestaande spelers; projectie is nieuwe 'superspelers' samenstellen uit stukjes van alle spelers. PCA, NMF, LDA en autoencoders maken superspelers.",
+   "lecture": "L04"
   },
   {
    "id": "N52",
@@ -4632,7 +4720,8 @@
     "C": "Goed: recruitment en salarisadministratie ondersteunen de kern; supporting.",
     "D": "Fout: 'production process' is geen van de drie typen uit de slides."
    },
-   "simple_example": "In een bakkerij is brood bakken en verkopen operationeel, de boekhouding en het aannemen van personeel ondersteunend, en beslissen of je een tweede filiaal opent management."
+   "simple_example": "In een bakkerij is brood bakken en verkopen operationeel, de boekhouding en het aannemen van personeel ondersteunend, en beslissen of je een tweede filiaal opent management.",
+   "lecture": "L06"
   },
   {
    "id": "N53",
@@ -4675,7 +4764,8 @@
     "C": "Fout: explanatory legt uit waarom het proces zo is ingericht.",
     "D": "Fout: descriptief beschrijft wat er nú gebeurt."
    },
-   "simple_example": "Descriptief = een foto van hoe het gaat, prescriptief = een recept van hoe het moet, explanatory = de uitleg waarom het recept zo is."
+   "simple_example": "Descriptief = een foto van hoe het gaat, prescriptief = een recept van hoe het moet, explanatory = de uitleg waarom het recept zo is.",
+   "lecture": "L06"
   },
   {
    "id": "N54",
@@ -4731,7 +4821,8 @@
     "E": "Goed: places kunnen nul of meer tokens bevatten.",
     "F": "Fout: twee places mogen nooit direct verbonden zijn."
    },
-   "simple_example": "Zie een Petri net als een bordspel: vakjes (places) met pionnen (tokens) en actiekaarten (transities). Je kunt nooit van vakje naar vakje zonder een actiekaart te spelen."
+   "simple_example": "Zie een Petri net als een bordspel: vakjes (places) met pionnen (tokens) en actiekaarten (transities). Je kunt nooit van vakje naar vakje zonder een actiekaart te spelen.",
+   "lecture": "L06"
   },
   {
    "id": "N55",
@@ -4811,7 +4902,8 @@
     "C": "Fout: er wordt maar één token per input-place verbruikt, dus p1 houdt er één.",
     "D": "Goed: p1 2→1, p2 1→0, p3 0→1; daarna is p2 leeg en t niet meer enabled."
    },
-   "simple_example": "t is 'een broodje maken' met inputs brood (p1: 2 stuks) en kaas (p2: 1 plak). Na één broodje heb je nog 1 brood maar geen kaas meer, dus een tweede broodje kan niet."
+   "simple_example": "t is 'een broodje maken' met inputs brood (p1: 2 stuks) en kaas (p2: 1 plak). Na één broodje heb je nog 1 brood maar geen kaas meer, dus een tweede broodje kan niet.",
+   "lecture": "L06"
   },
   {
    "id": "N56",
@@ -4854,7 +4946,8 @@
     "C": "Fout: er loopt geen pijl terug, dus er is geen lus.",
     "D": "Fout: er is geen gedeelde place die maar één token doorlaat."
    },
-   "simple_example": "Na het bestellen (A) gaan de keuken (B) en de bar (C) tegelijk aan de slag. De ober (D) brengt pas alles naar tafel als eten én drinken klaar zijn: AND-split en AND-join."
+   "simple_example": "Na het bestellen (A) gaan de keuken (B) en de bar (C) tegelijk aan de slag. De ober (D) brengt pas alles naar tafel als eten én drinken klaar zijn: AND-split en AND-join.",
+   "lecture": "L06"
   },
   {
    "id": "N57",
@@ -4897,7 +4990,8 @@
     "C": "Fout: er loopt geen pijl terug van p2 naar p1, dus geen lus.",
     "D": "Fout: met één token in p1 kan maar één van beide vuren, dus niet parallel."
    },
-   "simple_example": "Bij de kassa kies je óf pinnen (B) óf contant (C), nooit allebei. Eén token, twee deuren: dat is een XOR-keuze, in BPMN een ruit met ×."
+   "simple_example": "Bij de kassa kies je óf pinnen (B) óf contant (C), nooit allebei. Eén token, twee deuren: dat is een XOR-keuze, in BPMN een ruit met ×.",
+   "lecture": "L06"
   },
   {
    "id": "N58",
@@ -4993,7 +5087,8 @@
     "D": "Fout: een place kan 2 tokens bevatten, dus niet 1-bounded.",
     "E": "Goed: vanuit elke marking kan t1 weer enabled worden."
    },
-   "simple_example": "Twee speelgoedtreintjes op een rond spoor met drie stations: ze rijden eindeloos rond (deadlock-free, live), en soms staan ze samen op één station (2-bounded, niet safe)."
+   "simple_example": "Twee speelgoedtreintjes op een rond spoor met drie stations: ze rijden eindeloos rond (deadlock-free, live), en soms staan ze samen op één station (2-bounded, niet safe).",
+   "lecture": "L06"
   },
   {
    "id": "N59",
@@ -5072,7 +5167,8 @@
     "C": "Fout: in de eindmarking [o] is geen transitie meer enabled.",
     "D": "Goed: safe, proper completion, option to complete en geen dode transities."
    },
-   "simple_example": "Een simpele bestelling (bestellen → leveren) eindigt netjes en zonder rommel: dat is sound. Maar aan het eind gebeurt er niets meer, dus volgens de strikte definitie is er een 'deadlock' in de eindtoestand."
+   "simple_example": "Een simpele bestelling (bestellen → leveren) eindigt netjes en zonder rommel: dat is sound. Maar aan het eind gebeurt er niets meer, dus volgens de strikte definitie is er een 'deadlock' in de eindtoestand.",
+   "lecture": "L06"
   },
   {
    "id": "N60",
@@ -5128,7 +5224,8 @@
     "E": "Fout: alleen de bron-place i heeft aan het begin een token.",
     "F": "Goed: safe hoort bij soundness."
    },
-   "simple_example": "Een sound proces is een goed georganiseerde verhuizing: nooit twee bankstellen op één plek (safe), je komt altijd aan (option to complete), aan het eind staat er niets meer in de oude woning (proper completion), en elke klus wordt minstens één keer gedaan (geen dode transities)."
+   "simple_example": "Een sound proces is een goed georganiseerde verhuizing: nooit twee bankstellen op één plek (safe), je komt altijd aan (option to complete), aan het eind staat er niets meer in de oude woning (proper completion), en elke klus wordt minstens één keer gedaan (geen dode transities).",
+   "lecture": "L07"
   },
   {
    "id": "N61",
@@ -5216,7 +5313,8 @@
     "C": "Fout: 4 laat beide tussenmarkings na A weg.",
     "D": "Goed: [p0], [p1,p2], [p2,p3], [p1,p4], [p3,p4] en [p5]."
    },
-   "simple_example": "Twee vrienden (B en C) moeten elk één taak doen voordat jullie vertrekken (D). Ofwel B is eerst klaar, ofwel C: twee verschillende tussentoestanden, die samenkomen als beiden klaar zijn."
+   "simple_example": "Twee vrienden (B en C) moeten elk één taak doen voordat jullie vertrekken (D). Ofwel B is eerst klaar, ofwel C: twee verschillende tussentoestanden, die samenkomen als beiden klaar zijn.",
+   "lecture": "L06"
   },
   {
    "id": "N62",
@@ -5304,7 +5402,8 @@
     "C": "Goed: p1 en p3 liggen op dezelfde tak; die kunnen nooit tegelijk een token hebben.",
     "D": "Fout: [p2, p3] is bereikbaar (B vuurt eerst)."
    },
-   "simple_example": "Een pakketje ligt óf nog op het sorteercentrum (p1) óf al bij de klant (p3), nooit op beide plekken tegelijk. In elke tak staat steeds precies één token."
+   "simple_example": "Een pakketje ligt óf nog op het sorteercentrum (p1) óf al bij de klant (p3), nooit op beide plekken tegelijk. In elke tak staat steeds precies één token.",
+   "lecture": "L06"
   },
   {
    "id": "N63",
@@ -5482,7 +5581,8 @@
     "C": "Fout: met x zijn het er 5: rood/rood plus vier toestanden waarin één licht groen of oranje is.",
     "D": "Fout: met x zijn combinaties zoals groen/groen juist uitgesloten."
    },
-   "simple_example": "Place x is de 'praatstok' op een kruispunt: alleen wie hem vasthoudt, mag op groen. Zo kunnen nooit beide richtingen tegelijk groen krijgen."
+   "simple_example": "Place x is de 'praatstok' op een kruispunt: alleen wie hem vasthoudt, mag op groen. Zo kunnen nooit beide richtingen tegelijk groen krijgen.",
+   "lecture": "L06"
   },
   {
    "id": "N64",
@@ -5538,7 +5638,8 @@
     "E": "Goed: een XOR-split is een place met meerdere uitgaande arcs.",
     "F": "Fout: een sequence flow wordt een arc (met eventueel een place), geen token."
    },
-   "simple_example": "BPMN is de 'presentatieversie' voor managers, een Petri net de 'technische tekening'. Ruit met + = alles tegelijk (AND), ruit met × = één van de opties (XOR), afgeronde rechthoek = een taak (transitie)."
+   "simple_example": "BPMN is de 'presentatieversie' voor managers, een Petri net de 'technische tekening'. Ruit met + = alles tegelijk (AND), ruit met × = één van de opties (XOR), afgeronde rechthoek = een taak (transitie).",
+   "lecture": "L07"
   },
   {
    "id": "N65",
@@ -5581,7 +5682,8 @@
     "C": "Goed: log → model is Play-In, model → gedrag is Play-Out, log op model is Replay.",
     "D": "Fout: Replay en Play-Out zijn omgedraaid."
    },
-   "simple_example": "Play-In: een recept afleiden door te kijken hoe mensen koken. Play-Out: volgens het recept zelf gaan koken. Replay: iemands kookfilmpje naast het recept leggen om te zien waar hij afwijkt."
+   "simple_example": "Play-In: een recept afleiden door te kijken hoe mensen koken. Play-Out: volgens het recept zelf gaan koken. Replay: iemands kookfilmpje naast het recept leggen om te zien waar hij afwijkt.",
+   "lecture": "L07"
   },
   {
    "id": "N66",
@@ -5637,7 +5739,8 @@
     "E": "Fout: een event log bevat alleen positieve voorbeelden.",
     "F": "Goed: elk event hoort bij precies één case, en binnen een case zijn events geordend."
    },
-   "simple_example": "Een event log is het 'logboek' van een pakketdienst: per pakketje (case) alle scans in volgorde, met tijd en medewerker. XES is het standaardformaat van dat logboek, en een dotted chart zet alle pakketjes als stippellijnen op een tijdlijn."
+   "simple_example": "Een event log is het 'logboek' van een pakketdienst: per pakketje (case) alle scans in volgorde, met tijd en medewerker. XES is het standaardformaat van dat logboek, en een dotted chart zet alle pakketjes als stippellijnen op een tijdlijn.",
+   "lecture": "L07"
   },
   {
    "id": "N67",
@@ -5739,7 +5842,8 @@
     "E": "Goed: in ⟨a,b,c,f⟩ volgt b direct op a.",
     "F": "Fout: de causaliteit loopt van d naar e, niet andersom."
    },
-   "simple_example": "Kijk naar wie direct achter wie in de rij staat. Staan b en c in beide volgordes, dan doen ze het 'tegelijk' (∥). Staat d altijd vóór e, dan is d de oorzaak (→). Staan ze nooit naast elkaar, dan hebben ze niets met elkaar te maken (#)."
+   "simple_example": "Kijk naar wie direct achter wie in de rij staat. Staan b en c in beide volgordes, dan doen ze het 'tegelijk' (∥). Staat d altijd vóór e, dan is d de oorzaak (→). Staan ze nooit naast elkaar, dan hebben ze niets met elkaar te maken (#).",
+   "lecture": "L07"
   },
   {
    "id": "N68",
@@ -5803,7 +5907,8 @@
     "C": "Fout: 5 vergeet de input-place iL en de output-place oL.",
     "D": "Fout: 6 vergeet één van de maximale pairs of één van iL/oL."
    },
-   "simple_example": "Elke maximale 'overdrachtsregel' (van groep A naar groep B) wordt één wachtruimte (place) in het net. Tel die wachtruimtes en vergeet de voordeur (iL) en achterdeur (oL) niet."
+   "simple_example": "Elke maximale 'overdrachtsregel' (van groep A naar groep B) wordt één wachtruimte (place) in het net. Tel die wachtruimtes en vergeet de voordeur (iL) en achterdeur (oL) niet.",
+   "lecture": "L07"
   },
   {
    "id": "N69",
@@ -5905,7 +6010,8 @@
     "C": "Fout: b ∥ c, en elementen binnen A moeten # zijn.",
     "D": "Fout: b ∥ c, en elementen binnen B moeten # zijn."
    },
-   "simple_example": "Een place in α(L) zegt: 'na a komt óf b óf d'. Daarom mogen in één set alleen activiteiten staan die elkaar uitsluiten (#), en je neemt steeds de grootst mogelijke set."
+   "simple_example": "Een place in α(L) zegt: 'na a komt óf b óf d'. Daarom mogen in één set alleen activiteiten staan die elkaar uitsluiten (#), en je neemt steeds de grootst mogelijke set.",
+   "lecture": "L07"
   },
   {
    "id": "N70",
@@ -5948,7 +6054,8 @@
     "C": "Fout: het flower model heeft juist de slechtste precision.",
     "D": "Fout: beide modellen kunnen alle traces in de log afspelen, dus fitness is hoog."
    },
-   "simple_example": "Het flower model is een menukaart waarop 'alles in elke volgorde' staat: niets is fout, maar je weet ook niets. Het andere model is een lijst van alle bestellingen van gisteren: precies, maar morgen bestelt iemand iets nieuws."
+   "simple_example": "Het flower model is een menukaart waarop 'alles in elke volgorde' staat: niets is fout, maar je weet ook niets. Het andere model is een lijst van alle bestellingen van gisteren: precies, maar morgen bestelt iemand iets nieuws.",
+   "lecture": "L07"
   },
   {
    "id": "N71",
@@ -5991,7 +6098,8 @@
     "C": "Fout: ontbrekende volgordes door een te kleine log zijn geen noise maar incompleteness.",
     "D": "Fout: underfitting is een eigenschap van een model, niet van de log."
    },
-   "simple_example": "Noise is een tikfout in het logboek ('betaald vóór geregistreerd'). Incompleteness is een logboek dat maar één week beslaat, zodat zeldzame maar normale routes er nog niet in staan."
+   "simple_example": "Noise is een tikfout in het logboek ('betaald vóór geregistreerd'). Incompleteness is een logboek dat maar één week beslaat, zodat zeldzame maar normale routes er nog niet in staan.",
+   "lecture": "L07"
   },
   {
    "id": "N72",
@@ -6034,7 +6142,8 @@
     "C": "Fout: significantie bewijst geen oorzaak-gevolgrelatie.",
     "D": "Goed: observationeel onderzoek toont een verband, maar confounders kunnen het verklaren."
    },
-   "simple_example": "In zomers worden meer ijsjes verkocht én verdrinken meer mensen. IJs veroorzaakt geen verdrinking: het warme weer (confounder) zit achter allebei."
+   "simple_example": "In zomers worden meer ijsjes verkocht én verdrinken meer mensen. IJs veroorzaakt geen verdrinking: het warme weer (confounder) zit achter allebei.",
+   "lecture": "Papers"
   },
   {
    "id": "N73",
@@ -6077,7 +6186,8 @@
     "C": "Goed: bij een half miljoen mensen wordt zelfs 0.6 cm significant, maar praktisch is het onbelangrijk.",
     "D": "Fout: confusion of the inverse gaat over omgedraaide conditionele kansen."
    },
-   "simple_example": "Een nieuwe tandpasta maakt tanden 'significant witter' in een studie met 100.000 mensen, maar het verschil is met het blote oog niet te zien. Significant betekent 'waarschijnlijk echt', niet 'belangrijk'."
+   "simple_example": "Een nieuwe tandpasta maakt tanden 'significant witter' in een studie met 100.000 mensen, maar het verschil is met het blote oog niet te zien. Significant betekent 'waarschijnlijk echt', niet 'belangrijk'.",
+   "lecture": "Papers"
   },
   {
    "id": "N74",
@@ -6120,7 +6230,8 @@
     "C": "Fout: dit gaat over het omgekeerde probleem (te grote steekproef).",
     "D": "Fout: p > 0.05 bewijst niet dat er geen effect is."
    },
-   "simple_example": "Als je met een vergrootglas naar sterren zoekt en er geen ziet, bewijst dat niet dat er geen sterren zijn; je instrument was te zwak. Een kleine studie is zo'n vergrootglas."
+   "simple_example": "Als je met een vergrootglas naar sterren zoekt en er geen ziet, bewijst dat niet dat er geen sterren zijn; je instrument was te zwak. Een kleine studie is zo'n vergrootglas.",
+   "lecture": "Papers"
   },
   {
    "id": "N75",
@@ -6163,7 +6274,8 @@
     "C": "Fout: gemiddeld versus normaal gaat over natuurlijke variatie.",
     "D": "Goed: formulering en volgorde van vragen sturen de antwoorden."
    },
-   "simple_example": "'Wil je een gratis dessert erbij?' krijgt meer ja dan 'Wil je een dessert in plaats van je hoofdgerecht?'. Zelfde dessert, andere formulering, ander antwoord."
+   "simple_example": "'Wil je een gratis dessert erbij?' krijgt meer ja dan 'Wil je een dessert in plaats van je hoofdgerecht?'. Zelfde dessert, andere formulering, ander antwoord.",
+   "lecture": "Papers"
   },
   {
    "id": "N76",
@@ -6214,7 +6326,8 @@
     "C": "Fout: 600,000 is honderd keer te veel.",
     "D": "Fout: 6 is duizend keer te weinig."
    },
-   "simple_example": "De kans dat jij vandaag een oude klasgenoot tegenkomt in een buitenlandse stad is klein. De kans dat íémand op de wereld dat vandaag overkomt is bijna 100%."
+   "simple_example": "De kans dat jij vandaag een oude klasgenoot tegenkomt in een buitenlandse stad is klein. De kans dat íémand op de wereld dat vandaag overkomt is bijna 100%.",
+   "lecture": "Papers"
   },
   {
    "id": "N77",
@@ -6266,7 +6379,8 @@
     "C": "Goed: 180 echt-positieven van de 670 positieven ≈ 27%.",
     "D": "Fout: 90% is P(positief | ziek), de omgekeerde kans: confusion of the inverse."
    },
-   "simple_example": "Een inbraakalarm dat bijna nooit een inbraak mist, maar ook af en toe bij een kat afgaat. Omdat er veel meer katten dan inbrekers zijn, is een alarm meestal een kat."
+   "simple_example": "Een inbraakalarm dat bijna nooit een inbraak mist, maar ook af en toe bij een kat afgaat. Omdat er veel meer katten dan inbrekers zijn, is een alarm meestal een kat.",
+   "lecture": "Papers"
   },
   {
    "id": "N78",
@@ -6309,7 +6423,8 @@
     "C": "Fout: je kunt prima beschrijven of een waarde binnen het gebruikelijke bereik valt.",
     "D": "Fout: de mediaan alleen verandert niets aan de conclusie; het gaat om de spreiding."
    },
-   "simple_example": "Je lengte is 'normaal' als je 1,85 m bent, ook al is het gemiddelde 1,80 m. Normaal is een bereik, gemiddeld is één punt."
+   "simple_example": "Je lengte is 'normaal' als je 1,85 m bent, ook al is het gemiddelde 1,80 m. Normaal is een bereik, gemiddeld is één punt.",
+   "lecture": "Papers"
   },
   {
    "id": "N79",
@@ -6352,7 +6467,8 @@
     "C": "Fout: semi-supervised combineert gelabelde en ongelabelde data.",
     "D": "Fout: unsupervised learning krijgt helemaal geen feedback."
    },
-   "simple_example": "Een hond leren zitten: je zegt niet precies hoe hij zijn spieren moet bewegen, je geeft alleen een snoepje als het goed gaat. Dat is reinforcement learning."
+   "simple_example": "Een hond leren zitten: je zegt niet precies hoe hij zijn spieren moet bewegen, je geeft alleen een snoepje als het goed gaat. Dat is reinforcement learning.",
+   "lecture": "Papers"
   },
   {
    "id": "N80",
@@ -6395,7 +6511,8 @@
     "C": "Fout: er worden wel labels gebruikt, dus niet unsupervised.",
     "D": "Fout: semi-supervised gebruikt ongelabelde data, maar kiest niet zelf wat er gelabeld wordt."
    },
-   "simple_example": "Active learning is een student die de docent alleen de vragen stelt waar hij echt over twijfelt, in plaats van het hele boek uitgelegd te krijgen."
+   "simple_example": "Active learning is een student die de docent alleen de vragen stelt waar hij echt over twijfelt, in plaats van het hele boek uitgelegd te krijgen.",
+   "lecture": "Papers"
   },
   {
    "id": "N81",
@@ -6438,7 +6555,8 @@
     "C": "Fout: geen van beide gaat over de snelheid van recommenders.",
     "D": "Fout: correlaties verzamelen is geen causal modeling, en differential privacy is geen encryptie."
    },
-   "simple_example": "Causal modeling vraagt 'werkt dit medicijn écht?' in plaats van 'nemen gezonde mensen het vaker?'. Differential privacy voegt zoveel ruis toe dat niemand kan zien of jóuw gegevens in de statistiek zitten."
+   "simple_example": "Causal modeling vraagt 'werkt dit medicijn écht?' in plaats van 'nemen gezonde mensen het vaker?'. Differential privacy voegt zoveel ruis toe dat niemand kan zien of jóuw gegevens in de statistiek zitten.",
+   "lecture": "Papers"
   },
   {
    "id": "N82",
@@ -6481,7 +6599,8 @@
     "C": "Fout: PAC is geen visualisatiemethode.",
     "D": "Fout: PAC heeft niets met crowdsourcing te maken."
    },
-   "simple_example": "PAC beantwoordt 'hoeveel voorbeelden heb ik nodig om met 95% zekerheid (probably) een model met hooguit 5% fout (approximately correct) te leren, in redelijke tijd?'."
+   "simple_example": "PAC beantwoordt 'hoeveel voorbeelden heb ik nodig om met 95% zekerheid (probably) een model met hooguit 5% fout (approximately correct) te leren, in redelijke tijd?'.",
+   "lecture": "Papers"
   },
   {
    "id": "N83",
@@ -6524,7 +6643,2341 @@
     "C": "Fout: het rangschikt items voor gebruikers, geen gebruikers op privacyrisico.",
     "D": "Fout: een recommender speelt geen spellen tegen gebruikers."
    },
-   "simple_example": "Netflix ziet dat mensen die net als jij 'Breaking Bad' keken ook 'Ozark' leuk vonden, en raadt jou dat dus aan. Dat is collaborative filtering."
+   "simple_example": "Netflix ziet dat mensen die net als jij 'Breaking Bad' keken ook 'Ozark' leuk vonden, en raadt jou dat dus aan. Dat is collaborative filtering.",
+   "lecture": "Papers"
+  },
+  {
+   "id": "N84",
+   "module": "L01-L02",
+   "source": "Slides",
+   "ref": "L01 slide 17",
+   "topic": "Data science stappen",
+   "type": "single",
+   "calc": false,
+   "question": "What is the correct order of the six steps to set up and execute an experiment in data science, according to the lecture?",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "Data sampling → model learning → task definition → evaluation → pre-processing → data exploration"
+    },
+    {
+     "id": "B",
+     "text": "Task definition → data sampling (and labelling) → data exploration → pre-processing (and feature extraction) → model learning → evaluation"
+    },
+    {
+     "id": "C",
+     "text": "Data exploration → task definition → model learning → pre-processing → data sampling → evaluation"
+    },
+    {
+     "id": "D",
+     "text": "Model learning → evaluation → task definition → data sampling → data exploration → pre-processing"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "explanation": "Je begint altijd met een heldere taakdefinitie (onderzoeksvraag, supervised of niet, type taak, data en labels). Daarna verzamel en label je data, verken je die, maak je er features van, train je modellen en evalueer je ze. Wie eerst modellen traint of pas aan het eind de taak definieert, weet niet wat hij eigenlijk meet.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Fout: evaluatie is de laatste stap, en de taakdefinitie komt eerst.",
+    "B": "Goed: dit is precies de volgorde van de slides: definiëren, verzamelen, verkennen, voorbewerken, leren, evalueren.",
+    "C": "Fout: je kunt de data niet zinvol verkennen of modelleren zonder eerst de taak te definiëren.",
+    "D": "Fout: model learning komt pas na preprocessing, niet aan het begin."
+   },
+   "simple_example": "Denk aan koken: eerst bepaal je wat je maakt (taak), dan haal je boodschappen (data), bekijk je wat je hebt (exploratie), snijd je alles (preprocessing), kook je (model) en proef je (evaluatie).",
+   "lecture": "L01"
+  },
+  {
+   "id": "N85",
+   "module": "L01-L02",
+   "source": "Slides",
+   "ref": "L01 slide 12–15",
+   "topic": "Data challenges",
+   "type": "multi",
+   "calc": false,
+   "question": "Which of the following are data challenges mentioned in the lecture? (Select all that apply)",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "Data that is always linearly separable"
+    },
+    {
+     "id": "B",
+     "text": "Too many evaluation metrics to choose from"
+    },
+    {
+     "id": "C",
+     "text": "Heterogeneous data or features (numbers, images and text together)"
+    },
+    {
+     "id": "D",
+     "text": "Small data, e.g. when you focus on one rare diagnosis"
+    },
+    {
+     "id": "E",
+     "text": "Class imbalance"
+    },
+    {
+     "id": "F",
+     "text": "Noisy data (scans, typos, abbreviations, missing codes)"
+    }
+   ],
+   "correct": [
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "explanation": "De slides noemen als uitdagingen: noisy data, large data, small data, een groot of onbekend aantal klassen, class imbalance, heterogene data/features en een nieuw domein (waarvoor je domeinexperts nodig hebt). Het voorbeeld is elektronische patiëntdossiers. Te veel evaluatiematen of lineair scheidbare data staan niet in die lijst.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Fout: lineair scheidbare data zou juist makkelijk zijn en is geen uitdaging.",
+    "B": "Fout: het aantal evaluatiematen is geen data-uitdaging uit de slides.",
+    "C": "Goed: heterogene features zoals getallen, beelden en tekst samen zijn een uitdaging.",
+    "D": "Goed: small data ontstaat als je inzoomt op één diagnose of één type gebeurtenis.",
+    "E": "Goed: class imbalance staat in de lijst; diagnosecodes hebben een scheve verdeling.",
+    "F": "Goed: noisy data (scans, typfouten, afkortingen) is de eerste uitdaging op de slide."
+   },
+   "simple_example": "Ezelsbruggetje voor de zeven: Noisy, Large, Small, veel Klassen, Imbalance, Heterogeen, Nieuw domein. In een ziekenhuisdossier zie je ze allemaal: typfouten, miljoenen regels, weinig voorbeelden van een zeldzame ziekte, scans naast tekst.",
+   "lecture": "L01"
+  },
+  {
+   "id": "N86",
+   "module": "L01-L02",
+   "source": "Slides",
+   "ref": "L01 slide 21–22",
+   "topic": "Taakdefinitie",
+   "type": "single",
+   "calc": false,
+   "question": "YoungCapital has 711 vacancies with on average 62 candidates each, 37 features per candidate and a binary label 'invited: yes/no'. The goal is to rank the candidates within each vacancy. How does the lecture tackle this task?",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "Cluster all candidates of all vacancies together and invite the largest cluster"
+    },
+    {
+     "id": "B",
+     "text": "Train a regression model to predict the vacancy id"
+    },
+    {
+     "id": "C",
+     "text": "Normalise the features per group (vacancy), train a model on the binary labels, output a probability per candidate, and rank the candidates within each group by that probability"
+    },
+    {
+     "id": "D",
+     "text": "Use the binary labels directly as the ranking, without training a model"
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "explanation": "De labels zijn binair (uitgenodigd ja/nee), maar de gewenste uitkomst is een ranking per groep. Daarom normaliseer je de features per vacature, train je een classifier op de labels, laat je die een kans tussen 0 en 1 geven, en sorteer je de kandidaten binnen elke vacature op die kans. Instanties zijn hier de kandidaten, gegroepeerd per vacature.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Fout: clusteren gebruikt de labels niet en levert geen ranking per vacature.",
+    "B": "Fout: het vacature-id is geen doel; je wilt kandidaten binnen een vacature ordenen.",
+    "C": "Goed: binaire labels gebruiken om een kans te leren en daarop per vacature te ranken is de aanpak uit de slides.",
+    "D": "Fout: met alleen ja/nee-labels kun je nieuwe kandidaten niet ordenen; je hebt een model nodig dat een score geeft."
+   },
+   "simple_example": "Een recruiter met 62 sollicitanten wil een top-10, geen ja/nee-stapel. Het model geeft elke kandidaat een 'kans op uitnodiging', en binnen één vacature sorteer je daarop.",
+   "lecture": "L01"
+  },
+  {
+   "id": "N87",
+   "module": "L01-L02",
+   "source": "Slides",
+   "ref": "L01 slide 24–26",
+   "topic": "Datatypes",
+   "type": "multi",
+   "calc": false,
+   "question": "Which of the following are examples of semi-structured data according to the lecture? (Select all that apply)",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "JSON files"
+    },
+    {
+     "id": "B",
+     "text": "CSV files"
+    },
+    {
+     "id": "C",
+     "text": "Chest X-ray images"
+    },
+    {
+     "id": "D",
+     "text": "XML files"
+    },
+    {
+     "id": "E",
+     "text": "A relational SQL database with tables and keys"
+    },
+    {
+     "id": "F",
+     "text": "A NoSQL store such as ElasticSearch"
+    }
+   ],
+   "correct": [
+    "A",
+    "B",
+    "D",
+    "F"
+   ],
+   "explanation": "Semi-gestructureerde data hebben wel enige structuur (velden, tags, kolommen), maar geen vast relationeel schema: NoSQL (zoals ElasticSearch), XML, JSON en CSV. Een SQL-database met tabellen en relationele sleutels is gestructureerd, en röntgenfoto's zijn ongestructureerd.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Goed: JSON heeft velden maar geen vast relationeel schema.",
+    "B": "Goed: de slides noemen CSV als semi-gestructureerd.",
+    "C": "Fout: beelden zijn ongestructureerde data.",
+    "D": "Goed: XML gebruikt tags voor structuur, maar is geen relationele database.",
+    "E": "Fout: tabellen met relationele sleutels zijn gestructureerde data.",
+    "F": "Goed: NoSQL zoals ElasticSearch staat als voorbeeld op de slide."
+   },
+   "simple_example": "Gestructureerd is een strak ingevuld formulier in een database; semi-gestructureerd is een JSON-bestand met labels maar zonder vast schema; ongestructureerd is een foto of vrije tekst.",
+   "lecture": "L01"
+  },
+  {
+   "id": "N88",
+   "module": "L01-L02",
+   "source": "Slides",
+   "ref": "L01 slide 41–42",
+   "topic": "Logistische regressie",
+   "type": "calc",
+   "calc": true,
+   "question": "A logistic regression model has learned w = (2, −1) and b = −0.5. For a test instance x = (1, 1), what are σ(z) and the predicted class (decision boundary 0.5)?",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "σ(z) ≈ 0.62 → class 1",
+     "val": [
+      0.62,
+      1
+     ]
+    },
+    {
+     "id": "B",
+     "text": "σ(z) ≈ 0.82 → class 1",
+     "val": [
+      0.82,
+      1
+     ]
+    },
+    {
+     "id": "C",
+     "text": "σ(z) = 0.5 → class 0",
+     "val": [
+      0.5,
+      0
+     ]
+    },
+    {
+     "id": "D",
+     "text": "σ(z) ≈ 0.38 → class 0",
+     "val": [
+      0.38,
+      0
+     ]
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "explanation": "Bij logistische regressie bereken je z = w·x + b en zet je die met de sigmoid om naar een kans; boven 0.5 (dus z > 0) voorspel je klasse 1. Tijdens het trainen worden w en b gekozen door de cross-entropy loss te minimaliseren met gradient descent. Wie de bias vergeet, komt op z = 1 en σ ≈ 0.73.",
+   "hint": "z = w·x + b, σ(z) = 1/(1 + e^(−z)), klasse 1 als σ(z) > 0.5.",
+   "steps": "- z = 2·1 + (−1)·1 − 0.5 = **0.5**\n- σ(0.5) = 1 / (1 + e^(−0.5)) = 1 / 1.607 ≈ **0.62**\n- 0.62 > 0.5 → **klasse 1**",
+   "check": {
+    "kind": "logistic",
+    "w": [
+     2,
+     -1
+    ],
+    "b": -0.5,
+    "x": [
+     1,
+     1
+    ]
+   },
+   "option_feedback": {
+    "A": "Goed: z = 0.5, σ ≈ 0.62, en dat ligt boven de grens van 0.5.",
+    "B": "Fout: 0.82 komt niet uit deze gewichten; σ(0.5) is ongeveer 0.62.",
+    "C": "Fout: σ = 0.5 hoort bij z = 0, maar hier is z = 0.5.",
+    "D": "Fout: 0.38 is σ(−0.5); het teken van z is omgedraaid."
+   },
+   "simple_example": "Logistische regressie is een weegschaal: features met hun gewichten duwen de score omhoog of omlaag, en de sigmoid vertaalt die score naar een kans. Boven de 50% zegt het model 'ja'.",
+   "lecture": "L01"
+  },
+  {
+   "id": "N89",
+   "module": "L01-L02",
+   "source": "Slides",
+   "ref": "L01 slide 52, L02 slide 5",
+   "topic": "Visual analytics",
+   "type": "single",
+   "calc": false,
+   "question": "Visual analytics is described as knowledge discovery (DIKW) based on visualisation. What is the order of the DIKW pyramid, from bottom to top?",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "Data → Knowledge → Information → Wisdom"
+    },
+    {
+     "id": "B",
+     "text": "Information → Data → Wisdom → Knowledge"
+    },
+    {
+     "id": "C",
+     "text": "Wisdom → Knowledge → Information → Data"
+    },
+    {
+     "id": "D",
+     "text": "Data → Information → Knowledge → Wisdom"
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "explanation": "De DIKW-piramide begint onderaan bij ruwe data, die met context informatie wordt, waaruit kennis (patronen, verbanden) volgt, en bovenaan wijsheid (goede beslissingen). Visual analytics gebruikt visualisatie om die stap van data naar kennis te zetten.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Fout: kennis komt pas na informatie.",
+    "B": "Fout: informatie komt na data, niet ervoor.",
+    "C": "Fout: dit is de volgorde van boven naar beneden.",
+    "D": "Goed: data onderaan, wijsheid bovenaan."
+   },
+   "simple_example": "Data: '38,5'. Informatie: 'de temperatuur van patiënt X is 38,5 °C'. Kennis: 'dat is koorts'. Wijsheid: 'laat haar uitrusten en veel drinken'.",
+   "lecture": "L01"
+  },
+  {
+   "id": "N90",
+   "module": "L01-L02",
+   "source": "Slides",
+   "ref": "L01 slide 69",
+   "topic": "KPI's & dashboards",
+   "type": "single",
+   "calc": false,
+   "question": "What is meant by 'codeless reporting' in the context of dashboards?",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "Generating Python code automatically from a dashboard"
+    },
+    {
+     "id": "B",
+     "text": "Writing reports without any numbers in them"
+    },
+    {
+     "id": "C",
+     "text": "Reporting results without a code book for the variables"
+    },
+    {
+     "id": "D",
+     "text": "Making insights from data accessible without the user having to do any programming, for example through widgets with KPI metrics, OLAP slices or data-mining results"
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "explanation": "Een dashboard bundelt meerdere widgets op één pagina (KPI-metrics, OLAP-slices, data-miningresultaten), zodat managers inzichten zien zonder zelf te programmeren. Dat is 'codeless reporting': de analyse is al gedaan, de gebruiker klikt en kijkt.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Fout: het gaat om de gebruiker die geen code nodig heeft, niet om codegeneratie.",
+    "B": "Fout: dashboards zitten juist vol getallen, zoals KPI's.",
+    "C": "Fout: een codeboek voor variabelen heeft hier niets mee te maken.",
+    "D": "Goed: dashboards maken inzichten toegankelijk zonder dat de gebruiker hoeft te programmeren."
+   },
+   "simple_example": "Een dashboard is het dashboard van je auto: je ziet snelheid en benzine zonder onder de motorkap te kruipen. Een manager ziet omzet en klachten zonder SQL te schrijven.",
+   "lecture": "L01"
+  },
+  {
+   "id": "N91",
+   "module": "L01-L02",
+   "source": "Slides",
+   "ref": "L02 slide 77",
+   "topic": "Modelfamilies",
+   "type": "multi",
+   "calc": false,
+   "question": "Which pairings of model family and example are correct according to the lecture? (Select all that apply)",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "Example-based algorithm → kNN"
+    },
+    {
+     "id": "B",
+     "text": "Ensemble algorithm → Random Forest"
+    },
+    {
+     "id": "C",
+     "text": "Probabilistic model → C4.5"
+    },
+    {
+     "id": "D",
+     "text": "Decision tree algorithm → C4.5"
+    },
+    {
+     "id": "E",
+     "text": "Vector-space model → Naïve Bayes"
+    },
+    {
+     "id": "F",
+     "text": "Probabilistic model → Naïve Bayes"
+    }
+   ],
+   "correct": [
+    "A",
+    "B",
+    "D",
+    "F"
+   ],
+   "explanation": "De slides noemen zeven families met elk een voorbeeld: example-based (kNN), decision trees (C4.5), probabilistisch (Naïve Bayes), vectorruimte (SVM), neurale netwerken (feedforward), deep learning (CNN) en ensembles (Random Forest). C4.5 is een beslisboomalgoritme en Naïve Bayes een probabilistisch model, dus de laatste twee koppelingen zijn verwisseld.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Goed: kNN is het voorbeeld van een example-based algoritme.",
+    "B": "Goed: een Random Forest is een ensemble van beslisbomen.",
+    "C": "Fout: C4.5 is een beslisboom, geen probabilistisch model.",
+    "D": "Goed: C4.5 is het klassieke beslisboomalgoritme.",
+    "E": "Fout: het vectorruimte-voorbeeld is de SVM; Naïve Bayes is probabilistisch.",
+    "F": "Goed: Naïve Bayes is het voorbeeld van een probabilistisch model."
+   },
+   "simple_example": "Zeven families, één voorbeeld elk: kNN (voorbeelden), C4.5 (boom), Naïve Bayes (kansen), SVM (vectorruimte), feedforward (neuraal), CNN (deep) en Random Forest (ensemble, een 'bos' van bomen).",
+   "lecture": "L02"
+  },
+  {
+   "id": "N92",
+   "module": "L01-L02",
+   "source": "Slides",
+   "ref": "L02 slide 34",
+   "topic": "Toegankelijkheid",
+   "type": "single",
+   "calc": false,
+   "question": "Which advice about accessibility of visualisations is given in the lecture?",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "Use red for bad and green for good, because everyone understands traffic-light colours"
+    },
+    {
+     "id": "B",
+     "text": "Use as many colours as possible so that every category stands out"
+    },
+    {
+     "id": "C",
+     "text": "Make text large enough, make graph elements easy to see, and consider colour blindness: use a colour map such as viridis and avoid combining red and green"
+    },
+    {
+     "id": "D",
+     "text": "Use a rainbow colour map, because it uses the full colour spectrum"
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "explanation": "De slide 'Accessibility' geeft drie adviezen: tekst groot genoeg, grafiekelementen goed zichtbaar, en rekening houden met kleurenblindheid (bijvoorbeeld viridis, en vermijd rood en groen samen). Rood-groen is juist de combinatie die de meeste kleurenblinden niet kunnen onderscheiden.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Fout: rood en groen samen zijn voor kleurenblinde lezers niet te onderscheiden.",
+    "B": "Fout: veel kleuren maken een grafiek onrustig en slecht leesbaar.",
+    "C": "Goed: dit zijn de drie adviezen van de slide, inclusief viridis en geen rood met groen.",
+    "D": "Fout: een regenboogschaal is juist slecht voor ordening en voor kleurenblinden."
+   },
+   "simple_example": "Ongeveer 1 op de 12 mannen is (rood-groen) kleurenblind. Een verkeerslichtgrafiek is voor hen één bruine vlek; viridis (paars → groen → geel) blijft wel leesbaar.",
+   "lecture": "L02"
+  },
+  {
+   "id": "N93",
+   "module": "L01-L02",
+   "source": "Slides",
+   "ref": "L02 slide 15–16, 19",
+   "topic": "Grafiekkeuze",
+   "type": "multi",
+   "calc": false,
+   "question": "Which statements about specific chart types are correct according to the lecture? (Select all that apply)",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "Radar charts can have skewed scales and overplotting, which leads to over-evaluating differences"
+    },
+    {
+     "id": "B",
+     "text": "For a radar chart, the order of the variables has a huge impact on how the chart looks"
+    },
+    {
+     "id": "C",
+     "text": "Connecting scatter points is always allowed, because lines make patterns easier to see"
+    },
+    {
+     "id": "D",
+     "text": "You may only connect the dots of a scatter plot (connected scatter) if interpolation between the points makes sense, for example over time"
+    },
+    {
+     "id": "E",
+     "text": "Circular bar plots are harder to read; just use a normal bar plot"
+    },
+    {
+     "id": "F",
+     "text": "Radar charts are the best choice when you need precise comparisons between many observations"
+    }
+   ],
+   "correct": [
+    "A",
+    "B",
+    "D",
+    "E"
+   ],
+   "explanation": "Een connected scatter mag alleen als er tussen de punten iets zinnigs ligt (interpolatie), zoals opeenvolgende jaren. Radar charts hangen sterk af van de volgorde van de variabelen, kunnen scheve schalen en overplotting hebben, en laten verschillen groter lijken dan ze zijn. Circulaire barplots zijn mooi maar lastiger te lezen dan een gewone barplot.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Goed: scheve schalen en overplotting zijn de genoemde bezwaren.",
+    "B": "Goed: een andere volgorde van de assen geeft een totaal andere vorm.",
+    "C": "Fout: een lijn tussen ongeordende punten suggereert een verband dat er niet is.",
+    "D": "Goed: lijnen suggereren tussenwaarden, dus alleen bij interpolatie (zoals tijd) zinvol.",
+    "E": "Goed: de slide zegt letterlijk: gebruik gewoon een normale barplot.",
+    "F": "Fout: voor precieze vergelijkingen is een radar chart juist ongeschikt."
+   },
+   "simple_example": "Inkomen per jaar mag je verbinden (2020 → 2021 → 2022), want daartussen lag ook een inkomen. Lengte tegen gewicht van tien losse mensen verbind je niet: er ligt geen 'persoon 3,5' tussen persoon 3 en 4.",
+   "lecture": "L02"
+  },
+  {
+   "id": "N94",
+   "module": "L01-L02",
+   "source": "Slides",
+   "ref": "L02 slide 79–80",
+   "topic": "kNN",
+   "type": "single",
+   "calc": false,
+   "question": "The lecture shows a Voronoi tessellation of the training points for 1NN classification. What does it show?",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "Every training point gets a cell with all locations that are closest to it; the 1NN decision boundaries are the cell borders between points of different classes. With larger k, the boundary follows the majority of the k neighbours and becomes smoother."
+    },
+    {
+     "id": "B",
+     "text": "The separating hyperplane of an SVM with maximum margin"
+    },
+    {
+     "id": "C",
+     "text": "The clusters found by k-means"
+    },
+    {
+     "id": "D",
+     "text": "The principal components of the data"
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "explanation": "Bij 1NN krijgt elk punt in de ruimte de klasse van het dichtstbijzijnde trainingspunt, dus de ruimte valt uiteen in Voronoi-cellen rond de trainingspunten. De beslisgrens bestaat uit de randen tussen cellen van verschillende klassen. Bij kNN met grotere k beslist de meerderheid van k buren, waardoor de grens gladder en minder gevoelig voor één afwijkend punt wordt.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Goed: Voronoi-cellen geven de 1NN-beslisgrenzen; grotere k maakt die grens gladder.",
+    "B": "Fout: een SVM geeft één scheidend hyperplane, geen cellen rond elk punt.",
+    "C": "Fout: k-means clustert zonder labels en levert geen Voronoi-figuur van 1NN.",
+    "D": "Fout: principal components zijn nieuwe assen, geen beslisgrenzen."
+   },
+   "simple_example": "Denk aan een kaart met brandweerkazernes: elke straat hoort bij de dichtstbijzijnde kazerne. Dat zijn Voronoi-cellen. Bij 1NN hoort elk nieuw punt bij het 'district' van het dichtstbijzijnde trainingsvoorbeeld.",
+   "lecture": "L02"
+  },
+  {
+   "id": "N95",
+   "module": "L01-L02",
+   "source": "Slides",
+   "ref": "L02 slide 88–89",
+   "topic": "Neurale netwerken",
+   "type": "calc",
+   "calc": true,
+   "question": "A single neuron with a step activation outputs 1 if w₁x₁ + w₂x₂ + b > 0 and 0 otherwise. With w₁ = w₂ = 1, which logical function does it compute for b = −1, and which for b = 0 (inputs x₁, x₂ ∈ {0, 1})?",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "b = −1 gives OR; b = 0 gives AND",
+     "val": [
+      "OR",
+      "AND"
+     ]
+    },
+    {
+     "id": "B",
+     "text": "Both give AND",
+     "val": [
+      "AND",
+      "AND"
+     ]
+    },
+    {
+     "id": "C",
+     "text": "b = −1 gives AND; b = 0 gives OR",
+     "val": [
+      "AND",
+      "OR"
+     ]
+    },
+    {
+     "id": "D",
+     "text": "b = −1 gives XOR; b = 0 gives OR",
+     "val": [
+      "XOR",
+      "OR"
+     ]
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "explanation": "Met bias −1 is de som alleen groter dan 0 als beide inputs 1 zijn (1 + 1 − 1 = 1): dat is AND. Met bias 0 is één input al genoeg (1 + 0 + 0 = 1 > 0): dat is OR. XOR kan één neuron nooit: daarvoor is een verborgen laag nodig.",
+   "hint": "Vul de vier combinaties (0,0), (0,1), (1,0) en (1,1) in en kijk wanneer de som > 0 is.",
+   "steps": "| x₁ | x₂ | z (b = −1) | uit | z (b = 0) | uit |\n|---|---|---|---|---|---|\n| 0 | 0 | −1 | 0 | 0 | 0 |\n| 0 | 1 | 0 | 0 | 1 | 1 |\n| 1 | 0 | 0 | 0 | 1 | 1 |\n| 1 | 1 | 1 | 1 | 2 | 1 |\n\nb = −1 → **AND**, b = 0 → **OR**",
+   "check": {
+    "kind": "perceptron",
+    "w": [
+     1,
+     1
+    ],
+    "biases": [
+     -1,
+     0
+    ]
+   },
+   "option_feedback": {
+    "A": "Fout: dit is omgedraaid; een hogere drempel (b = −1) maakt het strenger, dus AND.",
+    "B": "Fout: bij b = 0 geeft (1, 0) al 1 > 0, dus dat is OR en niet AND.",
+    "C": "Goed: met b = −1 moeten beide inputs 1 zijn (AND), met b = 0 is één genoeg (OR).",
+    "D": "Fout: XOR is met één neuron onmogelijk."
+   },
+   "simple_example": "De bias is de 'drempel': met b = −1 moet je twee handtekeningen hebben om door te mogen (AND), met b = 0 is één handtekening genoeg (OR).",
+   "lecture": "L02"
+  },
+  {
+   "id": "N96",
+   "module": "L03",
+   "source": "Slides",
+   "ref": "L03 slide 39, L04 slide 7",
+   "topic": "Evaluatie regressie",
+   "type": "calc",
+   "calc": true,
+   "question": "A regression model predicts ŷ = [2, 5, 4, 7] for true values y = [3, 5, 2, 7]. What are the MSE and the RMSE?",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "MSE = 5, RMSE ≈ 2.24",
+     "val": [
+      5,
+      2.236
+     ]
+    },
+    {
+     "id": "B",
+     "text": "MSE = 1.25, RMSE ≈ 1.12",
+     "val": [
+      1.25,
+      1.118
+     ]
+    },
+    {
+     "id": "C",
+     "text": "MSE = 0.75, RMSE ≈ 0.87",
+     "val": [
+      0.75,
+      0.866
+     ]
+    },
+    {
+     "id": "D",
+     "text": "MSE ≈ 1.12, RMSE = 1.25",
+     "val": [
+      1.118,
+      1.25
+     ]
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "explanation": "MSE is het gemiddelde van de gekwadrateerde fouten; door te kwadrateren tellen grote fouten extra zwaar. RMSE is de wortel daarvan en staat weer in dezelfde eenheid als y, wat makkelijker te interpreteren is. Optie C neemt het gemiddelde van de absolute fouten (MAE = 0.75), en optie A vergeet door het aantal punten te delen.",
+   "hint": "MSE = gemiddelde van (ŷ − y)². RMSE = √MSE.",
+   "steps": "- Fouten: −1, 0, 2, 0\n- Kwadraten: 1, 0, 4, 0 → som 5\n- MSE = 5 / 4 = **1.25**\n- RMSE = √1.25 ≈ **1.12**",
+   "check": {
+    "kind": "mse",
+    "y": [
+     3,
+     5,
+     2,
+     7
+    ],
+    "yhat": [
+     2,
+     5,
+     4,
+     7
+    ]
+   },
+   "option_feedback": {
+    "A": "Fout: 5 is de som van de kwadraten; je moet nog door 4 delen.",
+    "B": "Goed: (1 + 0 + 4 + 0) / 4 = 1.25 en √1.25 ≈ 1.12.",
+    "C": "Fout: 0.75 is de MAE (gemiddelde absolute fout), niet de MSE.",
+    "D": "Fout: MSE en RMSE zijn omgedraaid."
+   },
+   "simple_example": "MSE straft grote missers extra: 2 ernaast telt als 4, 1 ernaast als 1. RMSE trekt daarna de wortel, zodat je weer 'in euro's' of 'in graden' kunt praten.",
+   "lecture": "L03"
+  },
+  {
+   "id": "N97",
+   "module": "L04",
+   "source": "Slides",
+   "ref": "L04 slide 8",
+   "topic": "Evaluatie clustering",
+   "type": "single",
+   "calc": false,
+   "question": "Clustering is harder to evaluate than classification. Which measure does the lecture give as an example, and what does it express?",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "The mean squared error of the cluster centres"
+    },
+    {
+     "id": "B",
+     "text": "The Variance Ratio Criterion: the ratio of the between-cluster dispersion to the within-cluster dispersion (higher means better separated, compact clusters)"
+    },
+    {
+     "id": "C",
+     "text": "Cohen's kappa between two clusterings"
+    },
+    {
+     "id": "D",
+     "text": "Precision and recall per cluster, computed from the true labels"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "explanation": "Bij clustering heb je meestal geen labels, dus je meet de structuur zelf. Het Variance Ratio Criterion (Calinski-Harabasz) deelt de spreiding tússen clusters door de spreiding bínnen clusters: hoe hoger, hoe beter gescheiden en compacter de clusters. Precision en recall vereisen echte labels, en die zijn er bij clustering meestal niet.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Fout: MSE is een regressiemaat en wordt in de slides niet voor clustering genoemd.",
+    "B": "Goed: tussen-clusterspreiding gedeeld door binnen-clusterspreiding; hoger is beter.",
+    "C": "Fout: kappa meet de overeenstemming tussen annotators, niet de clusterkwaliteit.",
+    "D": "Fout: precision en recall vereisen echte labels, die er bij clustering meestal niet zijn."
+   },
+   "simple_example": "Goede clusters zijn als goed verdeelde eilanden: ver van elkaar (veel spreiding tussen) en elk eiland compact (weinig spreiding binnen).",
+   "lecture": "L04"
+  },
+  {
+   "id": "N98",
+   "module": "L04",
+   "source": "Slides",
+   "ref": "L04 slide 26",
+   "topic": "Cross-validation",
+   "type": "single",
+   "calc": false,
+   "question": "When is leave-one-out cross-validation (LOOCV) a sensible choice, and what is its main drawback?",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "When you want to tune hyperparameters on the test set"
+    },
+    {
+     "id": "B",
+     "text": "When the dataset is very large, because it needs only one model"
+    },
+    {
+     "id": "C",
+     "text": "When the dataset is very small: every point is used once as test set, so almost all data is used for training; the drawback is that you must train as many models as there are data points"
+    },
+    {
+     "id": "D",
+     "text": "LOOCV is the same as a single 80/20 train-test split"
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "explanation": "LOOCV is k-fold cross-validation met k = n: elk datapunt is één keer de testset, en het model traint telkens op alle andere n − 1 punten. Dat is handig bij heel kleine datasets, omdat je bijna alle data gebruikt om te trainen. Het nadeel is de rekentijd: n modellen trainen, wat bij grote datasets onhaalbaar is.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Fout: tunen op de testset is altijd een valkuil, met of zonder LOOCV.",
+    "B": "Fout: bij grote data is LOOCV juist extreem duur, want je traint n modellen.",
+    "C": "Goed: ideaal bij kleine data, maar je traint n modellen.",
+    "D": "Fout: een 80/20-split is één verdeling; LOOCV maakt er n."
+   },
+   "simple_example": "Met 30 patiënten wil je niemand 'weggooien' als testset. LOOCV laat telkens één patiënt buiten de training en test op hem, 30 keer achter elkaar.",
+   "lecture": "L04"
+  },
+  {
+   "id": "N99",
+   "module": "L04",
+   "source": "Slides",
+   "ref": "L03 slide 23, L04 slide 21",
+   "topic": "ML-concepten",
+   "type": "single",
+   "calc": false,
+   "question": "What do 'CASH' and 'transfer learning' mean in the lecture?",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "CASH = combined algorithm selection and hyperparameter optimisation; transfer learning = reusing a model (or its learned features) from one task for another task"
+    },
+    {
+     "id": "B",
+     "text": "CASH = class imbalance correction; transfer learning = SMOTE"
+    },
+    {
+     "id": "C",
+     "text": "CASH = a cost-aware sampling heuristic; transfer learning = moving data from the training set to the test set"
+    },
+    {
+     "id": "D",
+     "text": "CASH = cross-validation with a single hold-out; transfer learning = copying a dataset to another server"
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "explanation": "CASH zoekt tegelijk het beste algoritme én de beste hyperparameters (zoals auto-sklearn en SMAC doen), in plaats van eerst een algoritme te kiezen en dat daarna te tunen. Transfer learning hergebruikt kennis van één taak voor een andere, bijvoorbeeld een CNN dat op ImageNet is getraind als startpunt voor röntgenfoto's.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Goed: beide definities kloppen met de slides.",
+    "B": "Fout: class imbalance en SMOTE zijn een ander onderwerp.",
+    "C": "Fout: CASH heeft niets met samplingkosten te maken, en data naar de testset verplaatsen is leakage.",
+    "D": "Fout: CASH is geen vorm van cross-validation, en transfer learning gaat over modellen, niet over servers."
+   },
+   "simple_example": "Transfer learning is als een pianist die gitaar leert: muziektheorie en ritmegevoel neemt hij mee. CASH is een kok die tegelijk het beste recept én de beste oventemperatuur zoekt.",
+   "lecture": "L03"
+  },
+  {
+   "id": "N100",
+   "module": "L03",
+   "source": "Slides",
+   "ref": "L03 slide 69–70",
+   "topic": "Cohen's Kappa",
+   "type": "calc",
+   "calc": true,
+   "question": "Two annotators label 100 items with the table below. What is κ, and how is it interpreted?\n\n| | A2: Yes | A2: No |\n|---|---|---|\n| **A1: Yes** | 10 | 40 |\n| **A1: No** | 40 | 10 |",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "κ = −0.6: disagreement (they agree less often than expected by chance)",
+     "val": [
+      -0.6,
+      "disagreement"
+     ]
+    },
+    {
+     "id": "B",
+     "text": "κ = 0.2: slight agreement",
+     "val": [
+      0.2,
+      "slight"
+     ]
+    },
+    {
+     "id": "C",
+     "text": "κ = 0: agreement equal to chance",
+     "val": [
+      0,
+      "slight"
+     ]
+    },
+    {
+     "id": "D",
+     "text": "κ = 0.6: moderate agreement",
+     "val": [
+      0.6,
+      "moderate"
+     ]
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "explanation": "De annotators zijn het maar in 20% van de gevallen eens, terwijl je bij toeval 50% zou verwachten. Dan is κ negatief: (0.20 − 0.50) / (1 − 0.50) = −0.6, en dat betekent disagreement. κ = 0 krijg je alleen als de overeenstemming precies gelijk is aan toeval (Pr(a) = Pr(e)); 0.2 is alleen Pr(a).",
+   "hint": "κ = (Pr(a) − Pr(e)) / (1 − Pr(e)). Een negatieve κ betekent minder overeenstemming dan toeval.",
+   "steps": "- Pr(a) = (10 + 10) / 100 = 0.20\n- A1 ja = 0.50, A2 ja = 0.50 → Pr(e) = 0.25 + 0.25 = 0.50\n- κ = (0.20 − 0.50) / 0.50 = **−0.6** → disagreement",
+   "check": {
+    "kind": "kappa",
+    "table": [
+     [
+      10,
+      40
+     ],
+     [
+      40,
+      10
+     ]
+    ],
+    "outputs": [
+     "kappa",
+     "label"
+    ]
+   },
+   "option_feedback": {
+    "A": "Goed: Pr(a) = 0.2 ligt onder Pr(e) = 0.5, dus κ = −0.6.",
+    "B": "Fout: 0.2 is Pr(a), de ruwe overeenstemming, niet kappa.",
+    "C": "Fout: κ = 0 zou betekenen dat Pr(a) = Pr(e); hier is Pr(a) veel lager.",
+    "D": "Fout: het teken klopt niet; de annotators zijn het juist systematisch oneens."
+   },
+   "simple_example": "Twee scheidsrechters die bijna altijd het tegenovergestelde fluiten, zijn slechter dan twee die een muntje opgooien. Dat is een negatieve kappa.",
+   "lecture": "L03"
+  },
+  {
+   "id": "N101",
+   "module": "L03",
+   "source": "Slides",
+   "ref": "L03 slide 65–70",
+   "topic": "Cohen's Kappa",
+   "type": "multi",
+   "calc": false,
+   "question": "Which statements about Cohen's kappa are correct? (Select all that apply)",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "κ is simply the percentage of items on which both annotators agree"
+    },
+    {
+     "id": "B",
+     "text": "κ = 1 means perfect agreement"
+    },
+    {
+     "id": "C",
+     "text": "Pr(e) is the agreement you would expect if both annotators labelled at random with their own label frequencies"
+    },
+    {
+     "id": "D",
+     "text": "κ = 0 means the annotators never agree"
+    },
+    {
+     "id": "E",
+     "text": "κ < 0 means that the annotators agree less often than expected by chance"
+    },
+    {
+     "id": "F",
+     "text": "κ = 0 when the measured agreement Pr(a) equals the chance agreement Pr(e)"
+    }
+   ],
+   "correct": [
+    "B",
+    "C",
+    "E",
+    "F"
+   ],
+   "explanation": "Kappa meet hoeveel beter dan toeval twee annotators overeenstemmen. Bij κ = 0 zijn ze precies zo vaak eens als je bij toeval verwacht, bij κ < 0 minder vaak, en bij κ = 1 altijd. Pr(e) is die toevalscorrectie: berekend uit hoe vaak elk van hen elk label kiest. Het ruwe percentage overeenstemming is Pr(a), niet κ.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Fout: het ruwe percentage overeenstemming is Pr(a), niet κ.",
+    "B": "Goed: als Pr(a) = 1 is, wordt κ = (1 − Pr(e)) / (1 − Pr(e)) = 1.",
+    "C": "Goed: Pr(e) is de verwachte overeenstemming als ze willekeurig met hun eigen labelverdeling zouden kiezen.",
+    "D": "Fout: bij κ = 0 zijn ze het nog steeds vaak eens, alleen niet vaker dan toeval.",
+    "E": "Goed: een negatieve κ betekent systematische onenigheid.",
+    "F": "Goed: dan is de teller Pr(a) − Pr(e) gelijk aan 0."
+   },
+   "simple_example": "Kappa is een 'cijfer boven gokniveau': 0 is gokken, 1 is perfect, en onder 0 is slechter dan gokken.",
+   "lecture": "L03"
+  },
+  {
+   "id": "N102",
+   "module": "L04",
+   "source": "Slides",
+   "ref": "L04 slide 31",
+   "topic": "XAI",
+   "type": "multi",
+   "calc": false,
+   "question": "Which are the four typical use cases of XAI listed in the lecture? (Select all that apply)",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "Providing explanations to an end-user (domain expert)"
+    },
+    {
+     "id": "B",
+     "text": "Identifying and mitigating unwanted bias in training data or model preferences"
+    },
+    {
+     "id": "C",
+     "text": "Debugging AI models (seeing why things go wrong)"
+    },
+    {
+     "id": "D",
+     "text": "Replacing the need for a held-out test set"
+    },
+    {
+     "id": "E",
+     "text": "Creating extra training data for the minority class"
+    },
+    {
+     "id": "F",
+     "text": "Understanding feature importance and interactions for a given problem"
+    }
+   ],
+   "correct": [
+    "A",
+    "B",
+    "C",
+    "F"
+   ],
+   "explanation": "De slide 'Typical use-cases of XAI' noemt vier toepassingen: uitleg geven aan een eindgebruiker of domeinexpert, modellen debuggen, ongewenste bias vinden en verminderen, en feature-importance en interacties begrijpen. Extra data maken is SMOTE of augmentatie, en een testset blijft altijd nodig.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Goed: uitleg aan een domeinexpert is de eerste use case.",
+    "B": "Goed: bias in data of model opsporen is de derde.",
+    "C": "Goed: debuggen ('waarom gaat het mis?') is de tweede.",
+    "D": "Fout: XAI vervangt geen evaluatie op een aparte testset.",
+    "E": "Fout: data genereren is SMOTE of augmentatie, geen XAI.",
+    "F": "Goed: feature-importance en interacties begrijpen is de vierde."
+   },
+   "simple_example": "Een arts vraagt 'waarom deze diagnose?' (uitleg), de ontwikkelaar 'waarom faalt het hier?' (debug), de toezichthouder 'discrimineert het?' (bias), en de onderzoeker 'wat telt het zwaarst?' (feature importance).",
+   "lecture": "L04"
+  },
+  {
+   "id": "N103",
+   "module": "L04",
+   "source": "Slides",
+   "ref": "L04 slide 30",
+   "topic": "XAI",
+   "type": "multi",
+   "calc": false,
+   "question": "The XAI slide shows a diagram of properties that together lead to trustworthiness. Which of these are in that diagram? (Select all that apply)",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "Stability"
+    },
+    {
+     "id": "B",
+     "text": "Training speed"
+    },
+    {
+     "id": "C",
+     "text": "Number of parameters"
+    },
+    {
+     "id": "D",
+     "text": "Interpretability"
+    },
+    {
+     "id": "E",
+     "text": "Reproducibility"
+    },
+    {
+     "id": "F",
+     "text": "Explainability"
+    },
+    {
+     "id": "G",
+     "text": "Robustness"
+    }
+   ],
+   "correct": [
+    "A",
+    "D",
+    "E",
+    "F",
+    "G"
+   ],
+   "explanation": "Het diagram zet trustworthiness in het midden met daaromheen stability, reproducibility, confidence, interactivity, interpretability, explainability en robustness, die elkaar onderling versterken. Trainingssnelheid en het aantal parameters zijn technische eigenschappen die niet in het schema staan.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Goed: stability staat in het diagram.",
+    "B": "Fout: trainingssnelheid is geen pijler van betrouwbaarheid.",
+    "C": "Fout: modelgrootte staat niet in het diagram.",
+    "D": "Goed: interpretability staat in het diagram.",
+    "E": "Goed: reproducibility staat in het diagram.",
+    "F": "Goed: explainability staat in het diagram.",
+    "G": "Goed: robustness staat in het diagram."
+   },
+   "simple_example": "Vertrouwen in een AI is als vertrouwen in een collega: hij is stabiel en voorspelbaar, kan uitleggen wat hij doet, raakt niet in paniek bij rare situaties (robust), en doet morgen hetzelfde als vandaag (reproducible).",
+   "lecture": "L04"
+  },
+  {
+   "id": "N104",
+   "module": "L04",
+   "source": "Slides",
+   "ref": "L04 slide 15",
+   "topic": "Rapportage",
+   "type": "multi",
+   "calc": false,
+   "question": "Which reporting guidelines for results are given in the lecture? (Select all that apply)",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "Use 3 decimals for proportions (0.xxx) and 1 decimal for percentages (xx.x%)"
+    },
+    {
+     "id": "B",
+     "text": "When reporting significance, state which test was used and the p-values"
+    },
+    {
+     "id": "C",
+     "text": "Show an analysis of the results, such as a confusion matrix and/or error analysis"
+    },
+    {
+     "id": "D",
+     "text": "Report only your best run and leave out the other configurations"
+    },
+    {
+     "id": "E",
+     "text": "Use 1 decimal for proportions (0.x)"
+    },
+    {
+     "id": "F",
+     "text": "Mark the best result in a results table in boldface"
+    }
+   ],
+   "correct": [
+    "A",
+    "B",
+    "C",
+    "F"
+   ],
+   "explanation": "De slides geven concrete regels: resultaattabellen met het beste resultaat vetgedrukt, 3 decimalen voor proporties en 1 decimaal voor percentages, bij significantie de toets en p-waarden noemen, en een analyse met confusion matrix of foutenanalyse. Daarna bespreek je wat dat zegt over de taak, de data en de kwaliteit van de classifier.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Goed: 0.xxx voor proporties en xx.x% voor percentages staat letterlijk op de slide.",
+    "B": "Goed: noem bij significantie de toets en de p-waarden.",
+    "C": "Goed: een confusion matrix of foutenanalyse hoort bij de analyse.",
+    "D": "Fout: alleen je beste run tonen is cherry-picking.",
+    "E": "Fout: proporties krijgen 3 decimalen, niet 1.",
+    "F": "Goed: het beste resultaat vetgedrukt maakt de tabel direct leesbaar."
+   },
+   "simple_example": "Een goed resultatenhoofdstuk is als een sportuitslag: een duidelijke tabel, de winnaar vetgedrukt, de scores in een vast formaat, en daarna de analyse van waaróm het zo ging.",
+   "lecture": "L04"
+  },
+  {
+   "id": "N105",
+   "module": "L05",
+   "source": "Slides",
+   "ref": "L05 slide 53–54",
+   "topic": "Feature selection",
+   "type": "single",
+   "calc": false,
+   "question": "For text features, the lecture suggests selecting features by frequency: 'not the most frequent, not the long tail'. Why?",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "Because rare words always carry the class label"
+    },
+    {
+     "id": "B",
+     "text": "The most frequent words are mostly function words (stopwords) that do not discriminate between classes, and the long tail of very rare words (Zipf's law) is too sparse to learn from; the informative terms are in between"
+    },
+    {
+     "id": "C",
+     "text": "Because the long tail contains the stopwords"
+    },
+    {
+     "id": "D",
+     "text": "Because the most frequent words are always spelling errors"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "explanation": "Woordfrequenties volgen de wet van Zipf: een paar woorden komen extreem vaak voor ('the', 'of'), en een lange staart van woorden komt maar één of twee keer voor. De hele frequente woorden zeggen weinig over de klasse, en de zeldzame zijn te sparse om van te leren. Alternatieven uit de slides zijn selectie op mutual information of chi-square tussen feature en klasse.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Fout: zeldzame woorden komen te weinig voor om er betrouwbaar van te leren.",
+    "B": "Goed: frequente woorden zijn vaak stopwoorden, en de lange staart is te sparse; het middengebied is informatief.",
+    "C": "Fout: stopwoorden zijn juist de allerfrequentste woorden, niet de zeldzame.",
+    "D": "Fout: frequente woorden zijn juist functiewoorden zoals 'the' en 'and', geen spelfouten."
+   },
+   "simple_example": "In de supermarkt zegt 'heeft melk gekocht' weinig over een klant (iedereen doet dat), en 'heeft saffraanzout gekocht' komt te weinig voor. 'Koopt biologisch' zit ertussen en zegt het meest.",
+   "lecture": "L05"
+  },
+  {
+   "id": "N106",
+   "module": "L05",
+   "source": "Slides",
+   "ref": "L04 slide 18, L05 slide 54–56",
+   "topic": "Dimensiereductie",
+   "type": "single",
+   "calc": false,
+   "question": "Which statement about the dimensionality reduction methods NMF and UMAP is correct?",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "NMF and UMAP are both feature-selection methods that keep a subset of the original columns"
+    },
+    {
+     "id": "B",
+     "text": "NMF factorises the (non-negative) data matrix into non-negative components, a matrix-transformation method; UMAP is similar to t-SNE but scales better to large datasets"
+    },
+    {
+     "id": "C",
+     "text": "UMAP maximises the variance along orthogonal axes, just like PCA"
+    },
+    {
+     "id": "D",
+     "text": "NMF requires class labels, just like LDA"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "explanation": "NMF (Non-negative Matrix Factorization) ontbindt een matrix met alleen niet-negatieve waarden (zoals een term-documentmatrix) in niet-negatieve componenten; het is een matrixtransformatie, net als PCA en autoencoders. UMAP doet hetzelfde als t-SNE (vergelijkbare punten dicht bij elkaar houden), maar schaalt beter naar grote datasets.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Fout: beide maken nieuwe features (projectie) in plaats van kolommen te selecteren.",
+    "B": "Goed: NMF is een matrixtransformatie met niet-negatieve componenten, en UMAP is een schaalbaardere variant van het t-SNE-idee.",
+    "C": "Fout: variantie maximaliseren langs orthogonale assen is PCA.",
+    "D": "Fout: NMF is unsupervised; alleen LDA gebruikt labels."
+   },
+   "simple_example": "NMF ontleedt documenten in 'ingrediënten' (onderwerpen) die je alleen kunt optellen, nooit aftrekken. UMAP tekent net als t-SNE een kaart waar gelijksoortige klanten bij elkaar staan, maar dan ook voor een miljoen klanten.",
+   "lecture": "L04"
+  },
+  {
+   "id": "N107",
+   "module": "L05",
+   "source": "Slides",
+   "ref": "L05 slide 23",
+   "topic": "Tekstclassificatie",
+   "type": "single",
+   "calc": false,
+   "question": "A tf-idf term-document matrix is sparse and high-dimensional. Which classifiers does the lecture name as suitable for such data?",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "Linear regression and PCA"
+    },
+    {
+     "id": "B",
+     "text": "Only kNN with Euclidean distance on raw counts"
+    },
+    {
+     "id": "C",
+     "text": "(Linear) SVM and Random Forests"
+    },
+    {
+     "id": "D",
+     "text": "SAX and shapelets"
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "explanation": "De slides zeggen dat je op de term-documentmatrix elke techniek kunt gebruiken die geschikt is voor sparse, hoog-dimensionale data, met als voorbeelden een (lineaire) SVM en Random Forests. Lineaire regressie is geen classifier en PCA geen classificatiemethode; SAX en shapelets horen bij tijdreeksen.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Fout: lineaire regressie voorspelt getallen, en PCA is dimensiereductie.",
+    "B": "Fout: de slide noemt kNN niet; afstanden op ruwe tellingen werken slecht in duizenden dimensies.",
+    "C": "Goed: deze twee staan op de slide als geschikte classifiers voor sparse, hoog-dimensionale data.",
+    "D": "Fout: SAX en shapelets zijn technieken voor tijdreeksen."
+   },
+   "simple_example": "Een lineaire SVM vindt makkelijk een scheidend vlak in een ruimte met 50.000 woorden, omdat er in zoveel dimensies bijna altijd ruimte voor zo'n vlak is.",
+   "lecture": "L05"
+  },
+  {
+   "id": "N108",
+   "module": "L05",
+   "source": "Slides",
+   "ref": "L05 slide 28–30",
+   "topic": "CNN's",
+   "type": "single",
+   "calc": false,
+   "question": "The feature visualisation of a CNN trained on ImageNet shows low-level, mid-level and high-level features followed by a trainable classifier. What is the pattern?",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "The filters are hand-engineered by the data scientist and never learned"
+    },
+    {
+     "id": "B",
+     "text": "Early layers detect simple patterns such as edges and colour blobs, middle layers combine them into textures and parts, and later layers respond to complex object parts; the classifier uses these high-level features"
+    },
+    {
+     "id": "C",
+     "text": "Early layers detect whole objects and later layers detect edges"
+    },
+    {
+     "id": "D",
+     "text": "All layers learn exactly the same filters"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "explanation": "Een CNN bouwt een hiërarchie op: lage lagen leren randen en kleurvlakken, middelste lagen combineren die tot texturen en vormen, en hoge lagen herkennen objectdelen zoals wielen of ogen. Pooling verkleint tussendoor de feature maps. Een CNN leert die filters zelf, terwijl ze vroeger met de hand werden ontworpen.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Fout: een CNN leert juist zijn eigen filters; dat is het grote verschil met klassieke methoden.",
+    "B": "Goed: van randen, via texturen en delen, naar objectdelen, en dan de classifier.",
+    "C": "Fout: de volgorde is omgekeerd; eerst eenvoudige patronen, daarna complexe.",
+    "D": "Fout: elke laag leert andere, steeds complexere filters."
+   },
+   "simple_example": "Een kind leert eerst lijnen en rondjes tekenen, dan ogen en wielen, en daarna een hele auto. Een CNN leert in dezelfde volgorde: laag na laag complexer.",
+   "lecture": "L05"
+  },
+  {
+   "id": "N109",
+   "module": "L05",
+   "source": "Slides",
+   "ref": "L05 slide 45",
+   "topic": "Tijdreeksen",
+   "type": "single",
+   "calc": false,
+   "question": "Which gates does an LSTM cell use to control its cell state, as shown in the lecture?",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "An AND gate and an XOR gate"
+    },
+    {
+     "id": "B",
+     "text": "A max-pooling gate and a convolution gate"
+    },
+    {
+     "id": "C",
+     "text": "A softmax gate only"
+    },
+    {
+     "id": "D",
+     "text": "A forget gate, an input gate and an output gate"
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "explanation": "Een LSTM-cel heeft een cell state (lange-termijngeheugen) en drie gates: de forget gate bepaalt wat vergeten wordt, de input gate wat er nieuw wordt opgeslagen, en de output gate wat er als werkgeheugen naar de volgende stap gaat. Zo kan een LSTM informatie veel langer onthouden dan een gewone RNN.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Fout: logische poorten zoals AND en XOR zijn geen onderdeel van een LSTM.",
+    "B": "Fout: pooling en convolutie horen bij CNN's.",
+    "C": "Fout: softmax is een outputfunctie, geen gate van een LSTM.",
+    "D": "Goed: forget, input en output gate staan op de slide rond de cell state."
+   },
+   "simple_example": "Een LSTM is een student met een schrift: de forget gate gumt oude aantekeningen uit, de input gate schrijft iets nieuws op, en de output gate bepaalt wat hij hardop zegt.",
+   "lecture": "L05"
+  },
+  {
+   "id": "N110",
+   "module": "L06-L07",
+   "source": "Slides",
+   "ref": "L06 slide 3",
+   "topic": "Bedrijfsprocessen",
+   "type": "single",
+   "calc": false,
+   "question": "What is the difference between a service process and a production process in the lecture?",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "There is no difference; both terms mean the same thing"
+    },
+    {
+     "id": "B",
+     "text": "A service process provides a value transfer; a production process provides a value creation"
+    },
+    {
+     "id": "C",
+     "text": "A service process creates a physical product; a production process only transfers information"
+    },
+    {
+     "id": "D",
+     "text": "Service processes are management processes; production processes are supporting processes"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "explanation": "Een proces is een reeks samenhangende acties om een doel te bereiken. Een serviceproces levert een waardeoverdracht (een dienst, zoals een verzekering afsluiten), een productieproces een waardecreatie (iets maken, zoals een auto bouwen). Dat staat los van de indeling in management-, operationele en ondersteunende processen.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Fout: de slides maken juist expliciet onderscheid tussen beide.",
+    "B": "Goed: service = waardeoverdracht, productie = waardecreatie.",
+    "C": "Fout: het is precies andersom; productie maakt iets, een dienst draagt waarde over.",
+    "D": "Fout: dat is een andere indeling (management, operationeel, ondersteunend)."
+   },
+   "simple_example": "Een kapper levert een dienst (waardeoverdracht: jij gaat mooier de deur uit), een bakker produceert brood (waardecreatie: er is iets nieuws ontstaan).",
+   "lecture": "L06"
+  },
+  {
+   "id": "N111",
+   "module": "L06-L07",
+   "source": "Slides",
+   "ref": "L06 slide 8",
+   "topic": "BPM lifecycle",
+   "type": "single",
+   "calc": false,
+   "question": "What is the order of the phases in the classical BPM lifecycle?",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "Configuration → diagnosis → design → enactment → adjustment"
+    },
+    {
+     "id": "B",
+     "text": "Diagnosis → enactment → configuration → design → adjustment"
+    },
+    {
+     "id": "C",
+     "text": "Enactment → design → diagnosis → configuration → adjustment"
+    },
+    {
+     "id": "D",
+     "text": "(Re)design → configuration/implementation → enactment/monitoring → adjustment → diagnosis/requirements → (re)design"
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "explanation": "In de klassieke BPM-levenscyclus ontwerp je eerst een proces, configureer of implementeer je het in een systeem, voer je het uit en monitor je het, pas je het tijdens de uitvoering aan, en stel je dan een diagnose en nieuwe eisen op voor een herontwerp. In het midden staan data en modellen, die bij elke fase gebruikt worden (documentatie, verificatie, specificatie, configuratie).",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Fout: de diagnose volgt op uitvoering en monitoring, niet direct op configuratie.",
+    "B": "Fout: configureren komt na het ontwerp, niet tussen uitvoering en ontwerp in.",
+    "C": "Fout: je kunt een proces niet uitvoeren voordat het ontworpen is.",
+    "D": "Goed: ontwerp, implementatie, uitvoering met monitoring, aanpassing, diagnose, en dan opnieuw ontwerp."
+   },
+   "simple_example": "Het is als een restaurantmenu: bedenken (design), de keuken inrichten (configuration), koken en gasten observeren (enactment/monitoring), kleine aanpassingen (adjustment), klachten analyseren (diagnosis), en dan een nieuw menu.",
+   "lecture": "L06"
+  },
+  {
+   "id": "N112",
+   "module": "L06-L07",
+   "source": "Slides",
+   "ref": "L06 slide 9–10",
+   "topic": "Procesmodellen",
+   "type": "single",
+   "calc": false,
+   "question": "A process model is used to describe a Process-Aware Information System (PAIS) before it is built, as a 'contract' between the developer and management. Which goal of process modelling is this?",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "Animation"
+    },
+    {
+     "id": "B",
+     "text": "Insight"
+    },
+    {
+     "id": "C",
+     "text": "Specification"
+    },
+    {
+     "id": "D",
+     "text": "Verification"
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "explanation": "De acht doelen van procesmodellen zijn insight, discussion, documentation, verification, performance analysis, animation, specification en configuration. Specification betekent dat het model een systeem beschrijft vóórdat het gebouwd wordt, als contract tussen ontwikkelaar en eindgebruiker of management. Animation laat gebruikers scenario's naspelen, verification zoekt fouten zoals deadlocks, en insight is wat de modelleur zelf leert tijdens het modelleren.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Fout: animation laat eindgebruikers scenario's uitspelen en feedback geven.",
+    "B": "Fout: insight is wat je als modelleur leert door het proces van verschillende kanten te bekijken.",
+    "C": "Goed: een model als contract voor een nog te bouwen PAIS is specification.",
+    "D": "Fout: verification analyseert modellen op fouten zoals deadlocks."
+   },
+   "simple_example": "Specification is de bouwtekening van een architect: de aannemer (developer) en de klant (management) tekenen ervoor vóór er één steen ligt.",
+   "lecture": "L06"
+  },
+  {
+   "id": "N113",
+   "module": "L06-L07",
+   "source": "Slides",
+   "ref": "L06 slide 13, L07 slide 52",
+   "topic": "Process mining",
+   "type": "single",
+   "calc": false,
+   "question": "The lecture warns that hand-made process models can be 'paper tigers'. What does that mean, and what is the answer?",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "Paper tigers are BPMN diagrams printed on paper instead of stored digitally"
+    },
+    {
+     "id": "B",
+     "text": "Hand-made models may give an idealised view that is disconnected from reality; process mining builds models from actual event data instead"
+    },
+    {
+     "id": "C",
+     "text": "Paper tigers are event logs that contain noise"
+    },
+    {
+     "id": "D",
+     "text": "Paper tigers are Petri nets that are not safe"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "explanation": "Handgemaakte modellen beschrijven vaak hoe het proces zou moeten gaan, niet hoe het echt gaat: ze zijn een geïdealiseerd 'papieren' beeld. Omdat er meestal volop event logs beschikbaar zijn, zet process mining die event data om in modellen die de werkelijkheid laten zien. Zo sluit model-based analyse weer aan op de realiteit.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Fout: het gaat niet om het medium, maar om de afstand tot de werkelijkheid.",
+    "B": "Goed: een geïdealiseerd model dat los staat van de werkelijkheid; process mining gebruikt echte event data.",
+    "C": "Fout: noise is een probleem in de log, geen eigenschap van handgemaakte modellen.",
+    "D": "Fout: safeness is een eigenschap van Petri nets, geen definitie van een paper tiger."
+   },
+   "simple_example": "Het officiële reglement zegt 'eerst betalen, dan leveren', maar in het magazijn leveren ze al als de klant belt. Het reglement is een papieren tijger; de event log laat zien wat er echt gebeurt.",
+   "lecture": "L06"
+  },
+  {
+   "id": "N114",
+   "module": "L06-L07",
+   "source": "Slides",
+   "ref": "L06 slide 31",
+   "topic": "Automaten",
+   "type": "single",
+   "calc": false,
+   "question": "A finite automaton is defined as FA = (Q, Σ, q₀, A, δ). What do A and δ stand for?",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "A is the alphabet of input symbols, and δ is the initial state"
+    },
+    {
+     "id": "B",
+     "text": "A is the set of activities, and δ is the set of tokens"
+    },
+    {
+     "id": "C",
+     "text": "A is the set of arcs, and δ is the set of places"
+    },
+    {
+     "id": "D",
+     "text": "A is the set of accepting states, and δ: Q × Σ → Q is the transition function"
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "explanation": "Een eindige automaat heeft een eindige verzameling toestanden Q, een alfabet Σ van invoersymbolen, een begintoestand q₀, een verzameling accepterende toestanden A ⊆ Q, en een transitiefunctie δ die bij elke toestand en elk symbool de volgende toestand geeft. Anders dan een Petri net zit een automaat altijd in precies één toestand, dus parallelisme met meerdere tokens kan hij niet compact weergeven.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Fout: het alfabet is Σ en de begintoestand is q₀.",
+    "B": "Fout: activiteiten en tokens horen bij (gelabelde) Petri nets, niet bij een automaat.",
+    "C": "Fout: arcs en places zijn begrippen uit Petri nets.",
+    "D": "Goed: A zijn de accepterende toestanden en δ is de transitiefunctie."
+   },
+   "simple_example": "Een automaat is als een kauwgomautomaat: hij staat altijd in één toestand ('wacht op munt', 'munt ontvangen'), en elke invoer (munt, draai) brengt hem volgens vaste regels (δ) naar de volgende toestand.",
+   "lecture": "L06"
+  },
+  {
+   "id": "N115",
+   "module": "L06-L07",
+   "source": "Slides",
+   "ref": "L06 slide 53",
+   "topic": "Toestanden",
+   "type": "multi",
+   "calc": true,
+   "question": "For the WF-net i → a → p → b → o with one token in i, which statements about its states are correct? (Select all that apply)",
+   "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 420 100\" width=\"100%\" style=\"max-width:420px\" role=\"img\" aria-label=\"WF-net i to a to p to b to o, one token in i\" font-family=\"system-ui, sans-serif\"><defs><marker id=\"arr5\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0 L10 5 L0 10 z\" fill=\"#a1a1a6\"/></marker></defs><line x1=\"47.0\" y1=\"45.0\" x2=\"103.0\" y2=\"45.0\" stroke=\"#a1a1a6\" stroke-width=\"1.6\" marker-end=\"url(#arr5)\"/><line x1=\"137.0\" y1=\"45.0\" x2=\"193.0\" y2=\"45.0\" stroke=\"#a1a1a6\" stroke-width=\"1.6\" marker-end=\"url(#arr5)\"/><line x1=\"227.0\" y1=\"45.0\" x2=\"283.0\" y2=\"45.0\" stroke=\"#a1a1a6\" stroke-width=\"1.6\" marker-end=\"url(#arr5)\"/><line x1=\"317.0\" y1=\"45.0\" x2=\"373.0\" y2=\"45.0\" stroke=\"#a1a1a6\" stroke-width=\"1.6\" marker-end=\"url(#arr5)\"/><circle cx=\"30\" cy=\"45\" r=\"17\" fill=\"none\" stroke=\"#f5f5f7\" stroke-width=\"1.8\"/><circle cx=\"30\" cy=\"45\" r=\"5\" fill=\"#f5f5f7\"/><text x=\"30\" y=\"77\" text-anchor=\"middle\" font-size=\"12\" fill=\"#a1a1a6\">i</text><circle cx=\"210\" cy=\"45\" r=\"17\" fill=\"none\" stroke=\"#f5f5f7\" stroke-width=\"1.8\"/><text x=\"210\" y=\"77\" text-anchor=\"middle\" font-size=\"12\" fill=\"#a1a1a6\">p</text><circle cx=\"390\" cy=\"45\" r=\"17\" fill=\"none\" stroke=\"#f5f5f7\" stroke-width=\"1.8\"/><text x=\"390\" y=\"77\" text-anchor=\"middle\" font-size=\"12\" fill=\"#a1a1a6\">o</text><rect x=\"103\" y=\"28\" width=\"34\" height=\"34\" rx=\"3\" fill=\"rgba(10,132,255,0.18)\" stroke=\"#0a84ff\" stroke-width=\"1.8\"/><text x=\"120\" y=\"50\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"#f5f5f7\">a</text><rect x=\"283\" y=\"28\" width=\"34\" height=\"34\" rx=\"3\" fill=\"rgba(10,132,255,0.18)\" stroke=\"#0a84ff\" stroke-width=\"1.8\"/><text x=\"300\" y=\"50\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"#f5f5f7\">b</text></svg>",
+   "options": [
+    {
+     "id": "A",
+     "text": "[i] is a home marking.",
+     "claim": {
+      "home": "i:1"
+     }
+    },
+    {
+     "id": "B",
+     "text": "[o] is a dead state (no transition is enabled).",
+     "claim": {
+      "dead": "o:1"
+     }
+    },
+    {
+     "id": "C",
+     "text": "[p] is a dead state.",
+     "claim": {
+      "dead": "p:1"
+     }
+    },
+    {
+     "id": "D",
+     "text": "[o] is a home marking (it is reachable from every reachable marking).",
+     "claim": {
+      "home": "o:1"
+     }
+    }
+   ],
+   "correct": [
+    "B",
+    "D"
+   ],
+   "explanation": "Een dead (final) state is een marking waarin geen transitie meer enabled is; een home marking is een marking waar je vanuit elke bereikbare marking altijd naar kunt terugkeren. In dit net is [o] allebei: er is niets meer enabled, en vanuit [i], [p] en [o] kom je altijd in [o]. [i] is geen home marking, want vanuit [p] kom je nooit meer terug in [i].",
+   "hint": "Teken de reachability graph [i] → [p] → [o] en controleer per marking: is er iets enabled? Kun je er vanuit elke marking naartoe?",
+   "steps": "- Reachability graph: [i] —a→ [p] —b→ [o]\n- Dead: [o] (niets enabled); [p] niet, want b is enabled\n- Home: [o] is vanuit [i], [p] en [o] bereikbaar → home; [i] is vanuit [p] niet bereikbaar → geen home",
+   "check": {
+    "kind": "petri_states",
+    "net": {
+     "a": {
+      "in": [
+       "i"
+      ],
+      "out": [
+       "p"
+      ]
+     },
+     "b": {
+      "in": [
+       "p"
+      ],
+      "out": [
+       "o"
+      ]
+     }
+    },
+    "marking": {
+     "i": 1
+    }
+   },
+   "option_feedback": {
+    "A": "Fout: vanuit [p] of [o] kun je nooit meer terug naar [i].",
+    "B": "Goed: in [o] is geen enkele transitie enabled.",
+    "C": "Fout: in [p] is transitie b nog enabled, dus [p] is niet dood.",
+    "D": "Goed: vanuit elke bereikbare marking kom je uiteindelijk in [o]."
+   },
+   "simple_example": "Een dead state is de eindhalte van de bus: daar rijdt niets meer verder. Een home marking is 'thuis': waar je ook bent in de stad, je kunt altijd naar huis.",
+   "lecture": "L06"
+  },
+  {
+   "id": "N116",
+   "module": "L06-L07",
+   "source": "Slides",
+   "ref": "L06 slide 70",
+   "topic": "Petri net varianten",
+   "type": "calc",
+   "calc": true,
+   "question": "In a Petri net with multiple arcs, transition t has two arcs from place p1 and one arc to place p2. Initially p1 holds 3 tokens and p2 is empty. How many times can t fire in total, and what is the final marking?",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "Three times; final marking [p2³]",
+     "val": [
+      3,
+      "p2:3"
+     ]
+    },
+    {
+     "id": "B",
+     "text": "Once; final marking [p1, p2]",
+     "val": [
+      1,
+      "p1:1,p2:1"
+     ]
+    },
+    {
+     "id": "C",
+     "text": "Once; final marking [p2]",
+     "val": [
+      1,
+      "p2:1"
+     ]
+    },
+    {
+     "id": "D",
+     "text": "Twice; final marking [p2²]",
+     "val": [
+      2,
+      "p2:2"
+     ]
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "explanation": "Bij meervoudige arcs moet een input-place minstens zoveel tokens hebben als er arcs zijn, en bij het vuren worden er ook zoveel verbruikt. t verbruikt dus 2 tokens uit p1 en legt 1 token in p2. Na één keer vuren staat er nog 1 token in p1, en dat is te weinig voor een tweede keer.",
+   "hint": "Elke arc telt apart: twee arcs van p1 naar t betekent dat t 2 tokens uit p1 nodig heeft en verbruikt.",
+   "steps": "- Start: p1 = 3, p2 = 0 → t enabled (3 ≥ 2)\n- Vuren: p1 = 3 − 2 = 1, p2 = 0 + 1 = 1\n- p1 = 1 < 2 → t niet meer enabled\n- Totaal **1 keer**, eindmarking **[p1, p2]**",
+   "check": {
+    "kind": "petri_maxfire",
+    "net": {
+     "t": {
+      "in": [
+       "p1",
+       "p1"
+      ],
+      "out": [
+       "p2"
+      ]
+     }
+    },
+    "marking": {
+     "p1": 3
+    }
+   },
+   "option_feedback": {
+    "A": "Fout: elke keer vuren kost 2 tokens uit p1, niet 1.",
+    "B": "Goed: t verbruikt 2 tokens per keer, dus na één keer blijft er 1 token in p1 over.",
+    "C": "Fout: er gaat 2 af van 3, dus er blijft 1 token in p1 staan.",
+    "D": "Fout: voor een tweede keer vuren zijn er 4 tokens in p1 nodig, maar er zijn er 3."
+   },
+   "simple_example": "Een draaihek dat twee muntjes per keer vraagt: met 3 muntjes kom je één keer door en houd je er 1 over.",
+   "lecture": "L06"
+  },
+  {
+   "id": "N117",
+   "module": "L06-L07",
+   "source": "Slides",
+   "ref": "L06 slide 69–72",
+   "topic": "Petri net varianten",
+   "type": "multi",
+   "calc": false,
+   "question": "Which statements about Petri net variants and extensions are correct? (Select all that apply)",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "Petri nets with inhibitor arcs are Turing complete"
+    },
+    {
+     "id": "B",
+     "text": "Coloured Petri nets (K. Jensen) give tokens values (colours)"
+    },
+    {
+     "id": "C",
+     "text": "A classical Petri net may contain several arcs between the same place and transition"
+    },
+    {
+     "id": "D",
+     "text": "Timed and prioritised Petri nets are extensions of the classical Petri net"
+    },
+    {
+     "id": "E",
+     "text": "In a net with multiple arcs, the flow relation is a multiset of arcs"
+    },
+    {
+     "id": "F",
+     "text": "Inhibitor arcs make Petri nets less expressive than classical Petri nets"
+    }
+   ],
+   "correct": [
+    "A",
+    "B",
+    "D",
+    "E"
+   ],
+   "explanation": "De slides noemen als varianten: meervoudige arcs (de flow relation wordt een multiset), coloured Petri nets (tokens met waarden), nets met inhibitor arcs (die daardoor Turing-compleet worden), en prioritized en timed Petri nets. In het klassieke net is er hooguit één arc tussen twee knopen; meervoudige arcs zijn juist een variant.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Goed: inhibitor arcs ('vuur alleen als deze place leeg is') maken Petri nets Turing-compleet.",
+    "B": "Goed: coloured Petri nets (Jensen) geven tokens een waarde of kleur.",
+    "C": "Fout: in het klassieke net is er hooguit één arc tussen twee knopen.",
+    "D": "Goed: timed en prioritized Petri nets staan in de lijst met extensies.",
+    "E": "Goed: bij meervoudige arcs is F′ een multiset over F.",
+    "F": "Fout: inhibitor arcs maken Petri nets juist krachtiger, tot Turing-compleet."
+   },
+   "simple_example": "Een inhibitor arc is een 'alleen als het stil is'-regel: de printer start alleen als de wachtrij van een andere printer leeg is. Die extra uitdrukkingskracht maakt het net net zo krachtig als een computer.",
+   "lecture": "L06"
+  },
+  {
+   "id": "N118",
+   "module": "L06-L07",
+   "source": "Slides",
+   "ref": "L07 slide 6",
+   "topic": "BPMN",
+   "type": "single",
+   "calc": false,
+   "question": "In BPMN, what does the gateway drawn as a diamond with a circle (O) mean?",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "An exclusive (XOR) gateway: exactly one branch"
+    },
+    {
+     "id": "B",
+     "text": "A parallel (AND) gateway: all branches always"
+    },
+    {
+     "id": "C",
+     "text": "A start event"
+    },
+    {
+     "id": "D",
+     "text": "An OR-gateway: as a split, one or more of the outgoing branches can be taken; as a join, it waits for the branches that were activated"
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "explanation": "De slide 'Simple BPMN Gates' toont drie gateways: + voor AND (alle takken), × voor XOR (precies één tak) en O voor OR (één of meer takken). De OR-join wacht op de takken die bij de split werden gekozen. Een start-event is een losse cirkel zonder ruit.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Fout: de XOR-gateway is een ruit met ×.",
+    "B": "Fout: de AND-gateway is een ruit met +.",
+    "C": "Fout: een start-event is een dunne cirkel zonder ruit.",
+    "D": "Goed: de ruit met cirkel is de OR-gateway: één of meer takken."
+   },
+   "simple_example": "Op een feestje kies je bij de XOR-gateway óf bier óf wijn, bij de AND-gateway pak je beide, en bij de OR-gateway pak je bier, wijn of allebei, maar minstens één.",
+   "lecture": "L07"
+  },
+  {
+   "id": "N119",
+   "module": "L06-L07",
+   "source": "Slides",
+   "ref": "L07 slide 7–13",
+   "topic": "BPMN",
+   "type": "multi",
+   "calc": false,
+   "question": "Which statements about BPMN features are correct? (Select all that apply)",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "A marker with three vertical bars (|||) indicates multiple instances, e.g. 'obtain quote' for each supplier"
+    },
+    {
+     "id": "B",
+     "text": "Dotted arcs connect data objects and documents (such as an invoice or a database) to activities, while solid arcs show the sequence flow"
+    },
+    {
+     "id": "C",
+     "text": "An activity with a small [+] marker is a collapsed sub-process that can be expanded and reused"
+    },
+    {
+     "id": "D",
+     "text": "A circular arrow marker indicates a loop, e.g. repeat until the response is approved"
+    },
+    {
+     "id": "E",
+     "text": "The multiple-instance marker means the activity is skipped"
+    },
+    {
+     "id": "F",
+     "text": "A sub-process cannot contain its own start and end events"
+    }
+   ],
+   "correct": [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   "explanation": "BPMN maakt grote modellen beheersbaar met subprocessen (een activiteit met [+] die je kunt uitklappen en hergebruiken), multiple instances (|||, dezelfde activiteit voor elk element zoals elke leverancier) en loops (een rond pijltje, herhalen tot een voorwaarde klopt). Gestippelde arcs koppelen data en documenten aan activiteiten, terwijl doorgetrokken pijlen de volgorde van het proces aangeven.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Goed: ||| betekent multiple instances, zoals een offerte per leverancier.",
+    "B": "Goed: gestippelde arcs verbinden data en documenten; doorgetrokken pijlen zijn de sequence flow.",
+    "C": "Goed: [+] is de marker van een (ingeklapt) subproces.",
+    "D": "Goed: het ronde pijltje is de loop-marker.",
+    "E": "Fout: multiple instances betekent dat de activiteit meerdere keren wordt uitgevoerd, niet overgeslagen.",
+    "F": "Fout: een uitgeklapt subproces heeft juist zijn eigen start- en eindevent."
+   },
+   "simple_example": "In BPMN is [+] een map met submappen (klik om te openen), ||| is 'doe dit voor iedereen in de lijst', en ↻ is 'herhaal tot het goed is'. Stippellijnen tonen welke papieren erbij horen.",
+   "lecture": "L07"
+  },
+  {
+   "id": "N120",
+   "module": "L06-L07",
+   "source": "Slides",
+   "ref": "L07 slide 32–33",
+   "topic": "Event logs",
+   "type": "multi",
+   "calc": false,
+   "question": "Which are the challenges of extracting event logs from data, according to the lecture? (Select all that apply)",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "Correlation: events must be grouped per case, which requires relating events to each other"
+    },
+    {
+     "id": "B",
+     "text": "Event logs are always too large to store"
+    },
+    {
+     "id": "C",
+     "text": "Scoping: deciding which tables to incorporate"
+    },
+    {
+     "id": "D",
+     "text": "There are no negative examples in the log"
+    },
+    {
+     "id": "E",
+     "text": "Snapshots: cases may start before or end after the recorded period"
+    },
+    {
+     "id": "F",
+     "text": "Timestamps: events must be ordered per case, but there may be only dates, different clocks or delayed logging"
+    }
+   ],
+   "correct": [
+    "A",
+    "C",
+    "E",
+    "F"
+   ],
+   "explanation": "Bij het extraheren van een event log uit bedrijfsdata spelen vier uitdagingen: correlation (welke events horen bij dezelfde case), timestamps (alleen datums, verschillende klokken, vertraagd loggen), snapshots (cases die buiten de logperiode beginnen of eindigen) en scoping (welke tabellen neem je mee). Het ontbreken van negatieve voorbeelden is een reden waarom process discovery lastig is, geen extractieprobleem.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Goed: events moeten aan de juiste case gekoppeld worden.",
+    "B": "Fout: de grootte van logs wordt niet als extractie-uitdaging genoemd.",
+    "C": "Goed: je moet kiezen welke tabellen relevant zijn.",
+    "D": "Fout: dat geen negatieve voorbeelden beschikbaar zijn, maakt discovery lastig, niet de extractie.",
+    "E": "Goed: cases die buiten de logperiode vallen zijn onvolledig.",
+    "F": "Goed: ordening per case gaat mis bij alleen datums, verschillende klokken of vertraagd loggen."
+   },
+   "simple_example": "Een event log maken is als een fotoalbum uit losse foto's: welke foto hoort bij welk feest (correlation), in welke volgorde (timestamps), wat als het feest al bezig was toen je aankwam (snapshots), en welke dozen met foto's neem je mee (scoping).",
+   "lecture": "L07"
+  },
+  {
+   "id": "N121",
+   "module": "L06-L07",
+   "source": "Slides",
+   "ref": "L07 slide 78–79",
+   "topic": "α-algoritme",
+   "type": "single",
+   "calc": false,
+   "question": "For the logs L₁₀ = [⟨a, a⟩⁵⁵] and L₁₁ = [⟨a, b, c⟩²⁰, ⟨a, c⟩³⁰], no WF-net with unique labels can be discovered. Why not?",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "Both logs contain parallel activities"
+    },
+    {
+     "id": "B",
+     "text": "Both logs contain noise"
+    },
+    {
+     "id": "C",
+     "text": "Both logs are too large for the α-algorithm"
+    },
+    {
+     "id": "D",
+     "text": "L₁₀ needs activity a twice in sequence, which requires duplicate labels; L₁₁ needs a way to skip b, which requires a silent (τ) transition or duplicate labels"
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "explanation": "Het α-algoritme maakt precies één transitie per activiteit (unieke labels). In L₁₀ moet a twee keer na elkaar gebeuren en daarna stoppen; dat lukt alleen met twee transities die allebei 'a' heten. In L₁₁ moet b overgeslagen kunnen worden; dat lukt met een onzichtbare τ-transitie (silent step) of met dubbele labels. Zulke constructies kan het α-algoritme niet ontdekken.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Fout: in deze logs komt geen parallelisme voor.",
+    "B": "Fout: beide logs zijn juist schoon en consistent; het probleem zit in het modeltype.",
+    "C": "Fout: de grootte van de log is niet het probleem; het gaat om de structuur.",
+    "D": "Goed: L₁₀ vraagt om dubbele labels, en L₁₁ om een silent τ-transitie (of dubbele labels)."
+   },
+   "simple_example": "Het α-algoritme heeft per activiteit precies één stempel. ⟨a, a⟩ vraagt om twee keer dezelfde stempel op verschillende plekken, en 'b mag je overslaan' vraagt om een onzichtbare stempel (τ).",
+   "lecture": "L07"
+  },
+  {
+   "id": "N122",
+   "module": "L06-L07",
+   "source": "Slides",
+   "ref": "L07 slide 93",
+   "topic": "Process mining",
+   "type": "multi",
+   "calc": false,
+   "question": "Why is process mining (discovery) so difficult, according to the lecture? (Select all that apply)",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "Event logs never contain timestamps"
+    },
+    {
+     "id": "B",
+     "text": "Petri nets cannot model parallel activities"
+    },
+    {
+     "id": "C",
+     "text": "There are no negative examples: the log only shows what happened, not what is impossible"
+    },
+    {
+     "id": "D",
+     "text": "It is like 'creating a 2D slice of a 3D reality'"
+    },
+    {
+     "id": "E",
+     "text": "Because of concurrency, loops and choices, the log typically contains only a fraction of all possible behaviour"
+    },
+    {
+     "id": "F",
+     "text": "There is no clear (monotonic) relation between the size of a model and its behaviour: a smaller model may allow more or less behaviour"
+    }
+   ],
+   "correct": [
+    "C",
+    "D",
+    "E",
+    "F"
+   ],
+   "explanation": "De slides geven vier redenen: er zijn geen negatieve voorbeelden, de zoekruimte is complex door parallelisme, lussen en keuzes (zodat de log maar een fractie van het mogelijke gedrag laat zien), en de grootte van een model zegt niets eenduidigs over hoeveel gedrag het toestaat. Samengevat: je maakt een 2D-doorsnede van een 3D-werkelijkheid.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Fout: event logs bevatten juist meestal tijdstempels.",
+    "B": "Fout: Petri nets kunnen parallelisme prima modelleren met AND-splits.",
+    "C": "Goed: de log toont alleen wat er gebeurde, nooit wat verboden is.",
+    "D": "Goed: dit is de metafoor van de slide.",
+    "E": "Goed: bij parallelisme en lussen explodeert het aantal mogelijke volgordes.",
+    "F": "Goed: een kleiner model kan zowel meer als minder gedrag toestaan."
+   },
+   "simple_example": "Je probeert de spelregels van een bordspel te raden door alleen naar gespeelde potjes te kijken. Niemand vertelt je welke zetten verboden zijn, en je hebt vast niet alle mogelijke potjes gezien.",
+   "lecture": "L07"
+  },
+  {
+   "id": "N123",
+   "module": "L06-L07",
+   "source": "Slides",
+   "ref": "L07 slide 89–92",
+   "topic": "Kwaliteit van procesmodellen",
+   "type": "single",
+   "calc": false,
+   "question": "In 'Four models, one log', model N₄ enumerates all 21 trace variants seen in the log as separate paths. How does it score on the four quality criteria?",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "Fitness +, precision −, generalization +, simplicity +"
+    },
+    {
+     "id": "B",
+     "text": "Fitness +, precision +, generalization +, simplicity +"
+    },
+    {
+     "id": "C",
+     "text": "Fitness −, precision +, generalization −, simplicity +"
+    },
+    {
+     "id": "D",
+     "text": "Fitness +, precision +, generalization −, simplicity −"
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "explanation": "N₄ kan elke trace uit de log afspelen (fitness +) en staat niets anders toe (precision +), maar generaliseert niet naar nieuwe, plausibele volgordes (overfitting) en is enorm groot. De andere combinaties horen bij N₂ (één vast pad: fitness −, generalization −), N₃ (bijna een flower model: precision −) en N₁ (het goede model: overal +).",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Fout: dit zijn de scores van N₃, dat te veel gedrag toestaat.",
+    "B": "Fout: overal + hoort bij N₁, het gebalanceerde model.",
+    "C": "Fout: dit zijn de scores van N₂, het model met één vast sequentieel pad.",
+    "D": "Goed: perfecte fitness en precision, maar overfitting en een complex model."
+   },
+   "simple_example": "N₄ is een receptenboek met alle 21 gerechten die ooit gekookt zijn, uitgeschreven. Alles klopt, maar je leert er niet van hoe je iets nieuws kookt, en het boek is dik.",
+   "lecture": "L07"
+  },
+  {
+   "id": "N124",
+   "module": "L06-L07",
+   "source": "Slides",
+   "ref": "L07 slide 90",
+   "topic": "Kwaliteit van procesmodellen",
+   "type": "single",
+   "calc": false,
+   "question": "Model N₂ only allows one sequential path (register request, examine casually, check ticket, decide, reject request), while the log contains many other variants. Which assessment fits N₂?",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "Fitness +, generalization −, simplicity −: it enumerates all variants"
+    },
+    {
+     "id": "B",
+     "text": "Fitness −, precision +, generalization −, simplicity +: it is simple and precise but cannot replay most of the log"
+    },
+    {
+     "id": "C",
+     "text": "It scores + on all four criteria"
+    },
+    {
+     "id": "D",
+     "text": "Fitness +, precision −: it allows everything, like a flower model"
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "explanation": "Een model met maar één pad is simpel en staat niets vreemds toe (precision +, simplicity +), maar de meeste traces in de log passen er niet in (fitness −) en het generaliseert niet (generalization −). Het tegenovergestelde is N₃ of het flower model, dat alles toestaat maar onnauwkeurig is.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Fout: dit beschrijft N₄, dat alle varianten opsomt.",
+    "B": "Goed: simpel en precies, maar het kan het meeste gedrag in de log niet afspelen.",
+    "C": "Fout: overal + krijgt alleen N₁.",
+    "D": "Fout: dit beschrijft N₃ of het flower model, dat te veel toestaat."
+   },
+   "simple_example": "N₂ is een routeplanner die maar één route kent. Superduidelijk, maar de meeste chauffeurs nemen in werkelijkheid een andere weg, dus hij past niet bij wat er echt gebeurt.",
+   "lecture": "L07"
+  },
+  {
+   "id": "N125",
+   "module": "Papers",
+   "source": "Paper",
+   "ref": "Utts (2003) §4",
+   "topic": "Utts: multiple comparisons",
+   "type": "calc",
+   "calc": true,
+   "question": "A study relates taking aspirin to 20 different health outcomes, each tested at significance level 0.05, and the media report only the one outcome that came out significant. If aspirin had no effect at all, how many significant results would you expect by chance alone, and what is the problem?",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "0; any significant result must be real",
+     "val": 0
+    },
+    {
+     "id": "B",
+     "text": "About 1; reporting only the significant result is misleading (multiple comparisons)",
+     "val": 1
+    },
+    {
+     "id": "C",
+     "text": "About 20; every test will be significant",
+     "val": 20
+    },
+    {
+     "id": "D",
+     "text": "About 5; the study had too little power",
+     "val": 5
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "explanation": "Bij elke toets met α = 0.05 is er 5% kans op een vals-positief resultaat, dus bij 20 toetsen verwacht je er ongeveer één puur door toeval. Als alleen dat ene significante resultaat in het nieuws komt, lijkt het een ontdekking, terwijl het waarschijnlijk toeval is. Utts noemt dit het multiple-comparisons-probleem; onderzoekers moeten ervoor corrigeren.",
+   "hint": "Verwacht aantal vals-positieven = aantal toetsen × α.",
+   "steps": "- 20 toetsen × 0.05 = **1** verwacht significant resultaat door toeval\n- Alleen dat ene resultaat rapporteren → multiple-comparisons-bias",
+   "check": {
+    "kind": "expected",
+    "n": 20,
+    "p": 0.05
+   },
+   "option_feedback": {
+    "A": "Fout: met 20 toetsen is de kans op minstens één toevalstreffer juist groot.",
+    "B": "Goed: 20 × 0.05 = 1, dus één 'significant' resultaat is precies wat toeval oplevert.",
+    "C": "Fout: bij α = 0.05 is maar 5% van de nul-toetsen significant, niet allemaal.",
+    "D": "Fout: het gaat niet om power; 5 zou 20 × 0.25 zijn."
+   },
+   "simple_example": "Als je twintig keer een dobbelsteen gooit en één keer een zes gooit, ben je geen dobbelkampioen. Zo werkt het ook met twintig toetsen en één significant resultaat.",
+   "lecture": "Papers"
+  },
+  {
+   "id": "N126",
+   "module": "Papers",
+   "source": "Paper",
+   "ref": "Jordan & Mitchell (2015)",
+   "topic": "Jordan & Mitchell: theorie",
+   "type": "single",
+   "calc": false,
+   "question": "According to Jordan & Mitchell, what do the 'sample complexity' and 'computational complexity' of a learning algorithm describe?",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "Both terms mean the same: the size of the dataset"
+    },
+    {
+     "id": "B",
+     "text": "Sample complexity is the cost of labelling; computational complexity is the cost of storage"
+    },
+    {
+     "id": "C",
+     "text": "Sample complexity is the number of features; computational complexity is the number of classes"
+    },
+    {
+     "id": "D",
+     "text": "Sample complexity is how much data is needed to learn accurately; computational complexity is how much computation is needed; theory studies the trade-offs between the two"
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "explanation": "Machine-learningtheorie probeert tegelijk te karakteriseren hoeveel data nodig is (sample complexity) en hoeveel rekenwerk (computational complexity), en hoe die van elkaar afhangen. Met grote datasets worden algoritmen met lineaire of zelfs sublineaire tijd belangrijk; het PAC-kader koppelt deze twee kanten aan elkaar.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Fout: het zijn twee verschillende hulpbronnen: data en rekentijd.",
+    "B": "Fout: labelkosten en opslag zijn praktische kosten, geen complexiteitsbegrippen uit de paper.",
+    "C": "Fout: het aantal features of klassen is geen definitie van deze begrippen.",
+    "D": "Goed: data nodig versus rekenwerk nodig, en de afweging daartussen."
+   },
+   "simple_example": "Leren is als koken voor veel gasten: sample complexity is hoeveel ingrediënten je nodig hebt, computational complexity hoeveel kooktijd. Met meer ingrediënten kun je soms sneller klaar zijn, en omgekeerd.",
+   "lecture": "Papers"
+  },
+  {
+   "id": "N127",
+   "module": "Papers",
+   "source": "Paper",
+   "ref": "Jordan & Mitchell (2015), Fig. 3",
+   "topic": "Jordan & Mitchell: methoden",
+   "type": "single",
+   "calc": false,
+   "question": "What are topic models, as described by Jordan & Mitchell?",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "A supervised classifier that assigns exactly one label to each document"
+    },
+    {
+     "id": "B",
+     "text": "A reinforcement-learning method for chatbots"
+    },
+    {
+     "id": "C",
+     "text": "An unsupervised method that views each document as a mixture of topics, where each topic is a probability distribution over words"
+    },
+    {
+     "id": "D",
+     "text": "A method to correct for multiple comparisons"
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "explanation": "Topic modeling analyseert documenten zonder labels: elk document is een mengsel van onderwerpen, en elk onderwerp is een kansverdeling over woorden. Zo vind je automatisch thema's in grote tekstcollecties. Het is een voorbeeld van unsupervised learning met een probabilistisch model.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Fout: topic models zijn unsupervised en geven een mengsel, niet één label.",
+    "B": "Fout: topic models hebben niets met beloningen of acties te maken.",
+    "C": "Goed: documenten zijn mengsels van onderwerpen, en onderwerpen zijn verdelingen over woorden.",
+    "D": "Fout: multiple comparisons is een statistisch probleem uit Utts."
+   },
+   "simple_example": "Een krantenartikel over een voetbalclub die naar de beurs gaat is bijvoorbeeld 60% 'sport' en 40% 'economie'. Een topic model ontdekt die onderwerpen zelf uit de woorden.",
+   "lecture": "Papers"
+  },
+  {
+   "id": "N128",
+   "module": "Papers",
+   "source": "Paper",
+   "ref": "Jordan & Mitchell (2015)",
+   "topic": "Jordan & Mitchell: toekomst",
+   "type": "single",
+   "calc": false,
+   "question": "Jordan & Mitchell discuss 'lifelong' (never-ending) learning and 'mixed-initiative' (team-based) learning. What do these ideas mean?",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "Lifelong learners run for years and learn many related skills, using what they learned before to learn the next; mixed-initiative learning lets machines and humans work together as a team to collect and analyse data"
+    },
+    {
+     "id": "B",
+     "text": "Lifelong learning means training one model on one dataset forever; mixed-initiative means mixing training and test data"
+    },
+    {
+     "id": "C",
+     "text": "Lifelong learning is reinforcement learning; mixed-initiative learning is clustering"
+    },
+    {
+     "id": "D",
+     "text": "Both mean retraining a model every night on the same data"
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "explanation": "De meeste ML-systemen leren één functie uit één databron, terwijl mensen jarenlang veel vaardigheden leren, van makkelijk naar moeilijk. Lifelong of never-ending learners proberen dat na te doen: ze leren doorlopend duizenden samenhangende functies en gebruiken eerdere kennis om nieuwe dingen sneller te leren. Mixed-initiative learning laat mensen en machines als team samenwerken, zoals biologen die samen genomische data verzamelen en analyseren.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Goed: doorlopend veel samenhangende vaardigheden leren, en samenwerken in teams van mensen en machines.",
+    "B": "Fout: lifelong learning gaat juist over veel taken, en train- en testdata mengen is leakage.",
+    "C": "Fout: het zijn geen synoniemen voor reinforcement learning of clustering.",
+    "D": "Fout: elke nacht hertrainen op dezelfde data is geen lifelong learning."
+   },
+   "simple_example": "Een mens leert eerst lezen, dan rekenen, dan programmeren, en elke vaardigheid helpt bij de volgende: dat is lifelong learning. Mixed-initiative is een arts en een AI die samen een diagnose stellen.",
+   "lecture": "Papers"
   }
  ]
 }

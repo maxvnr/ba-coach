@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "questions": "python scripts/build_questions.py && python verify_math.py",
+    "questions": "python scripts/build_questions.py && python verify_math.py && python audit_coverage.py",
+    "audit": "python audit_coverage.py",
     "verify": "python verify_math.py"
   },
   "dependencies": {
