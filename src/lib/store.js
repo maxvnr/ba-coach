@@ -1,12 +1,15 @@
 // Question bank + progress in localStorage. Everything is static and local.
+// The scheduling rules live in schedule.js (pure functions, testable without a browser).
 import bank from "../../data/ba_questions.json";
+import * as S from "./schedule.js";
 
 export const QUESTIONS = bank.questions;
 export const BY_ID = Object.fromEntries(QUESTIONS.map((q) => [q.id, q]));
 export const MODULES = bank.modules;
 export const MODULE_NAMES = bank.module_names;
 
-const KEY = "bacoach.v1";
+const KEY = "bacoach.v1"; // same key as before: old progress is migrated in place
+const STATE_VERSION = 2;
 
 export const FILTERS = [
   ["all", "Alles"],
@@ -27,6 +30,7 @@ export function inFilter(q, f) {
   return q.module === f;
 }
 
+export const poolFor = (filter) => QUESTIONS.filter((q) => inFilter(q, filter));
 export const isMulti = (q) => q.type === "multi";
 
 /** Next Thursday 12:00 (the exam), or today if it is Thursday before noon. */
@@ -38,13 +42,31 @@ function defaultExamTime() {
 }
 
 export function defaultState() {
-  return { items: {}, step: 0, examAt: defaultExamTime(), filter: "all", mockHistory: [] };
+  return {
+    v: STATE_VERSION, items: {}, totalAnswered: 0, examAt: defaultExamTime(), filter: "all", mockHistory: [],
+    interleave: true, dueOnly: false, round: null, sinceMaintenance: 0,
+  };
+}
+
+/** v1 → v2: answer counter renamed, items get explicit status/nextDueAt/sessionsPassed/lapseCount. */
+function migrate(raw) {
+  const s = { ...defaultState(), ...raw };
+  if ((raw.v ?? 1) < 2) {
+    s.totalAnswered = Number.isFinite(raw.step) ? raw.step : 0;
+    delete s.step;
+  }
+  const items = {};
+  for (const [id, p] of Object.entries(s.items || {})) {
+    if (!BY_ID[id]) continue; // question no longer in the bank
+    items[id] = S.normalize(p, s.examAt);
+  }
+  return { ...s, items, v: STATE_VERSION };
 }
 
 export function loadState() {
   try {
     const raw = JSON.parse(localStorage.getItem(KEY));
-    return raw ? { ...defaultState(), ...raw } : defaultState();
+    return raw && typeof raw === "object" ? migrate(raw) : defaultState();
   } catch {
     return defaultState();
   }
@@ -54,7 +76,7 @@ export function saveState(s) {
   localStorage.setItem(KEY, JSON.stringify(s));
 }
 
-export const progressOf = (state, id) => state.items[id] || { history: [] };
+export const progressOf = (state, id) => S.normalize(state.items[id], state.examAt);
 
 /**
  * Grade a selection. Multi-select gets partial credit (right picks minus wrong picks),
@@ -70,82 +92,48 @@ export function grade(q, selected) {
   return { exact, score, partial: !exact && hits > 0, hits, wrong, missed: correct.size - hits };
 }
 
-/** new | weak | mid | ready. Ready = the last two attempts fully correct. Partly right counts as weak. */
-export function statusOf(p) {
-  const h = p.history || [];
-  if (!h.length) return "new";
-  if (!h.at(-1).exact) return "weak";
-  if (h.length >= 2 && h.at(-2).exact) return "ready";
-  return "mid";
-}
+/** new | weak | learning | exam_ready */
+export const statusOf = (p) => p.status;
 
-export const STATUS_LABEL = { new: "Nieuw", weak: "Zwak", mid: "Bijna", ready: "Tentamenklaar" };
+export const STATUS_LABEL = { new: "Nieuw", weak: "Zwak", learning: "Wacht op herhaling", exam_ready: "Tentamenklaar" };
 export const STATUS_CHIP = {
   new: "bg-surface-2 text-fg-2",
   weak: "bg-bad/12 text-red-term",
-  mid: "bg-warn/12 text-warn",
-  ready: "bg-ok/12 text-ok",
+  learning: "bg-warn/12 text-warn",
+  exam_ready: "bg-ok/12 text-ok",
 };
-export const STATUS_BAR = { new: "bg-surface-3", weak: "bg-bad", mid: "bg-warn", ready: "bg-ok" };
+export const STATUS_BAR = { new: "bg-surface-3", weak: "bg-bad", learning: "bg-warn", exam_ready: "bg-ok" };
 
-const WEAK_GAP = 2; // a wrong answer comes back after 2 other questions
-const MID_GAP = 8; // one correct answer: back after 8 other questions
-
-/** Record an attempt. Returns { state, msg }. */
-export function applyResult(state, id, result, { mock = false } = {}) {
-  const prev = progressOf(state, id);
-  const step = state.step + 1;
-  const history = [...(prev.history || []), { ts: Date.now(), exact: result.exact, score: result.score, mock }].slice(-20);
-  const status = statusOf({ history });
-  let dueStep = null;
-  let msg;
-  if (status === "weak") {
-    dueStep = step + WEAK_GAP;
-    msg = result.partial
-      ? "Deels goed telt als zwak: deze vraag komt na 2 andere vragen terug, zodat je alle instinkers leert herkennen."
-      : "Fout: deze vraag komt na 2 andere vragen terug.";
-  } else if (status === "mid") {
-    dueStep = step + MID_GAP;
-    msg = "Goed! Nog één keer goed en hij is tentamenklaar. Hij komt over een paar vragen terug.";
-  } else {
-    msg = "Twee keer achter elkaar goed: tentamenklaar. Hij komt alleen nog terug als er niets anders te doen is.";
-  }
-  return { state: { ...state, step, items: { ...state.items, [id]: { history, dueStep } } }, msg };
+/**
+ * Record an attempt. opts: { mock, kind (why the question was picked), filter, now }.
+ * Returns { state, msg }.
+ */
+export function applyResult(state, id, result, { mock = false, kind = null, filter = "all", now = Date.now() } = {}) {
+  const totalAnswered = (state.totalAnswered ?? 0) + 1;
+  const { item, msg } = S.applyAnswer(state.items[id], result, {
+    now, examAt: state.examAt, totalAnswered, poolSize: poolFor(filter).length, mock,
+  });
+  return {
+    state: {
+      ...state, totalAnswered,
+      sinceMaintenance: kind === "maintenance" ? 0 : (state.sinceMaintenance ?? 0) + 1,
+      items: { ...state.items, [id]: item },
+    },
+    msg,
+  };
 }
 
-const lastSeen = (p) => p.history?.at(-1)?.ts ?? 0;
-
-/** Pick the next question within the filter. Returns { id, reason } or null. */
-export function pickNext(state, filter, currentId) {
-  const pool = QUESTIONS.filter((q) => inFilter(q, filter));
-  const P = (q) => progressOf(state, q.id);
-  const S = (q) => statusOf(P(q));
-  const due = (q) => (P(q).dueStep ?? 0) <= state.step;
-  const byDue = (a, b) => (P(a).dueStep ?? 0) - (P(b).dueStep ?? 0);
-  const tiers = [
-    [pool.filter((q) => S(q) === "weak" && due(q)).sort(byDue), "Zwakke vraag komt terug"],
-    [pool.filter((q) => S(q) === "new"), "Nieuwe vraag"],
-    [pool.filter((q) => S(q) === "mid" && due(q)).sort(byDue), "Herhaling"],
-    [pool.filter((q) => S(q) === "weak").sort(byDue), "Zwakke vraag (eerder dan gepland)"],
-    [pool.filter((q) => S(q) === "mid").sort(byDue), "Herhaling (eerder dan gepland)"],
-    [pool.filter((q) => S(q) === "ready").sort((a, b) => lastSeen(P(a)) - lastSeen(P(b))), "Onderhoud: al tentamenklaar"],
-  ];
-  let fallback = null;
-  for (const [list, reason] of tiers) {
-    for (const q of list) {
-      if (q.id !== currentId) return { id: q.id, reason };
-      fallback ??= { id: q.id, reason };
-    }
-  }
-  return fallback;
+/** Pick the next question within the filter. Returns { id, reason, kind, round? } or null. */
+export function pickNext(state, filter, currentId, now = Date.now()) {
+  return S.pickNext({
+    pool: poolFor(filter), items: state.items, totalAnswered: state.totalAnswered ?? 0, now, examAt: state.examAt,
+    interleave: state.interleave !== false && filter === "all", dueOnly: !!state.dueOnly,
+    round: state.round, sinceMaintenance: state.sinceMaintenance ?? 0, currentId,
+  });
 }
 
-export function stats(state, filter = "all") {
-  const pool = QUESTIONS.filter((q) => inFilter(q, filter));
-  const c = { new: 0, weak: 0, mid: 0, ready: 0 };
-  for (const q of pool) c[statusOf(progressOf(state, q.id))]++;
-  const readiness = pool.length ? Math.round(((c.ready + 0.5 * c.mid) / pool.length) * 100) : 0;
-  return { ...c, total: pool.length, readiness };
+export function stats(state, filter = "all", now = Date.now()) {
+  return S.countStatuses(poolFor(filter), state.items, now, state.examAt);
 }
 
 /** Mock exam: weighted random sample across modules (process mining counts extra). */

@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "questions": "python scripts/build_questions.py && python verify_math.py && python audit_coverage.py",
     "audit": "python audit_coverage.py",
+    "test:schedule": "node scripts/test_schedule.mjs",
     "verify": "python verify_math.py"
   },
   "dependencies": {

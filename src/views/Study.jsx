@@ -3,22 +3,35 @@ import { applyResult, BY_ID, FILTERS, grade, isMulti, MODULE_NAMES, pickNext, pr
 import QuestionView, { Explanation } from "../components/QuestionView.jsx";
 import { Btn, Icon, Kbd } from "../components/ui.jsx";
 
+const REASON_TONE = {
+  relearn: "bg-accent/14 text-accent",
+  weak: "bg-bad/12 text-red-term",
+  maintenance: "bg-ok/12 text-ok",
+  new: "bg-surface-2 text-fg-2",
+  early: "bg-warn/12 text-warn",
+  forced: "bg-surface-2 text-fg-2",
+};
+
+const fmtWhen = (ts) => ts && new Date(ts).toLocaleString("nl-NL", { weekday: "long", hour: "2-digit", minute: "2-digit" });
+
 export default function Study({ state, setState, forced }) {
   const filter = state.filter || "all";
-  const [cur, setCur] = useState(null); // { id, reason }
+  const [cur, setCur] = useState(null); // { id, reason, kind }
   const [selected, setSelected] = useState([]);
   const [outcome, setOutcome] = useState(null); // { result, msg }
   const scrollRef = useRef(null);
 
+  /** Show a pick; a newly built interleaved round is stored so it survives reloads. */
   const open = useCallback((pick) => {
+    if (pick?.round) setState((s) => ({ ...s, round: pick.round }));
     setCur(pick);
     setSelected([]);
     setOutcome(null);
     scrollRef.current?.scrollTo({ top: 0 });
-  }, []);
+  }, [setState]);
 
   useEffect(() => {
-    if (forced) open({ id: forced.id, reason: "Door jou gekozen" });
+    if (forced) open({ id: forced.id, reason: "Door jou gekozen", kind: "forced" });
     else if (!cur) open(pickNext(state, filter, null));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [forced]);
@@ -27,24 +40,30 @@ export default function Study({ state, setState, forced }) {
     setState((s) => ({ ...s, filter: f }));
     open(pickNext(state, f, null));
   };
+  const setMode = (patch) => {
+    const s2 = { ...state, ...patch };
+    setState((s) => ({ ...s, ...patch }));
+    open(pickNext(s2, filter, null));
+  };
 
   const q = cur && BY_ID[cur.id];
   const toggle = (id) => setSelected((s) => (isMulti(q) ? (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]) : [id]));
 
-  const submit = () => {
-    if (!q || outcome || !selected.length) return;
-    const result = grade(q, selected);
-    const o = applyResult(state, q.id, result);
-    setState((s) => applyResult(s, q.id, result).state);
+  const record = (result) => {
+    const opts = { kind: cur?.kind, filter };
+    const o = applyResult(state, q.id, result, opts);
+    setState((s) => applyResult(s, q.id, result, opts).state);
     setOutcome({ result, msg: o.msg });
   };
-  /** "Geen idee": reveal the answer, count it as wrong so it comes back after 2 questions. */
+  const submit = () => {
+    if (!q || outcome || !selected.length) return;
+    record(grade(q, selected));
+  };
+  /** "Geen idee": reveal the answer; counts as wrong, so it comes back after 5 other questions. */
   const giveUp = () => {
     if (!q || outcome) return;
-    const result = { ...grade(q, []), unknown: true };
     setSelected([]);
-    setState((s) => applyResult(s, q.id, result).state);
-    setOutcome({ result, msg: "Geen probleem: lees de uitleg goed. Deze vraag komt na 2 andere vragen terug, dan probeer je het zelf." });
+    record({ ...grade(q, []), unknown: true });
   };
   const next = () => open(pickNext(state, filter, cur?.id));
 
@@ -69,18 +88,44 @@ export default function Study({ state, setState, forced }) {
     <div ref={scrollRef} className="h-full overflow-y-auto">
       <div className="mx-auto max-w-3xl px-6 pb-28 pt-8">
         <FilterBar filter={filter} setFilter={setFilter} state={state} />
-        <p className="mt-3 text-[13px] text-fg-3">
-          In deze selectie: <span className="text-fg-2 tabular">{s.total}</span> vragen · <span className="text-ok tabular">{s.ready}</span> tentamenklaar ·{" "}
-          <span className="text-warn tabular">{s.mid}</span> bijna · <span className="text-red-term tabular">{s.weak}</span> zwak · <span className="tabular">{s.new}</span> nieuw
-        </p>
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <button onClick={() => setMode({ dueOnly: !state.dueOnly })} aria-pressed={!!state.dueOnly}
+            className={`inline-flex min-h-9 items-center gap-2 rounded-full px-3.5 text-[13px] font-medium transition-colors ${state.dueOnly ? "bg-accent-btn text-white" : "bg-surface-2 text-fg-2 hover:bg-surface-3 hover:text-fg"}`}>
+            <Icon name="target" size={15} /> Alleen due / zwakke vragen herhalen
+            {s.dueNow + s.weak > 0 && <span className={`tabular ${state.dueOnly ? "text-white/75" : "text-fg-3"}`}>{s.dueNow + s.weak}</span>}
+          </button>
+          {filter === "all" && !state.dueOnly && (
+            <button onClick={() => setMode({ interleave: state.interleave === false })} aria-pressed={state.interleave !== false}
+              className={`min-h-9 rounded-full px-3.5 text-[13px] font-medium transition-colors ${state.interleave !== false ? "bg-surface-3 text-fg" : "bg-surface-2 text-fg-3 hover:text-fg"}`}>
+              Interleaved rondes {state.interleave !== false ? "aan" : "uit"}
+            </button>
+          )}
+          <span className="text-[13px] text-fg-3">
+            {s.total} vragen · <span className="text-red-term tabular">{s.weak}</span> zwak · <span className="text-warn tabular">{s.learning}</span> wacht
+            {s.dueNow > 0 && <> (<span className="tabular text-accent">{s.dueNow}</span> nu due)</>} · <span className="text-ok tabular">{s.exam_ready}</span> klaar · <span className="tabular">{s.new}</span> nieuw
+          </span>
+        </div>
 
         {!q ? (
-          <div className="mt-24 text-center text-fg-2">Geen vragen in deze selectie.</div>
+          <div className="mx-auto mt-20 max-w-md text-center">
+            {state.dueOnly ? (
+              <>
+                <h2 className="text-[22px] font-semibold tracking-tight">Niets due op dit moment</h2>
+                <p className="mt-2 text-[15px] leading-relaxed text-fg-2">
+                  Er zijn geen zwakke vragen en nog geen relearning-checks klaar.
+                  {s.nextDue ? ` De volgende check staat op ${fmtWhen(s.nextDue)}.` : ""} Slaap tussendoor helpt je geheugen het meest.
+                </p>
+                <Btn className="mt-6" onClick={() => setMode({ dueOnly: false })}>Verder met nieuwe vragen</Btn>
+              </>
+            ) : (
+              <p className="text-fg-2">Geen vragen in deze selectie.</p>
+            )}
+          </div>
         ) : (
           <article key={`${q.id}-${outcome ? "r" : "q"}`} className="animate-rise mt-8 rounded-[28px] bg-surface/60 p-7 ring-1 ring-line sm:p-9">
             <div className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] text-fg-3">
               <span className={`rounded-full px-2.5 py-0.5 font-medium ${STATUS_CHIP[st]}`}>{STATUS_LABEL[st]}</span>
-              <span>{cur.reason}</span>
+              <span className={`rounded-full px-2.5 py-0.5 font-medium ${REASON_TONE[cur.kind] ?? REASON_TONE.new}`}>{cur.reason}</span>
               <span aria-hidden="true">·</span>
               <span>{q.id} · {MODULE_NAMES[q.module]?.split(" · ")[0]} · {q.topic}</span>
             </div>
@@ -138,7 +183,7 @@ function FilterBar({ filter, setFilter, state }) {
         return (
           <button key={k} role="radio" aria-checked={filter === k} onClick={() => setFilter(k)}
             className={`min-h-9 rounded-full px-3.5 text-[13px] font-medium transition-colors ${filter === k ? "bg-accent-btn text-white" : "bg-surface-2 text-fg-2 hover:bg-surface-3 hover:text-fg"}`}>
-            {label} <span className={`tabular ${filter === k ? "text-white/75" : "text-fg-3"}`}>{s.ready}/{s.total}</span>
+            {label} <span className={`tabular ${filter === k ? "text-white/75" : "text-fg-3"}`}>{s.exam_ready}/{s.total}</span>
           </button>
         );
       })}

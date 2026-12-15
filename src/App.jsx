@@ -37,7 +37,7 @@ export default function App() {
   }, []);
   useEffect(() => saveState(state), [state]);
 
-  const s = stats(state);
+  const s = stats(state, "all", now);
   const openItem = (id) => { setForced({ id, n: Date.now() }); setTab("study"); };
   const rColor = s.readiness >= 80 ? "text-ok" : s.readiness >= 50 ? "text-warn" : "text-fg";
 
@@ -63,30 +63,31 @@ export default function App() {
           </button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-x-10 gap-y-3 px-6 pb-4">
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-3 px-6 pb-4">
           <div className="flex items-baseline gap-2">
             <span className={`text-[40px] font-semibold leading-none tracking-tight tabular ${rColor}`}>{s.readiness}%</span>
             <div className="text-[12px] leading-tight text-fg-3">tentamen-<br />klaar</div>
           </div>
-          <div className="min-w-64 flex-1">
-            <div className="flex gap-[2px]" role="list" aria-label="Voortgang per vraag">
-              {QUESTIONS.map((q) => {
-                const st = statusOf(progressOf(state, q.id));
-                return (
-                  <button key={q.id} role="listitem" onClick={() => openItem(q.id)} aria-label={`${q.id}: ${STATUS_LABEL[st]}`} title={`${q.id} · ${MODULE_NAMES[q.module]?.split(" · ")[0]}: ${STATUS_LABEL[st]}`}
-                    className={`h-2 flex-1 rounded-sm transition-transform duration-150 hover:scale-y-[1.8] ${STATUS_BAR[st]}`} />
-                );
-              })}
-            </div>
-            <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-fg-2">
-              <Legend color="bg-surface-3" n={s.new} label="nieuw" />
-              <Legend color="bg-bad" n={s.weak} label="zwak" />
-              <Legend color="bg-warn" n={s.mid} label="bijna" />
-              <Legend color="bg-ok" n={s.ready} label="tentamenklaar" />
-              <span className="text-fg-3">· tentamen over <span className="tabular text-fg-2">{fmtLeft(state.examAt - now)}</span></span>
-            </div>
+          <div className="grid flex-1 grid-cols-2 gap-2 sm:grid-cols-4" role="list" aria-label="Status van alle vragen">
+            <Counter color="bg-surface-3" n={s.new} label="Nieuw" sub="nog niet gezien" />
+            <Counter color="bg-bad" n={s.weak} label="Zwak" sub="fout · komt over ~5 vragen terug" />
+            <Counter color="bg-warn" n={s.learning} label="Wacht op slaap/herhaling"
+              sub={s.dueNow ? `${s.dueNow} nu due` : s.nextDue ? `eerste check ${fmtClock(s.nextDue, now)}` : "1× goed, wordt due na pauze"} highlight={s.dueNow > 0} />
+            <Counter color="bg-ok" n={s.exam_ready} label="Tentamenklaar" sub="2 gespreide sessies goed" />
           </div>
-          <ModuleBars state={state} />
+          <ModuleBars state={state} now={now} />
+        </div>
+        <div className="flex items-center gap-4 px-6 pb-4">
+          <div className="flex flex-1 gap-[2px]" role="list" aria-label="Voortgang per vraag">
+            {QUESTIONS.map((q) => {
+              const st = statusOf(progressOf(state, q.id));
+              return (
+                <button key={q.id} role="listitem" onClick={() => openItem(q.id)} aria-label={`${q.id}: ${STATUS_LABEL[st]}`} title={`${q.id} · ${MODULE_NAMES[q.module]?.split(" · ")[0]}: ${STATUS_LABEL[st]}`}
+                  className={`h-2 flex-1 rounded-sm transition-transform duration-150 hover:scale-y-[1.8] ${STATUS_BAR[st]}`} />
+              );
+            })}
+          </div>
+          <span className="shrink-0 text-[13px] text-fg-3">tentamen over <span className="tabular text-fg-2">{fmtLeft(state.examAt - now)}</span></span>
         </div>
 
         {showSettings && (
@@ -113,14 +114,14 @@ export default function App() {
   );
 }
 
-function ModuleBars({ state }) {
+function ModuleBars({ state, now }) {
   return (
     <div className="hidden grid-cols-3 gap-x-4 gap-y-1.5 xl:grid" aria-label="Voortgang per module">
       {MODULES.map((m) => {
-        const s = stats(state, m);
+        const s = stats(state, m, now);
         return (
           <div key={m} className="w-28 text-[11px] text-fg-3" title={MODULE_NAMES[m]}>
-            <div className="flex justify-between"><span>{m}</span><span className="tabular">{s.ready}/{s.total}</span></div>
+            <div className="flex justify-between"><span>{m}</span><span className="tabular">{s.exam_ready}/{s.total}</span></div>
             <div className="mt-0.5 h-1 overflow-hidden rounded-full bg-surface-3"><div className="h-full rounded-full bg-ok" style={{ width: `${s.readiness}%` }} /></div>
           </div>
         );
@@ -129,11 +130,20 @@ function ModuleBars({ state }) {
   );
 }
 
-function Legend({ color, n, label }) {
+function Counter({ color, n, label, sub, highlight }) {
   return (
-    <span className="inline-flex items-center gap-1.5">
-      <span className={`h-2 w-2 rounded-full ${color}`} aria-hidden="true" />
-      <span className="tabular text-fg">{n}</span> {label}
-    </span>
+    <div role="listitem" className={`rounded-xl px-3 py-2 ${highlight ? "bg-accent/10 ring-1 ring-accent/40" : "bg-surface"}`}>
+      <div className="flex items-center gap-1.5 text-[12px] text-fg-2">
+        <span className={`h-2 w-2 shrink-0 rounded-full ${color}`} aria-hidden="true" />{label}
+      </div>
+      <div className="text-[22px] font-semibold leading-tight tabular">{n}</div>
+      <div className={`text-[11px] leading-tight ${highlight ? "text-accent" : "text-fg-3"}`}>{sub}</div>
+    </div>
   );
 }
+
+const fmtClock = (ts, now) => {
+  const d = new Date(ts);
+  const time = d.toLocaleTimeString("nl-NL", { hour: "2-digit", minute: "2-digit" });
+  return new Date(now).toDateString() === d.toDateString() ? time : `${d.toLocaleDateString("nl-NL", { weekday: "short" })} ${time}`;
+};
