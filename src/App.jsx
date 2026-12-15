@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { defaultState, loadState, MODULE_NAMES, MODULES, progressOf, QUESTIONS, saveState, stats, statusOf, STATUS_BAR, STATUS_LABEL } from "./lib/store.js";
+import { defaultState, loadState, saveState, stats } from "./lib/store.js";
 import Study from "./views/Study.jsx";
 import MockExam from "./views/MockExam.jsx";
 import Formulas from "./views/Formulas.jsx";
@@ -44,7 +44,7 @@ export default function App() {
   return (
     <div className="flex h-full flex-col">
       <header className="sticky top-0 z-20 border-b border-line bg-bg/80 backdrop-blur-xl print:hidden">
-        <div className="flex h-16 items-center gap-4 px-6">
+        <div className="flex h-14 items-center gap-4 px-6">
           <div className="flex items-center gap-2.5">
             <div className="grid h-7 w-7 place-items-center rounded-lg bg-accent-btn text-white"><Icon name="target" size={16} /></div>
             <span className="text-[15px] font-semibold tracking-tight">BA Coach</span>
@@ -63,31 +63,28 @@ export default function App() {
           </button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-x-8 gap-y-3 px-6 pb-4">
-          <div className="flex items-baseline gap-2">
-            <span className={`text-[40px] font-semibold leading-none tracking-tight tabular ${rColor}`}>{s.readiness}%</span>
-            <div className="text-[12px] leading-tight text-fg-3">tentamen-<br />klaar</div>
+        <div className="flex items-center gap-5 px-6 pb-3">
+          <div className="flex shrink-0 items-baseline gap-1.5" title="Tentamenklaar telt volledig, 'wacht op herhaling' half">
+            <span className={`text-[28px] font-semibold leading-none tracking-tight tabular ${rColor}`}>{s.readiness}%</span>
+            <span className="text-[12px] text-fg-3">klaar</span>
           </div>
-          <div className="grid flex-1 grid-cols-2 gap-2 sm:grid-cols-4" role="list" aria-label="Status van alle vragen">
-            <Counter color="bg-surface-3" n={s.new} label="Nieuw" sub="nog niet gezien" />
-            <Counter color="bg-bad" n={s.weak} label="Zwak" sub="fout · komt over ~5 vragen terug" />
-            <Counter color="bg-warn" n={s.learning} label="Wacht op slaap/herhaling"
-              sub={s.dueNow ? `${s.dueNow} nu due` : s.nextDue ? `eerste check ${fmtClock(s.nextDue, now)}` : "1× goed, wordt due na pauze"} highlight={s.dueNow > 0} />
-            <Counter color="bg-ok" n={s.exam_ready} label="Tentamenklaar" sub="2 gespreide sessies goed" />
+          <div className="min-w-0 flex-1">
+            <div className="flex h-1.5 overflow-hidden rounded-full bg-surface-3" role="img"
+              aria-label={`${s.exam_ready} tentamenklaar, ${s.learning} wacht op herhaling, ${s.weak} zwak, ${s.new} nieuw`}>
+              {[["bg-ok", s.exam_ready], ["bg-warn", s.learning], ["bg-bad", s.weak]].map(([c, n]) =>
+                n ? <div key={c} className={`${c} transition-[width] duration-500`} style={{ width: `${(n / s.total) * 100}%` }} /> : null)}
+            </div>
+            <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-fg-2" role="list" aria-label="Status van alle vragen">
+              <Counter color="bg-surface-3" n={s.new} label="nieuw" title="Nog niet gezien" />
+              <Counter color="bg-bad" n={s.weak} label="zwak" title="Fout beantwoord: komt over ~5 vragen terug" />
+              <Counter color="bg-warn" n={s.learning} label="wacht op slaap/herhaling"
+                title="1× goed: komt terug na een pauze of nachtrust"
+                extra={s.dueNow ? <span className="font-medium text-accent">· {s.dueNow} nu due</span>
+                  : s.nextDue ? <span className="text-fg-3">· eerste check {fmtClock(s.nextDue, now)}</span> : null} />
+              <Counter color="bg-ok" n={s.exam_ready} label="tentamenklaar" title="In 2 gespreide sessies goed" />
+              <span className="ml-auto text-fg-3">tentamen over <span className="tabular text-fg-2">{fmtLeft(state.examAt - now)}</span></span>
+            </div>
           </div>
-          <ModuleBars state={state} now={now} />
-        </div>
-        <div className="flex items-center gap-4 px-6 pb-4">
-          <div className="flex flex-1 gap-[2px]" role="list" aria-label="Voortgang per vraag">
-            {QUESTIONS.map((q) => {
-              const st = statusOf(progressOf(state, q.id));
-              return (
-                <button key={q.id} role="listitem" onClick={() => openItem(q.id)} aria-label={`${q.id}: ${STATUS_LABEL[st]}`} title={`${q.id} · ${MODULE_NAMES[q.module]?.split(" · ")[0]}: ${STATUS_LABEL[st]}`}
-                  className={`h-2 flex-1 rounded-sm transition-transform duration-150 hover:scale-y-[1.8] ${STATUS_BAR[st]}`} />
-              );
-            })}
-          </div>
-          <span className="shrink-0 text-[13px] text-fg-3">tentamen over <span className="tabular text-fg-2">{fmtLeft(state.examAt - now)}</span></span>
         </div>
 
         {showSettings && (
@@ -114,31 +111,12 @@ export default function App() {
   );
 }
 
-function ModuleBars({ state, now }) {
+function Counter({ color, n, label, title, extra }) {
   return (
-    <div className="hidden grid-cols-3 gap-x-4 gap-y-1.5 xl:grid" aria-label="Voortgang per module">
-      {MODULES.map((m) => {
-        const s = stats(state, m, now);
-        return (
-          <div key={m} className="w-28 text-[11px] text-fg-3" title={MODULE_NAMES[m]}>
-            <div className="flex justify-between"><span>{m}</span><span className="tabular">{s.exam_ready}/{s.total}</span></div>
-            <div className="mt-0.5 h-1 overflow-hidden rounded-full bg-surface-3"><div className="h-full rounded-full bg-ok" style={{ width: `${s.readiness}%` }} /></div>
-          </div>
-        );
-      })}
-    </div>
-  );
-}
-
-function Counter({ color, n, label, sub, highlight }) {
-  return (
-    <div role="listitem" className={`rounded-xl px-3 py-2 ${highlight ? "bg-accent/10 ring-1 ring-accent/40" : "bg-surface"}`}>
-      <div className="flex items-center gap-1.5 text-[12px] text-fg-2">
-        <span className={`h-2 w-2 shrink-0 rounded-full ${color}`} aria-hidden="true" />{label}
-      </div>
-      <div className="text-[22px] font-semibold leading-tight tabular">{n}</div>
-      <div className={`text-[11px] leading-tight ${highlight ? "text-accent" : "text-fg-3"}`}>{sub}</div>
-    </div>
+    <span role="listitem" title={title} className="inline-flex items-center gap-1.5">
+      <span className={`h-2 w-2 shrink-0 rounded-full ${color}`} aria-hidden="true" />
+      <span className="tabular font-medium text-fg">{n}</span> {label} {extra}
+    </span>
   );
 }
 
