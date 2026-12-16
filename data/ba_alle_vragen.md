@@ -1,6 +1,6 @@
 # BA Coach — alle vragen
 
-192 vragen: 37 officiële Wooclap-vragen en 155 nieuwe vragen uit de slides en papers. Gegenereerd door `scripts/build_questions.py`; de rekenvragen zijn gecontroleerd met `verify_math.py`.
+194 vragen: 37 officiële Wooclap-vragen en 157 nieuwe vragen uit de slides en papers. Gegenereerd door `scripts/build_questions.py`; de rekenvragen zijn gecontroleerd met `verify_math.py`.
 
 
 ## Wooclap — de 37 officiële oefenvragen
@@ -2573,6 +2573,52 @@ Match each problem to the FACT principle that is violated: (1) a bank rejects a 
 **Simpel gezegd:** FACT als checklist: Fair (behandel je iedereen gelijk?), Accurate (klopt het?), Confidential (blijft privé privé?), Transparent (kun je uitleggen hoe?).
 
 *Bron: L04 slide 45–50*
+
+
+### l04-ethiek-fact-02 · Ethiek & FACT *(1 antwoord)*
+
+Which approach supports the Accuracy principle of FACT in responsible data science?
+
+
+- ▫️ **A.** Making sure the model performs equally well for every demographic group.  
+  *Fout: even goed presteren voor elke groep is de F van fairness.*
+- ✅ **B.** Avoiding unsupported conclusions by validating results and reporting the uncertainty of predictions.  
+  *Goed: accuracy in FACT betekent betrouwbare conclusies met een eerlijk beeld van de onzekerheid.*
+- ▫️ **C.** Maximizing the accuracy score on the test set, even if this requires tuning the model on it.  
+  *Fout: tunen op de testset geeft een opgeblazen score en dus juist onbetrouwbare conclusies.*
+- ▫️ **D.** Explaining to users how the model processes inputs to generate outputs.  
+  *Fout: uitleggen hoe het model werkt is de T van transparency.*
+
+**Antwoord:** B
+
+**Uitleg:** De A van FACT gaat over data science zonder giswerk: conclusies moeten kloppen en je moet eerlijk zijn over hoe zeker ze zijn. Dat betekent resultaten valideren, onzekerheid rapporteren en geen verbanden claimen die de data niet dragen. Het is dus niet hetzelfde als een zo hoog mogelijke accuracy-score: tunen op de testset levert juist een te mooi en onbetrouwbaar getal op. Even goed presteren voor elke groep is fairness, en uitleggen hoe het model werkt is transparency.
+
+**Simpel gezegd:** Een weerman die zegt 'morgen 70% kans op regen' en daar over honderd dagen ook echt op uitkomt, is accuraat in de FACT-zin. Een weerman die altijd 'zeker zon' roept en toevallig vaak gelijk heeft, niet. Ezelsbruggetje: Accuracy = 'klopt het, en weet je hoe zeker?'
+
+*Bron: L04 slide 48–49 (FACT, responsible data science)*
+
+
+### l04-ethiek-fact-03 · Ethiek & FACT *(1 antwoord)*
+
+How can confidentiality be ensured when using personal data for machine learning?
+
+
+- ▫️ **A.** By sharing the full dataset openly so that the results can be reproduced.  
+  *Fout: de volledige dataset openbaar delen is precies hoe gegevens uitlekken.*
+- ▫️ **B.** By using a more complex model so that individual records cannot be recognized.  
+  *Fout: een complexer model beschermt de onderliggende data niet.*
+- ✅ **C.** By anonymizing or pseudonymizing the data and only collecting and storing what is needed for the task.  
+  *Goed: anonimiseren en alleen bewaren wat nodig is houdt persoonsgegevens vertrouwelijk.*
+- ▫️ **D.** By documenting the decision-making process and maintaining logs of model predictions.  
+  *Fout: logs en documentatie horen bij accountability en transparency, niet bij vertrouwelijkheid.*
+
+**Antwoord:** C
+
+**Uitleg:** Confidentiality (de C van FACT) betekent vragen beantwoorden zonder geheimen prijs te geven: persoonsgegevens mogen niet naar individuen herleidbaar zijn of uitlekken. Dat doe je door te anonimiseren of pseudonimiseren en alleen de data te verzamelen en bewaren die je echt nodig hebt (dataminimalisatie, zoals de GDPR vraagt). Openbaar delen is precies het risico, een complexer model beschermt geen data, en logs bijhouden hoort bij accountability en transparency.
+
+**Simpel gezegd:** Een ziekenhuis wil met AI wachttijden voorspellen. Het model heeft geen namen of BSN's nodig, dus die gaan eruit en patiënten krijgen een nummer. Zo kan niemand uit de data afleiden wie er behandeld is: dat is confidentiality.
+
+*Bron: L04 slide 48–50 (FACT, data privacy, GDPR)*
 
 
 ### l04-regelgeving-01 · Regelgeving *(1 antwoord)*

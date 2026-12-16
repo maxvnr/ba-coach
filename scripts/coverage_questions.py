@@ -747,7 +747,7 @@ GOALS = [
     ("L04", "Clustering evaluation (Variance Ratio Criterion)", ["N97"]),
     ("L04", "Name and explain two XAI methods (LIME, SHAP, Grad-CAM)", ["W14", "W18", "W19", "N33", "N34", "N37"]),
     ("L04", "Importance of XAI: use cases, trustworthiness, legislation", ["N102", "N103", "N36"]),
-    ("L04", "Four principles of responsible data science (FACT), GDPR", ["W16", "N35", "N36"]),
+    ("L04", "Four principles of responsible data science (FACT), GDPR", ["W16", "W43", "N35", "N36", "N129", "N130"]),
     ("L04", "Homework Molnar ch. 3: goals, Clever Hans, stakeholders, Miller, fidelity/stability/consistency", ["M01", "M02", "M03", "M04", "M05", "M06"]),
     ("L04", "Confusion matrix orientation: slide (Predicted on rows) vs sklearn (True on rows)", ["S01", "S02", "S03", "S04"]),
     # L05

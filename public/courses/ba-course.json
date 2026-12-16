@@ -218,7 +218,9 @@
   "W47": "wooclap-q47",
   "W48": "wooclap-q48",
   "W49": "wooclap-q49",
-  "W50": "wooclap-q50"
+  "W50": "wooclap-q50",
+  "N129": "l04-ethiek-fact-02",
+  "N130": "l04-ethiek-fact-03"
  },
  "renamed_ids": {
   "wooclap-q18": "extra-xai-shap-01",
@@ -5536,6 +5538,114 @@
    "visuals": [],
    "remap_letters": true,
    "targetConcept": "Transparency"
+  },
+  {
+   "id": "l04-ethiek-fact-02",
+   "module": "L04",
+   "source": "Slides",
+   "ref": "L04 slide 48–49 (FACT, responsible data science)",
+   "topic": "Ethiek & FACT",
+   "type": "single",
+   "calc": false,
+   "question": "Which approach supports the Accuracy principle of FACT in responsible data science?",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "Making sure the model performs equally well for every demographic group.",
+     "concept": null
+    },
+    {
+     "id": "B",
+     "text": "Avoiding unsupported conclusions by validating results and reporting the uncertainty of predictions.",
+     "concept": null
+    },
+    {
+     "id": "C",
+     "text": "Maximizing the accuracy score on the test set, even if this requires tuning the model on it.",
+     "concept": "Accuracy"
+    },
+    {
+     "id": "D",
+     "text": "Explaining to users how the model processes inputs to generate outputs.",
+     "concept": null
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "explanation": "De A van FACT gaat over data science zonder giswerk: conclusies moeten kloppen en je moet eerlijk zijn over hoe zeker ze zijn. Dat betekent resultaten valideren, onzekerheid rapporteren en geen verbanden claimen die de data niet dragen. Het is dus niet hetzelfde als een zo hoog mogelijke accuracy-score: tunen op de testset levert juist een te mooi en onbetrouwbaar getal op. Even goed presteren voor elke groep is fairness, en uitleggen hoe het model werkt is transparency.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Fout: even goed presteren voor elke groep is de F van fairness.",
+    "B": "Goed: accuracy in FACT betekent betrouwbare conclusies met een eerlijk beeld van de onzekerheid.",
+    "C": "Fout: tunen op de testset geeft een opgeblazen score en dus juist onbetrouwbare conclusies.",
+    "D": "Fout: uitleggen hoe het model werkt is de T van transparency."
+   },
+   "simple_example": "Een weerman die zegt 'morgen 70% kans op regen' en daar over honderd dagen ook echt op uitkomt, is accuraat in de FACT-zin. Een weerman die altijd 'zeker zon' roept en toevallig vaak gelijk heeft, niet. Ezelsbruggetje: Accuracy = 'klopt het, en weet je hoe zeker?'",
+   "lecture": "L04",
+   "legacy_id": "N129",
+   "conceptGroup": "ethiek-fact",
+   "cluster": null,
+   "visuals": [],
+   "remap_letters": true,
+   "targetConcept": "Ethiek & FACT"
+  },
+  {
+   "id": "l04-ethiek-fact-03",
+   "module": "L04",
+   "source": "Slides",
+   "ref": "L04 slide 48–50 (FACT, data privacy, GDPR)",
+   "topic": "Ethiek & FACT",
+   "type": "single",
+   "calc": false,
+   "question": "How can confidentiality be ensured when using personal data for machine learning?",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "By sharing the full dataset openly so that the results can be reproduced.",
+     "concept": null
+    },
+    {
+     "id": "B",
+     "text": "By using a more complex model so that individual records cannot be recognized.",
+     "concept": null
+    },
+    {
+     "id": "C",
+     "text": "By anonymizing or pseudonymizing the data and only collecting and storing what is needed for the task.",
+     "concept": null
+    },
+    {
+     "id": "D",
+     "text": "By documenting the decision-making process and maintaining logs of model predictions.",
+     "concept": null
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "explanation": "Confidentiality (de C van FACT) betekent vragen beantwoorden zonder geheimen prijs te geven: persoonsgegevens mogen niet naar individuen herleidbaar zijn of uitlekken. Dat doe je door te anonimiseren of pseudonimiseren en alleen de data te verzamelen en bewaren die je echt nodig hebt (dataminimalisatie, zoals de GDPR vraagt). Openbaar delen is precies het risico, een complexer model beschermt geen data, en logs bijhouden hoort bij accountability en transparency.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Fout: de volledige dataset openbaar delen is precies hoe gegevens uitlekken.",
+    "B": "Fout: een complexer model beschermt de onderliggende data niet.",
+    "C": "Goed: anonimiseren en alleen bewaren wat nodig is houdt persoonsgegevens vertrouwelijk.",
+    "D": "Fout: logs en documentatie horen bij accountability en transparency, niet bij vertrouwelijkheid."
+   },
+   "simple_example": "Een ziekenhuis wil met AI wachttijden voorspellen. Het model heeft geen namen of BSN's nodig, dus die gaan eruit en patiënten krijgen een nummer. Zo kan niemand uit de data afleiden wie er behandeld is: dat is confidentiality.",
+   "lecture": "L04",
+   "legacy_id": "N130",
+   "conceptGroup": "ethiek-fact",
+   "cluster": null,
+   "visuals": [],
+   "remap_letters": true,
+   "targetConcept": "Ethiek & FACT"
   },
   {
    "id": "l04-regelgeving-01",

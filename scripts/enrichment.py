@@ -465,6 +465,16 @@ e("N35", ["Goed: geen uitleg = transparency, proxy-discriminatie = fairness, gel
           "Fout: discriminatie via een proxy is een fairness-probleem, geen accuracy-probleem.",
           "Fout: de principes zijn door elkaar gehusseld."],
   "FACT als checklist: Fair (behandel je iedereen gelijk?), Accurate (klopt het?), Confidential (blijft privé privé?), Transparent (kun je uitleggen hoe?).")
+e("N129", ["Goed: accuracy in FACT betekent betrouwbare conclusies met een eerlijk beeld van de onzekerheid.",
+           "Fout: tunen op de testset geeft een opgeblazen score en dus juist onbetrouwbare conclusies.",
+           "Fout: even goed presteren voor elke groep is de F van fairness.",
+           "Fout: uitleggen hoe het model werkt is de T van transparency."],
+  "Een weerman die zegt 'morgen 70% kans op regen' en daar over honderd dagen ook echt op uitkomt, is accuraat in de FACT-zin. Een weerman die altijd 'zeker zon' roept en toevallig vaak gelijk heeft, niet. Ezelsbruggetje: Accuracy = 'klopt het, en weet je hoe zeker?'")
+e("N130", ["Goed: anonimiseren en alleen bewaren wat nodig is houdt persoonsgegevens vertrouwelijk.",
+           "Fout: de volledige dataset openbaar delen is precies hoe gegevens uitlekken.",
+           "Fout: een complexer model beschermt de onderliggende data niet.",
+           "Fout: logs en documentatie horen bij accountability en transparency, niet bij vertrouwelijkheid."],
+  "Een ziekenhuis wil met AI wachttijden voorspellen. Het model heeft geen namen of BSN's nodig, dus die gaan eruit en patiënten krijgen een nummer. Zo kan niemand uit de data afleiden wie er behandeld is: dat is confidentiality.")
 e("N36", ["Goed: de slides noemen XAI 'required by legislation (EU AI Act)'.",
           "Fout: de GDPR gaat over privacy van persoonsgegevens, niet over modelnauwkeurigheid.",
           "Fout: echt geanonimiseerde data vallen juist buiten de GDPR.",

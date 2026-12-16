@@ -909,6 +909,26 @@ Q("N35", "L04", "Ethiek & FACT", "single",
   "Het openbaar delen van herleidbare patiëntgegevens schendt confidentiality (en de GDPR).",
   ref="L04 slide 45–50")
 
+Q("N129", "L04", "Ethiek & FACT", "single",
+  "Which approach supports the Accuracy principle of FACT in responsible data science?",
+  ["Avoiding unsupported conclusions by validating results and reporting the uncertainty of predictions.",
+   "Maximizing the accuracy score on the test set, even if this requires tuning the model on it.",
+   "Making sure the model performs equally well for every demographic group.",
+   "Explaining to users how the model processes inputs to generate outputs."], "A",
+  "De A van FACT gaat over data science zonder giswerk: conclusies moeten kloppen en je moet eerlijk zijn over hoe zeker ze zijn. Dat betekent resultaten valideren, onzekerheid rapporteren en geen verbanden claimen die de data niet dragen. "
+  "Het is dus niet hetzelfde als een zo hoog mogelijke accuracy-score: tunen op de testset levert juist een te mooi en onbetrouwbaar getal op. Even goed presteren voor elke groep is fairness, en uitleggen hoe het model werkt is transparency.",
+  ref="L04 slide 48–49 (FACT, responsible data science)")
+
+Q("N130", "L04", "Ethiek & FACT", "single",
+  "How can confidentiality be ensured when using personal data for machine learning?",
+  ["By anonymizing or pseudonymizing the data and only collecting and storing what is needed for the task.",
+   "By sharing the full dataset openly so that the results can be reproduced.",
+   "By using a more complex model so that individual records cannot be recognized.",
+   "By documenting the decision-making process and maintaining logs of model predictions."], "A",
+  "Confidentiality (de C van FACT) betekent vragen beantwoorden zonder geheimen prijs te geven: persoonsgegevens mogen niet naar individuen herleidbaar zijn of uitlekken. "
+  "Dat doe je door te anonimiseren of pseudonimiseren en alleen de data te verzamelen en bewaren die je echt nodig hebt (dataminimalisatie, zoals de GDPR vraagt). Openbaar delen is precies het risico, een complexer model beschermt geen data, en logs bijhouden hoort bij accountability en transparency.",
+  ref="L04 slide 48–50 (FACT, data privacy, GDPR)")
+
 Q("N36", "L04", "Regelgeving", "single",
   "Which statement about regulation is correct according to the lecture?",
   ["The EU AI Act is one reason why XAI matters: explanations of (high-risk) AI systems are increasingly required by law.",
