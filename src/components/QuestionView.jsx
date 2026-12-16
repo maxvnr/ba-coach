@@ -5,7 +5,6 @@ import { displayCorrect, letterMap, LETTERS, remapLetters } from "../lib/letters
 import { CBM } from "../lib/schedule.js";
 import { Collapse, Icon, Kbd, Md } from "./ui.jsx";
 
-const TYPE_LABEL = { single: "1 antwoord", multi: "Meerdere antwoorden mogelijk", calc: "Rekenvraag" };
 
 export function Figure({ svg }) {
   if (!svg) return null;
@@ -13,19 +12,13 @@ export function Figure({ svg }) {
   return <div className="my-6 overflow-x-auto rounded-2xl bg-surface p-4 ring-1 ring-line" dangerouslySetInnerHTML={{ __html: html }} />;
 }
 
+/** Calm meta line: grey text, only "Meerdere antwoorden mogelijk" in the accent colour. */
 export function TypeBadges({ q, leech }) {
+  const meta = [q.calc ? "Rekenvraag" : null, q.source === "Wooclap" ? "Wooclap" : null].filter(Boolean).join(" · ");
   return (
-    <div className="flex flex-wrap items-center gap-2">
-      {isMulti(q) ? (
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-accent/15 px-3 py-1 text-[13px] font-semibold text-accent">
-          <Icon name="check" size={14} /> Meerdere antwoorden mogelijk
-        </span>
-      ) : (
-        <span className="rounded-full bg-surface-2 px-3 py-1 text-[13px] text-fg-2">{TYPE_LABEL[q.type === "calc" ? "single" : q.type]}</span>
-      )}
-      {q.calc && <span className="rounded-full bg-warn/12 px-3 py-1 text-[13px] font-medium text-warn">Rekenvraag</span>}
-      {q.source === "Wooclap" && <span className="rounded-full bg-ok/12 px-3 py-1 text-[13px] text-ok">Officiële Wooclap-vraag</span>}
-      {leech && <span className="rounded-full bg-bad/15 px-3 py-1 text-[13px] font-semibold text-red-term" title="≥ 3 keer fout of ≥ 2 keer stellig fout">Valkuil (Leech)</span>}
+    <div>
+      {meta && <p className="text-[12px] tracking-wide text-fg-3">{meta}{leech && <span className="text-red-term"> · Valkuil</span>}</p>}
+      {isMulti(q) && <p className="mt-2 text-[13px] font-semibold text-accent">Meerdere antwoorden mogelijk</p>}
     </div>
   );
 }
@@ -36,14 +29,14 @@ export function TypeBadges({ q, leech }) {
  * mode:    "answer" (choose) or "feedback" (after submit: colours + per-option feedback)
  * covered: options hidden until revealed ("Verberg opties eerst")
  */
-export default function QuestionView({ q, order, selected, onToggle, mode, covered = false, onReveal, showKeys = true, children }) {
+export default function QuestionView({ q, order, selected, onToggle, mode, covered = false, onReveal, showKeys = false, children }) {
   const multi = isMulti(q);
   const done = mode === "feedback";
   const ids = order ?? q.options.map((o) => o.id);
   const byId = Object.fromEntries(q.options.map((o) => [o.id, o]));
   return (
     <div>
-      <Md text={q.question} className="mt-5 text-[21px] font-medium leading-[1.45] tracking-tight [&_p]:my-3 [&_table]:text-[16px] [&_table]:font-normal" />
+      <Md text={q.question} className="mt-4 text-[21px] font-medium leading-[1.45] tracking-tight [&_p]:my-3 [&_table]:text-[16px] [&_table]:font-normal" />
       <Figure svg={q.figure} />
       {children}
 
@@ -104,19 +97,16 @@ function Option({ q, o, letter, index, multi, checked, done, showKey, onToggle }
   );
 }
 
-/** Three certainty buttons (Gardner-Medwin CBM) with keyboard shortcuts Z / X / C. */
+/** Certainty (Gardner-Medwin CBM) as a compact segmented control; ranges and keys in the tooltip. */
 export function CbmButtons({ value, onChange, disabled }) {
   const keys = { 1: "Z", 2: "X", 3: "C" };
   return (
-    <div role="radiogroup" aria-label="Hoe zeker ben je?" className="flex flex-wrap items-center gap-1.5">
-      <span className="mr-1 text-[13px] text-fg-3">Zekerheid:</span>
+    <div role="radiogroup" aria-label="Hoe zeker ben je?" className={`inline-flex rounded-full bg-surface-2 p-0.5 ${disabled ? "opacity-50" : ""}`}>
       {[1, 2, 3].map((c) => (
         <button key={c} role="radio" aria-checked={value === c} disabled={disabled} onClick={() => onChange(c)}
-          title={`Goed ${CBM[c].right > 0 ? "+" : ""}${CBM[c].right} · fout ${CBM[c].wrong}`}
-          className={`min-h-9 rounded-full px-3 text-[13px] font-medium transition-colors disabled:opacity-50 ${value === c
-            ? c === 3 ? "bg-ok/20 text-ok ring-1 ring-ok/50" : c === 1 ? "bg-warn/20 text-warn ring-1 ring-warn/50" : "bg-accent/20 text-accent ring-1 ring-accent/50"
-            : "bg-surface-2 text-fg-2 hover:text-fg"}`}>
-          {CBM[c].label} ({CBM[c].range}) <span className="opacity-70">[{keys[c]}]</span>
+          title={`${CBM[c].label}: ${CBM[c].range} zeker · goed ${CBM[c].right > 0 ? "+" : ""}${CBM[c].right}, fout ${CBM[c].wrong} · toets ${keys[c]}`}
+          className={`min-h-8 rounded-full px-3.5 text-[13px] font-medium transition-colors ${value === c ? "bg-surface-3 text-fg shadow-sm" : "text-fg-3 hover:text-fg"}`}>
+          {CBM[c].label}
         </button>
       ))}
     </div>
@@ -159,6 +149,3 @@ export function CalcHint({ q }) {
   );
 }
 
-export function useScratch() {
-  return useState("");
-}

@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { applyResult, BY_ID, drillFilters, FILTERS, grade, isMulti, MODULE_NAMES, pickNext, progressOf, shuffledOrder, stats, STATUS_CHIP, STATUS_LABEL } from "../lib/store.js";
+import { applyResult, BY_ID, drillFilters, FILTERS, grade, isMulti, MODULE_NAMES, pickNext, progressOf, shuffledOrder, stats } from "../lib/store.js";
 import { cbmPoints } from "../lib/schedule.js";
 import { displayCorrect, letterMap } from "../lib/letters.js";
 import { contrastFor } from "../lib/contrasts.js";
-import QuestionView, { CalcHint, CbmButtons, Explanation, TypeBadges } from "../components/QuestionView.jsx";
+import QuestionView, { CbmButtons, Explanation } from "../components/QuestionView.jsx";
 import { Btn, Icon, Kbd, Md } from "../components/ui.jsx";
 import { Visuals } from "../components/Visuals.jsx";
 import ScratchPanel from "../components/ScratchPanel.jsx";
@@ -12,14 +12,6 @@ import { generate } from "../lib/generators.js";
 
 const GEN_EVERY = 8; // with "include generated tasks": one in eight questions is generated
 
-const REASON_TONE = {
-  relearn: "bg-accent/14 text-accent",
-  weak: "bg-bad/12 text-red-term",
-  maintenance: "bg-ok/12 text-ok",
-  new: "bg-surface-2 text-fg-2",
-  early: "bg-warn/12 text-warn",
-  forced: "bg-surface-2 text-fg-2",
-};
 const MODES = [["interleaved", "Interleaved rondes (25–30)"], ["microblock", "Micro-blokken (5–8)"], ["ordered", "Op volgorde"]];
 const FLOW_EVERY = 25; // answers
 const FLOW_MINUTES = 28;
@@ -36,6 +28,7 @@ export default function Study({ state, setState, forced, logReview, revlog = [] 
   const [outcome, setOutcome] = useState(null); // { result, msg, flags, cbm, points, order }
   const [flowTip, setFlowTip] = useState(null);
   const [scratch, setScratch] = useState(false);
+  const [showHint, setShowHint] = useState(false);
   const shownAt = useRef(Date.now());
   const session = useRef({ answers: 0, lastTipAt: Date.now(), lastTipCount: 0, sinceGen: 0 });
   const scrollRef = useRef(null);
@@ -146,32 +139,11 @@ export default function Study({ state, setState, forced, logReview, revlog = [] 
 
   const s = stats(state, filter);
   const prog = q && !q.generated ? progressOf(state, q.id) : null;
-  const st = prog?.status ?? "new";
 
   return (
     <div ref={scrollRef} className="h-full overflow-y-auto">
-      <div className="mx-auto max-w-3xl px-6 pb-28 pt-8">
-        <FilterBar filter={filter} setFilter={setFilter} state={state} />
-        <div className="mt-3 flex flex-wrap items-center gap-2">
-          <button onClick={() => setMode({ dueOnly: !state.dueOnly })} aria-pressed={!!state.dueOnly}
-            className={`inline-flex min-h-9 items-center gap-2 rounded-full px-3.5 text-[13px] font-medium transition-colors ${state.dueOnly ? "bg-accent-btn text-white" : "bg-surface-2 text-fg-2 hover:bg-surface-3 hover:text-fg"}`}>
-            <Icon name="target" size={15} /> Alleen due / zwakke vragen herhalen
-            {s.dueNow + s.weak > 0 && <span className={`tabular ${state.dueOnly ? "text-white/75" : "text-fg-3"}`}>{s.dueNow + s.weak}</span>}
-          </button>
-          {!state.dueOnly && (
-            <label className="inline-flex items-center gap-2 text-[13px] text-fg-3">
-              Volgorde
-              <select value={state.mode ?? "interleaved"} onChange={(e) => setMode({ mode: e.target.value, block: null })}
-                className="rounded-full bg-surface-2 px-3 py-1.5 text-[13px] text-fg ring-1 ring-line">
-                {MODES.map(([k, label]) => <option key={k} value={k} disabled={k === "interleaved" && filter !== "all"}>{label}</option>)}
-              </select>
-            </label>
-          )}
-          <span className="text-[13px] text-fg-3">
-            {s.total} vragen · <span className="text-red-term tabular">{s.weak}</span> zwak · <span className="text-warn tabular">{s.learning}</span> wacht
-            {s.dueNow > 0 && <> (<span className="tabular text-accent">{s.dueNow}</span> nu due)</>} · <span className="text-ok tabular">{s.exam_ready}</span> klaar · <span className="tabular">{s.new}</span> nieuw
-          </span>
-        </div>
+      <div className="mx-auto max-w-3xl px-6 pb-28 pt-5">
+        <StatusLine filter={filter} setFilter={setFilter} setMode={setMode} state={state} s={s} />
 
         {flowTip && (
           <div role="status" className="mt-4 flex items-start gap-3 rounded-2xl bg-ok/10 p-4 text-[14px] text-ok ring-1 ring-ok/25">
@@ -197,32 +169,32 @@ export default function Study({ state, setState, forced, logReview, revlog = [] 
             )}
           </div>
         ) : (
-          <article key={`${q.id}-${outcome ? "r" : "q"}`} className="animate-rise mt-8 rounded-[28px] bg-surface/60 p-7 ring-1 ring-line sm:p-9">
-            <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] text-fg-3">
-              <span className={`rounded-full px-2.5 py-0.5 font-medium ${STATUS_CHIP[st]}`}>{STATUS_LABEL[st]}</span>
-              <span className={`rounded-full px-2.5 py-0.5 font-medium ${REASON_TONE[cur.kind] ?? REASON_TONE.new}`}>{cur.reason}</span>
-              <span aria-hidden="true">·</span>
-              <span>{MODULE_NAMES[q.module]?.split(" · ")[0]} · {q.topic}</span>
-            </div>
-            <TypeBadges q={q} leech={prog?.leech} />
+          <article key={`${q.id}-${outcome ? "r" : "q"}`} className="animate-rise relative mt-10 rounded-[28px] bg-surface/50 px-7 py-8 ring-1 ring-line sm:px-12 sm:py-11">
+            <Shortcuts calc={q.calc} n={order.length} revealed={revealed} />
+            <p className="pr-8 text-[12px] tracking-wide text-fg-3" title={cur.reason}>
+              {[MODULE_NAMES[q.module]?.split(" · ")[0], q.topic, KIND_LABEL[cur.kind] ?? "Nieuw", q.source === "Wooclap" ? "Wooclap" : null, q.calc ? "Rekenvraag" : null].filter(Boolean).join(" · ")}
+              {prog?.leech && <span className="text-red-term" title="≥ 3 keer fout of ≥ 2 keer stellig fout"> · Valkuil</span>}
+            </p>
+            {isMulti(q) && <p className="mt-3 text-[13px] font-semibold text-accent">Meerdere antwoorden mogelijk</p>}
 
             <QuestionView q={q} order={order} selected={selected} onToggle={toggle} mode={outcome ? "feedback" : "answer"}
               covered={!revealed} onReveal={() => { setRevealed(true); }}>
               <Visuals names={q.visuals} />
-              {q.calc && !outcome && <CalcHint q={q} />}
-              {q.calc && <ScratchPanel open={scratch} setOpen={setScratch} />}
+              {q.calc && !outcome && (
+                <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-[13px] text-fg-3">
+                  {q.hint && <button onClick={() => setShowHint((v) => !v)} aria-expanded={showHint} className="hover:text-fg">{showHint ? "Hint verbergen" : "Formule-hint"}</button>}
+                  <button onClick={() => setScratch((v) => !v)} aria-expanded={scratch} className="hover:text-fg">{scratch ? "Kladblok verbergen" : "Kladblok + rekenmachine"} <Kbd>S</Kbd></button>
+                </div>
+              )}
+              {q.calc && !outcome && showHint && q.hint && <Md text={q.hint} className="mt-2 rounded-xl bg-surface-2 p-3 text-[14px] text-fg-2" />}
+              {q.calc && scratch && <ScratchPanel open setOpen={setScratch} />}
             </QuestionView>
 
             {!outcome ? (
-              <div className="mt-6 space-y-4">
-                <CbmButtons value={cbm} onChange={setCbm} disabled={!revealed} />
-                <div className="flex flex-wrap items-center gap-3">
-                  <Btn onClick={submit} disabled={!selected.length || !revealed}>Inleveren</Btn>
-                  <Btn variant="secondary" onClick={giveUp}>Geen idee</Btn>
-                  <span className="text-[12px] text-fg-3">
-                    <Kbd>1</Kbd>–<Kbd>{order.length}</Kbd> kiezen · <Kbd>Z</Kbd>/<Kbd>X</Kbd>/<Kbd>C</Kbd> zekerheid · <Kbd>Spatie</Kbd> {revealed ? "inleveren" : "opties tonen"} · <Kbd>0</Kbd> geen idee{q.calc && <> · <Kbd>S</Kbd> kladblok</>}
-                  </span>
-                </div>
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <Btn onClick={submit} disabled={!selected.length || !revealed}>Inleveren</Btn>
+                <Btn variant="subtle" onClick={giveUp}>Geen idee</Btn>
+                <div className="ml-auto"><CbmButtons value={cbm} onChange={setCbm} disabled={!revealed} /></div>
               </div>
             ) : (
               <div className="mt-8 space-y-6" aria-live="polite">
@@ -237,10 +209,7 @@ export default function Study({ state, setState, forced, logReview, revlog = [] 
                   {prog?.leech && <LeechContrast q={q} revlog={revlog} />}
                   <MatrixView q={q} />
                 </Explanation>
-                <div className="flex flex-wrap items-center gap-3 pt-2">
-                  <Btn onClick={next} icon="arrowRight">Volgende vraag</Btn>
-                  <span className="text-[13px] text-fg-3"><Kbd>Enter</Kbd> of <Kbd>N</Kbd></span>
-                </div>
+                <div className="pt-2"><Btn onClick={next} icon="arrowRight">Volgende vraag</Btn></div>
               </div>
             )}
           </article>
@@ -299,27 +268,110 @@ export function ResultBanner({ q, result, msg, order, cbm, points }) {
   );
 }
 
-function FilterBar({ filter, setFilter, state }) {
-  const chip = (k, label, extra = "") => {
-    const s = stats(state, k);
-    if (k === "leech" && !s.total) return null;
+const KIND_LABEL = { new: "Nieuw", weak: "Na fout", relearn: "Herhaling", maintenance: "Onderhoud", early: "Vroege herhaling", forced: "Zelf gekozen" };
+const LECTURES = [["L01-L02", "L01–L02"], ["L03", "L03"], ["L04", "L04"], ["L05", "L05"], ["L06-L07", "L06–L07 Process Mining"], ["Papers", "Papers"]];
+
+const fmtLeft = (ms) => {
+  if (ms <= 0) return "nu";
+  const d = Math.floor(ms / 8.64e7), h = Math.floor((ms % 8.64e7) / 3.6e6), m = Math.floor((ms % 3.6e6) / 6e4);
+  return d ? `${d}d ${h}u` : `${h}u ${String(m).padStart(2, "0")}m`;
+};
+
+/** One thin line: filter button (everything else lives in its popover), progress, time left. */
+function StatusLine({ filter, setFilter, setMode, state, s }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+  useEffect(() => {
+    if (!open) return;
+    const close = (e) => { if (!ref.current?.contains(e.target)) setOpen(false); };
+    const esc = (e) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("mousedown", close);
+    document.addEventListener("keydown", esc);
+    return () => { document.removeEventListener("mousedown", close); document.removeEventListener("keydown", esc); };
+  }, [open]);
+  const all = stats(state, "all");
+  const seen = all.total - all.new;
+  const review = all.weak + all.dueNow;
+  const label = [...FILTERS, ["leech", "Valkuilen"], ...drillFilters()].find(([k]) => k === filter)?.[1] ?? "Alles";
+  const pick = (f) => { setFilter(f); setOpen(false); };
+  const item = (k, text, sub) => {
+    const n = stats(state, k);
+    if (k === "leech" && !n.total) return null;
     return (
-      <button key={k} role="radio" aria-checked={filter === k} onClick={() => setFilter(k)}
-        className={`min-h-9 rounded-full px-3.5 text-[13px] font-medium transition-colors ${filter === k ? "bg-accent-btn text-white" : `bg-surface-2 text-fg-2 hover:bg-surface-3 hover:text-fg ${extra}`}`}>
-        {label} <span className={`tabular ${filter === k ? "text-white/75" : "text-fg-3"}`}>{k === "leech" ? s.total : `${s.exam_ready}/${s.total}`}</span>
+      <button key={k} onClick={() => pick(k)} className={`flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-[13px] ${filter === k ? "bg-accent/15 text-accent" : "text-fg-2 hover:bg-surface-2 hover:text-fg"}`}>
+        <span>{text}{sub && <span className="block text-[11px] text-fg-3">{sub}</span>}</span>
+        <span className="tabular text-[12px] text-fg-3">{k === "leech" ? n.total : `${n.exam_ready}/${n.total}`}</span>
       </button>
     );
   };
   return (
-    <div className="space-y-2">
-      <div role="radiogroup" aria-label="Kies module" className="flex flex-wrap gap-1.5">
-        {FILTERS.map(([k, label]) => chip(k, label))}
-        {chip("leech", "Valkuilen (leech)", "ring-1 ring-bad/40")}
+    <div className="flex items-center gap-4 text-[13px]" ref={ref}>
+      <div className="relative">
+        <button onClick={() => setOpen(!open)} aria-expanded={open} aria-haspopup="dialog"
+          className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-fg-2 ring-1 ring-line hover:text-fg">
+          Filter: <span className="text-fg">{state.dueOnly ? "Alleen herhalen" : label}</span>
+          <Icon name="chevron" size={14} className={`transition-transform ${open ? "rotate-180" : ""}`} />
+        </button>
+        {open && (
+          <div role="dialog" aria-label="Filter en volgorde" className="animate-rise absolute left-0 top-10 z-30 w-[min(92vw,560px)] rounded-2xl bg-surface p-4 shadow-2xl ring-1 ring-line-strong">
+            <div className="grid gap-4 sm:grid-cols-3">
+              <section>
+                <h3 className="mb-1.5 px-2.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-fg-3">Aanbevolen</h3>
+                {item("all", "Alles", "slim gemixt")}
+                <button onClick={() => { setMode({ dueOnly: !state.dueOnly }); setOpen(false); }}
+                  className={`flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-[13px] ${state.dueOnly ? "bg-accent/15 text-accent" : "text-fg-2 hover:bg-surface-2 hover:text-fg"}`}>
+                  <span>Alleen due / zwak<span className="block text-[11px] text-fg-3">ochtendronde</span></span>
+                  <span className="tabular text-[12px] text-fg-3">{review}</span>
+                </button>
+                {item("leech", "Valkuilen")}
+                {item("wooclap", "Wooclap 37")}
+                {item("calc", "Alle rekenvragen")}
+              </section>
+              <section>
+                <h3 className="mb-1.5 px-2.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-fg-3">Per college</h3>
+                {LECTURES.map(([k, t]) => item(k, t))}
+              </section>
+              <section>
+                <h3 className="mb-1.5 px-2.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-fg-3">Extra drills</h3>
+                {drillFilters().map(([k, t]) => item(k, t))}
+              </section>
+            </div>
+            <label className="mt-4 flex items-center gap-2 border-t border-line px-2.5 pt-3 text-[13px] text-fg-3">
+              Volgorde
+              <select value={state.mode ?? "interleaved"} onChange={(e) => setMode({ mode: e.target.value, block: null })}
+                className="rounded-full bg-surface-2 px-3 py-1 text-[13px] text-fg ring-1 ring-line">
+                {MODES.map(([k, t]) => <option key={k} value={k} disabled={k === "interleaved" && filter !== "all"}>{t}</option>)}
+              </select>
+            </label>
+          </div>
+        )}
       </div>
-      <div role="radiogroup" aria-label="Discriminatie-drills" className="flex flex-wrap items-center gap-1.5">
-        <span className="mr-1 text-[12px] font-semibold uppercase tracking-[0.08em] text-fg-3">Drills</span>
-        {drillFilters().map(([k, label]) => chip(k, label))}
+      <div className="flex min-w-0 flex-1 items-center gap-3" title={`${all.exam_ready} tentamenklaar · ${all.learning} wacht op herhaling · ${all.weak} zwak`}>
+        <div className="h-1 min-w-12 flex-1 overflow-hidden rounded-full bg-surface-3"><div className="h-full rounded-full bg-fg-3" style={{ width: `${(seen / all.total) * 100}%` }} /></div>
+        <span className="shrink-0 tabular text-fg-3">{seen} / {all.total} gezien{review ? ` · ${review} herhalen` : ""}</span>
       </div>
+      <span className="shrink-0 tabular text-fg-3">Nog {fmtLeft(state.examAt - Date.now())}</span>
+    </div>
+  );
+}
+
+/** Keyboard shortcuts behind a small ? in the corner of the card. */
+function Shortcuts({ calc, n, revealed }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="absolute right-5 top-5">
+      <button onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Sneltoetsen"
+        className="grid h-7 w-7 place-items-center rounded-full text-[13px] font-semibold text-fg-3 ring-1 ring-line hover:text-fg">?</button>
+      {open && (
+        <div className="absolute right-0 top-9 z-20 w-60 rounded-xl bg-surface-2 p-3 text-[12px] leading-relaxed text-fg-2 shadow-xl ring-1 ring-line-strong">
+          <div><Kbd>1</Kbd>–<Kbd>{n}</Kbd> optie kiezen</div>
+          <div><Kbd>Z</Kbd> <Kbd>X</Kbd> <Kbd>C</Kbd> gok · redelijk · zeker</div>
+          <div><Kbd>Spatie</Kbd> {revealed ? "inleveren" : "opties tonen"}</div>
+          <div><Kbd>Enter</Kbd> / <Kbd>N</Kbd> volgende vraag</div>
+          <div><Kbd>0</Kbd> geen idee</div>
+          {calc && <div><Kbd>S</Kbd> kladblok + rekenmachine</div>}
+        </div>
+      )}
     </div>
   );
 }
