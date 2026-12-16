@@ -24,6 +24,7 @@ export const drillFilters = () => Object.entries(CLUSTERS).map(([k, label]) => [
 
 export function inFilter(q, f, state) {
   if (f === "all") return true;
+  if (f === "spoed") return q.source !== "Extra";
   if (f === "wooclap") return q.source === "Wooclap";
   if (f === "calc") return q.calc;
   if (f === "leech") return !!state && S.normalize(state.items[q.id], state.examAt).leech;
@@ -112,7 +113,7 @@ export function pickNext(state, filter, currentId, now = Date.now()) {
   return S.pickNext({
     pool: poolFor(filter, state), items: state.items, totalAnswered: state.totalAnswered ?? 0, now, examAt: state.examAt,
     mode, dueOnly: !!state.dueOnly, round: state.round, block: state.block, sinceMaintenance: state.sinceMaintenance ?? 0,
-    currentId, lastGroup: state.lastGroup, lastKind: state.lastKind, secPerTrial: secPerTrial(state),
+    currentId, spoed: filter === "spoed", lastGroup: state.lastGroup, lastKind: state.lastKind, secPerTrial: secPerTrial(state),
   });
 }
 

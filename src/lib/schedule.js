@@ -316,6 +316,15 @@ export function estimateTrialsLeft(now, examAt, secPerTrial = 60) {
  *        sinceMaintenance, currentId, lastGroup, lastKind, secPerTrial, rnd }
  * Returns { id, reason, kind, round?, block? } or null.
  */
+/** Spoedmodus (little time left): new questions in this order, everything else waits. */
+export const SPOED_TIERS = [
+  ["Wooclap", (q) => q.source === "Wooclap"],
+  ["Process Mining", (q) => q.module === "L06-L07"],
+  ["Rekenvragen", (q) => !!q.calc],
+  ["Rest", () => true],
+];
+export const spoedTier = (q) => SPOED_TIERS.findIndex(([, test]) => test(q));
+
 export function pickNext(ctx) {
   const { pool, items, totalAnswered, now, examAt, mode = "interleaved", dueOnly, currentId, lastGroup, lastKind,
     sinceMaintenance = 0, secPerTrial = 60, rnd = Math.random } = ctx;
@@ -349,6 +358,21 @@ export function pickNext(ctx) {
   }
 
   const newQs = pool.filter((q) => P(q).status === "new");
+
+  if (ctx.spoed) {
+    // Coverage first: mistakes still come back after the lag, then new questions tier by tier. Sleep and
+    // maintenance checks only once nothing new is left.
+    const wrong = first(hceDue, weakReason, "weak") ?? first(weakDue, weakReason, "weak");
+    if (wrong) return wrong;
+    const tier = Math.min(...newQs.filter((q) => q.id !== currentId).map(spoedTier));
+    if (Number.isFinite(tier)) {
+      const inTier = newQs.filter((q) => spoedTier(q) === tier);
+      return first(inTier, `Spoed · ${SPOED_TIERS[tier][0]} (nog ${inTier.length} nieuw)`, "new");
+    }
+    const rest = first(relearnDue, relearnReason, "relearn") ?? first(maintDue, "Onderhoudscheck", "maintenance");
+    if (rest) return rest;
+  }
+
   const pickNew = (reasonPrefix = "") => {
     if (!newQs.length) return null;
     if (mode === "ordered") return first(newQs, `${reasonPrefix}Nieuw`, "new");

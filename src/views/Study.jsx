@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { applyResult, BY_ID, drillFilters, FILTERS, grade, isMulti, MODULE_NAMES, pickNext, progressOf, shuffledOrder, stats } from "../lib/store.js";
+import { applyResult, BY_ID, drillFilters, FILTERS, grade, isMulti, MODULE_NAMES, pickNext, poolFor, progressOf, shuffledOrder, stats } from "../lib/store.js";
+import { SPOED_TIERS, spoedTier } from "../lib/schedule.js";
 import { cbmPoints } from "../lib/schedule.js";
 import { displayCorrect, letterMap } from "../lib/letters.js";
 import { contrastFor } from "../lib/contrasts.js";
@@ -103,7 +104,7 @@ export default function Study({ state, setState, forced, logReview, revlog = [] 
     record({ ...grade(q, []), unknown: true });
   };
   const next = () => {
-    if (state.includeGenerated && !state.dueOnly && session.current.sinceGen >= GEN_EVERY - 1) {
+    if (state.includeGenerated && !state.dueOnly && filter !== "spoed" && session.current.sinceGen >= GEN_EVERY - 1) {
       const gq = generate("mix");
       return open({ id: gq.id, q: gq, reason: "Gegenereerde oefensom", kind: "early" });
     }
@@ -144,6 +145,8 @@ export default function Study({ state, setState, forced, logReview, revlog = [] 
     <div ref={scrollRef} className="h-full overflow-y-auto">
       <div className="mx-auto max-w-3xl px-6 pb-28 pt-5">
         <StatusLine filter={filter} setFilter={setFilter} setMode={setMode} state={state} s={s} />
+
+        {filter === "spoed" && !state.dueOnly && <SpoedLine state={state} />}
 
         {flowTip && (
           <div role="status" className="mt-4 flex items-start gap-3 rounded-2xl bg-ok/10 p-4 text-[14px] text-ok ring-1 ring-ok/25">
@@ -288,6 +291,24 @@ const fmtLeft = (ms) => {
 };
 
 /** One thin line: filter button (everything else lives in its popover), progress, time left. */
+/** Spoedmodus: how many new questions are left per part, in the order they come. */
+function SpoedLine({ state }) {
+  const left = SPOED_TIERS.map(() => 0);
+  for (const q of poolFor("spoed", state)) if (progressOf(state, q.id).status === "new") left[spoedTier(q)]++;
+  const now = left.findIndex((n) => n > 0);
+  return (
+    <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-fg-3" title="Nieuwe vragen per onderdeel. Fouten komen na 5 vragen terug; slaapchecks pas als alles gezien is.">
+      <span className="text-fg-2">Spoed:</span>
+      {SPOED_TIERS.map(([name], i) => (
+        <span key={name} className={i === now ? "text-accent" : left[i] ? "" : "line-through opacity-60"}>
+          {name} {left[i]}{i < SPOED_TIERS.length - 1 ? " ·" : ""}
+        </span>
+      ))}
+      {now === -1 && <span className="text-ok">alles gezien, nu de herhalingen</span>}
+    </div>
+  );
+}
+
 function StatusLine({ filter, setFilter, setMode, state, s }) {
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
@@ -302,7 +323,7 @@ function StatusLine({ filter, setFilter, setMode, state, s }) {
   const all = stats(state, "all");
   const seen = all.total - all.new;
   const review = all.weak + all.dueNow;
-  const label = [...FILTERS, ["leech", "Valkuilen"], ...drillFilters()].find(([k]) => k === filter)?.[1] ?? "Alles";
+  const label = [...FILTERS, ["spoed", "Spoedmodus"], ["leech", "Valkuilen"], ...drillFilters()].find(([k]) => k === filter)?.[1] ?? "Alles";
   const pick = (f) => { setFilter(f); setOpen(false); };
   const item = (k, text, sub) => {
     const n = stats(state, k);
@@ -327,6 +348,7 @@ function StatusLine({ filter, setFilter, setMode, state, s }) {
             <div className="grid gap-4 sm:grid-cols-3">
               <section>
                 <h3 className="mb-1.5 px-2.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-fg-3">Aanbevolen</h3>
+                {item("spoed", "Spoedmodus", "weinig tijd: eerst dekking")}
                 {item("all", "Alles", "slim gemixt")}
                 <button onClick={() => { setMode({ dueOnly: !state.dueOnly }); setOpen(false); }}
                   className={`flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-[13px] ${state.dueOnly ? "bg-accent/15 text-accent" : "text-fg-2 hover:bg-surface-2 hover:text-fg"}`}>

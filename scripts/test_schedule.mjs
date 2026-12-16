@@ -158,6 +158,37 @@ console.log("--- early review rotates instead of looping");
   ok(distinct === woo.length, `${woo.length} early picks with 4 old lapses cover all ${woo.length} questions (got ${distinct})`);
 }
 
+console.log("--- spoedmodus: coverage in tier order, mistakes after the lag");
+{
+  const pool = bank.filter((q) => q.source !== "Extra");
+  const items = {};
+  let total = 0, cur = null, lastGroup = null;
+  const t = T("2026-12-16T20:00:00");
+  // A seen-and-correct question becomes due for its sleep check during the session; spoed must not pick it first.
+  const done = pool.find((q) => q.source === "Wooclap");
+  items[done.id] = S.applyAnswer(undefined, { exact: true, score: 1 }, ctx(t - 20 * H, total++, { rt: 8 })).item;
+  const tiers = [], kinds = [];
+  let wrongAt = null, backAt = null, wrongId = null;
+  for (let i = 0; i < pool.length + 10; i++) {
+    const p = S.pickNext({ pool, items, totalAnswered: total, now: t + i * 60e3, examAt: exam, spoed: true, currentId: cur, lastGroup });
+    if (!p) break;
+    kinds.push(p.kind);
+    const q = pool.find((x) => x.id === p.id);
+    if (p.kind === "new") tiers.push(S.spoedTier(q));
+    if (p.id === wrongId && backAt === null) backAt = i;
+    const wrong = i === 3 && wrongId === null;
+    if (wrong) { wrongId = p.id; wrongAt = i; }
+    items[p.id] = S.applyAnswer(items[p.id], wrong ? { exact: false, score: 0 } : { exact: true, score: 1 }, ctx(t + i * 60e3, ++total, { rt: 8, poolSize: pool.length })).item; // the app passes the new total
+    cur = p.id; lastGroup = q.conceptGroup;
+  }
+  const firstNonNew = kinds.findIndex((k) => k !== "new" && k !== "weak");
+  ok(tiers.every((x, i) => i === 0 || x >= tiers[i - 1]), "new questions come tier by tier: Wooclap, Process Mining, Rekenvragen, Rest");
+  ok(tiers.length === pool.length - 1, `every new question is reached (${tiers.length}/${pool.length - 1})`);
+  ok(backAt - wrongAt === S.MIN_LAG + 1, `a wrong answer comes back after ${S.MIN_LAG} others (got ${backAt - wrongAt - 1})`);
+  ok(firstNonNew === -1 || firstNonNew >= pool.length, "no sleep or maintenance check while new questions are left");
+  ok(!pool.some((q) => q.source === "Extra"), "Extra questions are not in the spoed pool");
+}
+
 console.log("--- migration of v1 and v2 items");
 const t0 = T("2026-12-15T19:00:00");
 const v2weak = S.normalize({ status: "weak", history: [{ ts: t0, exact: false }], dueAfterQuestions: 9, lapseCount: 1, sessionsPassed: 0 }, exam);
