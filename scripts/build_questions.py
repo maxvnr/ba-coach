@@ -1,4 +1,4 @@
-"""Builds data/ba_questions.json and data/ba_alle_vragen.md for BA Coach.
+"""Builds public/courses/business-analytics.json and data/ba_alle_vragen.md for BA Coach.
 
 Questions and options are in English (like the exam); explanations are in Dutch.
 Every calculation question carries a `check` block that verify_math.py recomputes.
@@ -1346,8 +1346,7 @@ def enrich():
             q["steps"] = en["steps"]
 
 
-# Letters in these texts name Petri-net transitions or α-sets, not answer options.
-NO_LETTER_REMAP = {"N56", "N57", "N61", "N68", "N69"}
+from course_meta import NO_LETTER_REMAP  # noqa: E402
 
 
 def shuffle_options():
@@ -1380,25 +1379,37 @@ def shuffle_options():
 
 
 def main():
+    import coverage_questions
+    import blindspot_questions
+    import course_meta
+    from collections import Counter
+    coverage_questions.add(Q, O, fig, {"NET_SEQ": NET_SEQ, "FIG_SEQ": FIG_SEQ})
+    blindspot_questions.add(Q, O)
     ids = [q["id"] for q in QUESTIONS]
     assert len(ids) == len(set(ids)), "duplicate ids"
-    import coverage_questions
-    coverage_questions.add(Q, O, fig, {"NET_SEQ": NET_SEQ, "FIG_SEQ": FIG_SEQ})
     enrich()
     shuffle_options()
     import re
     for q in QUESTIONS:  # lecture tag for per-lecture reporting
         m = re.search(r"\bL0(\d)", q["ref"])
         q["lecture"] = f"L0{m.group(1)}" if m else q["module"]
-    data = {"version": 1, "course": "Business Analytics (Leiden, 2026-2027)", "modules": MODULE_ORDER, "module_names": MODULE_NAME,
-            "questions": QUESTIONS}
-    (ROOT / "data").mkdir(exist_ok=True)
-    (ROOT / "data" / "ba_questions.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    legacy = course_meta.annotate(QUESTIONS)
+    course = {
+        "id": "business-analytics", "title": "Business Analytics (Leiden, 2026-2027)", "version": 3,
+        "exam_hint": "Donderdag 12:00", "modules": MODULE_ORDER, "module_names": MODULE_NAME,
+        "clusters": course_meta.CLUSTERS, "legacy_ids": legacy, "questions": QUESTIONS,
+    }
+    out = ROOT / "public" / "courses"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "business-analytics.json").write_text(json.dumps(course, ensure_ascii=False, indent=1), encoding="utf-8")
+    (out / "index.json").write_text(json.dumps([{"id": "business-analytics", "title": course["title"], "file": "business-analytics.json"}],
+                                               ensure_ascii=False, indent=1), encoding="utf-8")
     (ROOT / "data" / "ba_alle_vragen.md").write_text(write_md(QUESTIONS), encoding="utf-8")
-    from collections import Counter
-    print(f"{len(QUESTIONS)} questions -> data/ba_questions.json + data/ba_alle_vragen.md")
+    print(f"{len(QUESTIONS)} questions -> public/courses/business-analytics.json + data/ba_alle_vragen.md")
     print("  per module:", dict(Counter(q["module"] for q in QUESTIONS)))
     print("  per type:  ", dict(Counter(q["type"] for q in QUESTIONS)), "| with check:", sum(bool(q["check"]) for q in QUESTIONS))
+    print("  clusters:  ", dict(Counter(q["cluster"] for q in QUESTIONS if q["cluster"])))
+    print("  options with a concept:", sum(bool(o["concept"]) for q in QUESTIONS for o in q["options"]), "of", sum(len(q["options"]) for q in QUESTIONS))
 
 
 if __name__ == "__main__":

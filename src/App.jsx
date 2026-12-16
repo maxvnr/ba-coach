@@ -1,14 +1,26 @@
-import { useEffect, useState } from "react";
-import { defaultState, loadState, saveState, stats } from "./lib/store.js";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { stats } from "./lib/store.js";
+import { COURSE_ID } from "./lib/course.js";
+import { revlogAdd } from "./lib/db.js";
+import { flushState, saveState } from "./lib/persistence.js";
+import Settings from "./components/Settings.jsx";
 import Study from "./views/Study.jsx";
 import MockExam from "./views/MockExam.jsx";
 import Formulas from "./views/Formulas.jsx";
 import Overview from "./views/Overview.jsx";
+import Practice from "./views/Practice.jsx";
+import PetriSim from "./views/PetriSim.jsx";
+import Analytics from "./views/Analytics.jsx";
+import { QUESTIONS } from "./lib/store.js";
+import { brier, expectedGrade } from "./lib/analytics.js";
 import { Icon } from "./components/ui.jsx";
 
 const TABS = [
   ["study", "Leren"],
   ["mock", "Proeftentamen"],
+  ["practice", "Oneindig oefenen"],
+  ["petri", "Petri-sim"],
+  ["analytics", "Analyse"],
   ["formulas", "Formules"],
   ["overview", "Alle vragen"],
 ];
@@ -19,13 +31,12 @@ function fmtLeft(ms) {
   return d ? `${d}d ${h}u` : `${h}u ${String(m).padStart(2, "0")}m`;
 }
 
-function toLocalInput(ts) {
-  const off = new Date(ts).getTimezoneOffset() * 60000;
-  return new Date(ts - off).toISOString().slice(0, 16);
-}
-
-export default function App() {
-  const [state, setState] = useState(loadState);
+export default function App({ courses, initialState, initialRevlog, storage, migratedFrom }) {
+  const [state, setState] = useState(initialState);
+  const [revlog, setRevlog] = useState(initialRevlog);
+  const [notice, setNotice] = useState(migratedFrom
+    ? `Je voortgang is overgezet naar de nieuwe opslag: ${migratedFrom.items} vragen en ${migratedFrom.reviews} eerdere antwoorden. De oude gegevens zijn bewaard.`
+    : null);
   const [tab, setTab] = useState("study");
   const [forced, setForced] = useState(null);
   const [now, setNow] = useState(Date.now());
@@ -35,11 +46,24 @@ export default function App() {
     const t = setInterval(() => setNow(Date.now()), 30000);
     return () => clearInterval(t);
   }, []);
-  useEffect(() => saveState(state), [state]);
+  useEffect(() => saveState(COURSE_ID, state), [state]);
+  useEffect(() => {
+    const flush = () => flushState(COURSE_ID);
+    window.addEventListener("pagehide", flush);
+    return () => window.removeEventListener("pagehide", flush);
+  }, []);
+
+  /** Append one answer to the review log (memory + IndexedDB). */
+  const logReview = useCallback((entry) => {
+    const e = { ts: Date.now(), courseId: COURSE_ID, ...entry };
+    setRevlog((r) => [...r, e]);
+    revlogAdd(e);
+  }, []);
 
   const s = stats(state, "all", now);
+  const grade = expectedGrade(QUESTIONS, state.items, state.examAt);
+  const cal = useMemo(() => brier(revlog), [revlog]);
   const openItem = (id) => { setForced({ id, n: Date.now() }); setTab("study"); };
-  const rColor = s.readiness >= 80 ? "text-ok" : s.readiness >= 50 ? "text-warn" : "text-fg";
 
   return (
     <div className="flex h-full flex-col">
@@ -64,9 +88,14 @@ export default function App() {
         </div>
 
         <div className="flex items-center gap-5 px-6 pb-3">
-          <div className="flex shrink-0 items-baseline gap-1.5" title="Tentamenklaar telt volledig, 'wacht op herhaling' half">
-            <span className={`text-[28px] font-semibold leading-none tracking-tight tabular ${rColor}`}>{s.readiness}%</span>
-            <span className="text-[12px] text-fg-3">klaar</span>
+          <button onClick={() => setTab("analytics")} className="flex shrink-0 items-baseline gap-1.5 rounded-lg text-left hover:opacity-80"
+            title={`Verwacht Leids cijfer donderdag 12:00 (kennisdrempel ${grade.threshold.toFixed(1)}, cesuur 55% ${grade.cesuur.toFixed(1)}), uit de FSRS-6-projectie en de gokkans`}>
+            <span className={`text-[28px] font-semibold leading-none tracking-tight tabular ${grade.threshold >= 8 ? "text-ok" : grade.threshold >= 5.5 ? "text-warn" : "text-bad"}`}>{grade.threshold.toFixed(1)}</span>
+            <span className="text-[12px] leading-tight text-fg-3">verwacht<br />cijfer</span>
+          </button>
+          <div className="hidden shrink-0 text-[12px] leading-tight text-fg-3 lg:block" title="Hoe vaak je goed zit als je 'Zeker' kiest">
+            <div><span className="tabular text-fg-2">{s.readiness}%</span> klaar</div>
+            <div className={cal.overconfident ? "font-medium text-red-term" : ""}>Zeker-score {cal.levels?.[3]?.n ? `${Math.round(cal.levels[3].acc * 100)}%` : "–"} · doel &gt;80%</div>
           </div>
           <div className="min-w-0 flex-1">
             <div className="flex h-1.5 overflow-hidden rounded-full bg-surface-3" role="img"
@@ -87,24 +116,21 @@ export default function App() {
           </div>
         </div>
 
-        {showSettings && (
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 px-6 pb-4 text-[14px]">
-            <label className="flex items-center gap-2 text-fg-2">Tentamen:
-              <input type="datetime-local" value={toLocalInput(state.examAt)} className="rounded bg-surface-2 px-2 py-1 text-fg"
-                onChange={(e) => e.target.value && setState((x) => ({ ...x, examAt: new Date(e.target.value).getTime() }))} />
-            </label>
-            <button className="text-bad hover:underline"
-              onClick={() => confirm("Alle voortgang wissen? Dit kan niet ongedaan worden.") && setState({ ...defaultState(), examAt: state.examAt })}>
-              Voortgang wissen
-            </button>
-            <span className="text-fg-3">Voortgang staat alleen in deze browser (localStorage).</span>
+        {showSettings && <Settings state={state} setState={setState} revlog={revlog} setRevlog={setRevlog} courses={courses} storage={storage} />}
+        {notice && (
+          <div className="flex items-center gap-3 bg-accent/10 px-6 py-2 text-[13px] text-accent" role="status">
+            <span>{notice}</span>
+            <button className="ml-auto underline" onClick={() => setNotice(null)}>Sluiten</button>
           </div>
         )}
       </header>
       <main className="min-h-0 flex-1">
-        {tab === "study" && <Study state={state} setState={setState} forced={forced} />}
-        {tab === "mock" && <MockExam state={state} setState={setState} />}
-        {tab === "formulas" && <Formulas />}
+        {tab === "study" && <Study state={state} setState={setState} forced={forced} logReview={logReview} revlog={revlog} />}
+        {tab === "mock" && <MockExam state={state} setState={setState} logReview={logReview} />}
+        {tab === "practice" && <Practice logReview={logReview} state={state} setState={setState} />}
+        {tab === "petri" && <PetriSim />}
+        {tab === "analytics" && <Analytics state={state} revlog={revlog} openItem={openItem} />}
+        {tab === "formulas" && <Formulas state={state} />}
         {tab === "overview" && <Overview state={state} openItem={openItem} />}
       </main>
     </div>

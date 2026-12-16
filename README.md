@@ -1,6 +1,6 @@
 # BA Coach
 
-Static study app for the online multiple-choice exam in Business Analytics (Leiden). 165 questions: the 37 official Wooclap questions plus 128 new questions from the slides (L01–L07) and the two papers. No backend, no API keys: the frontend imports `data/ba_questions.json` and keeps progress in `localStorage`.
+Static study app for the online multiple-choice exam in Business Analytics (Leiden): 179 questions (37 official Wooclap questions plus 142 from the slides L01–L07, Molnar ch. 3, Data-to-Viz and the two papers), and 8 generators for endless calculation practice. No backend, no API keys. Courses load from `public/courses/*.json`; progress and an append-only review log (revlog) live in IndexedDB, with a localStorage fallback and a one-time automatic migration of older progress.
 
 ## Starting
 
@@ -13,19 +13,17 @@ Then open http://localhost:5173. Progress is saved per address, so always use th
 
 ## What's in it
 
-- **Learn**: one question at a time, filterable by module (Wooclap 37, L01–L02, L03, L04, L05, L06–L07 Process Mining, Papers, all calculation questions). Single choice (radio), multi-select (checkboxes with a "Meerdere antwoorden mogelijk" badge) and calculation questions (formula hint and scratchpad).
-- **Instant feedback**: green/red per option with a sentence on why it is right or a trap, the general explanation, the worked solution for calculation questions, and a "Leg simpeler uit (voorbeeld)" toggle.
-- **Learning path** (successive relearning, logic in `src/lib/schedule.js`):
-  - Wrong (or only partly right, or "Geen idee") → **weak**, comes back after 5 other questions. Answered correctly then → one more consolidation check after 10 questions.
-  - Correct → **waiting for sleep/review**: back after a pause of 30% of the time left until the exam (3–10 hours), at the latest the next morning at 08:00.
-  - Correct again after that pause → **exam-ready** (correct in 2 spaced sessions). An exam-ready question still gets one maintenance check before the exam (45% of the remaining time, 6–18 hours).
-  - New questions come in **interleaved rounds** of 30 (half Wooclap, half mixed across all modules) when "Alles" is selected; at most 1 in 6 questions is a maintenance check.
-  - **"Alleen due / zwakke vragen herhalen"** only shows what is due right now: handy for the morning round.
-  - Old progress (from before this scheduler) is migrated automatically.
-- **Mock exam**: 20, 40 or 60 mixed questions on a timer, with feedback only after you hand in, plus a grade and a score per module.
-- **Formulas**: all formulas and the most common traps on one page (printable).
+- **Leren**: FSRS-6 projection of your recall at the exam, ARTS priority (wrong → back after ≥ 5 questions), sleep-spaced relearning (first solid correct: min(10 h, max(2.5 h, 0.30·Δt)), at the latest 08:00; correct again after the pause → exam-ready, maintenance check at 0.45·Δt), anti-starvation gate before Wednesday 22:30, sibling burying, and interleaved rounds, micro-blocks or a fixed order.
+- **Answering**: options shuffled per attempt (All/None of the above stays last); Certainty-Based Marking Gok/Redelijk/Zeker (Z/X/C, +1/0, +2/−2, +3/−6); response time; lucky or slow answers count as fragile; "Zeker" + wrong is flagged as a misconception (back after 5 questions and after sleep); leeches (≥ 3 lapses or ≥ 2 confident errors) get a badge, a filter and a contrast box. "Verberg opties eerst" for reviews (Space), "Geen idee" (0), 5 discrimination drills, a Flowtime break tip.
+- **Feedback**: per-option feedback, explanation, worked steps, a simple example, a confusion-matrix cell highlighter and inline SVG figures.
+- **Proeftentamen**: timed, with Ans formula (a = 2.0) or All-or-Nothing for multi-select and both Leiden grades (knowledge threshold and cesuur 55%).
+- **Oneindig oefenen**: 8 generators (confusion matrix in both orientations, kappa, ranking, TF-IDF, scaling, neural net, Utts, α-algorithm).
+- **Petri-sim**: click enabled transitions to fire them; shows the marking, the steps and whether the net is safe, deadlock-free, live, a WF-net and sound.
+- **Analyse**: expected Leiden grade on Thursday 12:00, calibration per certainty level with Brier score and Murphy decomposition plus an overconfidence alert, the concept confusion matrix and the risk list.
+- **Formules**: all formulas, plus "Mijn zwakke punten (printbaar A4)".
+- **Settings**: course, exam time, Export/Import JSON backup.
 
-Keyboard: `1`–`6` to pick an option, `Enter` to submit / go to the next question, `N` for the next question.
+Keyboard: `1`–`6` options · `Z`/`X`/`C` certainty · `Space` show options / submit · `Enter` next · `0` no idea · `S` scratchpad + calculator.
 
 ## Regenerating the data
 
@@ -42,5 +40,7 @@ npm run questions
 Runs `scripts/build_questions.py` (questions, explanations, figures), then `verify_math.py` and `audit_coverage.py`. The build script writes `data/ba_questions.json` and the readable overview `data/ba_alle_vragen.md`. The per-option feedback and simple examples live in `scripts/enrichment.py`; the questions from the coverage round live in `scripts/coverage_questions.py`.
 
 `verify_math.py` independently recalculates every calculation question: confusion matrix, Cohen's kappa, MRR/success@n, TF-IDF, neuron/ReLU/softmax/XOR, SAX, Petri net reachability and properties, and the α-algorithm footprint and places. It also checks that the true options are exactly the marked answers. It also validates the structure: unique ids, one answer for single/calc, option feedback for every option.
+
+`npm test` runs `verify_math.py`, the scheduler tests, the analytics tests and `verify_generators.mjs` (300 random tasks per generator, recomputed independently).
 
 `audit_coverage.py` (`npm run audit`) checks that every learning goal from the "After this lecture..." slides and every specific slide topic is covered by at least one question. It also prints a per-lecture summary. The goal → question mapping lives in `GOALS` in `scripts/coverage_questions.py`.

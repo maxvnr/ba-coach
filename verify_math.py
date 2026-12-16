@@ -1,4 +1,4 @@
-"""Independently recomputes every calculation question in data/ba_questions.json.
+"""Independently recomputes every calculation question in public/courses/business-analytics.json.
 
 For each question with a `check` block, the calculation is done here in Python and
 compared to the options: the options that come out true must be exactly the options
@@ -12,12 +12,13 @@ answer, every module present, 100+ questions, and complete feedback fields.
 """
 import json
 import math
+import re
 import sys
 from collections import Counter, deque
 from itertools import combinations
 from pathlib import Path
 
-FILE = Path(__file__).resolve().parent / "data" / "ba_questions.json"
+FILE = Path(__file__).resolve().parent / "public" / "courses" / "business-analytics.json"
 
 
 # ---------------------------------------------------------------- classification metrics
@@ -35,8 +36,11 @@ def metric_from_counts(tp, fp, fn, tn, m):
 
 
 def confusion(c):
-    """Matrix rows = assigned/predicted, columns = truth/actual."""
+    """Default: rows = assigned/predicted, columns = truth/actual (L03, Wooclap, L04 2x2 slide).
+    orientation 'rows_actual' = scikit-learn (rows = true label, columns = predicted): transposed first."""
     M, k = c["matrix"], c["cls"]
+    if c.get("orientation") == "rows_actual":
+        M = [list(col) for col in zip(*M)]
     n = len(M)
     tp = M[k][k]
     fp = sum(M[k][j] for j in range(n)) - tp
@@ -426,6 +430,13 @@ def main():
             errors.append(f"{q['id']}: option_feedback must have one sentence per option {sorted(letters)}")
         if q.get("calc") and not (q.get("steps") or "").strip():
             errors.append(f"{q['id']}: calculation question without steps")
+    for q in qs:
+        if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)+", q["id"]):
+            errors.append(f"{q['id']}: not a semantic id")
+        if not q.get("conceptGroup"):
+            errors.append(f"{q['id']}: missing conceptGroup")
+    if len(set(data.get("legacy_ids", {}).values())) != len(data.get("legacy_ids", {})):
+        errors.append("legacy_ids map is not one-to-one")
     if len(qs) < 100:
         errors.append(f"only {len(qs)} questions (need 100+)")
     if sum(q["source"] == "Wooclap" for q in qs) != 37:

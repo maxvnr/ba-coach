@@ -1,5 +1,5 @@
 """Coverage audit: every learning goal from the 'After this lecture...' slides and every
-specific slide topic must be covered by at least one question in data/ba_questions.json.
+specific slide topic must be covered by at least one question in public/courses/business-analytics.json.
 
 The mapping goal -> question ids lives in scripts/coverage_questions.py (GOALS) and
 below (TOPICS). The script checks that every id exists and that the question text
@@ -59,6 +59,16 @@ TOPICS = [
     ("L07", "α-algorithm limits: duplicate labels (a,a) and silent τ", r"WF-net with unique labels", ["N121"]),
     ("L07", "Why process mining is difficult", r"difficult", ["N122"]),
     ("L07", "Models N1–N4 trade-off", r"N₄|N₂", ["N123", "N124"]),
+    ("L04", "Molnar: 3 goals (improve/justify/discover)", r"three goals", ["M01"]),
+    ("L04", "Molnar: Clever Hans & performance paradox", r"Clever Hans|asthma", ["M02", "M03"]),
+    ("L04", "Molnar: Tomsett stakeholder roles & recourse", r"Tomsett", ["M04"]),
+    ("L04", "Molnar: Miller's properties of good explanations", r"Miller", ["M05"]),
+    ("L04", "Molnar: fidelity, stability, consistency, Rashomon", r"Rashomon", ["M06"]),
+    ("L02", "Data-to-Viz: boxplot hides bimodality & n", r"boxplot", ["V01"]),
+    ("L02", "Data-to-Viz: bubbles by area, not radius", r"bubble", ["V02"]),
+    ("L02", "Data-to-Viz: dual axes, error bars, spaghetti, radar", r"Dual y-axes", ["V03"]),
+    ("L02", "Data-to-Viz: log scale for percentage change", r"logarithmic", ["V04"]),
+    ("L04", "Transposed confusion matrix (sklearn orientation)", r"scikit-learn|sklearn", ["S02", "S03", "S04"]),
     ("Papers", "Utts: multiple comparisons", r"20 different health outcomes", ["N125"]),
     ("Papers", "J&M: sample vs computational complexity", r"sample complexity", ["N126"]),
     ("Papers", "J&M: topic models", r"topic models", ["N127"]),
@@ -69,8 +79,8 @@ LECTURES = ["L01", "L02", "L03", "L04", "L05", "L06", "L07"]
 
 
 def main():
-    data = json.loads((ROOT / "data" / "ba_questions.json").read_text(encoding="utf-8"))
-    by_id = {q["id"]: q for q in data["questions"]}
+    data = json.loads((ROOT / "public" / "courses" / "business-analytics.json").read_text(encoding="utf-8"))
+    by_id = {q["legacy_id"]: q for q in data["questions"]}  # GOALS/TOPICS use the authoring ids
     problems = []
 
     print("=" * 78)

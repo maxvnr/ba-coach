@@ -1,12 +1,12 @@
 # BA Coach — alle vragen
 
-165 vragen: 37 officiële Wooclap-vragen en 128 nieuwe vragen uit de slides en papers. Gegenereerd door `scripts/build_questions.py`; de rekenvragen zijn gecontroleerd met `verify_math.py`.
+179 vragen: 37 officiële Wooclap-vragen en 142 nieuwe vragen uit de slides en papers. Gegenereerd door `scripts/build_questions.py`; de rekenvragen zijn gecontroleerd met `verify_math.py`.
 
 
 ## Wooclap — de 37 officiële oefenvragen
 
 
-### W01 · Data exploration *(1 antwoord)*
+### wooclap-q01 · Data exploration *(1 antwoord)*
 
 In what situations is it more informative to report the median than the mean? Why?
 
@@ -29,7 +29,7 @@ In what situations is it more informative to report the median than the mean? Wh
 *Bron: L01 slide 35*
 
 
-### W02 · Visualisatie-valkuilen *(meerdere antwoorden mogelijk)*
+### wooclap-q02 · Visualisatie-valkuilen *(meerdere antwoorden mogelijk)*
 
 What is wrong in this visualization?
 
@@ -55,7 +55,7 @@ What is wrong in this visualization?
 *Bron: L02 slide 52 (Parts and sums)*
 
 
-### W03 · Confusion matrix *(rekenvraag)*
+### wooclap-q03 · Confusion matrix *(rekenvraag)*
 
 What is the recall of the Cat class?
 
@@ -87,7 +87,7 @@ What is the recall of the Cat class?
 *Bron: L03 slide 29–33*
 
 
-### W04 · Confusion matrix *(rekenvraag)*
+### wooclap-q04 · Confusion matrix *(rekenvraag)*
 
 Given the following confusion matrix, what is the Precision for label 1?
 
@@ -123,7 +123,7 @@ Given the following confusion matrix, what is the Precision for label 1?
 *Bron: L03 slide 29, L04 slide 12–13*
 
 
-### W05 · Confusion matrix *(rekenvraag)*
+### wooclap-q05 · Confusion matrix *(rekenvraag)*
 
 Given the same confusion matrix, what is the Recall for label 1?
 
@@ -159,7 +159,7 @@ Given the same confusion matrix, what is the Recall for label 1?
 *Bron: L03 slide 29*
 
 
-### W06 · Dataverzameling *(1 antwoord)*
+### wooclap-q06 · Dataverzameling *(1 antwoord)*
 
 What is not an advantage of using benchmark data for training and evaluating machine learning methods?
 
@@ -182,7 +182,7 @@ What is not an advantage of using benchmark data for training and evaluating mac
 *Bron: L03 slide 57*
 
 
-### W07 · Datatypes *(meerdere antwoorden mogelijk)*
+### wooclap-q07 · Datatypes *(meerdere antwoorden mogelijk)*
 
 What are examples of unstructured data?
 
@@ -207,7 +207,7 @@ What are examples of unstructured data?
 *Bron: L01 slide 24–29*
 
 
-### W08 · Feature normalisatie *(meerdere antwoorden mogelijk)*
+### wooclap-q08 · Feature normalisatie *(meerdere antwoorden mogelijk)*
 
 What are feature normalisation techniques? (multiple answers)
 
@@ -232,7 +232,7 @@ What are feature normalisation techniques? (multiple answers)
 *Bron: L05 slide 49–50*
 
 
-### W09 · Visualisatie *(1 antwoord)*
+### wooclap-q09 · Visualisatie *(1 antwoord)*
 
 What do we see in the following image?
 
@@ -258,7 +258,7 @@ What do we see in the following image?
 *Bron: L01 slide 59–60*
 
 
-### W10 · Visualisatiemetaforen *(meerdere antwoorden mogelijk)*
+### wooclap-q10 · Visualisatiemetaforen *(meerdere antwoorden mogelijk)*
 
 Which of the following are visualisation metaphors?
 
@@ -283,7 +283,7 @@ Which of the following are visualisation metaphors?
 *Bron: L01 slide 66*
 
 
-### W11 · KPI's & dashboards *(1 antwoord)*
+### wooclap-q11 · KPI's & dashboards *(1 antwoord)*
 
 What is a KPI?
 
@@ -306,7 +306,7 @@ What is a KPI?
 *Bron: L01 slide 70*
 
 
-### W12 · Taakdefinitie *(1 antwoord)*
+### wooclap-q12 · Taakdefinitie *(1 antwoord)*
 
 What kind of task is the prediction of hand-written digits (the MNIST dataset: 28×28 grey-scale images of the digits 0 to 9)?
 
@@ -331,7 +331,7 @@ What kind of task is the prediction of hand-written digits (the MNIST dataset: 2
 *Bron: L02 slide 72–75*
 
 
-### W13 · Missing data *(1 antwoord)*
+### wooclap-q13 · Missing data *(1 antwoord)*
 
 What does MCAR mean?
 
@@ -354,7 +354,7 @@ What does MCAR mean?
 *Bron: L03 slide 5–8*
 
 
-### W14 · XAI *(1 antwoord)*
+### wooclap-q14 · XAI *(1 antwoord)*
 
 What distinguishes a global explanation method from a local explanation method in XAI?
 
@@ -377,7 +377,7 @@ What distinguishes a global explanation method from a local explanation method i
 *Bron: L04 slide 32*
 
 
-### W15 · Evaluatie regressie *(1 antwoord)*
+### wooclap-q15 · Evaluatie regressie *(1 antwoord)*
 
 Which of the following measures is NOT commonly used to evaluate regression models?
 
@@ -400,7 +400,7 @@ Which of the following measures is NOT commonly used to evaluate regression mode
 *Bron: L03 slide 37–39*
 
 
-### W16 · Ethiek & FACT *(1 antwoord)*
+### wooclap-q16 · Ethiek & FACT *(1 antwoord)*
 
 Which approach enhances the transparency of a machine learning model?
 
@@ -423,7 +423,7 @@ Which approach enhances the transparency of a machine learning model?
 *Bron: L04 slide 48–52*
 
 
-### W17 · Taakdefinitie *(1 antwoord)*
+### wooclap-q17 · Taakdefinitie *(1 antwoord)*
 
 What kind of task is the prediction of Spam versus No-Spam messages?
 
@@ -450,7 +450,7 @@ What kind of task is the prediction of Spam versus No-Spam messages?
 *Bron: L02 slide 72–73*
 
 
-### W18 · XAI *(1 antwoord)*
+### wooclap-q18 · XAI *(1 antwoord)*
 
 What is the key concept behind SHAP (SHapley Additive exPlanations)?
 
@@ -473,7 +473,7 @@ What is the key concept behind SHAP (SHapley Additive exPlanations)?
 *Bron: L04 slide 36–37*
 
 
-### W19 · XAI *(meerdere antwoorden mogelijk)*
+### wooclap-q19 · XAI *(meerdere antwoorden mogelijk)*
 
 Select which of the below are XAI methods
 
@@ -502,7 +502,7 @@ Select which of the below are XAI methods
 *Bron: L04 slide 32–42*
 
 
-### W20 · Visualisatie-valkuilen *(1 antwoord)*
+### wooclap-q20 · Visualisatie-valkuilen *(1 antwoord)*
 
 What can you see in this visualization?
 
@@ -528,7 +528,7 @@ What can you see in this visualization?
 *Bron: L02 slide 36–45*
 
 
-### W21 · Model learning *(1 antwoord)*
+### wooclap-q21 · Model learning *(1 antwoord)*
 
 Which of the below is an Example-based method for classification?
 
@@ -555,7 +555,7 @@ Which of the below is an Example-based method for classification?
 *Bron: L02 slide 77–80*
 
 
-### W22 · Model learning *(meerdere antwoorden mogelijk)*
+### wooclap-q22 · Model learning *(meerdere antwoorden mogelijk)*
 
 Which of the below are methods that assume the contiguity hypothesis? (Select all that apply)
 
@@ -582,7 +582,7 @@ Which of the below are methods that assume the contiguity hypothesis? (Select al
 *Bron: L02 slide 78–81*
 
 
-### W23 · Regressie *(1 antwoord)*
+### wooclap-q23 · Regressie *(1 antwoord)*
 
 What is a correct assumption underlying the usage of a Linear Regression model?
 
@@ -605,7 +605,7 @@ What is a correct assumption underlying the usage of a Linear Regression model?
 *Bron: L01 slide 39–40*
 
 
-### W24 · Onderzoeksparadigma's *(meerdere antwoorden mogelijk)*
+### wooclap-q24 · Onderzoeksparadigma's *(meerdere antwoorden mogelijk)*
 
 Which of the below is a research paradigm? Select all that apply.
 
@@ -628,7 +628,7 @@ Which of the below is a research paradigm? Select all that apply.
 *Bron: L01 slide 9–11*
 
 
-### W25 · Onderzoeksparadigma's *(1 antwoord)*
+### wooclap-q25 · Onderzoeksparadigma's *(1 antwoord)*
 
 What is a good example of Data-driven research?
 
@@ -651,7 +651,7 @@ What is a good example of Data-driven research?
 *Bron: L01 slide 10–11*
 
 
-### W26 · Data exploration *(1 antwoord)*
+### wooclap-q26 · Data exploration *(1 antwoord)*
 
 What kind of visualization technique can help in finding outliers?
 
@@ -674,7 +674,7 @@ What kind of visualization technique can help in finding outliers?
 *Bron: L01 slide 36–37*
 
 
-### W27 · Visualisatie *(1 antwoord)*
+### wooclap-q27 · Visualisatie *(1 antwoord)*
 
 What does a dendrogram show?
 
@@ -697,7 +697,7 @@ What does a dendrogram show?
 *Bron: L02 (visualisatietypes)*
 
 
-### W28 · Petri nets *(1 antwoord)*
+### wooclap-q28 · Petri nets *(1 antwoord)*
 
 In a Petri net diagram, what do transitions (squares) primarily represent?
 
@@ -720,7 +720,7 @@ In a Petri net diagram, what do transitions (squares) primarily represent?
 *Bron: L06 slide 55–58*
 
 
-### W29 · Petri nets *(1 antwoord)*
+### wooclap-q29 · Petri nets *(1 antwoord)*
 
 In a Petri net diagram, when is a transition enabled to fire?
 
@@ -748,7 +748,7 @@ In a Petri net diagram, when is a transition enabled to fire?
 *Bron: L06 slide 34–35*
 
 
-### W30 · Process discovery kwaliteit *(1 antwoord)*
+### wooclap-q30 · Process discovery kwaliteit *(1 antwoord)*
 
 In process discovery, which requirement relates to preventing underfitting by ensuring the discovered model does not allow for a significant amount of behavior completely unrelated to what was seen in the event log?
 
@@ -771,7 +771,7 @@ In process discovery, which requirement relates to preventing underfitting by en
 *Bron: L07 slide 58*
 
 
-### W31 · Process mining *(1 antwoord)*
+### wooclap-q31 · Process mining *(1 antwoord)*
 
 Which of the following is NOT one of the three main types of process mining?
 
@@ -794,7 +794,7 @@ Which of the following is NOT one of the three main types of process mining?
 *Bron: L06 slide 21*
 
 
-### W32 · Process mining *(1 antwoord)*
+### wooclap-q32 · Process mining *(1 antwoord)*
 
 What is the primary goal of Conformance Checking in process mining?
 
@@ -817,7 +817,7 @@ What is the primary goal of Conformance Checking in process mining?
 *Bron: L06 slide 21, L07 slide 25–26*
 
 
-### W33 · ML-paradigma's *(1 antwoord)*
+### wooclap-q33 · ML-paradigma's *(1 antwoord)*
 
 Which of the following is an example of supervised learning?
 
@@ -840,7 +840,7 @@ Which of the following is an example of supervised learning?
 *Bron: L04 slide 21, paper Jordan & Mitchell*
 
 
-### W34 · Evaluatie-opzet *(1 antwoord)*
+### wooclap-q34 · Evaluatie-opzet *(1 antwoord)*
 
 What is the main purpose of cross-validation in machine learning?
 
@@ -863,7 +863,7 @@ What is the main purpose of cross-validation in machine learning?
 *Bron: L03 slide 20–22, L04 slide 26*
 
 
-### W35 · Overfitting *(1 antwoord)*
+### wooclap-q35 · Overfitting *(1 antwoord)*
 
 What happens when a machine learning model is overfitted?
 
@@ -886,7 +886,7 @@ What happens when a machine learning model is overfitted?
 *Bron: L04 slide 25*
 
 
-### W36 · Dimensiereductie *(1 antwoord)*
+### wooclap-q36 · Dimensiereductie *(1 antwoord)*
 
 Which dimensionality reduction technique finds new orthogonal axes (principal components) that maximize the variance in the data?
 
@@ -909,7 +909,7 @@ Which dimensionality reduction technique finds new orthogonal axes (principal co
 *Bron: L05 slide 54–55*
 
 
-### W37 · Preprocessing *(1 antwoord)*
+### wooclap-q37 · Preprocessing *(1 antwoord)*
 
 Why is it important to split data into training and testing sets before applying preprocessing steps like scaling or imputation?
 
@@ -935,7 +935,7 @@ Why is it important to split data into training and testing sets before applying
 ## L01–L02 · Visual Analytics & Model Learning 1
 
 
-### N01 · Visualisatie-valkuilen *(1 antwoord)*
+### l02-visualisatie-valkuilen-01 · Visualisatie-valkuilen *(1 antwoord)*
 
 A news site shows this bar chart of customer satisfaction for two stores (Store A: 34, Store B: 36). What is the main problem?
 
@@ -961,7 +961,7 @@ A news site shows this bar chart of customer satisfaction for two stores (Store 
 *Bron: L02 slide 45–47 (Axis ranges)*
 
 
-### N02 · Visualisatie-valkuilen *(rekenvraag)*
+### l02-visualisatie-valkuilen-02 · Visualisatie-valkuilen *(rekenvraag)*
 
 An infographic compares oil production: country X produces twice as much as country Y. The designer draws X's barrel icon twice as tall AND twice as wide as Y's. By what factor is the visual area of X's icon larger than Y's?
 
@@ -990,7 +990,7 @@ An infographic compares oil production: country X produces twice as much as coun
 *Bron: L02 slide 45, 53–56 (2D bars and icons)*
 
 
-### N03 · Visualisatie-valkuilen *(meerdere antwoorden mogelijk)*
+### l02-visualisatie-valkuilen-03 · Visualisatie-valkuilen *(meerdere antwoorden mogelijk)*
 
 Which of the following design choices are misleading or make a chart hard to read correctly? (Select all that apply)
 
@@ -1015,7 +1015,7 @@ Which of the following design choices are misleading or make a chart hard to rea
 *Bron: L02 slide 29, 34, 48–51, 57–58, 63–64*
 
 
-### N04 · Simpson's paradox *(rekenvraag)*
+### l01-simpsons-paradox-01 · Simpson's paradox *(rekenvraag)*
 
 A hospital compares two treatments for kidney stones (successes / patients). Which conclusion is correct?
 
@@ -1052,7 +1052,7 @@ A wint in beide groepen, B wint in totaal → **Simpson's paradox**.
 *Bron: L01 slide 61*
 
 
-### N05 · Grafiekkeuze *(meerdere antwoorden mogelijk)*
+### l02-grafiekkeuze-01 · Grafiekkeuze *(meerdere antwoorden mogelijk)*
 
 Which pairings of analysis goal and chart type are appropriate? (Select all that apply)
 
@@ -1079,7 +1079,7 @@ Which pairings of analysis goal and chart type are appropriate? (Select all that
 *Bron: L02 slide 10–33*
 
 
-### N06 · KPI's & dashboards *(1 antwoord)*
+### l01-kpis-dashboards-01 · KPI's & dashboards *(1 antwoord)*
 
 Which KPI is formulated according to SMART (Specific, Measurable, Acceptable, Realistic, Time-sensitive)?
 
@@ -1102,7 +1102,7 @@ Which KPI is formulated according to SMART (Specific, Measurable, Acceptable, Re
 *Bron: L01 slide 70–71*
 
 
-### N07 · kNN *(rekenvraag)*
+### l02-knn-01 · kNN *(rekenvraag)*
 
 A new customer must be classified as 'churn' or 'stay'. Its 5 nearest training points are: d = 1.0 churn, d = 1.5 stay, d = 2.0 stay, d = 2.5 churn, d = 3.0 churn. What does 3-NN predict, and what kind of method is kNN?
 
@@ -1131,7 +1131,7 @@ A new customer must be classified as 'churn' or 'stay'. Its 5 nearest training p
 *Bron: L02 slide 79–80*
 
 
-### N08 · SVM *(meerdere antwoorden mogelijk)*
+### l02-svm-01 · SVM *(meerdere antwoorden mogelijk)*
 
 Which statements about Support Vector Machines are correct? (Select all that apply)
 
@@ -1156,7 +1156,7 @@ Which statements about Support Vector Machines are correct? (Select all that app
 *Bron: L02 slide 81–84*
 
 
-### N09 · SVM *(rekenvraag)*
+### l02-svm-02 · SVM *(rekenvraag)*
 
 Class A points lie inside a circle around the origin, class B points outside it. Using the kernel trick from the lecture, an extra dimension z = x² + y² is added and the SVM learns the boundary z = 9. How is the point (2, 2) classified?
 
@@ -1184,7 +1184,7 @@ Class A points lie inside a circle around the origin, class B points outside it.
 *Bron: L02 slide 82–84*
 
 
-### N10 · Neurale netwerken *(rekenvraag)*
+### l01-neurale-netwerken-01 · Neurale netwerken *(rekenvraag)*
 
 A single neural unit has input x = (1, 2), weights w = (0.5, −1) and bias b = 1. What is z, and what is the output with a ReLU and with a sigmoid activation?
 
@@ -1213,7 +1213,7 @@ A single neural unit has input x = (1, 2), weights w = (0.5, −1) and bias b = 
 *Bron: L01 slide 41–42, L02 slide 86–87*
 
 
-### N11 · Neurale netwerken *(rekenvraag)*
+### l02-neurale-netwerken-01 · Neurale netwerken *(rekenvraag)*
 
 The XOR network from the lecture uses ReLU units: h₁ = ReLU(x₁ + x₂ + 0), h₂ = ReLU(x₁ + x₂ − 1), and output y = 1·h₁ − 2·h₂ + 0. What are the hidden vector h and the output y for the input [1, 1], and why is the hidden layer needed?
 
@@ -1243,7 +1243,7 @@ The XOR network from the lecture uses ReLU units: h₁ = ReLU(x₁ + x₂ + 0), 
 *Bron: L02 slide 88–92*
 
 
-### N12 · Neurale netwerken *(rekenvraag)*
+### l02-neurale-netwerken-02 · Neurale netwerken *(rekenvraag)*
 
 The output layer of a 3-class network produces the scores z = [3, 1, 0]. What is the softmax probability of the first class?
 
@@ -1272,7 +1272,7 @@ The output layer of a 3-class network produces the scores z = [3, 1, 0]. What is
 *Bron: L02 slide 94*
 
 
-### N13 · Neurale netwerken *(1 antwoord)*
+### l02-neurale-netwerken-03 · Neurale netwerken *(1 antwoord)*
 
 How is a feedforward neural network trained in a supervised setting?
 
@@ -1295,7 +1295,7 @@ How is a feedforward neural network trained in a supervised setting?
 *Bron: L02 slide 93–97*
 
 
-### N84 · Data science stappen *(1 antwoord)*
+### l01-data-science-stappen-01 · Data science stappen *(1 antwoord)*
 
 What is the correct order of the six steps to set up and execute an experiment in data science, according to the lecture?
 
@@ -1318,7 +1318,7 @@ What is the correct order of the six steps to set up and execute an experiment i
 *Bron: L01 slide 17*
 
 
-### N85 · Data challenges *(meerdere antwoorden mogelijk)*
+### l01-data-challenges-01 · Data challenges *(meerdere antwoorden mogelijk)*
 
 Which of the following are data challenges mentioned in the lecture? (Select all that apply)
 
@@ -1345,7 +1345,7 @@ Which of the following are data challenges mentioned in the lecture? (Select all
 *Bron: L01 slide 12–15*
 
 
-### N86 · Taakdefinitie *(1 antwoord)*
+### l01-taakdefinitie-01 · Taakdefinitie *(1 antwoord)*
 
 YoungCapital has 711 vacancies with on average 62 candidates each, 37 features per candidate and a binary label 'invited: yes/no'. The goal is to rank the candidates within each vacancy. How does the lecture tackle this task?
 
@@ -1368,7 +1368,7 @@ YoungCapital has 711 vacancies with on average 62 candidates each, 37 features p
 *Bron: L01 slide 21–22*
 
 
-### N87 · Datatypes *(meerdere antwoorden mogelijk)*
+### l01-datatypes-01 · Datatypes *(meerdere antwoorden mogelijk)*
 
 Which of the following are examples of semi-structured data according to the lecture? (Select all that apply)
 
@@ -1395,7 +1395,7 @@ Which of the following are examples of semi-structured data according to the lec
 *Bron: L01 slide 24–26*
 
 
-### N88 · Logistische regressie *(rekenvraag)*
+### l01-logistische-regressie-01 · Logistische regressie *(rekenvraag)*
 
 A logistic regression model has learned w = (2, −1) and b = −0.5. For a test instance x = (1, 1), what are σ(z) and the predicted class (decision boundary 0.5)?
 
@@ -1424,7 +1424,7 @@ A logistic regression model has learned w = (2, −1) and b = −0.5. For a test
 *Bron: L01 slide 41–42*
 
 
-### N89 · Visual analytics *(1 antwoord)*
+### l01-visual-analytics-01 · Visual analytics *(1 antwoord)*
 
 Visual analytics is described as knowledge discovery (DIKW) based on visualisation. What is the order of the DIKW pyramid, from bottom to top?
 
@@ -1447,7 +1447,7 @@ Visual analytics is described as knowledge discovery (DIKW) based on visualisati
 *Bron: L01 slide 52, L02 slide 5*
 
 
-### N90 · KPI's & dashboards *(1 antwoord)*
+### l01-kpis-dashboards-02 · KPI's & dashboards *(1 antwoord)*
 
 What is meant by 'codeless reporting' in the context of dashboards?
 
@@ -1470,7 +1470,7 @@ What is meant by 'codeless reporting' in the context of dashboards?
 *Bron: L01 slide 69*
 
 
-### N91 · Modelfamilies *(meerdere antwoorden mogelijk)*
+### l02-modelfamilies-01 · Modelfamilies *(meerdere antwoorden mogelijk)*
 
 Which pairings of model family and example are correct according to the lecture? (Select all that apply)
 
@@ -1497,7 +1497,7 @@ Which pairings of model family and example are correct according to the lecture?
 *Bron: L02 slide 77*
 
 
-### N92 · Toegankelijkheid *(1 antwoord)*
+### l02-toegankelijkheid-01 · Toegankelijkheid *(1 antwoord)*
 
 Which advice about accessibility of visualisations is given in the lecture?
 
@@ -1520,7 +1520,7 @@ Which advice about accessibility of visualisations is given in the lecture?
 *Bron: L02 slide 34*
 
 
-### N93 · Grafiekkeuze *(meerdere antwoorden mogelijk)*
+### l02-grafiekkeuze-02 · Grafiekkeuze *(meerdere antwoorden mogelijk)*
 
 Which statements about specific chart types are correct according to the lecture? (Select all that apply)
 
@@ -1547,7 +1547,7 @@ Which statements about specific chart types are correct according to the lecture
 *Bron: L02 slide 15–16, 19*
 
 
-### N94 · kNN *(1 antwoord)*
+### l02-knn-02 · kNN *(1 antwoord)*
 
 The lecture shows a Voronoi tessellation of the training points for 1NN classification. What does it show?
 
@@ -1570,7 +1570,7 @@ The lecture shows a Voronoi tessellation of the training points for 1NN classifi
 *Bron: L02 slide 79–80*
 
 
-### N95 · Neurale netwerken *(rekenvraag)*
+### l02-neurale-netwerken-04 · Neurale netwerken *(rekenvraag)*
 
 A single neuron with a step activation outputs 1 if w₁x₁ + w₂x₂ + b > 0 and 0 otherwise. With w₁ = w₂ = 1, which logical function does it compute for b = −1, and which for b = 0 (inputs x₁, x₂ ∈ {0, 1})?
 
@@ -1604,10 +1604,106 @@ b = −1 → **AND**, b = 0 → **OR**
 *Bron: L02 slide 88–89*
 
 
+### datatoviz-01 · Data-to-Viz caveats *(1 antwoord)*
+
+Two groups have almost identical boxplots. Group A has 8 observations; group B has 800 observations with two clear peaks. What does the boxplot hide, and what is a better choice?
+
+
+- ▫️ **A.** Nothing; a boxplot shows the full distribution, including the number of observations  
+  *Fout: een boxplot toont alleen kwartielen en whiskers, niet de vorm of n.*
+- ▫️ **B.** Only the outliers; remove them first and the boxplot becomes reliable  
+  *Fout: outliers weghalen verbergt nog meer informatie en lost het echte probleem niet op.*
+- ▫️ **C.** Only the mean; replace the median line by the mean to fix it  
+  *Fout: het gemiddelde toevoegen laat de twee pieken nog steeds niet zien.*
+- ✅ **D.** The sample size and the shape (two peaks) of the distribution; add jittered points or use a violin plot  
+  *Goed: n en bimodaliteit zijn onzichtbaar in een boxplot; jitter of een violin plot laat ze zien.*
+
+**Antwoord:** D
+
+**Uitleg:** Een boxplot vat elke groep samen in vijf getallen, waardoor je niet ziet hoeveel waarnemingen erachter zitten en of de verdeling meerdere pieken heeft. Data-to-Viz raadt aan om de individuele punten (jitter) toe te voegen of een violin plot te gebruiken. Het gemiddelde of het weghalen van outliers lost die verborgen vorm en steekproefgrootte niet op.
+
+**Simpel gezegd:** Twee klassen met dezelfde boxplot voor cijfers: in de ene klas haalde iedereen een 6 of 7, in de andere de helft een 3 en de helft een 9. De boxplot ziet er gelijk uit, de klassen totaal niet.
+
+*Bron: L02 slide 67: data-to-viz.com/caveats*
+
+
+### datatoviz-02 · Data-to-Viz caveats *(1 antwoord)*
+
+In a bubble chart, country X has twice the value of country Y. How should X's bubble be drawn so that the chart is not misleading?
+
+
+- ▫️ **A.** Diameter twice as large, because the diameter is what readers measure  
+  *Fout: diameter ×2 is hetzelfde als straal ×2 en geeft ook oppervlakte ×4.*
+- ▫️ **B.** Radius twice as large, so the area becomes four times larger  
+  *Fout: straal ×2 geeft oppervlakte ×4, dus een overdreven verschil.*
+- ✅ **C.** Area twice as large, so the radius is √2 ≈ 1.41 times larger  
+  *Goed: oppervlakte ×2 betekent straal ×√2, en dan is de vergelijking eerlijk.*
+- ▫️ **D.** Volume twice as large, by drawing the bubbles as 3D spheres  
+  *Fout: 3D-volume is nog moeilijker te schatten en vergroot de vertekening.*
+
+**Antwoord:** C
+
+**Uitleg:** Lezers vergelijken bubbels op hun oppervlakte. Schaal je de straal mee met de waarde, dan groeit de oppervlakte kwadratisch en lijkt een verdubbeling een verviervoudiging. Daarom schaal je de oppervlakte, wat betekent dat de straal met de wortel van de factor groeit (√2 ≈ 1.41). Diameter is hetzelfde probleem als straal, en 3D maakt het nog erger.
+
+**Simpel gezegd:** Een pizza van 30 cm is niet 'twee keer zo groot' als een van 15 cm, maar vier keer. Wil je een eerlijke 'dubbele' bubbel, dan wordt de straal maar ongeveer 1,4 keer zo groot.
+
+*Bron: L02 slide 53–56; data-to-viz.com/caveats*
+
+
+### datatoviz-03 · Data-to-Viz caveats *(meerdere antwoorden mogelijk)*
+
+Which of these are visualisation caveats described on data-to-viz.com? (Select all that apply)
+
+
+- ✅ **A.** Radar charts depend strongly on the order of the axes and are hard to compare  
+  *Goed: de volgorde van de assen verandert de hele vorm van een radar chart.*
+- ✅ **B.** A bar chart with error bars hides the underlying distribution of the data  
+  *Goed: error bars op staven verbergen hoe de data echt verdeeld zijn.*
+- ✅ **C.** Dual y-axes let you suggest almost any relationship by choosing the two scales  
+  *Goed: met twee vrij gekozen schalen kun je lijnen elk gewenst verband laten tonen.*
+- ▫️ **D.** A truncated y-axis is always fine for bar charts, as long as it is labelled  
+  *Fout: bij staven is een afgekapte as misleidend, ook als hij gelabeld is.*
+- ✅ **E.** A spaghetti chart with too many lines is unreadable; highlight one group instead  
+  *Goed: te veel lijnen maken een spaghetti-grafiek; markeer één groep.*
+- ▫️ **F.** A pie chart is the best choice when you compare many similar categories  
+  *Fout: hoeken zijn slecht te vergelijken, dus taarten zijn ongeschikt voor veel categorieën.*
+
+**Antwoord:** A, B, C, E
+
+**Uitleg:** Data-to-Viz waarschuwt voor dubbele y-assen (met twee schalen kun je elk gewenst verband suggereren), staafdiagrammen met error bars (verbergen de verdeling; toon de punten), spaghetti-grafieken (te veel lijnen; markeer er één) en radar charts (asvolgorde bepaalt de vorm). Taartdiagrammen zijn juist slecht voor veel vergelijkbare categorieën, en bij staven moet de as bij nul beginnen.
+
+**Simpel gezegd:** Met twee y-assen kun je 'ijsverkoop' en 'haaienaanvallen' precies over elkaar leggen, zodat het lijkt alsof ze elkaar veroorzaken. Dat is precies het trucje waar Data-to-Viz voor waarschuwt.
+
+*Bron: L02 slide 15, 45–47, 67; data-to-viz.com/caveats*
+
+
+### datatoviz-04 · Data-to-Viz caveats *(1 antwoord)*
+
+Stock P rises from €10 to €20 and stock Q from €100 to €200 in the same period. How do the two rises look on a logarithmic y-axis?
+
+
+- ▫️ **A.** P rises more steeply, because it starts from a lower value  
+  *Fout: de startwaarde maakt niet uit; beide stijgen met dezelfde factor 2.*
+- ▫️ **B.** Q rises ten times as steeply, because its absolute increase is ten times larger  
+  *Fout: dat geldt op een lineaire as; een log-schaal kijkt naar verhoudingen.*
+- ✅ **C.** Equally steep, because both are a +100% change and a log scale shows relative change  
+  *Goed: beide verdubbelen, en een log-schaal toont gelijke verhoudingen als gelijke afstanden.*
+- ▫️ **D.** Both lines are flat, because a log scale removes all trends  
+  *Fout: een log-schaal haalt trends niet weg, hij zet ze om naar relatieve verandering.*
+
+**Antwoord:** C
+
+**Uitleg:** Op een logaritmische as is de afstand tussen 10 en 20 gelijk aan die tussen 100 en 200, want log(20) − log(10) = log(200) − log(100) = log(2). Gelijke procentuele veranderingen zien er dus even steil uit. Op een lineaire as lijkt Q tien keer zo hard te stijgen, wat misleidt als je in procenten wilt vergelijken; dat is waarom Data-to-Viz voor procentuele veranderingen een log-schaal aanraadt.
+
+**Simpel gezegd:** Je salaris gaat van €1.000 naar €2.000 en dat van een CEO van €100.000 naar €200.000. Op een log-schaal is dat dezelfde sprong: allebei verdubbeld.
+
+*Bron: L02 slide 67: data-to-viz.com/caveats*
+
+
 ## L03 · Missing Data, Evaluation & Data Collection
 
 
-### N14 · Missing data *(1 antwoord)*
+### l03-missing-data-01 · Missing data *(1 antwoord)*
 
 In an online salary survey, people with very high incomes skip the income question much more often than others. Which type of missing data is this?
 
@@ -1630,7 +1726,7 @@ In an online salary survey, people with very high incomes skip the income questi
 *Bron: L03 slide 5–8*
 
 
-### N15 · Missing data *(1 antwoord)*
+### l03-missing-data-02 · Missing data *(1 antwoord)*
 
 Classify these three cases: (1) a lab robot loses 2% of the samples because of random power glitches; (2) in a survey on harassment at work, men and women respond at different rates, but within each gender the response does not depend on the answer; (3) patients drop out of a study because of severe side effects that are not measured.
 
@@ -1653,7 +1749,7 @@ Classify these three cases: (1) a lab robot loses 2% of the samples because of r
 *Bron: L03 slide 6–8*
 
 
-### N16 · Missing data *(1 antwoord)*
+### l03-missing-data-03 · Missing data *(1 antwoord)*
 
 In a longitudinal study, a participant who drops out in month 3 has missing values for month 3 and all later months, and never returns. Which missing value pattern is this?
 
@@ -1676,7 +1772,7 @@ In a longitudinal study, a participant who drops out in month 3 has missing valu
 *Bron: L03 slide 9*
 
 
-### N17 · Imputatie *(meerdere antwoorden mogelijk)*
+### l03-imputatie-01 · Imputatie *(meerdere antwoorden mogelijk)*
 
 Which statements about imputation methods are correct? (Select all that apply)
 
@@ -1703,7 +1799,7 @@ Which statements about imputation methods are correct? (Select all that apply)
 *Bron: L03 slide 10–14*
 
 
-### N18 · Hyperparameter tuning *(1 antwoord)*
+### l03-hyperparameter-tuning-01 · Hyperparameter tuning *(1 antwoord)*
 
 Which hyperparameter tuning approach builds a model of the objective from earlier evaluations and samples the next setting where the expected improvement is highest?
 
@@ -1726,7 +1822,7 @@ Which hyperparameter tuning approach builds a model of the objective from earlie
 *Bron: L03 slide 23–25*
 
 
-### N19 · Confusion matrix *(rekenvraag)*
+### l03-confusion-matrix-01 · Confusion matrix *(rekenvraag)*
 
 A fraud detector is tested on 1,000 transactions. What is the F1-score for the fraud class?
 
@@ -1760,7 +1856,7 @@ A fraud detector is tested on 1,000 transactions. What is the F1-score for the f
 *Bron: L03 slide 29–34*
 
 
-### N20 · Confusion matrix *(rekenvraag)*
+### l03-confusion-matrix-02 · Confusion matrix *(rekenvraag)*
 
 A spam filter gives the confusion matrix below. What is the precision for the no spam class?
 
@@ -1794,7 +1890,7 @@ A spam filter gives the confusion matrix below. What is the precision for the no
 *Bron: L03 slide 30–33*
 
 
-### N21 · Confusion matrix *(rekenvraag)*
+### l04-confusion-matrix-01 · Confusion matrix *(rekenvraag)*
 
 For the 3-class confusion matrix below (rows = predicted, columns = actual), what is the recall of class B?
 
@@ -1829,7 +1925,7 @@ For the 3-class confusion matrix below (rows = predicted, columns = actual), wha
 *Bron: L04 slide 11–13*
 
 
-### N22 · Class imbalance *(rekenvraag)*
+### l03-class-imbalance-01 · Class imbalance *(rekenvraag)*
 
 Using the same fraud data (40 real frauds among 1,000 transactions), a dummy model always predicts 'no fraud'. What are its accuracy and its recall for the fraud class?
 
@@ -1858,7 +1954,7 @@ Using the same fraud data (40 real frauds among 1,000 transactions), a dummy mod
 *Bron: L03 slide 27*
 
 
-### N23 · Ranking-evaluatie *(rekenvraag)*
+### l03-ranking-evaluatie-01 · Ranking-evaluatie *(rekenvraag)*
 
 A product search engine is evaluated on 5 queries. Each query has exactly one correct product, which appears at rank 1, 3, 2, not in the top 5, and 1. What are accuracy@1 and success@3?
 
@@ -1886,7 +1982,7 @@ A product search engine is evaluated on 5 queries. Each query has exactly one co
 *Bron: L03 slide 44–46*
 
 
-### N24 · Ranking-evaluatie *(rekenvraag)*
+### l03-ranking-evaluatie-02 · Ranking-evaluatie *(rekenvraag)*
 
 For the same 5 queries (correct answer at rank 1, 3, 2, not found, 1), what is the Mean Reciprocal Rank (MRR)?
 
@@ -1915,7 +2011,7 @@ For the same 5 queries (correct answer at rank 1, 3, 2, not found, 1), what is t
 *Bron: L03 slide 47–49*
 
 
-### N25 · Dataverzameling *(1 antwoord)*
+### l03-dataverzameling-01 · Dataverzameling *(1 antwoord)*
 
 A company wants to train a classifier for 'attractive product photo' and uses Instagram likes as labels. According to the lecture, what are the typical advantages and disadvantages of such labelled user-generated content?
 
@@ -1938,7 +2034,7 @@ A company wants to train a classifier for 'attractive product photo' and uses In
 *Bron: L03 slide 56–59*
 
 
-### N26 · Cohen's Kappa *(rekenvraag)*
+### l03-cohens-kappa-01 · Cohen's Kappa *(rekenvraag)*
 
 Two annotators labelled the same 100 items. What is Cohen's kappa, and how is it interpreted?
 
@@ -1973,7 +2069,7 @@ Two annotators labelled the same 100 items. What is Cohen's kappa, and how is it
 *Bron: L03 slide 65–72*
 
 
-### N27 · Cohen's Kappa *(rekenvraag)*
+### l03-cohens-kappa-02 · Cohen's Kappa *(rekenvraag)*
 
 Two annotators label 100 e-mails and agree on 80% of them. What are the chance agreement Pr(e) and κ, and why is κ much lower than 80%?
 
@@ -2008,7 +2104,7 @@ Two annotators label 100 e-mails and agree on 80% of them. What are the chance a
 *Bron: L03 slide 66–72*
 
 
-### N96 · Evaluatie regressie *(rekenvraag)*
+### l03-evaluatie-regressie-01 · Evaluatie regressie *(rekenvraag)*
 
 A regression model predicts ŷ = [2, 5, 4, 7] for true values y = [3, 5, 2, 7]. What are the MSE and the RMSE?
 
@@ -2038,7 +2134,7 @@ A regression model predicts ŷ = [2, 5, 4, 7] for true values y = [3, 5, 2, 7]. 
 *Bron: L03 slide 39, L04 slide 7*
 
 
-### N100 · Cohen's Kappa *(rekenvraag)*
+### l03-cohens-kappa-03 · Cohen's Kappa *(rekenvraag)*
 
 Two annotators label 100 items with the table below. What is κ, and how is it interpreted?
 
@@ -2072,7 +2168,7 @@ Two annotators label 100 items with the table below. What is κ, and how is it i
 *Bron: L03 slide 69–70*
 
 
-### N101 · Cohen's Kappa *(meerdere antwoorden mogelijk)*
+### l03-cohens-kappa-04 · Cohen's Kappa *(meerdere antwoorden mogelijk)*
 
 Which statements about Cohen's kappa are correct? (Select all that apply)
 
@@ -2102,7 +2198,7 @@ Which statements about Cohen's kappa are correct? (Select all that apply)
 ## L04 · Statistical Concepts, XAI & Ethics
 
 
-### N28 · Class imbalance *(1 antwoord)*
+### l04-class-imbalance-01 · Class imbalance *(1 antwoord)*
 
 How does SMOTE handle class imbalance?
 
@@ -2125,7 +2221,7 @@ How does SMOTE handle class imbalance?
 *Bron: L04 slide 19*
 
 
-### N29 · Hyperparameters *(meerdere antwoorden mogelijk)*
+### l04-hyperparameters-01 · Hyperparameters *(meerdere antwoorden mogelijk)*
 
 Which of the following are hyperparameters (chosen before training) rather than model parameters (learned from the data)? (Select all that apply)
 
@@ -2152,7 +2248,7 @@ Which of the following are hyperparameters (chosen before training) rather than 
 *Bron: L04 slide 22–23*
 
 
-### N30 · ML-valkuilen *(1 antwoord)*
+### l04-ml-valkuilen-01 · ML-valkuilen *(1 antwoord)*
 
 A team spends two weeks tuning a deep neural network and reports that it beats logistic regression by 8 points. The logistic regression was run once with default settings. Which machine-learning trap is this?
 
@@ -2175,7 +2271,7 @@ A team spends two weeks tuning a deep neural network and reports that it beats l
 *Bron: L04 slide 23*
 
 
-### N31 · ML-valkuilen *(1 antwoord)*
+### l03-ml-valkuilen-01 · ML-valkuilen *(1 antwoord)*
 
 A student tries 50 hyperparameter settings, picks the one with the best score on the test set, and reports that score as the final performance. What is wrong, and what should be done instead?
 
@@ -2198,7 +2294,7 @@ A student tries 50 hyperparameter settings, picks the one with the best score on
 *Bron: L03 slide 22, L04 slide 23*
 
 
-### N32 · Cross-validation *(rekenvraag)*
+### l03-cross-validation-01 · Cross-validation *(rekenvraag)*
 
 You have 1,000 labelled instances and use 10-fold cross-validation. How many instances are used for training in each fold, and how many models would leave-one-out cross-validation train?
 
@@ -2227,7 +2323,7 @@ You have 1,000 labelled instances and use 10-fold cross-validation. How many ins
 *Bron: L03 slide 21, L04 slide 26–27*
 
 
-### N33 · XAI *(1 antwoord)*
+### l04-xai-01 · XAI *(1 antwoord)*
 
 How is Grad-CAM, which highlights the image regions a CNN used for its prediction, best classified?
 
@@ -2250,7 +2346,7 @@ How is Grad-CAM, which highlights the image regions a CNN used for its predictio
 *Bron: L04 slide 32, 41–42*
 
 
-### N34 · XAI *(1 antwoord)*
+### l04-xai-02 · XAI *(1 antwoord)*
 
 How does LIME explain a single prediction of a black-box model?
 
@@ -2273,7 +2369,7 @@ How does LIME explain a single prediction of a black-box model?
 *Bron: L04 slide 33–35, 52*
 
 
-### N35 · Ethiek & FACT *(1 antwoord)*
+### l04-ethiek-fact-01 · Ethiek & FACT *(1 antwoord)*
 
 Match each problem to the FACT principle that is violated: (1) a bank rejects a loan and cannot tell the customer why; (2) a hiring model uses postcode as a proxy for ethnicity and rejects one group more often; (3) a hospital dataset with patient names is shared openly.
 
@@ -2296,7 +2392,7 @@ Match each problem to the FACT principle that is violated: (1) a bank rejects a 
 *Bron: L04 slide 45–50*
 
 
-### N36 · Regelgeving *(1 antwoord)*
+### l04-regelgeving-01 · Regelgeving *(1 antwoord)*
 
 Which statement about regulation is correct according to the lecture?
 
@@ -2319,7 +2415,7 @@ Which statement about regulation is correct according to the lecture?
 *Bron: L04 slide 30, 50–51, 55–56*
 
 
-### N37 · XAI *(rekenvraag)*
+### l04-xai-03 · XAI *(rekenvraag)*
 
 A house-price model has an average prediction (base value) of €300,000. For one house, SHAP gives: living area +€45,000, age −€20,000, distance to the centre −€10,000, garden +€5,000. What is the model's prediction for this house?
 
@@ -2347,7 +2443,7 @@ A house-price model has an average prediction (base value) of €300,000. For on
 *Bron: L04 slide 36–40*
 
 
-### N97 · Evaluatie clustering *(1 antwoord)*
+### l04-evaluatie-clustering-01 · Evaluatie clustering *(1 antwoord)*
 
 Clustering is harder to evaluate than classification. Which measure does the lecture give as an example, and what does it express?
 
@@ -2370,7 +2466,7 @@ Clustering is harder to evaluate than classification. Which measure does the lec
 *Bron: L04 slide 8*
 
 
-### N98 · Cross-validation *(1 antwoord)*
+### l04-cross-validation-01 · Cross-validation *(1 antwoord)*
 
 When is leave-one-out cross-validation (LOOCV) a sensible choice, and what is its main drawback?
 
@@ -2393,7 +2489,7 @@ When is leave-one-out cross-validation (LOOCV) a sensible choice, and what is it
 *Bron: L04 slide 26*
 
 
-### N99 · ML-concepten *(1 antwoord)*
+### l03-ml-concepten-01 · ML-concepten *(1 antwoord)*
 
 What do 'CASH' and 'transfer learning' mean in the lecture?
 
@@ -2416,7 +2512,7 @@ What do 'CASH' and 'transfer learning' mean in the lecture?
 *Bron: L03 slide 23, L04 slide 21*
 
 
-### N102 · XAI *(meerdere antwoorden mogelijk)*
+### l04-xai-04 · XAI *(meerdere antwoorden mogelijk)*
 
 Which are the four typical use cases of XAI listed in the lecture? (Select all that apply)
 
@@ -2443,7 +2539,7 @@ Which are the four typical use cases of XAI listed in the lecture? (Select all t
 *Bron: L04 slide 31*
 
 
-### N103 · XAI *(meerdere antwoorden mogelijk)*
+### l04-xai-05 · XAI *(meerdere antwoorden mogelijk)*
 
 The XAI slide shows a diagram of properties that together lead to trustworthiness. Which of these are in that diagram? (Select all that apply)
 
@@ -2472,7 +2568,7 @@ The XAI slide shows a diagram of properties that together lead to trustworthines
 *Bron: L04 slide 30*
 
 
-### N104 · Rapportage *(meerdere antwoorden mogelijk)*
+### l04-rapportage-01 · Rapportage *(meerdere antwoorden mogelijk)*
 
 Which reporting guidelines for results are given in the lecture? (Select all that apply)
 
@@ -2499,10 +2595,296 @@ Which reporting guidelines for results are given in the lecture? (Select all tha
 *Bron: L04 slide 15*
 
 
+### molnar-ch3-01 · Interpretability (Molnar H3) *(1 antwoord)*
+
+According to Molnar (Interpretable Machine Learning, ch. 3), interpretability is not a goal in itself but serves three goals. Which three?
+
+
+- ✅ **A.** Improving the model (including control), justifying the model and its predictions, and discovering insights  
+  *Goed: improve (incl. control), justify en discover insights zijn de drie doelen.*
+- ▫️ **B.** Fairness, accountability and confidentiality of the data that was used  
+  *Fout: dit lijkt op FACT (responsible data science), niet op Molnars drie doelen.*
+- ▫️ **C.** Raising test accuracy, shortening training time, and compressing the size of the model  
+  *Fout: dit zijn prestatiedoelen van het model, geen doelen van uitleggen.*
+- ▫️ **D.** Cleaning the data, choosing hyperparameters, and visualising the learned features  
+  *Fout: dit zijn preprocessing- en tuningstappen, geen doelen van interpreteerbaarheid.*
+
+**Antwoord:** A
+
+**Uitleg:** Molnar baseert zich op Adadi & Berrada (2018): interpreteerbaarheid dient om het model te verbeteren (debuggen, shortcuts vinden; 'control' valt hieronder), om het model en zijn voorspellingen te rechtvaardigen tegenover anderen, en om nieuwe inzichten over de data of het domein te ontdekken. Accuracy of trainingstijd verbeteren is geen doel van interpreteerbaarheid zelf, en optie B lijkt op FACT, wat een ander kader is.
+
+**Simpel gezegd:** Een garage legt uit wat er mis was met je auto om (1) de reparatie te verbeteren, (2) de rekening te rechtvaardigen, en (3) jou iets te leren over je auto. Zo dient uitleg bij AI ook verbeteren, rechtvaardigen en ontdekken.
+
+*Bron: L04 slide 59 (homework: Molnar ch. 3)*
+
+
+### molnar-ch3-02 · Interpretability (Molnar H3) *(1 antwoord)*
+
+A husky-versus-wolf image classifier reaches a high test accuracy, but LIME shows it mainly uses the snow in the background. What is this an example of?
+
+
+- ▫️ **A.** Class imbalance: there were many more husky images than wolf images  
+  *Fout: het probleem is een misleidend achtergrondkenmerk, niet een scheve klasseverdeling.*
+- ▫️ **B.** Data leakage: test images were accidentally used to train the model  
+  *Fout: er is geen aanwijzing dat testdata in de training zat; de testset bevat gewoon dezelfde shortcut.*
+- ✅ **C.** A Clever Hans predictor: the model learned a non-causal shortcut that the test metrics do not reveal  
+  *Goed: het model leerde 'sneeuw = wolf', een shortcut die de testscore niet verraadt.*
+- ▫️ **D.** The Rashomon effect: several equally accurate models use different features  
+  *Fout: het Rashomon-effect gaat over meerdere even goede modellen met verschillende features, niet over één shortcut.*
+
+**Antwoord:** C
+
+**Uitleg:** Een Clever Hans-predictor (naar het 'rekenende' paard dat eigenlijk op zijn baasje lette) gebruikt een shortcut die niets met de taak te maken heeft, zoals sneeuw voor 'wolf'. Omdat de testset dezelfde shortcut bevat, dalen de testscores niet en kunnen ze zelfs stijgen: de performance paradox. Alleen een uitlegmethode zoals LIME maakt dit zichtbaar; het is dus een reden om te 'improve' via interpretability.
+
+**Simpel gezegd:** Het paard Clever Hans leek te kunnen rekenen, maar stampte gewoon tot zijn baasje onbewust knikte. Een AI die wolven 'herkent' aan sneeuw doet hetzelfde: het juiste antwoord om de verkeerde reden.
+
+*Bron: Molnar ch. 3; Ribeiro et al. (2016)*
+
+
+### molnar-ch3-03 · Interpretability (Molnar H3) *(1 antwoord)*
+
+In a pneumonia study (Caruana et al., 2015) an accurate model predicted that patients with asthma have a LOWER risk of dying. What explains this, and what does it show?
+
+
+- ✅ **A.** Asthma patients were sent to intensive care and treated aggressively, so the treatment was a missing feature; an accurate model can still give dangerous advice  
+  *Goed: de behandeling ontbrak als feature, waardoor een schijnverband ontstond dat gevaarlijk advies oplevert.*
+- ▫️ **B.** The model overfitted on noisy labels, which is why it performed badly on the test set  
+  *Fout: het model scoorde juist goed op de testset; het probleem zit in het geleerde verband.*
+- ▫️ **C.** Asthma genuinely protects the lungs against pneumonia, so the model learned a true causal effect  
+  *Fout: astma beschermt niet; het lage risico kwam door de intensievere behandeling.*
+- ▫️ **D.** There were too few asthma patients in the data, so the model could not learn anything about them  
+  *Fout: het model leerde wel iets, alleen een verband dat door de behandeling verklaard wordt.*
+
+**Antwoord:** A
+
+**Uitleg:** In de data hadden astmapatiënten een lager sterfterisico omdat artsen hen direct agressiever behandelden; die behandeling zat niet in de features. Het model was accuraat op de testdata (performance paradox), maar zou astmapatiënten naar huis sturen. Dit is Molnars kernvoorbeeld waarom je een model moet kunnen rechtvaardigen en verbeteren: hoge accuracy is geen garantie voor veilige beslissingen.
+
+**Simpel gezegd:** Patiënten in het ziekenhuis sterven vaker dan mensen thuis. Dat betekent niet dat het ziekenhuis gevaarlijk is: wie ziek is, gaat erheen. Een model ziet alleen het verband, niet de reden.
+
+*Bron: Molnar ch. 3; Caruana et al. (2015)*
+
+
+### molnar-ch3-04 · Interpretability (Molnar H3) *(1 antwoord)*
+
+In the stakeholder roles of Tomsett et al. (2018), a loan applicant who is rejected by a credit model and wants to contest the decision is a…
+
+
+- ✅ **A.** Decision subject, who needs an explanation to have recourse  
+  *Goed: de aanvrager wordt geraakt door de beslissing en heeft uitleg nodig voor recourse.*
+- ▫️ **B.** Data subject, whose personal data was used to train the model  
+  *Fout: data subjects zijn mensen wier data in de trainingsset zat; dat hoeft de aanvrager niet te zijn.*
+- ▫️ **C.** Executor, who makes the final decision based on the model's output  
+  *Fout: de executor is de bankmedewerker die de beslissing neemt, niet de aanvrager.*
+- ▫️ **D.** Operator, who provides the model's inputs and receives its outputs  
+  *Fout: een operator bedient het systeem (input geven, output lezen), zoals een medewerker achter de computer.*
+
+**Antwoord:** A
+
+**Uitleg:** Tomsett et al. onderscheiden zes rollen: creators (bouwen het systeem), operators (geven input en krijgen output), executors (nemen beslissingen met de output, zoals de bankmedewerker), decision subjects (worden door de beslissing geraakt), data subjects (hun data zat in de training) en examiners/auditors (controleren het systeem). De afgewezen aanvrager is decision subject: hij heeft uitleg nodig voor recourse, oftewel om de beslissing aan te vechten of te weten wat hij moet veranderen.
+
+**Simpel gezegd:** Bij een afgewezen lening: de ontwikkelaar is creator, de baliemedewerker die de score opvraagt operator, de manager die beslist executor, jij als aanvrager decision subject, de klanten in de oude data data subjects, en de toezichthouder auditor.
+
+*Bron: Molnar ch. 3; Tomsett et al. (2018)*
+
+
+### molnar-ch3-05 · Interpretability (Molnar H3) *(meerdere antwoorden mogelijk)*
+
+Molnar uses Miller (2017) to describe what makes a good, human-friendly explanation. Which of these properties belong to that list? (Select all that apply)
+
+
+- ✅ **A.** Selective: it gives one to three main reasons rather than every cause  
+  *Goed: een goede uitleg kiest een paar hoofdoorzaken in plaats van alles op te sommen.*
+- ✅ **B.** It focuses on abnormal causes that were unlikely but happened  
+  *Goed: opvallende, onwaarschijnlijke oorzaken krijgen de voorkeur in een goede uitleg.*
+- ✅ **C.** Social: it is adapted to the audience and their prior knowledge  
+  *Goed: uitleg is sociaal en wordt afgestemd op het publiek.*
+- ▫️ **D.** Exhaustive: it lists every feature that influenced the prediction  
+  *Fout: alle features opsommen maakt de uitleg juist onbruikbaar.*
+- ▫️ **E.** Model-specific: it can only be produced for linear models  
+  *Fout: goede uitleg is een eigenschap van de uitleg, niet van een lineair model.*
+- ✅ **F.** Contrastive: it explains why this prediction instead of another one  
+  *Goed: mensen vragen 'waarom dit en niet dat?', dus een goede uitleg is contrastief.*
+
+**Antwoord:** A, B, C, F
+
+**Uitleg:** Mensen willen een uitleg die contrastief is ('waarom A en niet B?'), selectief (een paar hoofdoorzaken), sociaal (afgestemd op wie het hoort) en gericht op abnormale oorzaken (het onverwachte dat het verschil maakte). Een uitputtende lijst van alle features is juist geen goede menselijke uitleg, en goede uitleg is niet beperkt tot lineaire modellen.
+
+**Simpel gezegd:** Waarom kwam je te laat? 'Er lag een boom op het spoor' is een goede uitleg: contrastief (anders was je op tijd), selectief (één oorzaak), sociaal (je baas begrijpt het) en abnormaal (dat gebeurt zelden). 'De trein reed, ik stond op, het regende…' is dat niet.
+
+*Bron: Molnar ch. 3; Miller (2017)*
+
+
+### molnar-ch3-06 · Interpretability (Molnar H3) *(meerdere antwoorden mogelijk)*
+
+Which statements about evaluating explanations are correct? (Select all that apply)
+
+
+- ▫️ **A.** Stability: the accuracy of the model stays the same across cross-validation folds  
+  *Fout: dit gaat over de stabiliteit van modelprestaties, niet van uitleg.*
+- ✅ **B.** Consistency: different models that predict similarly get similar explanations  
+  *Goed: consistency vergelijkt uitleg tussen verschillende modellen voor dezelfde taak.*
+- ✅ **C.** Stability: similar instances get similar explanations from the same model  
+  *Goed: stability betekent dat kleine verschillen in input geen totaal andere uitleg geven.*
+- ✅ **D.** Fidelity: how well the explanation approximates the prediction of the black-box model  
+  *Goed: fidelity is hoe goed de uitleg de voorspelling van het model volgt.*
+- ▫️ **E.** Fidelity: how accurate the black-box model is on the test set  
+  *Fout: dit is de accuracy van het model, niet de fidelity van de uitleg.*
+- ✅ **F.** Rashomon effect: several models with similar accuracy can rely on different features, so their explanations can differ  
+  *Goed: het Rashomon-effect: meerdere even goede 'verhalen' over dezelfde data.*
+
+**Antwoord:** B, C, D, F
+
+**Uitleg:** Fidelity meet hoe trouw de uitleg (bijvoorbeeld een LIME-surrogaat) de black box nabootst, stability of vergelijkbare instanties een vergelijkbare uitleg krijgen, en consistency of verschillende modellen voor dezelfde taak een vergelijkbare uitleg krijgen. Het Rashomon-effect laat zien waarom consistency lastig is: even goede modellen kunnen op verschillende features steunen. Testaccuracy en stabiliteit over folds zijn eigenschappen van het model, niet van de uitleg.
+
+**Simpel gezegd:** Vier getuigen van een ongeluk vertellen elk een ander, even geloofwaardig verhaal: dat is het Rashomon-effect. Fidelity is of een getuige klopt met wat er gebeurde, stability of hij morgen hetzelfde vertelt.
+
+*Bron: Molnar ch. 3 / evaluation of interpretability*
+
+
+### l04-sklearn-cm-01 · Confusion matrix (oriëntatie) *(rekenvraag)*
+
+The L04 slide shows this confusion matrix (rows = Predicted, columns = Actual, as on the slide). What are the precision and recall of Class1?
+
+|  | Actual Class1 | Actual Class2 |
+|---|---|---|
+| **Predicted Class1** | 183 | 141 |
+| **Predicted Class2** | 13 | 663 |
+
+
+- ▫️ **A.** Precision = recall = 0.846  
+  *Fout: 0.846 is de accuracy over beide klassen, geen klassemaat.*
+- ✅ **B.** Precision ≈ 0.565, recall ≈ 0.934  
+  *Goed: rij voor precision (183/324), kolom voor recall (183/196).*
+- ▫️ **C.** Precision ≈ 0.565, recall = 0.846  
+  *Fout: de precision klopt, maar 0.846 is de accuracy, niet de recall.*
+- ▫️ **D.** Precision ≈ 0.934, recall ≈ 0.565  
+  *Fout: dit zijn precision en recall omgedraaid, de klassieke oriëntatiefout.*
+
+**Antwoord:** B
+
+**Uitleg:** Precision kijkt naar alles wat als Class1 werd voorspeld (de rij): 183 van 183 + 141 = 324 is goed, dus 0.565. Recall kijkt naar alle echte Class1-items (de kolom): 183 van 183 + 13 = 196 gevonden, dus 0.934. Wie de rijen en kolommen verwisselt, draait precision en recall precies om; 0.846 is de accuracy.
+
+**Simpel gezegd:** Precision: 'als het model Class1 roept, hoe vaak klopt dat?' Recall: 'van alle echte Class1, hoeveel vond het model?' Zoek altijd eerst het woord Predicted en het woord Actual bij de assen.
+
+**Berekening:**
+
+- Rijen = Predicted, kolommen = Actual
+- TP = 183; FP = 141 (voorspeld Class1, echt Class2); FN = 13 (echt Class1, voorspeld Class2)
+- Precision = 183 / (183 + 141) = 183 / 324 ≈ **0.565**
+- Recall = 183 / (183 + 13) = 183 / 196 ≈ **0.934**
+- (Accuracy = (183 + 663) / 1000 = 0.846)
+
+*Bron: L04 slide 12*
+
+
+### l04-sklearn-cm-02 · Confusion matrix (oriëntatie) *(rekenvraag)*
+
+scikit-learn's `confusion_matrix(y_true, y_pred)` puts the TRUE labels on the rows and the PREDICTED labels on the columns. For the matrix below, what is the precision of class A?
+
+|  | Predicted A | Predicted B |
+|---|---|---|
+| **True A** | 50 | 10 |
+| **True B** | 30 | 110 |
+
+
+- ▫️ **A.** 0.50  
+  *Fout: 0.50 volgt uit geen correcte formule voor deze matrix.*
+- ▫️ **B.** ≈ 0.833  
+  *Fout: 50/60 is de recall (de rij 'True A'), omdat de rijen hier de echte klasse zijn.*
+- ▫️ **C.** 0.80  
+  *Fout: 0.80 is de accuracy over alle 200 items.*
+- ✅ **D.** 0.625  
+  *Goed: de kolom 'Predicted A' bevat 50 goed en 30 fout, dus 50/80.*
+
+**Antwoord:** D
+
+**Uitleg:** In de sklearn-oriëntatie is de kolom 'Predicted A' alles wat als A werd voorspeld: 50 goed en 30 fout, dus precision = 50 / 80 = 0.625. De rij 'True A' geeft de recall: 50 / 60 ≈ 0.833. Dat is precies omgekeerd aan de L03-matrices, waar de rijen de voorspellingen waren; 0.80 is de accuracy.
+
+**Simpel gezegd:** Draai je hoofd een kwartslag: in sklearn staan de echte antwoorden links en de gokken van het model bovenaan. Precision lees je dan van boven naar beneden.
+
+**Berekening:**
+
+- Rijen = True, kolommen = Predicted
+- TP(A) = 50; FP(A) = 30 (echt B, voorspeld A); FN(A) = 10
+- Precision = 50 / (50 + 30) = **0.625**
+- (Recall = 50 / 60 ≈ 0.833; accuracy = 160 / 200 = 0.80)
+
+*Bron: L04 slide 13 (True label on the rows); sklearn*
+
+
+### l04-sklearn-cm-03 · Confusion matrix (oriëntatie) *(rekenvraag)*
+
+A 3-class confusion matrix from scikit-learn (rows = true label, columns = predicted label). What is the recall of class B?
+
+|  | Predicted A | Predicted B | Predicted C |
+|---|---|---|---|
+| **True A** | 40 | 5 | 5 |
+| **True B** | 10 | 30 | 10 |
+| **True C** | 0 | 10 | 40 |
+
+
+- ▫️ **A.** ≈ 0.667  
+  *Fout: 30/45 is de precision (de kolom), want hier staan de echte labels op de rijen.*
+- ▫️ **B.** ≈ 0.733  
+  *Fout: 110/150 is de accuracy over alle klassen.*
+- ✅ **C.** 0.60  
+  *Goed: de rij 'True B' telt 50 echte B's, waarvan 30 gevonden.*
+- ▫️ **D.** 0.75  
+  *Fout: 0.75 volgt uit geen correcte combinatie van cellen.*
+
+**Antwoord:** C
+
+**Uitleg:** Recall van B = van alle items die echt B zijn (de rij 'True B': 10 + 30 + 10 = 50), hoeveel als B voorspeld zijn: 30 / 50 = 0.60. De kolom 'Predicted B' (5 + 30 + 10 = 45) geeft de precision, 30 / 45 ≈ 0.667, en 0.733 is de accuracy (110 / 150).
+
+**Simpel gezegd:** Recall is 'hoeveel van de echte B-dossiers heb je teruggevonden?'. In sklearn staan alle echte B-dossiers in één rij, dus tel je die rij op.
+
+**Berekening:**
+
+- TP(B) = 30
+- Rij True B = 10 + 30 + 10 = 50 → recall = 30 / 50 = **0.60**
+- (Kolom Predicted B = 45 → precision ≈ 0.667; accuracy = (40 + 30 + 40) / 150 ≈ 0.733)
+
+*Bron: L04 slide 13; sklearn*
+
+
+### l04-sklearn-cm-04 · Confusion matrix (oriëntatie) *(rekenvraag)*
+
+A fraud model evaluated with scikit-learn gives the matrix below (rows = true label, columns = predicted label, labels ordered [fraud, legit]). What are the recall and the F1-score of the fraud class?
+
+|  | Predicted fraud | Predicted legit |
+|---|---|---|
+| **True fraud** | 90 | 10 |
+| **True legit** | 30 | 870 |
+
+
+- ✅ **A.** Recall = 0.90, F1 ≈ 0.818  
+  *Goed: recall 90/100 uit de rij, en F1 met precision 0.75 geeft 0.818.*
+- ▫️ **B.** Recall = 0.96, F1 ≈ 0.96  
+  *Fout: 0.96 is de accuracy (960/1000), geen maat voor de fraudeklasse.*
+- ▫️ **C.** Recall = 0.90, F1 = 0.825  
+  *Fout: 0.825 is het gewone gemiddelde van 0.75 en 0.90, niet het harmonische.*
+- ▫️ **D.** Recall = 0.75, F1 ≈ 0.818  
+  *Fout: 0.75 is de precision (kolom); recall en precision zijn omgedraaid.*
+
+**Antwoord:** A
+
+**Uitleg:** In sklearn-oriëntatie is de rij 'True fraud' de basis voor recall: 90 van de 100 echte fraudegevallen gevonden, dus 0.90. Precision staat in de kolom: 90 / (90 + 30) = 0.75. F1 is het harmonisch gemiddelde: 2 · 0.75 · 0.90 / 1.65 ≈ 0.818, niet het gewone gemiddelde 0.825. Optie D draait recall en precision om, en 0.96 is de accuracy.
+
+**Simpel gezegd:** F1 werkt als een ketting: zo sterk als de zwakste schakel. Met precision 0.75 en recall 0.90 kom je daardoor net onder het gewone gemiddelde uit.
+
+**Berekening:**
+
+- TP = 90, FN = 10 (rij), FP = 30 (kolom)
+- Recall = 90 / 100 = **0.90**; precision = 90 / 120 = 0.75
+- F1 = 2 · 0.75 · 0.90 / (0.75 + 0.90) = 1.35 / 1.65 ≈ **0.818**
+
+*Bron: L03 slide 34; L04 slide 13; sklearn*
+
+
 ## L05 · Preprocessing
 
 
-### N38 · Featurematrices *(1 antwoord)*
+### l05-featurematrices-01 · Featurematrices *(1 antwoord)*
 
 A term-document matrix has 50,000 columns (one per word), and each document contains on average 120 distinct words. How is this feature matrix best described?
 
@@ -2525,7 +2907,7 @@ A term-document matrix has 50,000 columns (one per word), and each document cont
 *Bron: L05 slide 7–8, 12*
 
 
-### N39 · Tekstpreprocessing *(1 antwoord)*
+### l05-tekstpreprocessing-01 · Tekstpreprocessing *(1 antwoord)*
 
 Which option correctly shows stemming versus lemmatization of 'computers' and 'computing'?
 
@@ -2548,7 +2930,7 @@ Which option correctly shows stemming versus lemmatization of 'computers' and 'c
 *Bron: L05 slide 17*
 
 
-### N40 · Tekstpreprocessing *(meerdere antwoorden mogelijk)*
+### l05-tekstpreprocessing-02 · Tekstpreprocessing *(meerdere antwoorden mogelijk)*
 
 Which are standard pre-processing or feature-creation steps for text classification? (Select all that apply)
 
@@ -2575,7 +2957,7 @@ Which are standard pre-processing or feature-creation steps for text classificat
 *Bron: L05 slide 14–18*
 
 
-### N41 · TF-IDF *(rekenvraag)*
+### l05-tf-idf-01 · TF-IDF *(rekenvraag)*
 
 A collection has 10,000 documents. The term 'refund' appears in 100 of them. In document d, 'refund' occurs 10 times. Using tf = 1 + log₁₀(count) and idf = log₁₀(N / df), what is the tf-idf of 'refund' in d?
 
@@ -2604,7 +2986,7 @@ A collection has 10,000 documents. The term 'refund' appears in 100 of them. In 
 *Bron: L05 slide 19–22*
 
 
-### N42 · TF-IDF *(rekenvraag)*
+### l05-tf-idf-02 · TF-IDF *(rekenvraag)*
 
 In a collection of 1,000 documents, document d contains 'the' 20 times (the word appears in all 1,000 documents) and 'blockchain' 2 times (it appears in 10 documents). Which tf-idf values are correct?
 
@@ -2633,7 +3015,7 @@ In a collection of 1,000 documents, document d contains 'the' 20 times (the word
 *Bron: L05 slide 19–22*
 
 
-### N43 · CNN's *(rekenvraag)*
+### l05-cnns-01 · CNN's *(rekenvraag)*
 
 A convolutional layer outputs the 4×4 feature map below. What is the result of 2×2 max pooling with stride 2?
 
@@ -2671,7 +3053,7 @@ A convolutional layer outputs the 4×4 feature map below. What is the result of 
 *Bron: L05 slide 28–30*
 
 
-### N44 · Beeldpreprocessing *(meerdere antwoorden mogelijk)*
+### l05-beeldpreprocessing-01 · Beeldpreprocessing *(meerdere antwoorden mogelijk)*
 
 Which statements about image preprocessing are correct? (Select all that apply)
 
@@ -2698,7 +3080,7 @@ Which statements about image preprocessing are correct? (Select all that apply)
 *Bron: L05 slide 31–33*
 
 
-### N45 · Tijdreeksen *(rekenvraag)*
+### l05-tijdreeksen-01 · Tijdreeksen *(rekenvraag)*
 
 A sensor time series has 100 measurements. You use a sliding window of size 10 with step size 5 and compute the mean, min and max per window. How many windows (rows of features) do you get?
 
@@ -2726,7 +3108,7 @@ A sensor time series has 100 measurements. You use a sliding window of size 10 w
 *Bron: L05 slide 40–41*
 
 
-### N46 · Tijdreeksen: SAX *(rekenvraag)*
+### l05-tijdreeksen-sax-01 · Tijdreeksen: SAX *(rekenvraag)*
 
 Apply SAX to the time series [1, 3, 2, 4, 6, 8, 7, 5] with 4 PAA segments and these simplified breakpoints: a if value < 2.5, b if 2.5 ≤ value < 4.5, c if 4.5 ≤ value < 6.5, d if value ≥ 6.5. What is the SAX string?
 
@@ -2755,7 +3137,7 @@ Apply SAX to the time series [1, 3, 2, 4, 6, 8, 7, 5] with 4 PAA segments and th
 *Bron: L05 slide 44*
 
 
-### N47 · Tijdreeksen *(1 antwoord)*
+### l05-tijdreeksen-02 · Tijdreeksen *(1 antwoord)*
 
 What are shapelets in time-series analysis?
 
@@ -2778,7 +3160,7 @@ What are shapelets in time-series analysis?
 *Bron: L05 slide 42–43*
 
 
-### N48 · Tijdreeksen *(1 antwoord)*
+### l05-tijdreeksen-03 · Tijdreeksen *(1 antwoord)*
 
 Why are recurrent neural networks (RNNs, LSTMs) well suited for time-series data?
 
@@ -2801,7 +3183,7 @@ Why are recurrent neural networks (RNNs, LSTMs) well suited for time-series data
 *Bron: L05 slide 45*
 
 
-### N49 · Feature normalisatie *(rekenvraag)*
+### l05-feature-normalisatie-01 · Feature normalisatie *(rekenvraag)*
 
 The feature 'age' has min 20, max 70, mean 40 and standard deviation 10 in the training set. For a customer aged 60, what are the min-max scaled value and the standardized (z-score) value?
 
@@ -2829,7 +3211,7 @@ The feature 'age' has min 20, max 70, mean 40 and standard deviation 10 in the t
 *Bron: L05 slide 49–50, L01 slide 40*
 
 
-### N50 · Dimensiereductie *(1 antwoord)*
+### l05-dimensiereductie-01 · Dimensiereductie *(1 antwoord)*
 
 Which dimensionality reduction technique is supervised: it uses the class labels and looks for directions that maximise the separation between classes?
 
@@ -2854,7 +3236,7 @@ Which dimensionality reduction technique is supervised: it uses the class labels
 *Bron: L05 slide 55–58*
 
 
-### N51 · Dimensiereductie *(meerdere antwoorden mogelijk)*
+### l04-dimensiereductie-01 · Dimensiereductie *(meerdere antwoorden mogelijk)*
 
 Which of the following are feature projection / transformation methods (they create new features), as opposed to feature selection? (Select all that apply)
 
@@ -2881,7 +3263,7 @@ Which of the following are feature projection / transformation methods (they cre
 *Bron: L04 slide 18, L05 slide 52–58*
 
 
-### N105 · Feature selection *(1 antwoord)*
+### l05-feature-selection-01 · Feature selection *(1 antwoord)*
 
 For text features, the lecture suggests selecting features by frequency: 'not the most frequent, not the long tail'. Why?
 
@@ -2904,7 +3286,7 @@ For text features, the lecture suggests selecting features by frequency: 'not th
 *Bron: L05 slide 53–54*
 
 
-### N106 · Dimensiereductie *(1 antwoord)*
+### l04-dimensiereductie-02 · Dimensiereductie *(1 antwoord)*
 
 Which statement about the dimensionality reduction methods NMF and UMAP is correct?
 
@@ -2927,7 +3309,7 @@ Which statement about the dimensionality reduction methods NMF and UMAP is corre
 *Bron: L04 slide 18, L05 slide 54–56*
 
 
-### N107 · Tekstclassificatie *(1 antwoord)*
+### l05-tekstclassificatie-01 · Tekstclassificatie *(1 antwoord)*
 
 A tf-idf term-document matrix is sparse and high-dimensional. Which classifiers does the lecture name as suitable for such data?
 
@@ -2950,7 +3332,7 @@ A tf-idf term-document matrix is sparse and high-dimensional. Which classifiers 
 *Bron: L05 slide 23*
 
 
-### N108 · CNN's *(1 antwoord)*
+### l05-cnns-02 · CNN's *(1 antwoord)*
 
 The feature visualisation of a CNN trained on ImageNet shows low-level, mid-level and high-level features followed by a trainable classifier. What is the pattern?
 
@@ -2973,7 +3355,7 @@ The feature visualisation of a CNN trained on ImageNet shows low-level, mid-leve
 *Bron: L05 slide 28–30*
 
 
-### N109 · Tijdreeksen *(1 antwoord)*
+### l05-tijdreeksen-04 · Tijdreeksen *(1 antwoord)*
 
 Which gates does an LSTM cell use to control its cell state, as shown in the lecture?
 
@@ -2999,7 +3381,7 @@ Which gates does an LSTM cell use to control its cell state, as shown in the lec
 ## L06–L07 · Process Modelling & Process Mining
 
 
-### N52 · Bedrijfsprocessen *(1 antwoord)*
+### l06-bedrijfsprocessen-01 · Bedrijfsprocessen *(1 antwoord)*
 
 A company's recruitment and payroll process is which type of business process?
 
@@ -3022,7 +3404,7 @@ A company's recruitment and payroll process is which type of business process?
 *Bron: L06 slide 5*
 
 
-### N53 · Procesmodellen *(1 antwoord)*
+### l06-procesmodellen-01 · Procesmodellen *(1 antwoord)*
 
 A consultant draws a process model of how invoices SHOULD be handled under new compliance rules, before the change is implemented. Which function of a process model is this?
 
@@ -3045,7 +3427,7 @@ A consultant draws a process model of how invoices SHOULD be handled under new c
 *Bron: L06 slide 7*
 
 
-### N54 · Petri nets *(meerdere antwoorden mogelijk)*
+### l06-petri-nets-01 · Petri nets *(meerdere antwoorden mogelijk)*
 
 Which statements about the structure and behaviour of (classical) Petri nets are correct? (Select all that apply)
 
@@ -3072,7 +3454,7 @@ Which statements about the structure and behaviour of (classical) Petri nets are
 *Bron: L06 slide 32–37, 55–58*
 
 
-### N55 · Enabling & firing *(rekenvraag)*
+### l06-enabling-firing-01 · Enabling & firing *(rekenvraag)*
 
 In the net below, p1 holds 2 tokens and p2 holds 1 token. Transition t has input places p1 and p2 and output place p3. What is the marking after t fires once, and is t still enabled?
 
@@ -3104,7 +3486,7 @@ In the net below, p1 holds 2 tokens and p2 holds 1 token. Transition t has input
 *Bron: L06 slide 34–35*
 
 
-### N56 · Netstructuren *(1 antwoord)*
+### l06-netstructuren-01 · Netstructuren *(1 antwoord)*
 
 Which pattern do transitions A and D form in this Petri net?
 
@@ -3135,7 +3517,7 @@ Which pattern do transitions A and D form in this Petri net?
 *Bron: L06 slide 59–63*
 
 
-### N57 · Netstructuren *(1 antwoord)*
+### l06-netstructuren-02 · Netstructuren *(1 antwoord)*
 
 In this net, place p1 has two outgoing arcs (to B and to C). What does this construct model, and how is it drawn in BPMN?
 
@@ -3167,7 +3549,7 @@ In this net, place p1 has two outgoing arcs (to B and to C). What does this cons
 *Bron: L06 slide 63, L07 slide 4–6*
 
 
-### N58 · Petri net eigenschappen *(meerdere antwoorden mogelijk)*
+### l06-petri-net-eigenschappen-01 · Petri net eigenschappen *(meerdere antwoorden mogelijk)*
 
 Consider the net with places p1, p2, p3 and transitions t1: p1 → p2, t2: p2 → p3 and t3: p3 → p1. Initially p1 holds 2 tokens. Which statements are correct? (Select all that apply)
 
@@ -3202,7 +3584,7 @@ Consider the net with places p1, p2, p3 and transitions t1: p1 → p2, t2: p2 �
 *Bron: L06 slide 71*
 
 
-### N59 · Petri net eigenschappen *(meerdere antwoorden mogelijk)*
+### l06-petri-net-eigenschappen-02 · Petri net eigenschappen *(meerdere antwoorden mogelijk)*
 
 Consider the WF-net i → a → p → b → o, with one token in i. Which statements are correct according to the definitions in the lecture? (Select all that apply)
 
@@ -3236,7 +3618,7 @@ Consider the WF-net i → a → p → b → o, with one token in i. Which statem
 *Bron: L06 slide 53, 71; L07 slide 53*
 
 
-### N60 · Soundness *(meerdere antwoorden mogelijk)*
+### l07-soundness-01 · Soundness *(meerdere antwoorden mogelijk)*
 
 Which conditions together define a sound WF-net in the lecture? (Select all that apply)
 
@@ -3268,7 +3650,7 @@ Which conditions together define a sound WF-net in the lecture? (Select all that
 *Bron: L07 slide 53*
 
 
-### N61 · Reachability graph *(rekenvraag)*
+### l06-reachability-graph-01 · Reachability graph *(rekenvraag)*
 
 For the AND-net in the figure (initial marking [p0]), how many different markings does the reachability graph contain, including the initial and the final marking?
 
@@ -3302,7 +3684,7 @@ For the AND-net in the figure (initial marking [p0]), how many different marking
 *Bron: L06 slide 49–53*
 
 
-### N62 · Reachability graph *(rekenvraag)*
+### l06-reachability-graph-02 · Reachability graph *(rekenvraag)*
 
 For the same AND-net (initial marking [p0]), which marking is NOT reachable?
 
@@ -3333,7 +3715,7 @@ For the same AND-net (initial marking [p0]), which marking is NOT reachable?
 *Bron: L06 slide 49–53*
 
 
-### N63 · Reachability graph *(rekenvraag)*
+### l06-reachability-graph-03 · Reachability graph *(rekenvraag)*
 
 Two traffic lights each have places red, green and orange, with transitions red→green, green→orange and orange→red; both start at red. A shared place x with one token is consumed by each red→green transition and produced by each orange→red transition. How many reachable markings are there with place x, and how many without it?
 
@@ -3361,7 +3743,7 @@ Two traffic lights each have places red, green and orange, with transitions red�
 *Bron: L06 slide 41–48, 66–67*
 
 
-### N64 · BPMN *(meerdere antwoorden mogelijk)*
+### l07-bpmn-01 · BPMN *(meerdere antwoorden mogelijk)*
 
 Which translations between BPMN and Petri nets are correct? (Select all that apply)
 
@@ -3388,7 +3770,7 @@ Which translations between BPMN and Petri nets are correct? (Select all that app
 *Bron: L07 slide 3–7, 13*
 
 
-### N65 · Play-In / Play-Out / Replay *(1 antwoord)*
+### l07-play-in-play-out-replay-01 · Play-In / Play-Out / Replay *(1 antwoord)*
 
 Match the terms: (1) building a process model from an event log; (2) generating example traces by 'playing' a model, for example in a simulation; (3) running the traces of a real log through a model to check conformance or add frequencies and times.
 
@@ -3411,7 +3793,7 @@ Match the terms: (1) building a process model from an event log; (2) generating 
 *Bron: L07 slide 23–26*
 
 
-### N66 · Event logs & XES *(meerdere antwoorden mogelijk)*
+### l07-event-logs-xes-01 · Event logs & XES *(meerdere antwoorden mogelijk)*
 
 Which statements about event logs, XES and dotted charts are correct? (Select all that apply)
 
@@ -3438,7 +3820,7 @@ Which statements about event logs, XES and dotted charts are correct? (Select al
 *Bron: L07 slide 28–42, 93*
 
 
-### N67 · α-algoritme *(meerdere antwoorden mogelijk)*
+### l07-alpha-algoritme-01 · α-algoritme *(meerdere antwoorden mogelijk)*
 
 For the event log L = [⟨a,b,c,f⟩³, ⟨a,c,b,f⟩², ⟨a,d,e,f⟩⁴], which log-based ordering relations are correct? (Select all that apply)
 
@@ -3471,7 +3853,7 @@ For the event log L = [⟨a,b,c,f⟩³, ⟨a,c,b,f⟩², ⟨a,d,e,f⟩⁴], whic
 *Bron: L07 slide 59–63*
 
 
-### N68 · α-algoritme *(rekenvraag)*
+### l07-alpha-algoritme-02 · α-algoritme *(rekenvraag)*
 
 Apply the α-algorithm to the same log L = [⟨a,b,c,f⟩³, ⟨a,c,b,f⟩², ⟨a,d,e,f⟩⁴]. How many places does the resulting Petri net α(L) have, including the input place iL and the output place oL?
 
@@ -3503,7 +3885,7 @@ Apply the α-algorithm to the same log L = [⟨a,b,c,f⟩³, ⟨a,c,b,f⟩², �
 *Bron: L07 slide 65–73*
 
 
-### N69 · α-algoritme *(rekenvraag)*
+### l07-alpha-algoritme-03 · α-algoritme *(rekenvraag)*
 
 For the same log L = [⟨a,b,c,f⟩³, ⟨a,c,b,f⟩², ⟨a,d,e,f⟩⁴], which pair belongs to Y_L (the set of maximal pairs)?
 
@@ -3534,7 +3916,7 @@ For the same log L = [⟨a,b,c,f⟩³, ⟨a,c,b,f⟩², ⟨a,d,e,f⟩⁴], which
 *Bron: L07 slide 66–71*
 
 
-### N70 · Kwaliteit van procesmodellen *(1 antwoord)*
+### l07-kwaliteit-van-procesmodellen-01 · Kwaliteit van procesmodellen *(1 antwoord)*
 
 Two discovered models for the same event log: model 1 is a 'flower model' that allows any activity in any order; model 2 lists exactly the observed traces as separate paths. Which assessment is correct?
 
@@ -3557,7 +3939,7 @@ Two discovered models for the same event log: model 1 is a 'flower model' that a
 *Bron: L07 slide 58, 81–92*
 
 
-### N71 · Noise & incompleteness *(1 antwoord)*
+### l07-noise-incompleteness-01 · Noise & incompleteness *(1 antwoord)*
 
 Case A: a few traces show 'pay compensation' before 'register request' because of a logging error. Case B: the log contains only 20 traces, so some valid orderings of parallel activities were never recorded. What are these?
 
@@ -3580,7 +3962,7 @@ Case A: a few traces show 'pay compensation' before 'register request' because o
 *Bron: L07 slide 80*
 
 
-### N110 · Bedrijfsprocessen *(1 antwoord)*
+### l06-bedrijfsprocessen-02 · Bedrijfsprocessen *(1 antwoord)*
 
 What is the difference between a service process and a production process in the lecture?
 
@@ -3603,7 +3985,7 @@ What is the difference between a service process and a production process in the
 *Bron: L06 slide 3*
 
 
-### N111 · BPM lifecycle *(1 antwoord)*
+### l06-bpm-lifecycle-01 · BPM lifecycle *(1 antwoord)*
 
 What is the order of the phases in the classical BPM lifecycle?
 
@@ -3626,7 +4008,7 @@ What is the order of the phases in the classical BPM lifecycle?
 *Bron: L06 slide 8*
 
 
-### N112 · Procesmodellen *(1 antwoord)*
+### l06-procesmodellen-02 · Procesmodellen *(1 antwoord)*
 
 A process model is used to describe a Process-Aware Information System (PAIS) before it is built, as a 'contract' between the developer and management. Which goal of process modelling is this?
 
@@ -3649,7 +4031,7 @@ A process model is used to describe a Process-Aware Information System (PAIS) be
 *Bron: L06 slide 9–10*
 
 
-### N113 · Process mining *(1 antwoord)*
+### l06-process-mining-01 · Process mining *(1 antwoord)*
 
 The lecture warns that hand-made process models can be 'paper tigers'. What does that mean, and what is the answer?
 
@@ -3672,7 +4054,7 @@ The lecture warns that hand-made process models can be 'paper tigers'. What does
 *Bron: L06 slide 13, L07 slide 52*
 
 
-### N114 · Automaten *(1 antwoord)*
+### l06-automaten-01 · Automaten *(1 antwoord)*
 
 A finite automaton is defined as FA = (Q, Σ, q₀, A, δ). What do A and δ stand for?
 
@@ -3695,7 +4077,7 @@ A finite automaton is defined as FA = (Q, Σ, q₀, A, δ). What do A and δ sta
 *Bron: L06 slide 31*
 
 
-### N115 · Toestanden *(meerdere antwoorden mogelijk)*
+### l06-toestanden-01 · Toestanden *(meerdere antwoorden mogelijk)*
 
 For the WF-net i → a → p → b → o with one token in i, which statements about its states are correct? (Select all that apply)
 
@@ -3727,7 +4109,7 @@ For the WF-net i → a → p → b → o with one token in i, which statements a
 *Bron: L06 slide 53*
 
 
-### N116 · Petri net varianten *(rekenvraag)*
+### l06-petri-net-varianten-01 · Petri net varianten *(rekenvraag)*
 
 In a Petri net with multiple arcs, transition t has two arcs from place p1 and one arc to place p2. Initially p1 holds 3 tokens and p2 is empty. How many times can t fire in total, and what is the final marking?
 
@@ -3757,7 +4139,7 @@ In a Petri net with multiple arcs, transition t has two arcs from place p1 and o
 *Bron: L06 slide 70*
 
 
-### N117 · Petri net varianten *(meerdere antwoorden mogelijk)*
+### l06-petri-net-varianten-02 · Petri net varianten *(meerdere antwoorden mogelijk)*
 
 Which statements about Petri net variants and extensions are correct? (Select all that apply)
 
@@ -3784,7 +4166,7 @@ Which statements about Petri net variants and extensions are correct? (Select al
 *Bron: L06 slide 69–72*
 
 
-### N118 · BPMN *(1 antwoord)*
+### l07-bpmn-02 · BPMN *(1 antwoord)*
 
 In BPMN, what does the gateway drawn as a diamond with a circle (O) mean?
 
@@ -3807,7 +4189,7 @@ In BPMN, what does the gateway drawn as a diamond with a circle (O) mean?
 *Bron: L07 slide 6*
 
 
-### N119 · BPMN *(meerdere antwoorden mogelijk)*
+### l07-bpmn-03 · BPMN *(meerdere antwoorden mogelijk)*
 
 Which statements about BPMN features are correct? (Select all that apply)
 
@@ -3834,7 +4216,7 @@ Which statements about BPMN features are correct? (Select all that apply)
 *Bron: L07 slide 7–13*
 
 
-### N120 · Event logs *(meerdere antwoorden mogelijk)*
+### l07-event-logs-01 · Event logs *(meerdere antwoorden mogelijk)*
 
 Which are the challenges of extracting event logs from data, according to the lecture? (Select all that apply)
 
@@ -3861,7 +4243,7 @@ Which are the challenges of extracting event logs from data, according to the le
 *Bron: L07 slide 32–33*
 
 
-### N121 · α-algoritme *(1 antwoord)*
+### l07-alpha-algoritme-04 · α-algoritme *(1 antwoord)*
 
 For the logs L₁₀ = [⟨a, a⟩⁵⁵] and L₁₁ = [⟨a, b, c⟩²⁰, ⟨a, c⟩³⁰], no WF-net with unique labels can be discovered. Why not?
 
@@ -3884,7 +4266,7 @@ For the logs L₁₀ = [⟨a, a⟩⁵⁵] and L₁₁ = [⟨a, b, c⟩²⁰, ⟨
 *Bron: L07 slide 78–79*
 
 
-### N122 · Process mining *(meerdere antwoorden mogelijk)*
+### l07-process-mining-01 · Process mining *(meerdere antwoorden mogelijk)*
 
 Why is process mining (discovery) so difficult, according to the lecture? (Select all that apply)
 
@@ -3911,7 +4293,7 @@ Why is process mining (discovery) so difficult, according to the lecture? (Selec
 *Bron: L07 slide 93*
 
 
-### N123 · Kwaliteit van procesmodellen *(1 antwoord)*
+### l07-kwaliteit-van-procesmodellen-02 · Kwaliteit van procesmodellen *(1 antwoord)*
 
 In 'Four models, one log', model N₄ enumerates all 21 trace variants seen in the log as separate paths. How does it score on the four quality criteria?
 
@@ -3934,7 +4316,7 @@ In 'Four models, one log', model N₄ enumerates all 21 trace variants seen in t
 *Bron: L07 slide 89–92*
 
 
-### N124 · Kwaliteit van procesmodellen *(1 antwoord)*
+### l07-kwaliteit-van-procesmodellen-03 · Kwaliteit van procesmodellen *(1 antwoord)*
 
 Model N₂ only allows one sequential path (register request, examine casually, check ticket, decide, reject request), while the log contains many other variants. Which assessment fits N₂?
 
@@ -3960,7 +4342,7 @@ Model N₂ only allows one sequential path (register request, examine casually, 
 ## Papers · Utts (2003) & Jordan & Mitchell (2015)
 
 
-### N72 · Utts: oorzaak & gevolg *(1 antwoord)*
+### utts-oorzaak-gevolg-01 · Utts: oorzaak & gevolg *(1 antwoord)*
 
 Headline: 'Coffee drinkers live longer, study of 400,000 adults finds.' The study was observational. Which conclusion is justified?
 
@@ -3983,7 +4365,7 @@ Headline: 'Coffee drinkers live longer, study of 400,000 adults finds.' The stud
 *Bron: Utts (2003) §3*
 
 
-### N73 · Utts: praktische significantie *(1 antwoord)*
+### utts-praktische-significantie-01 · Utts: praktische significantie *(1 antwoord)*
 
 A study of 507,125 military recruits finds a highly significant difference in height between recruits born in spring and in autumn: 0.6 cm. The headline says 'Spring birthday confers height advantage'. What is the main issue?
 
@@ -4006,7 +4388,7 @@ A study of 507,125 military recruits finds a highly significant difference in he
 *Bron: Utts (2003) §4*
 
 
-### N74 · Utts: lage power *(1 antwoord)*
+### utts-lage-power-01 · Utts: lage power *(1 antwoord)*
 
 A small pilot study with 40 participants finds no statistically significant effect of a new sales training, and the newspaper writes 'Training has no effect'. What is the problem?
 
@@ -4029,7 +4411,7 @@ A small pilot study with 40 participants finds no statistically significant effe
 *Bron: Utts (2003) §5*
 
 
-### N75 · Utts: survey bias *(1 antwoord)*
+### utts-survey-bias-01 · Utts: survey bias *(1 antwoord)*
 
 A Gallup poll found 68% in favour of teaching creationism 'ALONG WITH evolution' but only 40% 'INSTEAD OF evolution'. In another survey, asking about dating frequency before 'How happy are you with life in general?' made the two answers strongly related. What do these examples show?
 
@@ -4052,7 +4434,7 @@ A Gallup poll found 68% in favour of teaching creationism 'ALONG WITH evolution'
 *Bron: Utts (2003) §6*
 
 
-### N76 · Utts: toevalligheden *(rekenvraag)*
+### utts-toevalligheden-01 · Utts: toevalligheden *(rekenvraag)*
 
 An event has a one-in-a-million chance of happening to a given person on a given day. With about 6 billion people in the world, roughly how many people experience it every day?
 
@@ -4079,7 +4461,7 @@ An event has a one-in-a-million chance of happening to a given person on a given
 *Bron: Utts (2003) §7*
 
 
-### N77 · Utts: confusion of the inverse *(rekenvraag)*
+### utts-confusion-of-the-inverse-01 · Utts: confusion of the inverse *(rekenvraag)*
 
 A disease affects 2% of a population. A test detects 90% of sick people and gives a false positive for 5% of healthy people. A random person tests positive. What is the probability that this person actually has the disease?
 
@@ -4112,7 +4494,7 @@ P(ziek | +) = 180 / 670 ≈ **0.269 ≈ 27%**
 *Bron: Utts (2003) §8*
 
 
-### N78 · Utts: gemiddeld vs. normaal *(1 antwoord)*
+### utts-gemiddeld-vs-normaal-01 · Utts: gemiddeld vs. normaal *(1 antwoord)*
 
 A company blames an odour problem on 'abnormal' rainfall: 170% of the average. Over 1951–1997, the five-number summary of yearly rainfall (in inches) is 6.1, 12.1, 16.7, 25.4, 37.4, and this year had 29.7 inches. What is the flaw in the reasoning?
 
@@ -4135,7 +4517,7 @@ A company blames an odour problem on 'abnormal' rainfall: 170% of the average. O
 *Bron: Utts (2003) §9*
 
 
-### N79 · Jordan & Mitchell: paradigma's *(1 antwoord)*
+### jordan-mitchell-paradigmas-01 · Jordan & Mitchell: paradigma's *(1 antwoord)*
 
 A system learns to play a video game. It is never told the correct move; it only receives a reward or penalty after its actions. Which machine-learning paradigm is this?
 
@@ -4158,7 +4540,7 @@ A system learns to play a video game. It is never told the correct move; it only
 *Bron: Jordan & Mitchell (2015)*
 
 
-### N80 · Jordan & Mitchell: paradigma's *(1 antwoord)*
+### jordan-mitchell-paradigmas-02 · Jordan & Mitchell: paradigma's *(1 antwoord)*
 
 A model for classifying medical images may choose which unlabelled images it sends to a radiologist for labelling, so that it learns the most from as few labels as possible. Which learning setting is this?
 
@@ -4181,7 +4563,7 @@ A model for classifying medical images may choose which unlabelled images it sen
 *Bron: Jordan & Mitchell (2015)*
 
 
-### N81 · Jordan & Mitchell: causaliteit & privacy *(1 antwoord)*
+### jordan-mitchell-causaliteit-privacy-01 · Jordan & Mitchell: causaliteit & privacy *(1 antwoord)*
 
 According to Jordan & Mitchell, what do causal modeling and differential privacy aim at?
 
@@ -4204,7 +4586,7 @@ According to Jordan & Mitchell, what do causal modeling and differential privacy
 *Bron: Jordan & Mitchell (2015)*
 
 
-### N82 · Jordan & Mitchell: PAC learning *(1 antwoord)*
+### jordan-mitchell-pac-learning-01 · Jordan & Mitchell: PAC learning *(1 antwoord)*
 
 What does the 'probably approximately correct' (PAC) learning framework study?
 
@@ -4227,7 +4609,7 @@ What does the 'probably approximately correct' (PAC) learning framework study?
 *Bron: Jordan & Mitchell (2015)*
 
 
-### N83 · Jordan & Mitchell: recommenders *(1 antwoord)*
+### jordan-mitchell-recommenders-01 · Jordan & Mitchell: recommenders *(1 antwoord)*
 
 Which description of a recommendation system matches the paper?
 
@@ -4250,7 +4632,7 @@ Which description of a recommendation system matches the paper?
 *Bron: Jordan & Mitchell (2015)*
 
 
-### N125 · Utts: multiple comparisons *(rekenvraag)*
+### utts-multiple-comparisons-01 · Utts: multiple comparisons *(rekenvraag)*
 
 A study relates taking aspirin to 20 different health outcomes, each tested at significance level 0.05, and the media report only the one outcome that came out significant. If aspirin had no effect at all, how many significant results would you expect by chance alone, and what is the problem?
 
@@ -4278,7 +4660,7 @@ A study relates taking aspirin to 20 different health outcomes, each tested at s
 *Bron: Utts (2003) §4*
 
 
-### N126 · Jordan & Mitchell: theorie *(1 antwoord)*
+### jordan-mitchell-theorie-01 · Jordan & Mitchell: theorie *(1 antwoord)*
 
 According to Jordan & Mitchell, what do the 'sample complexity' and 'computational complexity' of a learning algorithm describe?
 
@@ -4301,7 +4683,7 @@ According to Jordan & Mitchell, what do the 'sample complexity' and 'computation
 *Bron: Jordan & Mitchell (2015)*
 
 
-### N127 · Jordan & Mitchell: methoden *(1 antwoord)*
+### jordan-mitchell-methoden-01 · Jordan & Mitchell: methoden *(1 antwoord)*
 
 What are topic models, as described by Jordan & Mitchell?
 
@@ -4324,7 +4706,7 @@ What are topic models, as described by Jordan & Mitchell?
 *Bron: Jordan & Mitchell (2015), Fig. 3*
 
 
-### N128 · Jordan & Mitchell: toekomst *(1 antwoord)*
+### jordan-mitchell-toekomst-01 · Jordan & Mitchell: toekomst *(1 antwoord)*
 
 Jordan & Mitchell discuss 'lifelong' (never-ending) learning and 'mixed-initiative' (team-based) learning. What do these ideas mean?
 

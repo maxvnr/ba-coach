@@ -10,6 +10,9 @@
     "questions": "python scripts/build_questions.py && python verify_math.py && python audit_coverage.py",
     "audit": "python audit_coverage.py",
     "test:schedule": "node scripts/test_schedule.mjs",
+    "test:analytics": "node scripts/test_analytics.mjs",
+    "test:generators": "node verify_generators.mjs",
+    "test": "python verify_math.py && node scripts/test_schedule.mjs && node scripts/test_analytics.mjs && node verify_generators.mjs",
     "verify": "python verify_math.py"
   },
   "dependencies": {

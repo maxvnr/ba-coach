@@ -719,6 +719,7 @@ GOALS = [
     ("L02", "Name visualisation methods for different data and relations", ["N05", "N93"]),
     ("L02", "Identify misleading elements in visualisations (axes, icons, 3D pies, choropleth, rainbow)", ["N01", "N02", "N03", "W02", "W20"]),
     ("L02", "Accessibility and colour blindness", ["N92"]),
+    ("L02", "Data-to-Viz caveats (boxplot, bubbles, dual axes, error bars, log scale, spaghetti, radar)", ["V01", "V02", "V03", "V04"]),
     ("L02", "Binary, multi-class or multi-label classification", ["W12", "W17"]),
     ("L02", "Contiguity hypothesis in the vector space model", ["W22", "N94"]),
     ("L02", "Example-based vs model-based methods; the 7 model families", ["W21", "N07", "N91"]),
@@ -747,6 +748,8 @@ GOALS = [
     ("L04", "Name and explain two XAI methods (LIME, SHAP, Grad-CAM)", ["W14", "W18", "W19", "N33", "N34", "N37"]),
     ("L04", "Importance of XAI: use cases, trustworthiness, legislation", ["N102", "N103", "N36"]),
     ("L04", "Four principles of responsible data science (FACT), GDPR", ["W16", "N35", "N36"]),
+    ("L04", "Homework Molnar ch. 3: goals, Clever Hans, stakeholders, Miller, fidelity/stability/consistency", ["M01", "M02", "M03", "M04", "M05", "M06"]),
+    ("L04", "Confusion matrix orientation: slide (Predicted on rows) vs sklearn (True on rows)", ["S01", "S02", "S03", "S04"]),
     # L05
     ("L05", "High- vs low-dimensional and sparse vs dense feature sets", ["N38"]),
     ("L05", "Pre-processing steps for text data", ["N39", "N40"]),

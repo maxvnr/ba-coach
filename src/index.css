@@ -88,3 +88,13 @@ mark.red { background: rgb(255 69 58 / 0.16); color: var(--color-red-term); padd
     scroll-behavior: auto !important;
   }
 }
+
+/* Printable A4 weak-points sheet: when it is open, only the sheet is printed, in black on white. */
+@media print {
+  @page { size: A4; margin: 12mm; }
+  body:has(.print-sheet) * { visibility: hidden; }
+  body:has(.print-sheet) .print-sheet, body:has(.print-sheet) .print-sheet * { visibility: visible; color: #000 !important; }
+  body:has(.print-sheet) .print-sheet { position: absolute; inset: 0; margin: 0; padding: 0; background: #fff !important; box-shadow: none !important; }
+  html, body, #root { background: #fff !important; height: auto; overflow: visible; }
+  .print-sheet .md strong { color: #000; }
+}

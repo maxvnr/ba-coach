@@ -1,4 +1,50 @@
-import { Md } from "../components/ui.jsx";
+import { useState } from "react";
+import { Btn, Md } from "../components/ui.jsx";
+import { QUESTIONS } from "../lib/store.js";
+import { riskQuestions } from "../lib/analytics.js";
+import { CLUSTER_CONTRAST } from "../lib/contrasts.js";
+
+const SHEET_FORMULAS = [
+  "**Precision** TP/(TP+FP) · **Recall** TP/(TP+FN) · **F1** 2PR/(P+R) · **Acc** diag/totaal — check eerst welke as *Predicted* is",
+  "**κ** = (Pr(a) − Pr(e))/(1 − Pr(e)), Pr(e) = ja·ja + nee·nee · ≤.20 slight · ≤.40 fair · ≤.60 moderate · ≤.80 substantial",
+  "**RR** = 1/rank (gemist = 0) · **MRR** = gemiddelde over álle queries · **success@n** = in top n",
+  "**tf** = 1 + log₁₀(count) · **idf** = log₁₀(N/df) · tf-idf = tf·idf",
+  "**Scaling** (x − min)/(max − min) · **Standardization** (x − μ)/σ — fit op train",
+  "**Neuron** z = w·x + b · ReLU max(z, 0) · σ(z) = 1/(1 + e^−z) · softmax e^zᵢ/Σe^zⱼ",
+  "**Petri** enabled = élke input ≥ 1 token · safe = 1-bounded · sound = safe + proper completion + option to complete + geen dode transities",
+  "**α** x > y direct · → één kant · ∥ beide · # nooit · places = |Y_L| + 2",
+  "**Utts** P(ziek|+) = TP/(TP+FP) via tabel van 100.000 · observationeel ≠ causaal · significant ≠ belangrijk",
+];
+
+/** One printable A4 page with only your own risk questions, plus the fixed formulas and contrast rules. */
+function WeakPointsSheet({ state }) {
+  const risks = riskQuestions(QUESTIONS, state.items, state.examAt).slice(0, 16);
+  return (
+    <section className="print-sheet mt-8 rounded-[var(--radius-card)] bg-surface p-6 ring-1 ring-line">
+      <h2 className="text-[20px] font-semibold tracking-tight">Mijn zwakke punten · BA-tentamen</h2>
+      <p className="text-[12px] text-fg-3">Gemaakt {new Date().toLocaleString("nl-NL", { weekday: "long", hour: "2-digit", minute: "2-digit" })} · vragen met R̂(tentamen) &lt; 0,80, ≥ 2× fout of een stellige fout</p>
+      {!risks.length ? <p className="mt-3 text-[14px] text-fg-2">Nog geen risicovragen. Oefen eerst een ronde in Leren.</p> : (
+        <ol className="sheet-list mt-3 space-y-2 text-[12.5px] leading-snug">
+          {risks.map(({ q, p, R }) => {
+            const right = q.options.filter((o) => q.correct.includes(o.id)).map((o) => o.text).join(" · ");
+            return (
+              <li key={q.id}>
+                <b>{q.question.split("\n")[0].replace(/\*\*/g, "")}</b>{" "}
+                <span className="text-fg-3">({Math.round(R * 100)}%{p.lapseCount ? `, ${p.lapseCount}× fout` : ""}{p.highConfidenceError ? ", stellig fout" : ""})</span>
+                <div>→ {right}</div>
+                <div className="text-fg-2">{q.explanation.split(/(?<=[.!?])\s/)[0]}</div>
+              </li>
+            );
+          })}
+        </ol>
+      )}
+      <h3 className="mt-4 text-[13px] font-semibold">Formules</h3>
+      <ul className="mt-1 space-y-0.5 text-[12px]">{SHEET_FORMULAS.map((f) => <li key={f}><Md text={f} /></li>)}</ul>
+      <h3 className="mt-3 text-[13px] font-semibold">Contrastregels</h3>
+      <ul className="mt-1 space-y-1 text-[12px]">{Object.values(CLUSTER_CONTRAST).map((c) => <li key={c}><Md text={c} /></li>)}</ul>
+    </section>
+  );
+}
 
 const SECTIONS = [
   ["Confusion matrix (classificatie)", `
@@ -144,12 +190,19 @@ ML-valkuilen: zwakke baseline · tunen op de testset. SMOTE = synthetische minde
 - KPI = SMART: Specific, Measurable, **Acceptable**, Realistic, Time-sensitive`],
 ];
 
-export default function Formulas() {
+export default function Formulas({ state }) {
+  const [sheet, setSheet] = useState(false);
   return (
     <div className="h-full overflow-y-auto">
       <div className="mx-auto max-w-6xl px-6 pb-24 pt-10">
         <h1 className="text-[34px] font-semibold tracking-tight">Formules & spiekbriefje</h1>
         <p className="mt-2 text-[15px] text-fg-2">Alle formules en de bekendste instinkers op één pagina. Printen kan met Ctrl + P.</p>
+        <div className="mt-4 flex flex-wrap gap-2 print:hidden">
+          <Btn onClick={() => setSheet(true)}>Mijn zwakke punten (printbaar A4)</Btn>
+          {sheet && <Btn variant="secondary" onClick={() => setTimeout(() => window.print(), 50)}>Afdrukken</Btn>}
+          {sheet && <Btn variant="subtle" onClick={() => setSheet(false)}>Sluiten</Btn>}
+        </div>
+        {sheet && <WeakPointsSheet state={state} />}
         <div className="mt-8 columns-1 gap-5 lg:columns-2 print:columns-2">
           {SECTIONS.map(([title, md]) => (
             <section key={title} className="mb-5 break-inside-avoid rounded-[var(--radius-card)] bg-surface p-5 ring-1 ring-line">

@@ -1,15 +1,11 @@
-// Question bank + progress in localStorage. Everything is static and local.
-// The scheduling rules live in schedule.js (pure functions, testable without a browser).
-import bank from "../../data/ba_questions.json";
+// Scheduler-facing state helpers. The course is loaded at startup (course.js),
+// progress is persisted in IndexedDB (persistence.js), the rules live in schedule.js.
+import { QUESTIONS, BY_ID, CLUSTERS } from "./course.js";
 import * as S from "./schedule.js";
 
-export const QUESTIONS = bank.questions;
-export const BY_ID = Object.fromEntries(QUESTIONS.map((q) => [q.id, q]));
-export const MODULES = bank.modules;
-export const MODULE_NAMES = bank.module_names;
+export { QUESTIONS, BY_ID, MODULES, MODULE_NAMES, CLUSTERS, COURSE_ID } from "./course.js";
 
-const KEY = "bacoach.v1"; // same key as before: old progress is migrated in place
-const STATE_VERSION = 2;
+const STATE_VERSION = 3;
 
 export const FILTERS = [
   ["all", "Alles"],
@@ -23,14 +19,19 @@ export const FILTERS = [
   ["calc", "Alle rekenvragen"],
 ];
 
-export function inFilter(q, f) {
+/** The 5 discrimination drills (high-similarity clusters) as extra filters. */
+export const drillFilters = () => Object.entries(CLUSTERS).map(([k, label]) => [`drill:${k}`, label]);
+
+export function inFilter(q, f, state) {
   if (f === "all") return true;
   if (f === "wooclap") return q.source === "Wooclap";
   if (f === "calc") return q.calc;
+  if (f === "leech") return !!state && S.normalize(state.items[q.id], state.examAt).leech;
+  if (f.startsWith("drill:")) return q.cluster === f.slice(6);
   return q.module === f;
 }
 
-export const poolFor = (filter) => QUESTIONS.filter((q) => inFilter(q, filter));
+export const poolFor = (filter, state) => QUESTIONS.filter((q) => inFilter(q, filter, state));
 export const isMulti = (q) => q.type === "multi";
 
 /** Next Thursday 12:00 (the exam), or today if it is Thursday before noon. */
@@ -44,36 +45,9 @@ function defaultExamTime() {
 export function defaultState() {
   return {
     v: STATE_VERSION, items: {}, totalAnswered: 0, examAt: defaultExamTime(), filter: "all", mockHistory: [],
-    interleave: true, dueOnly: false, round: null, sinceMaintenance: 0,
+    mode: "interleaved", dueOnly: false, round: null, block: null, sinceMaintenance: 0, lastGroup: null, lastKind: null,
+    coverMode: "auto", mockScoring: "ans", includeGenerated: false,
   };
-}
-
-/** v1 → v2: answer counter renamed, items get explicit status/nextDueAt/sessionsPassed/lapseCount. */
-function migrate(raw) {
-  const s = { ...defaultState(), ...raw };
-  if ((raw.v ?? 1) < 2) {
-    s.totalAnswered = Number.isFinite(raw.step) ? raw.step : 0;
-    delete s.step;
-  }
-  const items = {};
-  for (const [id, p] of Object.entries(s.items || {})) {
-    if (!BY_ID[id]) continue; // question no longer in the bank
-    items[id] = S.normalize(p, s.examAt);
-  }
-  return { ...s, items, v: STATE_VERSION };
-}
-
-export function loadState() {
-  try {
-    const raw = JSON.parse(localStorage.getItem(KEY));
-    return raw && typeof raw === "object" ? migrate(raw) : defaultState();
-  } catch {
-    return defaultState();
-  }
-}
-
-export function saveState(s) {
-  localStorage.setItem(KEY, JSON.stringify(s));
 }
 
 export const progressOf = (state, id) => S.normalize(state.items[id], state.examAt);
@@ -105,35 +79,56 @@ export const STATUS_CHIP = {
 export const STATUS_BAR = { new: "bg-surface-3", weak: "bg-bad", learning: "bg-warn", exam_ready: "bg-ok" };
 
 /**
- * Record an attempt. opts: { mock, kind (why the question was picked), filter, now }.
- * Returns { state, msg }.
+ * Record an attempt. opts: { mock, kind (why the question was picked), filter, now, cbm (1|2|3), rt (seconds) }.
+ * Returns { state, msg, flags }.
  */
-export function applyResult(state, id, result, { mock = false, kind = null, filter = "all", now = Date.now() } = {}) {
+export function applyResult(state, id, result, { mock = false, kind = null, filter = "all", now = Date.now(), cbm = 2, rt = null } = {}) {
   const totalAnswered = (state.totalAnswered ?? 0) + 1;
-  const { item, msg } = S.applyAnswer(state.items[id], result, {
-    now, examAt: state.examAt, totalAnswered, poolSize: poolFor(filter).length, mock,
+  const q = BY_ID[id];
+  const { item, msg, flags } = S.applyAnswer(state.items[id], result, {
+    now, examAt: state.examAt, totalAnswered, poolSize: poolFor(filter, state).length, mock, cbm, rt, isCalc: !!q?.calc,
   });
+  const rts = [...(state.recentRT || []), rt].filter((x) => typeof x === "number").slice(-20);
   return {
     state: {
-      ...state, totalAnswered,
+      ...state, totalAnswered, recentRT: rts, lastGroup: q?.conceptGroup ?? null, lastKind: kind,
       sinceMaintenance: kind === "maintenance" ? 0 : (state.sinceMaintenance ?? 0) + 1,
       items: { ...state.items, [id]: item },
     },
     msg,
+    flags,
   };
 }
 
-/** Pick the next question within the filter. Returns { id, reason, kind, round? } or null. */
+/** Median seconds per question (answer time + ~20 s reading feedback), for the anti-starvation estimate. */
+function secPerTrial(state) {
+  const r = (state.recentRT || []).slice().sort((a, b) => a - b);
+  return r.length >= 3 ? r[Math.floor(r.length / 2)] + 20 : 60;
+}
+
+/** Pick the next question within the filter. Returns { id, reason, kind, round?, block? } or null. */
 export function pickNext(state, filter, currentId, now = Date.now()) {
+  const mode = filter === "all" ? state.mode ?? "interleaved" : state.mode === "microblock" ? "microblock" : "ordered";
   return S.pickNext({
-    pool: poolFor(filter), items: state.items, totalAnswered: state.totalAnswered ?? 0, now, examAt: state.examAt,
-    interleave: state.interleave !== false && filter === "all", dueOnly: !!state.dueOnly,
-    round: state.round, sinceMaintenance: state.sinceMaintenance ?? 0, currentId,
+    pool: poolFor(filter, state), items: state.items, totalAnswered: state.totalAnswered ?? 0, now, examAt: state.examAt,
+    mode, dueOnly: !!state.dueOnly, round: state.round, block: state.block, sinceMaintenance: state.sinceMaintenance ?? 0,
+    currentId, lastGroup: state.lastGroup, lastKind: state.lastKind, secPerTrial: secPerTrial(state),
   });
 }
 
 export function stats(state, filter = "all", now = Date.now()) {
-  return S.countStatuses(poolFor(filter), state.items, now, state.examAt);
+  return S.countStatuses(poolFor(filter, state), state.items, now, state.examAt);
+}
+
+/** Fisher–Yates order of option ids for one attempt; "All/None of the above" stays last. */
+export function shuffledOrder(q, rnd = Math.random) {
+  const anchored = (o) => /\b(all|none) of the above\b/i.test(o.text);
+  const free = q.options.filter((o) => !anchored(o)).map((o) => o.id);
+  for (let i = free.length - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1));
+    [free[i], free[j]] = [free[j], free[i]];
+  }
+  return [...free, ...q.options.filter(anchored).map((o) => o.id)];
 }
 
 /** Mock exam: weighted random sample across modules (process mining counts extra). */
