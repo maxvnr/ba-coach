@@ -135,6 +135,29 @@ const dItems = { [bank[3].id]: { status: "learning", history: [{ ts: tue21, exac
 ok(S.pickNext({ pool: bank, items: dItems, totalAnswered: 0, now: tue21 + H, examAt: exam, dueOnly: true }) === null, "due-only before the morning -> nothing");
 ok(S.pickNext({ pool: bank, items: dItems, totalAnswered: 0, now: T("2026-12-16T07:05:00"), examAt: exam, dueOnly: true })?.reason === "Slaap-relearning check", "due-only in the morning -> sleep relearning check");
 
+console.log("--- early review rotates instead of looping");
+{
+  const woo = bank.filter((q) => q.source === "Wooclap");
+  const items = {};
+  let total = 0;
+  const t = T("2026-12-16T13:00:00");
+  for (const [i, q] of woo.entries()) {
+    if (i < 4) items[q.id] = S.applyAnswer(undefined, { exact: false, score: 0 }, ctx(t - H, total++)).item;
+    items[q.id] = S.applyAnswer(items[q.id], { exact: true, score: 1 }, ctx(t, total++, { cbm: 3, rt: 8 })).item;
+  }
+  let cur = null, lastGroup = null;
+  const picks = [];
+  for (let i = 0; i < woo.length; i++) {
+    const p = S.pickNext({ pool: woo, items, totalAnswered: total, now: t + 2 * H, examAt: exam, mode: "ordered", currentId: cur, lastGroup });
+    picks.push(p);
+    items[p.id] = S.applyAnswer(items[p.id], { exact: true, score: 1 }, ctx(t + 2 * H, total++, { cbm: 3, rt: 8, poolSize: woo.length })).item;
+    cur = p.id; lastGroup = woo.find((q) => q.id === p.id).conceptGroup;
+  }
+  const distinct = new Set(picks.map((p) => p.id)).size;
+  ok(picks.every((p) => p.kind === "early"), "selection fully seen, nothing due -> early review");
+  ok(distinct === woo.length, `${woo.length} early picks with 4 old lapses cover all ${woo.length} questions (got ${distinct})`);
+}
+
 console.log("--- migration of v1 and v2 items");
 const t0 = T("2026-12-15T19:00:00");
 const v2weak = S.normalize({ status: "weak", history: [{ ts: t0, exact: false }], dueAfterQuestions: 9, lapseCount: 1, sessionsPassed: 0 }, exam);

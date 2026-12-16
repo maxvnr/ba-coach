@@ -153,6 +153,16 @@ export default function Study({ state, setState, forced, logReview, revlog = [] 
           </div>
         )}
 
+        {cur?.kind === "early" && !q?.generated && (
+          <div role="status" className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-fg-3">
+            <span>
+              Je hebt alles in deze selectie gezien en er is nu niets aan de beurt. Dit is vroege herhaling: die telt niet mee voor je planning.
+              {s.nextDue ? ` De eerstvolgende check staat op ${fmtWhen(s.nextDue)}.` : ""}
+            </span>
+            {filter !== "all" && <button onClick={() => setFilter("all")} className="text-accent hover:underline">Verder met Alles</button>}
+          </div>
+        )}
+
         {!q ? (
           <div className="mx-auto mt-20 max-w-md text-center">
             {state.dueOnly ? (
@@ -300,7 +310,7 @@ function StatusLine({ filter, setFilter, setMode, state, s }) {
     return (
       <button key={k} onClick={() => pick(k)} className={`flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-[13px] ${filter === k ? "bg-accent/15 text-accent" : "text-fg-2 hover:bg-surface-2 hover:text-fg"}`}>
         <span>{text}{sub && <span className="block text-[11px] text-fg-3">{sub}</span>}</span>
-        <span className="tabular text-[12px] text-fg-3">{k === "leech" ? n.total : `${n.exam_ready}/${n.total}`}</span>
+        <span className="tabular text-[12px] text-fg-3" title={`${n.total - n.new} gezien · ${n.exam_ready} tentamenklaar · ${n.weak} zwak`}>{k === "leech" ? n.total : `${n.total - n.new}/${n.total}`}</span>
       </button>
     );
   };

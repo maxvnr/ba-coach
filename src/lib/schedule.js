@@ -395,9 +395,11 @@ export function pickNext(ctx) {
   if (maintQ && (sinceMaintenance >= MAINTENANCE_EVERY - 1 || !newPick)) candidates.push({ p: newPick ? 10.5 : prio(maintQ), pick: { id: maintQ.id, reason: "Onderhoudscheck", kind: "maintenance" } });
   candidates.sort((a, b) => b.p - a.p);
   if (candidates.length) return candidates[0].pick;
-  // 5. Early review: nothing due and nothing new; hardest first.
+  // 5. Early review: nothing due and nothing new. Weak items first, then the one answered longest ago, so the
+  //    whole selection rotates. (An early correct answer earns no credit, so "hardest first" would loop forever.)
+  const lastSeen = (q) => P(q).lastAnswerIndex ?? -1;
   const seen = pool.filter((q) => P(q).status !== "new").sort((a, b) => (P(a).status === "weak" ? 0 : 1) - (P(b).status === "weak" ? 0 : 1)
-    || P(b).lapseCount - P(a).lapseCount || byPrio(a, b));
+    || lastSeen(a) - lastSeen(b) || P(b).lapseCount - P(a).lapseCount);
   const early = first(seen, "Vroege herhaling (nog niet due)", "early");
   if (early) return early;
   if (currentId && pool.some((q) => q.id === currentId)) return { id: currentId, reason: "Laatste vraag in deze selectie", kind: "early" };
