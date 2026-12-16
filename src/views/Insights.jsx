@@ -16,6 +16,14 @@ export default function Insights({ state, revlog, openItem }) {
     lo, hi, n: QUESTIONS.filter((q) => { const p = normalize(state.items[q.id], state.examAt); const R = projectR(p, state.examAt); return p.status !== "new" && R >= lo && R < hi; }).length,
   }));
   const unseen = QUESTIONS.filter((q) => normalize(state.items[q.id], state.examAt).status === "new").length;
+  const seenQs = QUESTIONS.filter((q) => normalize(state.items[q.id], state.examAt).status !== "new");
+  const wooclap = QUESTIONS.filter((q) => q.source === "Wooclap");
+  const wooSeen = wooclap.filter((q) => normalize(state.items[q.id], state.examAt).status !== "new").length;
+  const scopes = [
+    ["Alle tentamenstof", `${QUESTIONS.length} vragen, ook de ${unseen} die je nog niet gezien hebt`, g],
+    ["Wat je al geoefend hebt", `${seenQs.length} vragen`, seenQs.length ? expectedGrade(seenQs, state.items, state.examAt) : null],
+    ["Wooclap-oefententamen", `de 37 officiële vragen, ${wooSeen} geoefend`, expectedGrade(wooclap, state.items, state.examAt)],
+  ];
   const targets = [...new Set(confusion.map((c) => c.target))].slice(0, 8);
   const chosen = [...new Set(confusion.map((c) => c.chosen))].slice(0, 8);
   const cell = (t, c) => confusion.find((x) => x.target === t && x.chosen === c)?.n ?? 0;
@@ -26,18 +34,33 @@ export default function Insights({ state, revlog, openItem }) {
       <div className="mx-auto max-w-5xl space-y-5 px-6 pb-28 pt-8">
         <h1 className="text-[28px] font-semibold tracking-tight">Analyse</h1>
 
-        <section className="grid gap-4 rounded-[var(--radius-card)] bg-surface p-6 ring-1 ring-line md:grid-cols-[auto,1fr]">
-          <div>
-            <Eyebrow>Verwacht cijfer donderdag 12:00</Eyebrow>
-            <div className="flex items-baseline gap-4">
-              <div><div className={`text-[56px] font-semibold leading-none tabular ${tone(g.threshold)}`}>{g.threshold.toFixed(1)}</div><div className="text-[12px] text-fg-3">kennisdrempel</div></div>
-              <div><div className={`text-[40px] font-semibold leading-none tabular ${tone(g.cesuur)}`}>{g.cesuur.toFixed(1)}</div><div className="text-[12px] text-fg-3">cesuur 55%</div></div>
-            </div>
-          </div>
-          <div className="text-[14px] leading-relaxed text-fg-2">
-            <p>Verwachte ruwe score: <b className="text-fg">{pct(g.raw)}</b>. Per vraag wordt de ophaalkans op het tentamenmoment R̂(T) uit de FSRS-6-vergeetcurve gecombineerd met de gokkans (¼ bij 4 opties, 0,08 bij meerantwoord); ongeziene vragen tellen als R̂ = 0.</p>
-            <p className="mt-2">Leids gecorrigeerd: kennisdrempel = 1 + 9·(ruw − 0,25)/0,75. Bij de cesuur-methode haal je een 5,5 pas bij 66,25% ruw goed, en een 8,0 bij ongeveer 85%.</p>
-            <p className="mt-2">{unseen} vragen nog niet gezien · {g.risky} geziene vragen onder R̂ = 0,80.</p>
+        <section className="rounded-[var(--radius-card)] bg-surface p-6 ring-1 ring-line">
+          <Eyebrow>Verwacht cijfer donderdag 12:00</Eyebrow>
+          <table className="mt-2 w-full text-[14px]">
+            <thead>
+              <tr className="text-left text-[12px] text-fg-3">
+                <th className="pb-2 font-medium">Als het tentamen gaat over…</th>
+                <th className="pb-2 text-right font-medium" title="Je ruwe score min de gokkans, lineair van 1 tot 10">Gokcorrectie</th>
+                <th className="pb-2 text-right font-medium" title="Leidse cesuur: 5,5 bij gokkans + 55% van de rest">Cesuur 55%</th>
+                <th className="pb-2 text-right font-medium">Ruw goed</th>
+              </tr>
+            </thead>
+            <tbody>
+              {scopes.map(([label, sub, r]) => (
+                <tr key={label} className="border-t border-line">
+                  <td className="py-2.5"><div className="text-fg">{label}</div><div className="text-[12px] text-fg-3">{sub}</div></td>
+                  <td className={`py-2.5 text-right text-[22px] font-semibold tabular ${r ? tone(r.threshold) : "text-fg-3"}`}>{r ? r.threshold.toFixed(1) : "–"}</td>
+                  <td className={`py-2.5 text-right text-[22px] font-semibold tabular ${r ? tone(r.cesuur) : "text-fg-3"}`}>{r ? r.cesuur.toFixed(1) : "–"}</td>
+                  <td className="py-2.5 text-right tabular text-fg-2">{r ? pct(r.raw) : "–"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <div className="mt-4 space-y-2 text-[13px] leading-relaxed text-fg-2">
+            <p><b className="text-fg">Wat telt:</b> per vraag de kans dat je hem donderdag om 12:00 nog weet (de vergeetcurve), plus de kans dat je hem goed gokt. Ook een vraag die je nu goed hebt, telt daarom niet als 100%: zonder herhaling zakt hij richting donderdag. Vragen die je nog niet gezien hebt, tellen als puur gokken (25% bij vier opties).</p>
+            <p><b className="text-fg">Gokcorrectie (kennisdrempel):</b> bij meerkeuze haal je met blind gokken al zo'n 25%. Dat telt als een 1,0; 100% goed is een 10. Daartussen loopt het cijfer gelijk op, dus een 5,5 ligt bij 62,5% goed.</p>
+            <p><b className="text-fg">Cesuur 55%:</b> de Leidse methode legt de voldoende (5,5) op de gokkans plus 55% van de rest: 25% + 0,55 × 75% = 66,25% goed. Daaronder loopt het cijfer naar 1, daarboven naar 10. Dit is strenger; welke methode jullie docent gebruikt, staat in de tentameninstructie.</p>
+            <p className="text-fg-3">{unseen} {unseen === 1 ? "vraag" : "vragen"} nog niet gezien · {g.risky} geziene {g.risky === 1 ? "vraag" : "vragen"} met minder dan 80% kans dat je {g.risky === 1 ? "hem" : "ze"} donderdag nog weet.</p>
           </div>
         </section>
 
