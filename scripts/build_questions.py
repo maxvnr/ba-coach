@@ -1,4 +1,4 @@
-"""Builds public/courses/business-analytics.json and data/ba_alle_vragen.md for BA Coach.
+"""Builds public/courses/ba-course.json and data/ba_alle_vragen.md for BA Coach.
 
 Questions and options are in English (like the exam); explanations are in Dutch.
 Every calculation question carries a `check` block that verify_math.py recomputes.
@@ -1401,11 +1401,11 @@ def main():
     }
     out = ROOT / "public" / "courses"
     out.mkdir(parents=True, exist_ok=True)
-    (out / "business-analytics.json").write_text(json.dumps(course, ensure_ascii=False, indent=1), encoding="utf-8")
-    (out / "index.json").write_text(json.dumps([{"id": "business-analytics", "title": course["title"], "file": "business-analytics.json"}],
+    (out / "ba-course.json").write_text(json.dumps(course, ensure_ascii=False, indent=1), encoding="utf-8")
+    (out / "index.json").write_text(json.dumps([{"id": "business-analytics", "title": course["title"], "file": "ba-course.json"}],
                                                ensure_ascii=False, indent=1), encoding="utf-8")
     (ROOT / "data" / "ba_alle_vragen.md").write_text(write_md(QUESTIONS), encoding="utf-8")
-    print(f"{len(QUESTIONS)} questions -> public/courses/business-analytics.json + data/ba_alle_vragen.md")
+    print(f"{len(QUESTIONS)} questions -> public/courses/ba-course.json + data/ba_alle_vragen.md")
     print("  per module:", dict(Counter(q["module"] for q in QUESTIONS)))
     print("  per type:  ", dict(Counter(q["type"] for q in QUESTIONS)), "| with check:", sum(bool(q["check"]) for q in QUESTIONS))
     print("  clusters:  ", dict(Counter(q["cluster"] for q in QUESTIONS if q["cluster"])))

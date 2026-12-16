@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import * as S from "../src/lib/schedule.js";
 
-const bank = JSON.parse(fs.readFileSync(new URL("../public/courses/business-analytics.json", import.meta.url), "utf8")).questions;
+const bank = JSON.parse(fs.readFileSync(new URL("../public/courses/ba-course.json", import.meta.url), "utf8")).questions;
 const H = S.HOUR;
 const T = (s) => new Date(s).getTime();
 const f = (ts) => new Date(ts).toLocaleString("nl-NL", { weekday: "short", hour: "2-digit", minute: "2-digit" });

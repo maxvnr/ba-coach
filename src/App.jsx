@@ -10,9 +10,9 @@ import Formulas from "./views/Formulas.jsx";
 import Overview from "./views/Overview.jsx";
 import Practice from "./views/Practice.jsx";
 import PetriSim from "./views/PetriSim.jsx";
-import Analytics from "./views/Analytics.jsx";
+import Insights from "./views/Insights.jsx";
 import { QUESTIONS } from "./lib/store.js";
-import { brier, expectedGrade } from "./lib/analytics.js";
+import { brier, expectedGrade } from "./lib/insights.js";
 import { Icon } from "./components/ui.jsx";
 
 const TABS = [
@@ -129,7 +129,7 @@ export default function App({ courses, initialState, initialRevlog, storage, mig
         {tab === "mock" && <MockExam state={state} setState={setState} logReview={logReview} />}
         {tab === "practice" && <Practice logReview={logReview} state={state} setState={setState} />}
         {tab === "petri" && <PetriSim />}
-        {tab === "analytics" && <Analytics state={state} revlog={revlog} openItem={openItem} />}
+        {tab === "analytics" && <Insights state={state} revlog={revlog} openItem={openItem} />}
         {tab === "formulas" && <Formulas state={state} />}
         {tab === "overview" && <Overview state={state} openItem={openItem} />}
       </main>

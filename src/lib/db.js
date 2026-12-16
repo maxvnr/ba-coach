@@ -41,18 +41,27 @@ const tx = async (store, kind, fn) => {
   });
 };
 
-/** Open the database and ask the browser not to evict it. Falls back to localStorage on failure. */
+const withTimeout = (promise, ms, label) =>
+  Promise.race([promise, new Promise((_, reject) => setTimeout(() => reject(new Error(`${label} timeout`)), ms))]);
+
+/**
+ * Open the database (max 3 s, otherwise localStorage) and ask the browser not to evict it.
+ * persist() can show a permission prompt (Firefox), so it is never awaited for startup.
+ */
 export async function initStorage() {
   try {
-    await openDB();
+    await withTimeout(openDB(), 3000, "IndexedDB");
     mode = "indexeddb";
   } catch (e) {
     console.warn("[storage] IndexedDB unavailable, using localStorage:", e?.message);
+    dbPromise = null;
     mode = "localstorage";
   }
-  let persisted = false;
-  try { persisted = (await navigator.storage?.persist?.()) ?? false; } catch { /* not supported */ }
-  return { mode, persisted };
+  const status = { mode, persisted: false };
+  try {
+    navigator.storage?.persisted?.().then((v) => { status.persisted = v; if (!v) navigator.storage.persist?.().then((p) => { status.persisted = p; }).catch(() => {}); }).catch(() => {});
+  } catch { /* not supported */ }
+  return status;
 }
 
 export const storageMode = () => mode;

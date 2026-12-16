@@ -1,6 +1,6 @@
-// Checks src/lib/analytics.js against the numbers in the research report (§4.3, §5).
+// Checks src/lib/insights.js against the numbers in the research report (§4.3, §5).
 // Run: npm run test:analytics
-import * as A from "../src/lib/analytics.js";
+import * as A from "../src/lib/insights.js";
 
 let fails = 0;
 const ok = (cond, msg) => { console.log(`${cond ? "PASS" : "FAIL"} ${msg}`); if (!cond) fails++; };

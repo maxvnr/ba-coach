@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Btn, Md } from "../components/ui.jsx";
 import { QUESTIONS } from "../lib/store.js";
-import { riskQuestions } from "../lib/analytics.js";
+import { riskQuestions } from "../lib/insights.js";
 import { CLUSTER_CONTRAST } from "../lib/contrasts.js";
 
 const SHEET_FORMULAS = [

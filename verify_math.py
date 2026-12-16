@@ -1,4 +1,4 @@
-"""Independently recomputes every calculation question in public/courses/business-analytics.json.
+"""Independently recomputes every calculation question in public/courses/ba-course.json.
 
 For each question with a `check` block, the calculation is done here in Python and
 compared to the options: the options that come out true must be exactly the options
@@ -18,7 +18,7 @@ from collections import Counter, deque
 from itertools import combinations
 from pathlib import Path
 
-FILE = Path(__file__).resolve().parent / "public" / "courses" / "business-analytics.json"
+FILE = Path(__file__).resolve().parent / "public" / "courses" / "ba-course.json"
 
 
 # ---------------------------------------------------------------- classification metrics

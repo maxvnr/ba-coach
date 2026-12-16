@@ -1,13 +1,13 @@
 import { useMemo } from "react";
 import { BY_ID, QUESTIONS } from "../lib/store.js";
-import { brier, CBM_PROB, conceptConfusion, expectedGrade, riskQuestions } from "../lib/analytics.js";
+import { brier, CBM_PROB, conceptConfusion, expectedGrade, riskQuestions } from "../lib/insights.js";
 import { CBM, normalize, projectR } from "../lib/schedule.js";
 import { Eyebrow } from "../components/ui.jsx";
 
 const pct = (x) => (x == null ? "–" : `${Math.round(x * 100)}%`);
 const tone = (g) => (g >= 8 ? "text-ok" : g >= 5.5 ? "text-warn" : "text-bad");
 
-export default function Analytics({ state, revlog, openItem }) {
+export default function Insights({ state, revlog, openItem }) {
   const g = expectedGrade(QUESTIONS, state.items, state.examAt);
   const b = useMemo(() => brier(revlog), [revlog]);
   const confusion = useMemo(() => conceptConfusion(revlog, BY_ID), [revlog]);

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { applyResult, BY_ID, grade, isMulti, MODULE_NAMES, MODULES, sampleMock, shuffledOrder } from "../lib/store.js";
 import QuestionView, { Explanation, TypeBadges } from "../components/QuestionView.jsx";
 import { ResultBanner } from "./Study.jsx";
-import { gradeCesuur, gradeThreshold, scoreQuestion } from "../lib/analytics.js";
+import { gradeCesuur, gradeThreshold, scoreQuestion } from "../lib/insights.js";
 import { Btn, Collapse, Eyebrow } from "../components/ui.jsx";
 
 const SIZES = [[20, 30], [40, 60], [60, 90]]; // [questions, minutes]

@@ -1,5 +1,5 @@
 """Coverage audit: every learning goal from the 'After this lecture...' slides and every
-specific slide topic must be covered by at least one question in public/courses/business-analytics.json.
+specific slide topic must be covered by at least one question in public/courses/ba-course.json.
 
 The mapping goal -> question ids lives in scripts/coverage_questions.py (GOALS) and
 below (TOPICS). The script checks that every id exists and that the question text
@@ -79,7 +79,7 @@ LECTURES = ["L01", "L02", "L03", "L04", "L05", "L06", "L07"]
 
 
 def main():
-    data = json.loads((ROOT / "public" / "courses" / "business-analytics.json").read_text(encoding="utf-8"))
+    data = json.loads((ROOT / "public" / "courses" / "ba-course.json").read_text(encoding="utf-8"))
     by_id = {q["legacy_id"]: q for q in data["questions"]}  # GOALS/TOPICS use the authoring ids
     problems = []
 

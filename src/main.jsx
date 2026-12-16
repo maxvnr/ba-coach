@@ -7,6 +7,7 @@ import { loadPersisted } from "./lib/persistence.js";
 import { defaultState } from "./lib/store.js";
 
 const root = createRoot(document.getElementById("root"));
+root.render(<div style={{ display: "grid", placeItems: "center", height: "100%", color: "#a1a1a6", fontFamily: "system-ui" }}>BA Coach laden…</div>);
 
 async function boot() {
   const courses = await listCourses();
@@ -21,7 +22,7 @@ boot().catch((e) => {
   console.error(e);
   root.render(
     <div style={{ padding: 40, color: "#ff6961", fontFamily: "system-ui" }}>
-      BA Coach kon niet starten: {String(e?.message || e)}. Draai <code>npm run questions</code> en herlaad de pagina.
+      BA Coach kon niet starten: {String(e?.message || e)}. Herlaad de pagina; helpt dat niet, draai dan <code>npm run questions</code>.
     </div>,
   );
 });
