@@ -14,7 +14,7 @@ export function Figure({ svg }) {
 
 /** Calm meta line: grey text, only "Meerdere antwoorden mogelijk" in the accent colour. */
 export function TypeBadges({ q, leech }) {
-  const meta = [q.calc ? "Rekenvraag" : null, q.source === "Wooclap" ? "Wooclap" : null].filter(Boolean).join(" · ");
+  const meta = [q.calc ? "Rekenvraag" : null, q.source === "Wooclap" ? `Wooclap ${q.wooclap_no ?? ""}`.trim() : null].filter(Boolean).join(" · ");
   return (
     <div>
       {meta && <p className="text-[12px] tracking-wide text-fg-3">{meta}{leech && <span className="text-red-term"> · Valkuil</span>}</p>}

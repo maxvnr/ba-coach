@@ -1,6 +1,6 @@
 # BA Coach — alle vragen
 
-179 vragen: 37 officiële Wooclap-vragen en 142 nieuwe vragen uit de slides en papers. Gegenereerd door `scripts/build_questions.py`; de rekenvragen zijn gecontroleerd met `verify_math.py`.
+192 vragen: 37 officiële Wooclap-vragen en 155 nieuwe vragen uit de slides en papers. Gegenereerd door `scripts/build_questions.py`; de rekenvragen zijn gecontroleerd met `verify_math.py`.
 
 
 ## Wooclap — de 37 officiële oefenvragen
@@ -31,7 +31,7 @@ In what situations is it more informative to report the median than the mean? Wh
 
 ### wooclap-q02 · Visualisatie-valkuilen *(meerdere antwoorden mogelijk)*
 
-What is wrong in this visualization?
+What is wrong in this visualisation?
 
 
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" width="100%" style="max-width:560px" role="img" aria-label="Bar chart with Year 1 to Year 5 and a much taller TOTAL bar, no y-axis labels" font-family="system-ui, sans-serif"><line x1="10" x2="550" y1="250.0" y2="250.0" stroke="#a1a1a6" stroke-dasharray="2 4" stroke-width="1"/><line x1="10" x2="550" y1="217.1" y2="217.1" stroke="#a1a1a6" stroke-dasharray="2 4" stroke-width="1"/><line x1="10" x2="550" y1="184.3" y2="184.3" stroke="#a1a1a6" stroke-dasharray="2 4" stroke-width="1"/><line x1="10" x2="550" y1="151.4" y2="151.4" stroke="#a1a1a6" stroke-dasharray="2 4" stroke-width="1"/><line x1="10" x2="550" y1="118.6" y2="118.6" stroke="#a1a1a6" stroke-dasharray="2 4" stroke-width="1"/><line x1="10" x2="550" y1="85.7" y2="85.7" stroke="#a1a1a6" stroke-dasharray="2 4" stroke-width="1"/><line x1="10" x2="550" y1="52.9" y2="52.9" stroke="#a1a1a6" stroke-dasharray="2 4" stroke-width="1"/><rect x="22" y="171.1" width="62" height="78.9" fill="#30b0ff"/><text x="53.0" y="189.1" text-anchor="middle" font-size="14" font-weight="700" fill="#111">$120m</text><text x="53.0" y="274" text-anchor="middle" font-size="13" font-weight="700" fill="#f5f5f7">YEAR 1</text><rect x="112" y="184.3" width="62" height="65.7" fill="#30b0ff"/><text x="143.0" y="202.3" text-anchor="middle" font-size="14" font-weight="700" fill="#111">$100m</text><text x="143.0" y="274" text-anchor="middle" font-size="13" font-weight="700" fill="#f5f5f7">YEAR 2</text><rect x="202" y="210.6" width="62" height="39.4" fill="#30b0ff"/><text x="233.0" y="228.6" text-anchor="middle" font-size="14" font-weight="700" fill="#111">$60m</text><text x="233.0" y="274" text-anchor="middle" font-size="13" font-weight="700" fill="#f5f5f7">YEAR 3</text><rect x="292" y="227.0" width="62" height="23.0" fill="#30b0ff"/><text x="323.0" y="221.0" text-anchor="middle" font-size="14" font-weight="700" fill="#f5f5f7">$35m</text><text x="323.0" y="274" text-anchor="middle" font-size="13" font-weight="700" fill="#f5f5f7">YEAR 4</text><rect x="382" y="243.4" width="62" height="6.6" fill="#30b0ff"/><text x="413.0" y="237.4" text-anchor="middle" font-size="14" font-weight="700" fill="#f5f5f7">$10m</text><text x="413.0" y="274" text-anchor="middle" font-size="13" font-weight="700" fill="#f5f5f7">YEAR 5</text><rect x="472" y="36.4" width="62" height="213.6" fill="#30b0ff"/><text x="503.0" y="54.4" text-anchor="middle" font-size="14" font-weight="700" fill="#111">$325m</text><text x="503.0" y="274" text-anchor="middle" font-size="13" font-weight="700" fill="#f5f5f7">TOTAL</text><line x1="10" x2="550" y1="250" y2="250" stroke="#a1a1a6" stroke-width="1.5"/></svg>
@@ -57,32 +57,35 @@ What is wrong in this visualization?
 
 ### wooclap-q03 · Confusion matrix *(rekenvraag)*
 
-What is the recall of the Cat class?
+What is the recall of the Cat class
 
 | | Truth: Cat | Truth: Dog |
 |---|---|---|
 | **Assigned: Cat** | 10 | 10 |
-| **Assigned: Dog** | 10 | 40 |
+| **Assigned: Dog** | 20 | 40 |
 
 
-- ▫️ **A.** 1/3  
-  *Fout: 1/3 is geen verhouding van cellen uit de kolom 'Truth: Cat'.*
-- ✅ **B.** 1/2  
-  *Goed: 10 van de 20 echte katten zijn gevonden, dus recall = 1/2.*
-- ▫️ **C.** 1  
-  *Fout: recall 1 zou betekenen dat geen enkele kat als hond is geclassificeerd, maar dat gebeurde 10 keer.*
+- ▫️ **A.** 0  
+  *Fout: recall 0 zou betekenen dat geen enkele echte kat als kat is herkend, maar dat gebeurde 10 keer.*
+- ✅ **B.** 1/3  
+  *Goed: 10 van de 30 echte katten (kolom 'Truth: Cat') zijn gevonden, dus recall = 1/3.*
+- ▫️ **C.** 1/2  
+  *Fout: 1/2 is 10 van de 20 kat-voorspellingen (de rij), dat is de precision.*
+- ▫️ **D.** 1  
+  *Fout: recall 1 zou betekenen dat geen enkele kat als hond is geclassificeerd, maar dat gebeurde 20 keer.*
 
 **Antwoord:** B
 
-**Uitleg:** Recall kijkt naar de kolom van de echte klasse: van alle echte katten (10 + 10 = 20) zijn er 10 ook als kat herkend, dus recall = 10/20 = 1/2. Een recall van 1 krijg je alleen als geen enkele echte kat als hond wordt geclassificeerd. Let op de oriëntatie: rijen zijn hier 'Assigned', kolommen 'Truth'.
+**Uitleg:** Recall kijkt naar de kolom van de echte klasse: er zijn 10 + 20 = 30 echte katten, en daarvan zijn er 10 ook als kat herkend. Dus recall = 10/30 = 1/3. 1/2 krijg je als je per ongeluk de rij 'Assigned: Cat' neemt (10 van de 20 kat-voorspellingen klopt): dat is de precision. Let op de oriëntatie: rijen zijn hier 'Assigned', kolommen 'Truth'.
 
-**Simpel gezegd:** Denk aan een zoekhond die katten moet vinden: recall is 'hoeveel van alle katten in het huis heb je gevonden?'. Er waren er 20, hij vond er 10, dus de helft. Ezelsbruggetje: Recall = Real (kolom van de echte klasse).
+**Simpel gezegd:** Denk aan een zoekhond die katten moet vinden: recall is 'hoeveel van alle katten in het huis heb je gevonden?'. Er waren er 30, hij vond er 10, dus een derde. Ezelsbruggetje: Recall = Real (kolom van de echte klasse).
 
 **Berekening:**
 
 - TP (assigned Cat, truth Cat) = 10
-- FN (assigned Dog, truth Cat) = 10
-- Recall = 10 / (10 + 10) = **1/2**
+- FN (assigned Dog, truth Cat) = 20
+- Recall = 10 / (10 + 20) = **1/3**
+- Ter vergelijking: precision = 10 / (10 + 10) = 1/2 (de rij)
 
 *Bron: L03 slide 29–33*
 
@@ -94,23 +97,23 @@ Given the following confusion matrix, what is the Precision for label 1?
 | | Expected 1 | Expected 2 | Expected 3 | Expected 4 |
 |---|---|---|---|---|
 | **Predicted 1** | 52 | 3 | 7 | 2 |
-| **Predicted 2** | 2 | … | … | … |
-| **Predicted 3** | 5 | … | … | … |
-| **Predicted 4** | 1 | … | … | … |
-
-*(Alleen rij 1 en kolom 1 zijn nodig. De diagonaal telt in totaal 181 goede voorspellingen.)*
+| **Predicted 2** | 2 | 28 | 2 | 0 |
+| **Predicted 3** | 5 | 2 | 25 | 12 |
+| **Predicted 4** | 1 | 1 | 9 | 40 |
 
 
 - ▫️ **A.** Precision = TP / (TP + FP) = 181 / (181 + (3+7+2)) = 0.9378  
-  *Fout: 181 is de hele diagonaal (alle klassen), niet de TP van label 1.*
+  *Fout: 181 hoort niet bij label 1; de TP van label 1 is 52.*
 - ▫️ **B.** Precision = TP / (TP + FN) = 52 / (52 + (2+5+1)) = 0.866  
   *Fout: dit is TP/(TP+FN), de recall (kolom), niet de precision.*
 - ✅ **C.** Precision = TP / (TP + FP) = 52 / (52 + (3+7+2)) = 0.8125  
   *Goed: rij 'Predicted 1' geeft 52 goed van 64 voorspellingen, dus 0.8125.*
+- ▫️ **D.** Precision = TP / (TP + FN) = 52 / (52 + (3+7+2)) = 0.8125  
+  *Fout: het getal klopt, maar precision is TP/(TP+FP), niet TP/(TP+FN).*
 
 **Antwoord:** C
 
-**Uitleg:** Precision voor label 1 kijkt naar de rij 'Predicted 1': van alle 64 keer dat het model label 1 voorspelde, waren er 52 goed. Dus TP / (TP + FP) = 52 / (52 + 3 + 7 + 2) = 0.8125. Optie B is de recall (de kolom), en optie A gebruikt ten onrechte de hele diagonaal (181) als TP.
+**Uitleg:** Precision voor label 1 kijkt naar de rij 'Predicted 1': van alle 64 keer dat het model label 1 voorspelde, waren er 52 goed. Dus TP / (TP + FP) = 52 / (52 + 3 + 7 + 2) = 0.8125. Optie D geeft hetzelfde getal, maar met de formule van recall (TP + FN), dus die klopt niet; optie B is de recall (de kolom), en optie A gebruikt een getal dat niet bij label 1 hoort (181) als TP.
 
 **Simpel gezegd:** Precision is 'als het alarm afgaat, hoe vaak klopt het dan?'. Het model riep 64 keer 'label 1' en had 52 keer gelijk. Ezelsbruggetje: Precision = Predicted (rij van wat het model zei).
 
@@ -119,34 +122,35 @@ Given the following confusion matrix, what is the Precision for label 1?
 - TP = 52
 - FP = 3 + 7 + 2 = 12 (rij Predicted 1)
 - Precision = 52 / 64 = **0.8125**
+- De formule moet TP / (TP + **FP**) zijn: optie D heeft het goede getal met de verkeerde formule
 
 *Bron: L03 slide 29, L04 slide 12–13*
 
 
 ### wooclap-q05 · Confusion matrix *(rekenvraag)*
 
-Given the same confusion matrix, what is the Recall for label 1?
+Given the following confusion matrix, what is the Recall for label 1?
 
 | | Expected 1 | Expected 2 | Expected 3 | Expected 4 |
 |---|---|---|---|---|
 | **Predicted 1** | 52 | 3 | 7 | 2 |
-| **Predicted 2** | 2 | … | … | … |
-| **Predicted 3** | 5 | … | … | … |
-| **Predicted 4** | 1 | … | … | … |
-
-*(Alleen rij 1 en kolom 1 zijn nodig. De diagonaal telt in totaal 181 goede voorspellingen.)*
+| **Predicted 2** | 2 | 28 | 2 | 0 |
+| **Predicted 3** | 5 | 2 | 25 | 12 |
+| **Predicted 4** | 1 | 1 | 9 | 40 |
 
 
 - ▫️ **A.** Recall = TP / (TP + FP) = 181 / (181 + (3+7+2)) = 0.9378  
-  *Fout: 181 is de som van de hele diagonaal en hoort niet bij label 1.*
+  *Fout: 181 hoort niet bij label 1 en de formule is die van precision.*
 - ✅ **B.** Recall = TP / (TP + FN) = 52 / (52 + (2+5+1)) = 0.866  
   *Goed: van de 60 echte items met label 1 zijn er 52 gevonden, dus ≈ 0.866.*
 - ▫️ **C.** Recall = TP / (TP + FP) = 52 / (52 + (3+7+2)) = 0.8125  
   *Fout: dit is TP/(TP+FP), de precision (rij), al staat er 'Recall' voor.*
+- ▫️ **D.** Recall = TP / (TP + FN) = 52 / (52 + (3+7+2)) = 0.8125  
+  *Fout: de formule klopt, maar 3+7+2 zijn de FP's uit de rij; de FN's staan in de kolom (2+5+1).*
 
 **Antwoord:** B
 
-**Uitleg:** Recall voor label 1 kijkt naar de kolom 'Expected 1': van de 60 items die echt label 1 hebben, heeft het model er 52 gevonden. Dus TP / (TP + FN) = 52 / (52 + 2 + 5 + 1) ≈ 0.866. Optie C is de precision (de rij) en optie A klopt met geen enkele definitie.
+**Uitleg:** Recall voor label 1 kijkt naar de kolom 'Expected 1': van de 60 items die echt label 1 hebben, heeft het model er 52 gevonden. Dus TP / (TP + FN) = 52 / (52 + 2 + 5 + 1) ≈ 0.866. Optie D noemt de goede formule maar vult de rij in (3+7+2), en optie C is gewoon de precision.
 
 **Simpel gezegd:** Recall is 'van alle echte gevallen, hoeveel heb je er gevangen?'. Een visnet dat 52 van de 60 vissen vangt heeft recall 0.87, los van hoeveel rommel er nog meer in het net zit.
 
@@ -205,6 +209,29 @@ What are examples of unstructured data?
 **Simpel gezegd:** Gestructureerd is een Excel-achtige tabel met vaste kolommen en relaties, zoals een klantendatabase. Ongestructureerd is alles wat je eerst moet 'vertalen' naar getallen: een e-mail, een foto, een spraakbericht of het trillingssignaal van een brug.
 
 *Bron: L01 slide 24–29*
+
+
+### wooclap-q38 · Tekst preprocessing *(1 antwoord)*
+
+Is text data typically high-dimensional or low-dimensional? Why?
+
+
+- ▫️ **A.** High-dimensional, because a given document contains only a small portion of all the terms.  
+  *Fout: dat een document weinig woorden bevat verklaart dat de matrix sparse is, niet waarom er zoveel dimensies zijn.*
+- ▫️ **B.** Low-dimensional, because each term from the collection becomes a feature.  
+  *Fout: als elk woord een feature wordt, krijg je juist heel veel dimensies.*
+- ✅ **C.** High-dimensional, because each term from the collection becomes a feature.  
+  *Goed: elk woord uit de collectie wordt een feature, dus tienduizenden dimensies.*
+- ▫️ **D.** Low-dimensional, because a given document contains only a small portion of all the terms.  
+  *Fout: tekstdata is hoog-dimensionaal; 'weinig woorden per document' gaat over sparsity.*
+
+**Antwoord:** C
+
+**Uitleg:** In een bag-of-words of TF-IDF-representatie wordt elk woord uit de hele collectie een eigen feature, dus je krijgt tienduizenden dimensies: hoog-dimensionaal. Dat één document maar een klein deel van alle woorden bevat, is de reden dat de matrix sparse is, niet de reden dat hij hoog-dimensionaal is.
+
+**Simpel gezegd:** Stel je een spreadsheet voor met een kolom voor elk woord uit het woordenboek: 50.000 kolommen. Een tweet vult er maar 15 van, de rest is 0. Veel kolommen = hoog-dimensionaal, bijna alles 0 = sparse.
+
+*Bron: L05 slide (text preprocessing, sparse matrices)*
 
 
 ### wooclap-q08 · Feature normalisatie *(meerdere antwoorden mogelijk)*
@@ -306,29 +333,73 @@ What is a KPI?
 *Bron: L01 slide 70*
 
 
+### wooclap-q39 · Feature normalisatie *(1 antwoord)*
+
+Why is normalization/standardization of the values necessary before training a multiple linear regression model?
+
+
+- ▫️ **A.** To limit the bias of the model.  
+  *Fout: normaliseren verandert niets aan de bias van het model.*
+- ▫️ **B.** To prevent overfitting.  
+  *Fout: overfitting voorkom je met regularisatie of meer data, niet met normaliseren.*
+- ✅ **C.** In order to give each feature the same importance before training the model.  
+  *Goed: op dezelfde schaal telt elke feature vooraf even zwaar mee.*
+- ▫️ **D.** In order to use each feature in the regression model.  
+  *Fout: je kunt elke feature ook zonder normaliseren gebruiken, alleen weegt hij dan oneerlijk.*
+
+**Antwoord:** C
+
+**Uitleg:** Features met grote getallen (zoals inkomen in euro's) zouden anders zwaarder lijken te wegen dan features met kleine getallen (zoals leeftijd). Door te normaliseren of te standaardiseren starten alle features op dezelfde schaal en krijgen ze vooraf hetzelfde gewicht. Het voorkomt geen overfitting en is niet nodig om een feature überhaupt te kunnen gebruiken.
+
+**Simpel gezegd:** Vergelijk huizen op 'prijs in euro's' (300.000) en 'aantal kamers' (4). Zonder schaling lijkt de prijs duizenden keren belangrijker, puur omdat het getal groter is. Normaliseren zet beide op dezelfde meetlat.
+
+*Bron: L05 slide 49–50 (feature normalization)*
+
+
 ### wooclap-q12 · Taakdefinitie *(1 antwoord)*
 
-What kind of task is the prediction of hand-written digits (the MNIST dataset: 28×28 grey-scale images of the digits 0 to 9)?
+What kind of task is the prediction of hand-written digits?
 
 
 - ▫️ **A.** A binary classification task  
   *Fout: binary heeft maar twee klassen, hier zijn het er tien.*
-- ▫️ **B.** A multi-label classification task  
+- ✅ **B.** A multi-class classification task  
+  *Goed: precies één label per cijfer uit tien klassen (0–9), dus multi-class.*
+- ▫️ **C.** A multi-label classification task  
   *Fout: multi-label betekent meerdere labels per afbeelding, maar elk cijfer heeft er precies één.*
-- ✅ **C.** A multi-class classification task  
-  *Goed: precies één label per afbeelding uit tien klassen, dus multi-class.*
 - ▫️ **D.** A regression task  
   *Fout: het label is een categorie, geen continu getal.*
-- ▫️ **E.** A clustering task  
-  *Fout: er zijn labels beschikbaar, dus het is supervised, geen clustering.*
 
-**Antwoord:** C
+**Antwoord:** B
 
-**Uitleg:** Elke afbeelding krijgt precies één label uit tien klassen (0–9), dus het is multi-class classificatie. Multi-label zou betekenen dat één afbeelding meerdere labels tegelijk kan hebben, binary heeft maar twee klassen, en regressie voorspelt een continu getal.
+**Uitleg:** Elk handgeschreven cijfer krijgt precies één label uit tien klassen (0–9), dus het is multi-class classificatie. Multi-label zou betekenen dat één afbeelding meerdere labels tegelijk kan hebben, binary heeft maar twee klassen, en regressie voorspelt een continu getal.
 
 **Simpel gezegd:** Een postsorteermachine leest een handgeschreven cijfer en moet het in één van tien bakjes (0–9) leggen. Eén bakje per brief = multi-class. Zou een brief in meerdere bakjes tegelijk mogen, dan was het multi-label.
 
 *Bron: L02 slide 72–75*
+
+
+### wooclap-q40 · Model learning *(1 antwoord)*
+
+Which of the following is an example-based model?
+
+
+- ✅ **A.** KNN  
+  *Goed: kNN bewaart de voorbeelden en vergelijkt pas bij het voorspellen.*
+- ▫️ **B.** PCA  
+  *Fout: PCA is dimensiereductie, geen model om mee te voorspellen.*
+- ▫️ **C.** Random Forest  
+  *Fout: een Random Forest leert vooraf een ensemble van bomen.*
+- ▫️ **D.** SVM  
+  *Fout: een SVM leert vooraf een hyperplane, dus model-based.*
+
+**Antwoord:** A
+
+**Uitleg:** kNN is example-based: het bewaart de trainingsvoorbeelden en kijkt pas bij het voorspellen welke buren het dichtst bij liggen. Random Forest en SVM leren vooraf een model uit de data (bomen of een hyperplane), dus die zijn model-based, en PCA is dimensiereductie, geen model om mee te voorspellen.
+
+**Simpel gezegd:** Example-based is als een nieuwe collega die bij elke vraag in het archief zoekt naar het meest vergelijkbare oude geval. Model-based is een collega die vooraf vuistregels heeft geleerd en het archief niet meer nodig heeft.
+
+*Bron: L02 slide 77–80*
 
 
 ### wooclap-q13 · Missing data *(1 antwoord)*
@@ -354,6 +425,31 @@ What does MCAR mean?
 *Bron: L03 slide 5–8*
 
 
+### wooclap-q41 · Missing data *(meerdere antwoorden mogelijk)*
+
+Which of the below are methods to deal with missing values?
+
+
+- ✅ **A.** Missing Indicator Variable  
+  *Goed: een extra 0/1-kolom 'was missend' is een methode uit de slides.*
+- ✅ **B.** Regression Imputation  
+  *Goed: regressie-imputatie voorspelt de ontbrekende waarde uit de andere features.*
+- ▫️ **C.** Principle Component Replacement  
+  *Fout: 'Principle Component Replacement' is geen bestaande methode.*
+- ✅ **D.** Complete Case Analysis  
+  *Goed: Complete Case Analysis laat de onvolledige rijen weg.*
+- ▫️ **E.** Random Forest  
+  *Fout: Random Forest is een voorspelmodel, geen methode om met missende waarden om te gaan.*
+
+**Antwoord:** A, B, D
+
+**Uitleg:** De slides noemen onder meer Complete Case Analysis (rijen met ontbrekende waarden weglaten), een Missing Indicator Variable (een extra 0/1-kolom 'was missend') en regressie-imputatie (de ontbrekende waarde voorspellen uit de andere features). 'Principle Component Replacement' bestaat niet. Random Forest is een voorspelmodel: je kunt het gebruiken binnen model-gebaseerde imputatie, maar op zich is het geen methode om met missende waarden om te gaan.
+
+**Simpel gezegd:** Een enquête waarin mensen hun leeftijd niet invulden: je kunt die mensen weglaten (CCA), noteren dát ze het niet invulden (indicator), of hun leeftijd schatten uit hun andere antwoorden (regressie-imputatie).
+
+*Bron: L03 slide 10–18 (missing data)*
+
+
 ### wooclap-q14 · XAI *(1 antwoord)*
 
 What distinguishes a global explanation method from a local explanation method in XAI?
@@ -375,6 +471,29 @@ What distinguishes a global explanation method from a local explanation method i
 **Simpel gezegd:** Globaal: 'Bij deze bank telt inkomen gemiddeld het zwaarst mee bij leningen.' Lokaal: 'Jóuw lening werd afgewezen vooral door je korte arbeidscontract.' Het ene gaat over het model, het andere over jou.
 
 *Bron: L04 slide 32*
+
+
+### wooclap-q42 · Dataverzameling *(1 antwoord)*
+
+What are some common issues associated with using surveys for data collection in market research?
+
+
+- ▫️ **A.** They provide highly accurate predictions  
+  *Fout: enquêtes meten meningen en gedrag; ze geven geen 'zeer accurate voorspellingen'.*
+- ▫️ **B.** They are costly and time-consuming to administer  
+  *Fout: enquêtes zijn juist een relatief goedkope manier om veel mensen te bereiken.*
+- ▫️ **C.** They can be easily manipulated to give biased results  
+  *Fout: sturende vragen zijn een vorm van response bias, maar 'makkelijk te manipuleren' is niet het typische probleem.*
+- ✅ **D.** They may suffer from low response rates and response biases  
+  *Goed: lage respons en response bias zijn de klassieke problemen van enquêtes.*
+
+**Antwoord:** D
+
+**Uitleg:** Het bekende probleem van enquêtes is dat lang niet iedereen reageert (lage respons) en dat de mensen die wel reageren of de manier van vragen het antwoord kleuren (response bias). Enquêtes geven geen 'zeer accurate voorspellingen', en ze zijn juist relatief goedkoop. Dat de vraagstelling resultaten kan sturen valt onder response bias, maar 'makkelijk te manipuleren' is niet het typische probleem.
+
+**Simpel gezegd:** Een supermarkt mailt een tevredenheidsenquête. Vooral klanten die heel blij of heel boos zijn vullen hem in, en de rest negeert hem. De uitkomst zegt dan vooral iets over die twee groepen.
+
+*Bron: L03 (data collection); Utts (2003) over survey bias*
 
 
 ### wooclap-q15 · Evaluatie regressie *(1 antwoord)*
@@ -400,6 +519,52 @@ Which of the following measures is NOT commonly used to evaluate regression mode
 *Bron: L03 slide 37–39*
 
 
+### wooclap-q43 · Ethiek & FACT *(1 antwoord)*
+
+What is essential to ensure fairness in machine learning models?
+
+
+- ▫️ **A.** The model should prioritize accuracy over all other metrics.  
+  *Fout: alleen op accuracy sturen kan een kleine groep juist benadelen.*
+- ▫️ **B.** The model must use the same number of features for each class.  
+  *Fout: het aantal features per klasse heeft niets met eerlijkheid te maken.*
+- ✅ **C.** The model should avoid biases and perform equally well across different demographic groups.  
+  *Goed: geen bias, en even goed presteren voor verschillende groepen.*
+- ▫️ **D.** The model should incorporate as many features as possible to avoid underfitting.  
+  *Fout: meer features voorkomt underfitting, maar maakt een model niet eerlijker.*
+
+**Antwoord:** C
+
+**Uitleg:** Fairness (de F van FACT) betekent dat een model geen groepen benadeelt: het moet vrij zijn van bias en voor verschillende demografische groepen even goed werken. Alleen op accuracy sturen kan juist een minderheidsgroep benadelen, en het aantal features per klasse of zoveel mogelijk features hebben niets met eerlijkheid te maken.
+
+**Simpel gezegd:** Een sollicitatiemodel dat voor mannen 90% goed zit en voor vrouwen 60% is oneerlijk, ook al is de gemiddelde accuracy hoog. Fairness = voor iedere groep even betrouwbaar.
+
+*Bron: L04 slide (FACT: fairness)*
+
+
+### wooclap-q44 · Ethiek & FACT *(1 antwoord)*
+
+How can accountability be ensured in deploying machine learning models?
+
+
+- ▫️ **A.** By using complex model architectures to enhance performance.  
+  *Fout: een complexer model is juist moeilijker te verantwoorden.*
+- ✅ **B.** By documenting the decision-making process and maintaining logs of model predictions.  
+  *Goed: documentatie en logs maken achteraf na te gaan wie wat besliste en waarom.*
+- ▫️ **C.** By maximizing the deployment speed of machine learning models.  
+  *Fout: snelheid van uitrollen zegt niets over verantwoording.*
+- ▫️ **D.** By deploying models without human oversight.  
+  *Fout: zonder menselijk toezicht is er juist niemand verantwoordelijk.*
+
+**Antwoord:** B
+
+**Uitleg:** Accountability betekent dat je achteraf kunt nagaan wie wat besloot en waarom. Daarvoor documenteer je hoe het model tot beslissingen komt en log je de voorspellingen. Complexere modellen of sneller uitrollen helpen daar niet bij, en zonder menselijk toezicht is er juist niemand verantwoordelijk.
+
+**Simpel gezegd:** Net als een zwarte doos in een vliegtuig: als er iets misgaat, wil je kunnen terugkijken wat er gebeurde. Logs en documentatie zijn de zwarte doos van een ML-model.
+
+*Bron: L04 slide (ethics, FACT)*
+
+
 ### wooclap-q16 · Ethiek & FACT *(1 antwoord)*
 
 Which approach enhances the transparency of a machine learning model?
@@ -421,56 +586,6 @@ Which approach enhances the transparency of a machine learning model?
 **Simpel gezegd:** Transparantie is als een bijsluiter bij een medicijn: je ziet wat erin zit en hoe het werkt. Een model zonder documentatie is een pil zonder bijsluiter.
 
 *Bron: L04 slide 48–52*
-
-
-### wooclap-q17 · Taakdefinitie *(1 antwoord)*
-
-What kind of task is the prediction of Spam versus No-Spam messages?
-
-
-- ▫️ **A.** Binary Regression  
-  *Fout: 'binary regression' is geen taaktype; spam is een categorie, geen getal.*
-- ▫️ **B.** Multi-label Classification  
-  *Fout: multi-label betekent meerdere labels per bericht.*
-- ✅ **C.** Binary Classification  
-  *Goed: twee klassen en precies één per bericht: binary classification.*
-- ▫️ **D.** Multi-class classification  
-  *Fout: multi-class heeft meer dan twee klassen.*
-- ▫️ **E.** Regression  
-  *Fout: regressie voorspelt een continu getal.*
-- ▫️ **F.** Ranking  
-  *Fout: ranking sorteert items; hier krijgt elk bericht een label.*
-
-**Antwoord:** C
-
-**Uitleg:** Spam versus geen spam heeft precies twee klassen en elk bericht krijgt er één van: binary classification. 'Binary regression' is geen taaktype, en multi-label of multi-class veronderstellen meerdere labels per item of meer dan twee klassen.
-
-**Simpel gezegd:** Een spamfilter is een portier met twee deuren: 'inbox' of 'spambox'. Elke mail gaat door precies één deur, dus binary classification.
-
-*Bron: L02 slide 72–73*
-
-
-### wooclap-q18 · XAI *(1 antwoord)*
-
-What is the key concept behind SHAP (SHapley Additive exPlanations)?
-
-
-- ▫️ **A.** Visualizing decision trees for easy understanding.  
-  *Fout: SHAP visualiseert geen beslisbomen.*
-- ✅ **B.** Decomposing a prediction into the contribution of each feature based on game theory.  
-  *Goed: SHAP verdeelt de voorspelling eerlijk over de features met Shapley values uit de speltheorie.*
-- ▫️ **C.** Generating synthetic data to improve model accuracy.  
-  *Fout: synthetische data maken doet SMOTE, niet SHAP.*
-- ▫️ **D.** Reducing the dimensionality of large datasets.  
-  *Fout: dimensiereductie doen PCA en t-SNE, niet SHAP.*
-
-**Antwoord:** B
-
-**Uitleg:** SHAP gebruikt Shapley values uit de coöperatieve speltheorie: de voorspelling wordt eerlijk verdeeld over de features (de 'spelers') op basis van hun gemiddelde marginale bijdrage over alle combinaties. Het visualiseert geen beslisbomen, maakt geen synthetische data (dat doet SMOTE) en is geen dimensiereductie.
-
-**Simpel gezegd:** Drie vrienden delen een taxirit; Shapley values bepalen eerlijk wie hoeveel moet betalen op basis van ieders bijdrage. SHAP doet hetzelfde met features: welke feature 'betaalt' hoeveel van de voorspelling?
-
-*Bron: L04 slide 36–37*
 
 
 ### wooclap-q19 · XAI *(meerdere antwoorden mogelijk)*
@@ -497,35 +612,36 @@ Select which of the below are XAI methods
 
 **Uitleg:** SHAP en LIME zijn model-agnostische XAI-methoden, en de feature importances van een Random Forest zijn een globale, model-intrinsieke uitleg. PCA is dimensiereductie, MCAR een type missing data, en Gaussian Process Regression en SVM zijn voorspelmodellen, geen uitlegmethoden.
 
-**Simpel gezegd:** XAI-methoden beantwoorden 'waarom zei het model dit?'. SHAP, LIME en feature importances geven dat antwoord; PCA, SVM en GPR zijn gereedschap om data te verwerken of te voorspellen.
+**Simpel gezegd:** XAI-methoden beantwoorden 'waarom zei het model dit?'. SHAP, LIME en feature importances geven dat antwoord; PCA, SVM en GPR zijn gereedschap om data te verwerken of te voorspellen, en MCAR gaat over missende data.
 
 *Bron: L04 slide 32–42*
 
 
-### wooclap-q20 · Visualisatie-valkuilen *(1 antwoord)*
+### wooclap-q17 · Taakdefinitie *(1 antwoord)*
 
-What can you see in this visualization?
-
-
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 220" width="100%" style="max-width:460px" role="img" aria-label="Four horizontal bars labelled No data, Some data, Most data, All data, with no axis or numbers" font-family="system-ui, sans-serif"><text x="10" y="24" font-size="16" font-weight="600" fill="#f5f5f7">We use data to inform decision-making</text><text x="10" y="70" font-size="13" fill="#a1a1a6">No data</text><rect x="100" y="50" width="40" height="28" rx="4" fill="#30b0ff"/><text x="10" y="112" font-size="13" fill="#a1a1a6">Some data</text><rect x="100" y="92" width="150" height="28" rx="4" fill="#30b0ff"/><text x="10" y="154" font-size="13" fill="#a1a1a6">Most data</text><rect x="100" y="134" width="260" height="28" rx="4" fill="#30b0ff"/><text x="10" y="196" font-size="13" fill="#a1a1a6">All data</text><rect x="100" y="176" width="330" height="28" rx="4" fill="#30b0ff"/></svg>
+What kind of task is the prediction of Spam versus No-Spam messages?
 
 
-- ▫️ **A.** It shows how much data different groups use  
-  *Fout: er staan geen getallen bij, dus de grafiek toont niet hoeveel data groepen gebruiken.*
-- ▫️ **B.** It is misleading as the bars do not start at zero  
-  *Fout: er is helemaal geen as, dus 'niet bij nul beginnen' is niet het probleem.*
-- ✅ **C.** It is misleading as there is no y-axis and the bars are purely illustrative, not corresponding to numbers  
-  *Goed: geen as en geen getallen, dus de balklengtes zijn puur illustratief en suggereren een kwantiteit.*
-- ▫️ **D.** There is nothing wrong in this visualization  
-  *Fout: de grafiek suggereert getallen die er niet zijn, dat is misleidend.*
+- ▫️ **A.** Binary Regression  
+  *Fout: 'binary regression' is geen taaktype; spam is een categorie, geen getal.*
+- ▫️ **B.** Multi-label classification  
+  *Fout: multi-label betekent meerdere labels per bericht.*
+- ✅ **C.** Binary Classification  
+  *Goed: twee klassen en precies één per bericht: binary classification.*
+- ▫️ **D.** Multi-class classification  
+  *Fout: multi-class heeft meer dan twee klassen.*
+- ▫️ **E.** Regression  
+  *Fout: regressie voorspelt een continu getal.*
+- ▫️ **F.** Ranking  
+  *Fout: ranking sorteert items; hier krijgt elk bericht een label.*
 
 **Antwoord:** C
 
-**Uitleg:** De balken 'No data' tot 'All data' hebben geen as en geen getallen: de lengtes zijn puur illustratief en suggereren een kwantitatieve vergelijking die er niet is. Optie B gaat niet op, want er is helemaal geen as die ergens zou moeten beginnen.
+**Uitleg:** Spam versus geen spam heeft precies twee klassen en elk bericht krijgt er één van: binary classification. 'Binary regression' is geen taaktype, en multi-label of multi-class veronderstellen meerdere labels per item of meer dan twee klassen.
 
-**Simpel gezegd:** Het is alsof iemand met handgebaren laat zien 'zóveel, zóveel en zóóóveel', maar nooit een getal noemt. Het lijkt een meting, maar het is decoratie.
+**Simpel gezegd:** Een spamfilter is een portier met twee deuren: 'inbox' of 'spambox'. Elke mail gaat door precies één deur, dus binary classification.
 
-*Bron: L02 slide 36–45*
+*Bron: L02 slide 72–73*
 
 
 ### wooclap-q21 · Model learning *(1 antwoord)*
@@ -548,7 +664,7 @@ Which of the below is an Example-based method for classification?
 
 **Antwoord:** C
 
-**Uitleg:** kNN is example-based: het leert geen model, maar bewaart alle trainingsvoorbeelden en classificeert een nieuw punt via de meerderheidsklasse van de k dichtstbijzijnde buren. SVM, beslisbomen, Random Forest en neurale netwerken leren vooraf een model; PCA is helemaal geen classificatiemethode.
+**Uitleg:** kNN is example-based: het leert geen model, maar bewaart alle trainingsvoorbeelden en classificeert een nieuw punt via de meerderheidsklasse van de k dichtstbijzijnde buren. SVM, beslisbomen, Random Forest en neurale netwerken (ANN) leren vooraf een model uit de data; PCA is helemaal geen classificatiemethode.
 
 **Simpel gezegd:** kNN werkt zoals wanneer je een nieuwe buurt inschat: 'de drie dichtstbijzijnde huizen zijn duur, dus dit huis ook'. Je onthoudt alle voorbeelden in plaats van een regel te leren.
 
@@ -568,41 +684,41 @@ Which of the below are methods that assume the contiguity hypothesis? (Select al
   *Goed: een SVM is een vectorruimtemodel dat aaneengesloten klassegebieden scheidt.*
 - ▫️ **D.** Decision Trees  
   *Fout: beslisbomen splitsen op losse feature-drempels, niet op nabijheid.*
-- ▫️ **E.** ANN  
-  *Fout: in de slides wordt de contiguity hypothesis niet aan ANN gekoppeld.*
-- ▫️ **F.** Logistic Regression  
-  *Fout: in de slides wordt de contiguity hypothesis niet aan logistische regressie gekoppeld.*
+- ✅ **E.** ANN  
+  *Goed: een neuraal netwerk trekt grenzen in de vectorruimte en rekent op aaneengesloten klassegebieden.*
+- ✅ **F.** Logistic Regression  
+  *Goed: logistische regressie trekt een lineaire grens in de vectorruimte tussen twee aaneengesloten gebieden.*
 
-**Antwoord:** A, C
+**Antwoord:** A, C, E, F
 
-**Uitleg:** De contiguity hypothesis zegt dat punten van dezelfde klasse een aaneengesloten gebied vormen in de vectorruimte en dat nabijheid gelijkenis betekent. In de slides zijn kNN (buren zoeken op afstand) en SVM (vectorruimtemodel met een scheidend hyperplane) de methoden die op deze aanname bouwen. Beslisbomen en Random Forests splitsen op losse feature-drempels en gebruiken geen afstanden in de vectorruimte.
+**Uitleg:** De contiguity hypothesis zegt dat punten van dezelfde klasse een aaneengesloten gebied vormen in de vectorruimte en dat nabijheid gelijkenis betekent. kNN (buren op afstand), SVM, logistische regressie en neurale netwerken (ANN) werken allemaal in die vectorruimte: ze trekken grenzen tussen aaneengesloten gebieden of kijken naar wie dichtbij ligt, en rekenen er dus op dat zulke gebieden bestaan. Beslisbomen en Random Forests splitsen op losse drempels per feature en hebben die aanname niet nodig. (Wooclap keurt precies deze vier goed.)
 
-**Simpel gezegd:** De contiguity hypothesis is 'soort zoekt soort': katten liggen in de feature-ruimte in één gebied bij elkaar, honden in een ander. kNN en SVM rekenen erop dat zulke aaneengesloten gebieden bestaan.
+**Simpel gezegd:** De contiguity hypothesis is 'soort zoekt soort': katten liggen in de feature-ruimte in één gebied bij elkaar, honden in een ander. Alles wat grenzen trekt of buren zoekt in die ruimte (kNN, SVM, logistische regressie, ANN) rekent daarop; bomen splitsen gewoon per feature.
 
 *Bron: L02 slide 78–81*
 
 
-### wooclap-q23 · Regressie *(1 antwoord)*
+### wooclap-q45 · Visualisatie *(1 antwoord)*
 
-What is a correct assumption underlying the usage of a Linear Regression model?
+What is Anscombe's quartet, and why is it important?
 
 
-- ▫️ **A.** There is a non-linear relationship between X and Y  
-  *Fout: bij een niet-lineair verband past een rechte lijn slecht.*
-- ✅ **B.** There is a linear relationship between X and Y  
-  *Goed: lineaire regressie veronderstelt een lineair verband tussen X en Y.*
-- ▫️ **C.** The errors are correlated  
-  *Fout: de fouten moeten juist onafhankelijk (ongecorreleerd) zijn.*
-- ▫️ **D.** Y must be a discrete value  
-  *Fout: bij regressie is Y continu; een discrete Y vraagt om classificatie.*
+- ▫️ **A.** four different visualisation techniques on the same data to show how different ways of visualizing communicates different messages.  
+  *Fout: het zijn vier verschillende datasets, niet vier technieken op dezelfde data.*
+- ✅ **B.** four different datasets visualized the same way to show that while their statistical properties are identical, they are actually very different.  
+  *Goed: vier datasets met dezelfde statistieken die er op dezelfde soort plot totaal anders uitzien.*
+- ▫️ **C.** four different datasets visualized in different ways to show that while their statistical properties are identical, by visualizing them differently, they look very different.  
+  *Fout: ze zijn juist alle vier op dezelfde manier getekend.*
+- ▫️ **D.** four different groups in a dataset where each group shows a different trend than the complete data combined.  
+  *Fout: een trend die omdraait per groep is Simpson's paradox.*
 
 **Antwoord:** B
 
-**Uitleg:** Lineaire regressie (Y = βX + b) neemt aan dat er een lineair verband is tussen X en Y, met onafhankelijke (ongecorreleerde) fouten. Een niet-lineair verband of gecorreleerde fouten schenden juist die aannames, en Y is bij regressie continu, niet discreet.
+**Uitleg:** Anscombe's quartet bestaat uit vier datasets met (bijna) hetzelfde gemiddelde, dezelfde variantie, correlatie en regressielijn, die alle vier op dezelfde manier als scatterplot zijn getekend. Pas in de grafiek zie je dat ze totaal verschillen: daarom moet je data altijd visualiseren en niet alleen samenvatten. De laatste optie beschrijft Simpson's paradox.
 
-**Simpel gezegd:** Hoe meer m², hoe hoger de huisprijs, ongeveer langs een rechte lijn: dat is lineair. Voor iets als 'groei die eerst snel en dan steeds langzamer gaat' is een rechte lijn de verkeerde vorm.
+**Simpel gezegd:** Vier klassen hebben precies hetzelfde gemiddelde cijfer. Pas als je de cijfers per leerling tekent, zie je dat de ene klas netjes verdeeld is en de andere bestaat uit enen en tienen. Kijk dus altijd naar de grafiek.
 
-*Bron: L01 slide 39–40*
+*Bron: L01 slide 59–60*
 
 
 ### wooclap-q24 · Onderzoeksparadigma's *(meerdere antwoorden mogelijk)*
@@ -628,27 +744,46 @@ Which of the below is a research paradigm? Select all that apply.
 *Bron: L01 slide 9–11*
 
 
-### wooclap-q25 · Onderzoeksparadigma's *(1 antwoord)*
+### wooclap-q46 · Datatypes *(1 antwoord)*
 
-What is a good example of Data-driven research?
+What kind of data is time-series data?
 
 
-- ▫️ **A.** Formulating a specific hypothesis about customer churn and collecting survey data to test it.  
-  *Fout: eerst een hypothese en dan data verzamelen is question-driven.*
-- ✅ **B.** Exploring a large dataset of e-commerce transactions to discover unexpected purchasing patterns without a predefined hypothesis.  
-  *Goed: patronen ontdekken in bestaande data zonder vooraf gestelde hypothese is data-driven.*
-- ▫️ **C.** Conducting an A/B test to measure the impact of a new website layout on conversion rates.  
-  *Fout: een A/B-test toetst een vooraf gestelde vraag, dus question-driven.*
-- ▫️ **D.** Interviewing domain experts to understand the root causes of supply chain delays.  
-  *Fout: interviews met experts zijn kwalitatief onderzoek, geen data-driven analyse.*
+- ▫️ **A.** Structured  
+  *Fout: structured data zijn tabellen met relaties in een database (SQL).*
+- ▫️ **B.** Semi-structured  
+  *Fout: semi-structured zijn formaten zoals JSON, XML, CSV en NoSQL.*
+- ✅ **C.** Unstructured  
+  *Goed: de slides noemen tijdreeksen (sensordata) als unstructured data.*
+
+**Antwoord:** C
+
+**Uitleg:** Volgens de slides is ongestructureerde data 'al het andere' naast databases en semi-gestructureerde formaten, met als voorbeelden beeld, tekst, geluid en tijdreeksen (sensordata). Een tijdreeks is een lange stroom metingen zonder vaste tabelstructuur met relaties, dus geen structured data.
+
+**Simpel gezegd:** Een hartslagmeter spuugt elke seconde een getal uit: een eindeloze stroom zonder kolommen of relaties. Net als beeld en geluid valt dat onder unstructured.
+
+*Bron: L01 slide 26*
+
+
+### wooclap-q47 · Datatypes *(1 antwoord)*
+
+What kind of data is inside a NoSQL database?
+
+
+- ▫️ **A.** Structured  
+  *Fout: structured is een relationele database met een vast schema, zoals MySQL.*
+- ✅ **B.** Semi-structured  
+  *Goed: NoSQL (zoals ElasticSearch) staat in de slides bij semi-structured data.*
+- ▫️ **C.** Unstructured  
+  *Fout: unstructured is bijvoorbeeld beeld, tekst of geluid.*
 
 **Antwoord:** B
 
-**Uitleg:** Data-driven onderzoek begint bij de data: je verkent een grote dataset en ontdekt patronen zonder vooraf opgestelde hypothese. Een hypothese toetsen met een survey of A/B-test is question-driven, en interviews met experts zijn kwalitatief onderzoek.
+**Uitleg:** De slides noemen NoSQL (zoals ElasticSearch), XML, JSON en CSV als semi-gestructureerde data: er zit wel structuur in (velden, sleutels), maar geen vast schema met tabellen en relaties zoals in SQL. Structured is een relationele database zoals MySQL; unstructured is bijvoorbeeld beeld, tekst of geluid.
 
-**Simpel gezegd:** Albert Heijn kijkt in de kassadata en ontdekt dat chips en bier vaak samen worden gekocht, zonder dat iemand dat had bedacht. Dat is data-driven: de data brengen de vraag.
+**Simpel gezegd:** Een NoSQL-database is als een map met JSON-bestanden: elk document heeft velden, maar niet elk document hoeft dezelfde velden te hebben. Wel structuur, geen vast schema = semi-structured.
 
-*Bron: L01 slide 10–11*
+*Bron: L01 slide 25*
 
 
 ### wooclap-q26 · Data exploration *(1 antwoord)*
@@ -674,27 +809,54 @@ What kind of visualization technique can help in finding outliers?
 *Bron: L01 slide 36–37*
 
 
-### wooclap-q27 · Visualisatie *(1 antwoord)*
+### wooclap-q48 · Procesmodellen *(meerdere antwoorden mogelijk)*
 
-What does a dendrogram show?
+What are formal methods to define Business Process Models (Select all that apply)
 
 
-- ▫️ **A.** The distribution of a single continuous variable.  
-  *Fout: de verdeling van één variabele toon je met een histogram of boxplot.*
-- ▫️ **B.** The correlation between multiple variables in a matrix.  
-  *Fout: correlaties toon je met een correlatiematrix of heatmap.*
-- ✅ **C.** The hierarchical relationship and arrangement of clusters produced by hierarchical clustering.  
-  *Goed: een dendrogram toont hoe hiërarchische clustering clusters stap voor stap samenvoegt.*
-- ▫️ **D.** The decision boundaries of a classification algorithm.  
-  *Fout: beslisgrenzen teken je in een scatterplot van de feature-ruimte.*
+- ▫️ **A.** Petri Dishes  
+  *Fout: Petri dishes zijn kweekschaaltjes uit de biologie.*
+- ✅ **B.** Petri Nets  
+  *Goed: Petri nets zijn een formele taal om processen te modelleren.*
+- ▫️ **C.** Social Networks  
+  *Fout: een sociaal netwerk beschrijft relaties tussen mensen, geen procesverloop.*
+- ✅ **D.** BMPN  
+  *Goed: BPMN (hier gespeld als 'BMPN') is de standaardnotatie voor bedrijfsprocessen.*
+- ▫️ **E.** Graphs  
+  *Fout: een gewone graaf heeft geen vaste semantiek voor processen.*
+- ▫️ **F.** Business Graph Notation  
+  *Fout: 'Business Graph Notation' bestaat niet.*
+
+**Antwoord:** B, D
+
+**Uitleg:** De slides noemen twee formele talen om bedrijfsprocessen vast te leggen: Petri nets en BPMN (Business Process Model and Notation, in Wooclap gespeld als 'BMPN'). Petri dishes zijn kweekschaaltjes uit de biologie, social networks en 'gewone' graphs zijn geen procesmodelleertalen, en 'Business Graph Notation' bestaat niet.
+
+**Simpel gezegd:** Ezelsbruggetje: de twee formele procestalen uit het college zijn 'PN en BPMN': Petri Nets voor de wiskunde, BPMN voor de praktijk.
+
+*Bron: L06 slide 11 en 27*
+
+
+### wooclap-q49 · Petri nets *(1 antwoord)*
+
+In a Petri net diagram, what do places (circles) primarily represent?
+
+
+- ▫️ **A.** Active elements or events that occur.  
+  *Fout: actieve elementen of gebeurtenissen zijn transitions (vierkantjes).*
+- ▫️ **B.** The causal relation between activities.  
+  *Fout: de causale relaties leggen de arcs (pijlen) vast.*
+- ✅ **C.** Passive elements that can hold tokens, such as states, buffers, or conditions.  
+  *Goed: places zijn passief, bevatten tokens en stellen toestanden of voorwaarden voor.*
+- ▫️ **D.** The flow of control, enabling the firing of the next activity.  
+  *Fout: de flow ontstaat door transitions die vuren, niet door places.*
 
 **Antwoord:** C
 
-**Uitleg:** Een dendrogram is de boomstructuur van hiërarchische clustering: het laat zien welke clusters in welke volgorde en op welke afstand worden samengevoegd. De verdeling van één variabele zie je in een histogram, correlaties in een heatmap, en beslisgrenzen in een scatterplot van de feature-ruimte.
+**Uitleg:** Places zijn de passieve elementen van een Petri net: ze bevatten tokens en stellen toestanden, buffers of voorwaarden voor. De actieve elementen (gebeurtenissen of activiteiten) zijn de transitions (vierkantjes), en de pijlen (arcs) leggen de causale relaties vast.
 
-**Simpel gezegd:** Een dendrogram is een stamboom voor data: onderaan staan losse punten, en hoe hoger je komt, hoe meer 'families' samensmelten tot grotere groepen.
+**Simpel gezegd:** Een place is als een parkeerplaats: auto's (tokens) staan er stil te wachten. Een transition is de slagboom die opengaat en ze doorlaat.
 
-*Bron: L02 (visualisatietypes)*
+*Bron: L06 slide (Petri net elements)*
 
 
 ### wooclap-q28 · Petri nets *(1 antwoord)*
@@ -720,32 +882,27 @@ In a Petri net diagram, what do transitions (squares) primarily represent?
 *Bron: L06 slide 55–58*
 
 
-### wooclap-q29 · Petri nets *(1 antwoord)*
+### wooclap-q50 · BPMN *(1 antwoord)*
 
-In a Petri net diagram, when is a transition enabled to fire?
+In the context of a BPMN process model, what does an AND-split gateway (a diamond with a plus sign) signify?
 
 
-- ▫️ **A.** When at least one of its input places contains a token.  
-  *Fout: alle input-places moeten een token hebben, niet maar één.*
-- ▫️ **B.** When all of its output places are empty.  
-  *Fout: de output-places mogen gewoon al tokens bevatten.*
-- ✅ **C.** When each of its input places contains at least one token.  
-  *Goed: een transitie is enabled als elke input-place minstens één token heeft.*
-- ▫️ **D.** Whenever the process reaches its final state.  
-  *Fout: enabling hangt af van de huidige marking, niet van een eindtoestand.*
+- ▫️ **A.** A conditional split where exactly one of the outgoing paths will be followed.  
+  *Fout: precies één pad kiezen is een XOR-split (ruit met een kruis).*
+- ▫️ **B.** The merging of two or more parallel branches into one subsequent activity.  
+  *Fout: parallelle takken samenvoegen is een AND-join, geen split.*
+- ▫️ **C.** The looping structure allowing an activity to be repeated multiple times.  
+  *Fout: een lus is geen gateway-split.*
+- ✅ **D.** The creation of parallel paths, where all outgoing flows are activated simultaneously.  
+  *Goed: een AND-split activeert alle uitgaande paden tegelijk.*
 
-**Antwoord:** C
+**Antwoord:** D
 
-**Uitleg:** Een transitie is enabled als élk van haar input-places minstens één token bevat. Een token in maar één van de inputs is niet genoeg (de valkuil bij een AND-join), en de output-places hoeven niet leeg te zijn.
+**Uitleg:** Een AND-split (ruit met een plus) start parallelle paden: alle uitgaande takken worden tegelijk geactiveerd, net als een transitie in een Petri net die tokens naar meerdere places stuurt. Precies één pad kiezen is een XOR-split (ruit met een kruis), het samenvoegen van parallelle takken is een AND-join, en een lus is geen split.
 
-**Simpel gezegd:** Een taart bakken kan pas als je eieren én bloem én suiker hebt (elke input-place een token). Heb je alleen eieren, dan gebeurt er niets. Na het bakken zijn de ingrediënten op en staat er een taart (output).
+**Simpel gezegd:** Een AND-split is als 'iedereen aan de slag': na de bestelling gaat het magazijn inpakken én de boekhouding factureren, tegelijk. Bij een XOR-split kies je één weg.
 
-**Berekening:**
-
-- Regel: transitie t is enabled ⇔ elke input-place van t bevat ≥ 1 token
-- Vuren: haal 1 token uit elke input-place en leg 1 token in elke output-place
-
-*Bron: L06 slide 34–35*
+*Bron: L06 slide (BPMN gateways)*
 
 
 ### wooclap-q30 · Process discovery kwaliteit *(1 antwoord)*
@@ -771,168 +928,102 @@ In process discovery, which requirement relates to preventing underfitting by en
 *Bron: L07 slide 58*
 
 
-### wooclap-q31 · Process mining *(1 antwoord)*
-
-Which of the following is NOT one of the three main types of process mining?
+## L01–L02 · Visual Analytics & Model Learning 1
 
 
-- ▫️ **A.** Process Discovery  
-  *Fout: discovery is een van de drie typen (model maken uit de log).*
-- ▫️ **B.** Conformance Checking  
-  *Fout: conformance checking is een van de drie typen (model vs. log).*
-- ▫️ **C.** Process Enhancement  
-  *Fout: enhancement is een van de drie typen (model verrijken met log-info).*
-- ✅ **D.** Process Automation  
-  *Goed: process automation (zoals RPA) is geen type process mining.*
+### extra-visualisatie-valkuilen-01 · Visualisatie-valkuilen *(1 antwoord)*
+
+What can you see in this visualization?
+
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 220" width="100%" style="max-width:460px" role="img" aria-label="Four horizontal bars labelled No data, Some data, Most data, All data, with no axis or numbers" font-family="system-ui, sans-serif"><text x="10" y="24" font-size="16" font-weight="600" fill="#f5f5f7">We use data to inform decision-making</text><text x="10" y="70" font-size="13" fill="#a1a1a6">No data</text><rect x="100" y="50" width="40" height="28" rx="4" fill="#30b0ff"/><text x="10" y="112" font-size="13" fill="#a1a1a6">Some data</text><rect x="100" y="92" width="150" height="28" rx="4" fill="#30b0ff"/><text x="10" y="154" font-size="13" fill="#a1a1a6">Most data</text><rect x="100" y="134" width="260" height="28" rx="4" fill="#30b0ff"/><text x="10" y="196" font-size="13" fill="#a1a1a6">All data</text><rect x="100" y="176" width="330" height="28" rx="4" fill="#30b0ff"/></svg>
+
+
+- ▫️ **A.** It shows how much data different groups use  
+  *Fout: er staan geen getallen bij, dus de grafiek toont niet hoeveel data groepen gebruiken.*
+- ▫️ **B.** There is nothing wrong in this visualization  
+  *Fout: de grafiek suggereert getallen die er niet zijn, dat is misleidend.*
+- ✅ **C.** It is misleading as there is no y-axis and the bars are purely illustrative, not corresponding to numbers  
+  *Goed: geen as en geen getallen, dus de balklengtes zijn puur illustratief en suggereren een kwantiteit.*
+- ▫️ **D.** It is misleading as the bars do not start at zero  
+  *Fout: er is helemaal geen as, dus 'niet bij nul beginnen' is niet het probleem.*
+
+**Antwoord:** C
+
+**Uitleg:** De balken 'No data' tot 'All data' hebben geen as en geen getallen: de lengtes zijn puur illustratief en suggereren een kwantitatieve vergelijking die er niet is. Optie D gaat niet op, want er is helemaal geen as die ergens zou moeten beginnen.
+
+**Simpel gezegd:** Het is alsof iemand met handgebaren laat zien 'zóveel, zóveel en zóóóveel', maar nooit een getal noemt. Het lijkt een meting, maar het is decoratie.
+
+*Bron: L02 slide 36–45*
+
+
+### extra-regressie-01 · Regressie *(1 antwoord)*
+
+What is a correct assumption underlying the usage of a Linear Regression model?
+
+
+- ▫️ **A.** Y must be a discrete value  
+  *Fout: bij regressie is Y continu; een discrete Y vraagt om classificatie.*
+- ▫️ **B.** The errors are correlated  
+  *Fout: de fouten moeten juist onafhankelijk (ongecorreleerd) zijn.*
+- ▫️ **C.** There is a non-linear relationship between X and Y  
+  *Fout: bij een niet-lineair verband past een rechte lijn slecht.*
+- ✅ **D.** There is a linear relationship between X and Y  
+  *Goed: lineaire regressie veronderstelt een lineair verband tussen X en Y.*
 
 **Antwoord:** D
 
-**Uitleg:** De drie typen process mining zijn discovery (model uit de log afleiden), conformance checking (model en log vergelijken) en enhancement (het model verrijken met informatie uit de log). Process automation (zoals RPA) is geen type process mining.
+**Uitleg:** Lineaire regressie (Y = βX + b) neemt aan dat er een lineair verband is tussen X en Y, met onafhankelijke (ongecorreleerde) fouten. Een niet-lineair verband of gecorreleerde fouten schenden juist die aannames, en Y is bij regressie continu, niet discreet.
 
-**Simpel gezegd:** Ezelsbruggetje D-C-E: Discovery (tekenen hoe het gaat), Conformance (controleren of het gaat zoals gepland), Enhancement (verbeteren met extra info zoals wachttijden). Automatiseren is een ander vak.
+**Simpel gezegd:** Hoe meer m², hoe hoger de huisprijs, ongeveer langs een rechte lijn: dat is lineair. Voor iets als 'groei die eerst snel en dan steeds langzamer gaat' is een rechte lijn de verkeerde vorm.
 
-*Bron: L06 slide 21*
-
-
-### wooclap-q32 · Process mining *(1 antwoord)*
-
-What is the primary goal of Conformance Checking in process mining?
+*Bron: L01 slide 39–40*
 
 
-- ▫️ **A.** To automatically generate a process model from raw event log data.  
-  *Fout: een model genereren uit de log is process discovery.*
-- ✅ **B.** To compare an existing process model with an event log of the same process to check if reality conforms to the model.  
-  *Goed: conformance checking vergelijkt het model met de echte log om afwijkingen te vinden.*
-- ▫️ **C.** To predict the remaining time of an ongoing process instance.  
-  *Fout: resttijd voorspellen is operational support / enhancement.*
-- ▫️ **D.** To optimize resource allocation in a business process.  
-  *Fout: resourceoptimalisatie hoort bij enhancement en procesverbetering.*
+### extra-onderzoeksparadigmas-01 · Onderzoeksparadigma's *(1 antwoord)*
 
-**Antwoord:** B
-
-**Uitleg:** Bij conformance checking vergelijk je een bestaand procesmodel met de event log van hetzelfde proces om te zien waar de werkelijkheid afwijkt (bijvoorbeeld via replay). Een model genereren uit de log is discovery; resttijd voorspellen of resources optimaliseren valt onder enhancement en operational support.
-
-**Simpel gezegd:** Het protocol zegt 'eerst betalen, dan leveren'. Conformance checking kijkt in de log of het magazijn ooit levert vóór de betaling binnen is. Het is een audit: klopt de praktijk met het boekje?
-
-*Bron: L06 slide 21, L07 slide 25–26*
+What is a good example of Data-driven research?
 
 
-### wooclap-q33 · ML-paradigma's *(1 antwoord)*
+- ▫️ **A.** Interviewing domain experts to understand the root causes of supply chain delays.  
+  *Fout: interviews met experts zijn kwalitatief onderzoek, geen data-driven analyse.*
+- ▫️ **B.** Conducting an A/B test to measure the impact of a new website layout on conversion rates.  
+  *Fout: een A/B-test toetst een vooraf gestelde vraag, dus question-driven.*
+- ▫️ **C.** Formulating a specific hypothesis about customer churn and collecting survey data to test it.  
+  *Fout: eerst een hypothese en dan data verzamelen is question-driven.*
+- ✅ **D.** Exploring a large dataset of e-commerce transactions to discover unexpected purchasing patterns without a predefined hypothesis.  
+  *Goed: patronen ontdekken in bestaande data zonder vooraf gestelde hypothese is data-driven.*
 
-Which of the following is an example of supervised learning?
+**Antwoord:** D
 
+**Uitleg:** Data-driven onderzoek begint bij de data: je verkent een grote dataset en ontdekt patronen zonder vooraf opgestelde hypothese. Een hypothese toetsen met een survey of A/B-test is question-driven, en interviews met experts zijn kwalitatief onderzoek.
 
-- ▫️ **A.** K-means clustering  
-  *Fout: k-means clustert zonder labels, dus unsupervised.*
-- ▫️ **B.** Principal Component Analysis (PCA)  
-  *Fout: PCA gebruikt geen labels, dus unsupervised.*
-- ✅ **C.** Predicting house prices based on square footage and location  
-  *Goed: huisprijzen voorspellen uit gelabelde voorbeelden met bekende prijzen is supervised.*
-- ▫️ **D.** Association rule mining (e.g., market basket analysis)  
-  *Fout: association rule mining zoekt patronen zonder labels, dus unsupervised.*
+**Simpel gezegd:** Albert Heijn kijkt in de kassadata en ontdekt dat chips en bier vaak samen worden gekocht, zonder dat iemand dat had bedacht. Dat is data-driven: de data brengen de vraag.
 
-**Antwoord:** C
-
-**Uitleg:** Supervised learning leert van gelabelde voorbeelden (input x met bekende output y); huisprijzen voorspellen uit oppervlakte en locatie is regressie met bekende verkoopprijzen als labels. K-means, PCA en association rule mining gebruiken geen labels en zijn dus unsupervised.
-
-**Simpel gezegd:** Supervised learning is leren met een antwoordenblad: je ziet duizend huizen mét verkoopprijs en leert daaruit de prijs van een nieuw huis te schatten.
-
-*Bron: L04 slide 21, paper Jordan & Mitchell*
+*Bron: L01 slide 10–11*
 
 
-### wooclap-q34 · Evaluatie-opzet *(1 antwoord)*
+### extra-dendrogram-01 · Visualisatie *(1 antwoord)*
 
-What is the main purpose of cross-validation in machine learning?
-
-
-- ▫️ **A.** To speed up the training time of complex neural networks.  
-  *Fout: cross-validation kost juist méér rekentijd, omdat je meerdere keren traint.*
-- ✅ **B.** To assess how the results of a statistical analysis or ML model will generalize to an independent dataset and prevent overfitting.  
-  *Goed: het schat hoe goed het model generaliseert en helpt overfitting te herkennen.*
-- ▫️ **C.** To automatically select the best features from a high-dimensional dataset.  
-  *Fout: feature selection is een aparte stap (bijvoorbeeld met mutual information).*
-- ▫️ **D.** To balance imbalanced classes in a classification problem.  
-  *Fout: class imbalance los je op met over- of undersampling (zoals SMOTE).*
-
-**Antwoord:** B
-
-**Uitleg:** Cross-validation schat hoe goed een model generaliseert naar onafhankelijke data, door herhaald te trainen en te testen op wisselende delen (folds) van de data; zo zie je overfitting. Het versnelt training niet, kiest niet zelf features en lost class imbalance niet op.
-
-**Simpel gezegd:** Cross-validation is als een student die niet één, maar tien verschillende proeftentamens maakt. Het gemiddelde cijfer zegt veel betrouwbaarder hoe goed je echt bent dan één toevallig makkelijk tentamen.
-
-*Bron: L03 slide 20–22, L04 slide 26*
+What does a dendrogram show?
 
 
-### wooclap-q35 · Overfitting *(1 antwoord)*
+- ▫️ **A.** The correlation between multiple variables in a matrix.  
+  *Fout: correlaties toon je met een correlatiematrix of heatmap.*
+- ▫️ **B.** The decision boundaries of a classification algorithm.  
+  *Fout: beslisgrenzen teken je in een scatterplot van de feature-ruimte.*
+- ▫️ **C.** The distribution of a single continuous variable.  
+  *Fout: de verdeling van één variabele toon je met een histogram of boxplot.*
+- ✅ **D.** The hierarchical relationship and arrangement of clusters produced by hierarchical clustering.  
+  *Goed: een dendrogram toont hoe hiërarchische clustering clusters stap voor stap samenvoegt.*
 
-What happens when a machine learning model is overfitted?
+**Antwoord:** D
 
+**Uitleg:** Een dendrogram is de boomstructuur van hiërarchische clustering: het laat zien welke clusters in welke volgorde en op welke afstand worden samengevoegd. De verdeling van één variabele zie je in een histogram, correlaties in een heatmap, en beslisgrenzen in een scatterplot van de feature-ruimte.
 
-- ▫️ **A.** It performs poorly on both the training data and unseen test data.  
-  *Fout: slecht op train én test is underfitting.*
-- ▫️ **B.** It captures the underlying trend of the data well and generalizes accurately to new data.  
-  *Fout: dit beschrijft een goed generaliserend model, niet overfitting.*
-- ✅ **C.** It learns the training data (including noise and outliers) too well, resulting in high training accuracy but poor performance on unseen test data.  
-  *Goed: het model leert de trainingsdata (met ruis) uit het hoofd en faalt op nieuwe data.*
-- ▫️ **D.** It is too simple to capture the complexity of the data.  
-  *Fout: te simpel zijn is underfitting.*
+**Simpel gezegd:** Een dendrogram is een stamboom voor data: onderaan staan losse punten, en hoe hoger je komt, hoe meer 'families' samensmelten tot grotere groepen.
 
-**Antwoord:** C
-
-**Uitleg:** Een overfit model leert de trainingsdata inclusief ruis en uitschieters uit het hoofd: hoge training-accuracy, maar slechte prestaties op nieuwe testdata. Slecht op zowel train als test (opties A en D) is juist underfitting, en optie B beschrijft een goed generaliserend model.
-
-**Simpel gezegd:** Overfitting is een student die de antwoorden van het oefententamen uit het hoofd leert. Bij precies dezelfde vragen scoort hij een 10, maar bij nieuwe vragen op het echte tentamen zakt hij.
-
-*Bron: L04 slide 25*
-
-
-### wooclap-q36 · Dimensiereductie *(1 antwoord)*
-
-Which dimensionality reduction technique finds new orthogonal axes (principal components) that maximize the variance in the data?
-
-
-- ▫️ **A.** t-SNE  
-  *Fout: t-SNE behoudt lokale buurten en maximaliseert geen variantie.*
-- ✅ **B.** PCA (Principal Component Analysis)  
-  *Goed: PCA vindt orthogonale assen die achtereenvolgens de meeste variantie vangen.*
-- ▫️ **C.** K-means  
-  *Fout: k-means is een clusteralgoritme, geen dimensiereductie.*
-- ▫️ **D.** Decision Trees  
-  *Fout: beslisbomen zijn classificatie- of regressiemodellen.*
-
-**Antwoord:** B
-
-**Uitleg:** PCA zoekt nieuwe, orthogonale assen (principal components) die achtereenvolgens zoveel mogelijk variantie vangen. t-SNE is een niet-lineaire methode die lokale buurten bewaart, k-means is clustering en beslisbomen zijn een classificatiemodel.
-
-**Simpel gezegd:** PCA is als een foto van een 3D-object vanuit de hoek waarin je de meeste vorm ziet. Je verliest één dimensie, maar behoudt zoveel mogelijk van het verschil tussen de punten.
-
-*Bron: L05 slide 54–55*
-
-
-### wooclap-q37 · Preprocessing *(1 antwoord)*
-
-Why is it important to split data into training and testing sets before applying preprocessing steps like scaling or imputation?
-
-
-- ▫️ **A.** To reduce the computational memory required for preprocessing.  
-  *Fout: geheugen is niet de reden; het gaat om eerlijke evaluatie.*
-- ✅ **B.** To prevent data leakage from the test set into the training process, which would lead to overly optimistic performance estimates.  
-  *Goed: anders lekt informatie uit de testset in de training (data leakage) en is je score te optimistisch.*
-- ▫️ **C.** Because scaling algorithms cannot handle large datasets all at once.  
-  *Fout: scaling kan prima grote datasets aan.*
-- ▫️ **D.** To ensure the test set has the exact same mean and variance as the training set.  
-  *Fout: de testset hoeft niet hetzelfde gemiddelde te hebben; hij moet juist ongezien blijven.*
-
-**Antwoord:** B
-
-**Uitleg:** Als je scaling of imputatie op de hele dataset fit, lekt informatie uit de testset (zoals het gemiddelde) naar het trainingsproces: data leakage. Daardoor wordt je prestatieschatting te optimistisch. Fit preprocessing dus alleen op de trainset en pas die transformatie daarna toe op de testset.
-
-**Simpel gezegd:** Het is alsof je tijdens het leren al het gemiddelde cijfer van het echte tentamen kent. Je 'oefenscore' wordt dan te mooi. Bereken het gemiddelde voor scaling dus alleen op je eigen oefenmateriaal (de trainset).
-
-*Bron: L03 slide 20–22, L05 slide 50*
-
-
-## L01–L02 · Visual Analytics & Model Learning 1
+*Bron: L02 (visualisatietypes)*
 
 
 ### l02-visualisatie-valkuilen-01 · Visualisatie-valkuilen *(1 antwoord)*
@@ -2198,6 +2289,98 @@ Which statements about Cohen's kappa are correct? (Select all that apply)
 ## L04 · Statistical Concepts, XAI & Ethics
 
 
+### extra-xai-shap-01 · XAI *(1 antwoord)*
+
+What is the key concept behind SHAP (SHapley Additive exPlanations)?
+
+
+- ▫️ **A.** Generating synthetic data to improve model accuracy.  
+  *Fout: synthetische data maken doet SMOTE, niet SHAP.*
+- ▫️ **B.** Reducing the dimensionality of large datasets.  
+  *Fout: dimensiereductie doen PCA en t-SNE, niet SHAP.*
+- ✅ **C.** Decomposing a prediction into the contribution of each feature based on game theory.  
+  *Goed: SHAP verdeelt de voorspelling eerlijk over de features met Shapley values uit de speltheorie.*
+- ▫️ **D.** Visualizing decision trees for easy understanding.  
+  *Fout: SHAP visualiseert geen beslisbomen.*
+
+**Antwoord:** C
+
+**Uitleg:** SHAP gebruikt Shapley values uit de coöperatieve speltheorie: de voorspelling wordt eerlijk verdeeld over de features (de 'spelers') op basis van hun gemiddelde marginale bijdrage over alle combinaties. Het visualiseert geen beslisbomen, maakt geen synthetische data (dat doet SMOTE) en is geen dimensiereductie.
+
+**Simpel gezegd:** Drie vrienden delen een taxirit; Shapley values bepalen eerlijk wie hoeveel moet betalen op basis van ieders bijdrage. SHAP doet hetzelfde met features: welke feature 'betaalt' hoeveel van de voorspelling?
+
+*Bron: L04 slide 36–37*
+
+
+### extra-ml-paradigmas-01 · ML-paradigma's *(1 antwoord)*
+
+Which of the following is an example of supervised learning?
+
+
+- ✅ **A.** Predicting house prices based on square footage and location  
+  *Goed: huisprijzen voorspellen uit gelabelde voorbeelden met bekende prijzen is supervised.*
+- ▫️ **B.** Principal Component Analysis (PCA)  
+  *Fout: PCA gebruikt geen labels, dus unsupervised.*
+- ▫️ **C.** Association rule mining (e.g., market basket analysis)  
+  *Fout: association rule mining zoekt patronen zonder labels, dus unsupervised.*
+- ▫️ **D.** K-means clustering  
+  *Fout: k-means clustert zonder labels, dus unsupervised.*
+
+**Antwoord:** A
+
+**Uitleg:** Supervised learning leert van gelabelde voorbeelden (input x met bekende output y); huisprijzen voorspellen uit oppervlakte en locatie is regressie met bekende verkoopprijzen als labels. K-means, PCA en association rule mining gebruiken geen labels en zijn dus unsupervised.
+
+**Simpel gezegd:** Supervised learning is leren met een antwoordenblad: je ziet duizend huizen mét verkoopprijs en leert daaruit de prijs van een nieuw huis te schatten.
+
+*Bron: L04 slide 21, paper Jordan & Mitchell*
+
+
+### extra-cross-validation-01 · Evaluatie-opzet *(1 antwoord)*
+
+What is the main purpose of cross-validation in machine learning?
+
+
+- ✅ **A.** To assess how the results of a statistical analysis or ML model will generalize to an independent dataset and prevent overfitting.  
+  *Goed: het schat hoe goed het model generaliseert en helpt overfitting te herkennen.*
+- ▫️ **B.** To speed up the training time of complex neural networks.  
+  *Fout: cross-validation kost juist méér rekentijd, omdat je meerdere keren traint.*
+- ▫️ **C.** To automatically select the best features from a high-dimensional dataset.  
+  *Fout: feature selection is een aparte stap (bijvoorbeeld met mutual information).*
+- ▫️ **D.** To balance imbalanced classes in a classification problem.  
+  *Fout: class imbalance los je op met over- of undersampling (zoals SMOTE).*
+
+**Antwoord:** A
+
+**Uitleg:** Cross-validation schat hoe goed een model generaliseert naar onafhankelijke data, door herhaald te trainen en te testen op wisselende delen (folds) van de data; zo zie je overfitting. Het versnelt training niet, kiest niet zelf features en lost class imbalance niet op.
+
+**Simpel gezegd:** Cross-validation is als een student die niet één, maar tien verschillende proeftentamens maakt. Het gemiddelde cijfer zegt veel betrouwbaarder hoe goed je echt bent dan één toevallig makkelijk tentamen.
+
+*Bron: L03 slide 20–22, L04 slide 26*
+
+
+### extra-overfitting-01 · Overfitting *(1 antwoord)*
+
+What happens when a machine learning model is overfitted?
+
+
+- ▫️ **A.** It performs poorly on both the training data and unseen test data.  
+  *Fout: slecht op train én test is underfitting.*
+- ▫️ **B.** It captures the underlying trend of the data well and generalizes accurately to new data.  
+  *Fout: dit beschrijft een goed generaliserend model, niet overfitting.*
+- ✅ **C.** It learns the training data (including noise and outliers) too well, resulting in high training accuracy but poor performance on unseen test data.  
+  *Goed: het model leert de trainingsdata (met ruis) uit het hoofd en faalt op nieuwe data.*
+- ▫️ **D.** It is too simple to capture the complexity of the data.  
+  *Fout: te simpel zijn is underfitting.*
+
+**Antwoord:** C
+
+**Uitleg:** Een overfit model leert de trainingsdata inclusief ruis en uitschieters uit het hoofd: hoge training-accuracy, maar slechte prestaties op nieuwe testdata. Slecht op zowel train als test (opties A en D) is juist underfitting, en optie B beschrijft een goed generaliserend model.
+
+**Simpel gezegd:** Overfitting is een student die de antwoorden van het oefententamen uit het hoofd leert. Bij precies dezelfde vragen scoort hij een 10, maar bij nieuwe vragen op het echte tentamen zakt hij.
+
+*Bron: L04 slide 25*
+
+
 ### l04-class-imbalance-01 · Class imbalance *(1 antwoord)*
 
 How does SMOTE handle class imbalance?
@@ -2884,6 +3067,52 @@ A fraud model evaluated with scikit-learn gives the matrix below (rows = true la
 ## L05 · Preprocessing
 
 
+### extra-dimensiereductie-01 · Dimensiereductie *(1 antwoord)*
+
+Which dimensionality reduction technique finds new orthogonal axes (principal components) that maximize the variance in the data?
+
+
+- ▫️ **A.** t-SNE  
+  *Fout: t-SNE behoudt lokale buurten en maximaliseert geen variantie.*
+- ✅ **B.** PCA (Principal Component Analysis)  
+  *Goed: PCA vindt orthogonale assen die achtereenvolgens de meeste variantie vangen.*
+- ▫️ **C.** Decision Trees  
+  *Fout: beslisbomen zijn classificatie- of regressiemodellen.*
+- ▫️ **D.** K-means  
+  *Fout: k-means is een clusteralgoritme, geen dimensiereductie.*
+
+**Antwoord:** B
+
+**Uitleg:** PCA zoekt nieuwe, orthogonale assen (principal components) die achtereenvolgens zoveel mogelijk variantie vangen. t-SNE is een niet-lineaire methode die lokale buurten bewaart, k-means is clustering en beslisbomen zijn een classificatiemodel.
+
+**Simpel gezegd:** PCA is als een foto van een 3D-object vanuit de hoek waarin je de meeste vorm ziet. Je verliest één dimensie, maar behoudt zoveel mogelijk van het verschil tussen de punten.
+
+*Bron: L05 slide 54–55*
+
+
+### extra-data-leakage-01 · Preprocessing *(1 antwoord)*
+
+Why is it important to split data into training and testing sets before applying preprocessing steps like scaling or imputation?
+
+
+- ▫️ **A.** To reduce the computational memory required for preprocessing.  
+  *Fout: geheugen is niet de reden; het gaat om eerlijke evaluatie.*
+- ▫️ **B.** Because scaling algorithms cannot handle large datasets all at once.  
+  *Fout: scaling kan prima grote datasets aan.*
+- ✅ **C.** To prevent data leakage from the test set into the training process, which would lead to overly optimistic performance estimates.  
+  *Goed: anders lekt informatie uit de testset in de training (data leakage) en is je score te optimistisch.*
+- ▫️ **D.** To ensure the test set has the exact same mean and variance as the training set.  
+  *Fout: de testset hoeft niet hetzelfde gemiddelde te hebben; hij moet juist ongezien blijven.*
+
+**Antwoord:** C
+
+**Uitleg:** Als je scaling of imputatie op de hele dataset fit, lekt informatie uit de testset (zoals het gemiddelde) naar het trainingsproces: data leakage. Daardoor wordt je prestatieschatting te optimistisch. Fit preprocessing dus alleen op de trainset en pas die transformatie daarna toe op de testset.
+
+**Simpel gezegd:** Het is alsof je tijdens het leren al het gemiddelde cijfer van het echte tentamen kent. Je 'oefenscore' wordt dan te mooi. Bereken het gemiddelde voor scaling dus alleen op je eigen oefenmateriaal (de trainset).
+
+*Bron: L03 slide 20–22, L05 slide 50*
+
+
 ### l05-featurematrices-01 · Featurematrices *(1 antwoord)*
 
 A term-document matrix has 50,000 columns (one per word), and each document contains on average 120 distinct words. How is this feature matrix best described?
@@ -3379,6 +3608,80 @@ Which gates does an LSTM cell use to control its cell state, as shown in the lec
 
 
 ## L06–L07 · Process Modelling & Process Mining
+
+
+### extra-petri-nets-01 · Petri nets *(1 antwoord)*
+
+In a Petri net diagram, when is a transition enabled to fire?
+
+
+- ▫️ **A.** When at least one of its input places contains a token.  
+  *Fout: alle input-places moeten een token hebben, niet maar één.*
+- ▫️ **B.** When all of its output places are empty.  
+  *Fout: de output-places mogen gewoon al tokens bevatten.*
+- ✅ **C.** When each of its input places contains at least one token.  
+  *Goed: een transitie is enabled als elke input-place minstens één token heeft.*
+- ▫️ **D.** Whenever the process reaches its final state.  
+  *Fout: enabling hangt af van de huidige marking, niet van een eindtoestand.*
+
+**Antwoord:** C
+
+**Uitleg:** Een transitie is enabled als élk van haar input-places minstens één token bevat. Een token in maar één van de inputs is niet genoeg (de valkuil bij een AND-join), en de output-places hoeven niet leeg te zijn.
+
+**Simpel gezegd:** Een taart bakken kan pas als je eieren én bloem én suiker hebt (elke input-place een token). Heb je alleen eieren, dan gebeurt er niets. Na het bakken zijn de ingrediënten op en staat er een taart (output).
+
+**Berekening:**
+
+- Regel: transitie t is enabled ⇔ elke input-place van t bevat ≥ 1 token
+- Vuren: haal 1 token uit elke input-place en leg 1 token in elke output-place
+
+*Bron: L06 slide 34–35*
+
+
+### extra-process-mining-01 · Process mining *(1 antwoord)*
+
+Which of the following is NOT one of the three main types of process mining?
+
+
+- ✅ **A.** Process Automation  
+  *Goed: process automation (zoals RPA) is geen type process mining.*
+- ▫️ **B.** Process Discovery  
+  *Fout: discovery is een van de drie typen (model maken uit de log).*
+- ▫️ **C.** Process Enhancement  
+  *Fout: enhancement is een van de drie typen (model verrijken met log-info).*
+- ▫️ **D.** Conformance Checking  
+  *Fout: conformance checking is een van de drie typen (model vs. log).*
+
+**Antwoord:** A
+
+**Uitleg:** De drie typen process mining zijn discovery (model uit de log afleiden), conformance checking (model en log vergelijken) en enhancement (het model verrijken met informatie uit de log). Process automation (zoals RPA) is geen type process mining.
+
+**Simpel gezegd:** Ezelsbruggetje D-C-E: Discovery (tekenen hoe het gaat), Conformance (controleren of het gaat zoals gepland), Enhancement (verbeteren met extra info zoals wachttijden). Automatiseren is een ander vak.
+
+*Bron: L06 slide 21*
+
+
+### extra-conformance-checking-01 · Process mining *(1 antwoord)*
+
+What is the primary goal of Conformance Checking in process mining?
+
+
+- ▫️ **A.** To predict the remaining time of an ongoing process instance.  
+  *Fout: resttijd voorspellen is operational support / enhancement.*
+- ▫️ **B.** To optimize resource allocation in a business process.  
+  *Fout: resourceoptimalisatie hoort bij enhancement en procesverbetering.*
+- ✅ **C.** To compare an existing process model with an event log of the same process to check if reality conforms to the model.  
+  *Goed: conformance checking vergelijkt het model met de echte log om afwijkingen te vinden.*
+- ▫️ **D.** To automatically generate a process model from raw event log data.  
+  *Fout: een model genereren uit de log is process discovery.*
+
+**Antwoord:** C
+
+**Uitleg:** Bij conformance checking vergelijk je een bestaand procesmodel met de event log van hetzelfde proces om te zien waar de werkelijkheid afwijkt (bijvoorbeeld via replay). Een model genereren uit de log is discovery; resttijd voorspellen of resources optimaliseren valt onder enhancement en operational support.
+
+**Simpel gezegd:** Het protocol zegt 'eerst betalen, dan leveren'. Conformance checking kijkt in de log of het magazijn ooit levert vóór de betaling binnen is. Het is een audit: klopt de praktijk met het boekje?
+
+*Bron: L06 slide 21, L07 slide 25–26*
 
 
 ### l06-bedrijfsprocessen-01 · Bedrijfsprocessen *(1 antwoord)*

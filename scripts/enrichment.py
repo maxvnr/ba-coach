@@ -9,6 +9,73 @@ def e(id, fb, ex, steps=None):
 
 
 # ------------------------------------------------------------------ Wooclap
+e("W38", ["Fout: dat een document weinig woorden bevat verklaart dat de matrix sparse is, niet waarom er zoveel dimensies zijn.",
+          "Fout: als elk woord een feature wordt, krijg je juist heel veel dimensies.",
+          "Goed: elk woord uit de collectie wordt een feature, dus tienduizenden dimensies.",
+          "Fout: tekstdata is hoog-dimensionaal; 'weinig woorden per document' gaat over sparsity."],
+  "Stel je een spreadsheet voor met een kolom voor elk woord uit het woordenboek: 50.000 kolommen. Een tweet vult er maar 15 van, de rest is 0. Veel kolommen = hoog-dimensionaal, bijna alles 0 = sparse.")
+e("W39", ["Fout: normaliseren verandert niets aan de bias van het model.",
+          "Fout: overfitting voorkom je met regularisatie of meer data, niet met normaliseren.",
+          "Goed: op dezelfde schaal telt elke feature vooraf even zwaar mee.",
+          "Fout: je kunt elke feature ook zonder normaliseren gebruiken, alleen weegt hij dan oneerlijk."],
+  "Vergelijk huizen op 'prijs in euro's' (300.000) en 'aantal kamers' (4). Zonder schaling lijkt de prijs duizenden keren belangrijker, puur omdat het getal groter is. Normaliseren zet beide op dezelfde meetlat.")
+e("W40", ["Goed: kNN bewaart de voorbeelden en vergelijkt pas bij het voorspellen.",
+          "Fout: PCA is dimensiereductie, geen model om mee te voorspellen.",
+          "Fout: een Random Forest leert vooraf een ensemble van bomen.",
+          "Fout: een SVM leert vooraf een hyperplane, dus model-based."],
+  "Example-based is als een nieuwe collega die bij elke vraag in het archief zoekt naar het meest vergelijkbare oude geval. Model-based is een collega die vooraf vuistregels heeft geleerd en het archief niet meer nodig heeft.")
+e("W41", ["Goed: een extra 0/1-kolom 'was missend' is een methode uit de slides.",
+          "Goed: regressie-imputatie voorspelt de ontbrekende waarde uit de andere features.",
+          "Fout: 'Principle Component Replacement' is geen bestaande methode.",
+          "Goed: Complete Case Analysis laat de onvolledige rijen weg.",
+          "Fout: Random Forest is een voorspelmodel, geen methode om met missende waarden om te gaan."],
+  "Een enquête waarin mensen hun leeftijd niet invulden: je kunt die mensen weglaten (CCA), noteren dát ze het niet invulden (indicator), of hun leeftijd schatten uit hun andere antwoorden (regressie-imputatie).")
+e("W42", ["Fout: enquêtes meten meningen en gedrag; ze geven geen 'zeer accurate voorspellingen'.",
+          "Fout: enquêtes zijn juist een relatief goedkope manier om veel mensen te bereiken.",
+          "Fout: sturende vragen zijn een vorm van response bias, maar 'makkelijk te manipuleren' is niet het typische probleem.",
+          "Goed: lage respons en response bias zijn de klassieke problemen van enquêtes."],
+  "Een supermarkt mailt een tevredenheidsenquête. Vooral klanten die heel blij of heel boos zijn vullen hem in, en de rest negeert hem. De uitkomst zegt dan vooral iets over die twee groepen.")
+e("W43", ["Fout: alleen op accuracy sturen kan een kleine groep juist benadelen.",
+          "Fout: het aantal features per klasse heeft niets met eerlijkheid te maken.",
+          "Goed: geen bias, en even goed presteren voor verschillende groepen.",
+          "Fout: meer features voorkomt underfitting, maar maakt een model niet eerlijker."],
+  "Een sollicitatiemodel dat voor mannen 90% goed zit en voor vrouwen 60% is oneerlijk, ook al is de gemiddelde accuracy hoog. Fairness = voor iedere groep even betrouwbaar.")
+e("W44", ["Fout: een complexer model is juist moeilijker te verantwoorden.",
+          "Goed: documentatie en logs maken achteraf na te gaan wie wat besliste en waarom.",
+          "Fout: snelheid van uitrollen zegt niets over verantwoording.",
+          "Fout: zonder menselijk toezicht is er juist niemand verantwoordelijk."],
+  "Net als een zwarte doos in een vliegtuig: als er iets misgaat, wil je kunnen terugkijken wat er gebeurde. Logs en documentatie zijn de zwarte doos van een ML-model.")
+e("W45", ["Fout: het zijn vier verschillende datasets, niet vier technieken op dezelfde data.",
+          "Goed: vier datasets met dezelfde statistieken die er op dezelfde soort plot totaal anders uitzien.",
+          "Fout: ze zijn juist alle vier op dezelfde manier getekend.",
+          "Fout: een trend die omdraait per groep is Simpson's paradox."],
+  "Vier klassen hebben precies hetzelfde gemiddelde cijfer. Pas als je de cijfers per leerling tekent, zie je dat de ene klas netjes verdeeld is en de andere bestaat uit enen en tienen. Kijk dus altijd naar de grafiek.")
+e("W46", ["Fout: structured data zijn tabellen met relaties in een database (SQL).",
+          "Fout: semi-structured zijn formaten zoals JSON, XML, CSV en NoSQL.",
+          "Goed: de slides noemen tijdreeksen (sensordata) als unstructured data."],
+  "Een hartslagmeter spuugt elke seconde een getal uit: een eindeloze stroom zonder kolommen of relaties. Net als beeld en geluid valt dat onder unstructured.")
+e("W47", ["Fout: structured is een relationele database met een vast schema, zoals MySQL.",
+          "Goed: NoSQL (zoals ElasticSearch) staat in de slides bij semi-structured data.",
+          "Fout: unstructured is bijvoorbeeld beeld, tekst of geluid."],
+  "Een NoSQL-database is als een map met JSON-bestanden: elk document heeft velden, maar niet elk document hoeft dezelfde velden te hebben. Wel structuur, geen vast schema = semi-structured.")
+e("W48", ["Fout: Petri dishes zijn kweekschaaltjes uit de biologie.",
+          "Goed: Petri nets zijn een formele taal om processen te modelleren.",
+          "Fout: een sociaal netwerk beschrijft relaties tussen mensen, geen procesverloop.",
+          "Goed: BPMN (hier gespeld als 'BMPN') is de standaardnotatie voor bedrijfsprocessen.",
+          "Fout: een gewone graaf heeft geen vaste semantiek voor processen.",
+          "Fout: 'Business Graph Notation' bestaat niet."],
+  "Ezelsbruggetje: de twee formele procestalen uit het college zijn 'PN en BPMN': Petri Nets voor de wiskunde, BPMN voor de praktijk.")
+e("W49", ["Fout: actieve elementen of gebeurtenissen zijn transitions (vierkantjes).",
+          "Fout: de causale relaties leggen de arcs (pijlen) vast.",
+          "Goed: places zijn passief, bevatten tokens en stellen toestanden of voorwaarden voor.",
+          "Fout: de flow ontstaat door transitions die vuren, niet door places."],
+  "Een place is als een parkeerplaats: auto's (tokens) staan er stil te wachten. Een transition is de slagboom die opengaat en ze doorlaat.")
+e("W50", ["Fout: precies één pad kiezen is een XOR-split (ruit met een kruis).",
+          "Fout: parallelle takken samenvoegen is een AND-join, geen split.",
+          "Fout: een lus is geen gateway-split.",
+          "Goed: een AND-split activeert alle uitgaande paden tegelijk."],
+  "Een AND-split is als 'iedereen aan de slag': na de bestelling gaat het magazijn inpakken én de boekhouding factureren, tegelijk. Bij een XOR-split kies je één weg.")
+
 e("W01", [
     "Fout: bij een normale verdeling zijn mean en median vrijwel gelijk, dus de mediaan voegt dan niets toe.",
     "Goed: uitschieters aan één kant trekken het gemiddelde mee, terwijl de mediaan op zijn plek blijft.",
@@ -21,17 +88,20 @@ e("W02", [
     "Fout: 120 + 100 + 60 + 35 + 10 = 325, dus het totaal klopt.",
     "Goed: er staan geen labels of schaalwaarden op de y-as."],
   "Stel dat je je weekuitgaven per dag in een grafiek zet en daarnaast een staaf 'hele week'. Die laatste staaf is zo hoog dat alle dagen piepklein lijken, terwijl hij iets totaal anders meet. Totalen horen in een apart getal of een aparte grafiek.")
-e("W03", ["Fout: 1/3 is geen verhouding van cellen uit de kolom 'Truth: Cat'.",
-          "Goed: 10 van de 20 echte katten zijn gevonden, dus recall = 1/2.",
-          "Fout: recall 1 zou betekenen dat geen enkele kat als hond is geclassificeerd, maar dat gebeurde 10 keer."],
-  "Denk aan een zoekhond die katten moet vinden: recall is 'hoeveel van alle katten in het huis heb je gevonden?'. Er waren er 20, hij vond er 10, dus de helft. Ezelsbruggetje: Recall = Real (kolom van de echte klasse).")
-e("W04", ["Fout: 181 is de hele diagonaal (alle klassen), niet de TP van label 1.",
+e("W03", ["Fout: recall 0 zou betekenen dat geen enkele echte kat als kat is herkend, maar dat gebeurde 10 keer.",
+          "Goed: 10 van de 30 echte katten (kolom 'Truth: Cat') zijn gevonden, dus recall = 1/3.",
+          "Fout: 1/2 is 10 van de 20 kat-voorspellingen (de rij), dat is de precision.",
+          "Fout: recall 1 zou betekenen dat geen enkele kat als hond is geclassificeerd, maar dat gebeurde 20 keer."],
+  "Denk aan een zoekhond die katten moet vinden: recall is 'hoeveel van alle katten in het huis heb je gevonden?'. Er waren er 30, hij vond er 10, dus een derde. Ezelsbruggetje: Recall = Real (kolom van de echte klasse).")
+e("W04", ["Fout: 181 hoort niet bij label 1; de TP van label 1 is 52.",
           "Fout: dit is TP/(TP+FN), de recall (kolom), niet de precision.",
-          "Goed: rij 'Predicted 1' geeft 52 goed van 64 voorspellingen, dus 0.8125."],
+          "Goed: rij 'Predicted 1' geeft 52 goed van 64 voorspellingen, dus 0.8125.",
+          "Fout: het getal klopt, maar precision is TP/(TP+FP), niet TP/(TP+FN)."],
   "Precision is 'als het alarm afgaat, hoe vaak klopt het dan?'. Het model riep 64 keer 'label 1' en had 52 keer gelijk. Ezelsbruggetje: Precision = Predicted (rij van wat het model zei).")
-e("W05", ["Fout: 181 is de som van de hele diagonaal en hoort niet bij label 1.",
+e("W05", ["Fout: 181 hoort niet bij label 1 en de formule is die van precision.",
           "Goed: van de 60 echte items met label 1 zijn er 52 gevonden, dus ≈ 0.866.",
-          "Fout: dit is TP/(TP+FP), de precision (rij), al staat er 'Recall' voor."],
+          "Fout: dit is TP/(TP+FP), de precision (rij), al staat er 'Recall' voor.",
+          "Fout: de formule klopt, maar 3+7+2 zijn de FP's uit de rij; de FN's staan in de kolom (2+5+1)."],
   "Recall is 'van alle echte gevallen, hoeveel heb je er gevangen?'. Een visnet dat 52 van de 60 vissen vangt heeft recall 0.87, los van hoeveel rommel er nog meer in het net zit.")
 e("W06", ["Fout: benchmarkdatasets zoals ImageNet zijn juist groot.",
           "Fout: herbruikbaarheid is een voordeel; iedereen kan dezelfde data opnieuw gebruiken.",
@@ -67,10 +137,9 @@ e("W11", ["Fout: clustering evalueer je met maten zoals de Variance Ratio Criter
           "Goed: een KPI meet de prestaties van (een deel van) een organisatie."],
   "Een KPI is een dashboardmeter voor het bedrijf, zoals 'gemiddelde wachttijd aan de klantenservice' of 'omzet per maand'. Ezelsbruggetje: KPI = de 'cijferlijst' van een afdeling.")
 e("W12", ["Fout: binary heeft maar twee klassen, hier zijn het er tien.",
+          "Goed: precies één label per cijfer uit tien klassen (0–9), dus multi-class.",
           "Fout: multi-label betekent meerdere labels per afbeelding, maar elk cijfer heeft er precies één.",
-          "Goed: precies één label per afbeelding uit tien klassen, dus multi-class.",
-          "Fout: het label is een categorie, geen continu getal.",
-          "Fout: er zijn labels beschikbaar, dus het is supervised, geen clustering."],
+          "Fout: het label is een categorie, geen continu getal."],
   "Een postsorteermachine leest een handgeschreven cijfer en moet het in één van tien bakjes (0–9) leggen. Eén bakje per brief = multi-class. Zou een brief in meerdere bakjes tegelijk mogen, dan was het multi-label.")
 e("W13", ["Fout: dit is het tegenovergestelde van MCAR (Completely At Random).",
           "Goed: bij MCAR hangt de kans op ontbreken niet af van de ontbrekende waarde zelf (of van iets anders).",
@@ -111,7 +180,7 @@ e("W19", ["Fout: PCA is dimensiereductie, geen uitlegmethode.",
           "Goed: LIME is een lokale, model-agnostische XAI-methode.",
           "Fout: Gaussian Process Regression is een voorspelmodel.",
           "Fout: een SVM is een classificatiemodel, geen uitlegmethode."],
-  "XAI-methoden beantwoorden 'waarom zei het model dit?'. SHAP, LIME en feature importances geven dat antwoord; PCA, SVM en GPR zijn gereedschap om data te verwerken of te voorspellen.")
+  "XAI-methoden beantwoorden 'waarom zei het model dit?'. SHAP, LIME en feature importances geven dat antwoord; PCA, SVM en GPR zijn gereedschap om data te verwerken of te voorspellen, en MCAR gaat over missende data.")
 e("W20", ["Fout: er staan geen getallen bij, dus de grafiek toont niet hoeveel data groepen gebruiken.",
           "Fout: er is helemaal geen as, dus 'niet bij nul beginnen' is niet het probleem.",
           "Goed: geen as en geen getallen, dus de balklengtes zijn puur illustratief en suggereren een kwantiteit.",
@@ -128,9 +197,9 @@ e("W22", ["Goed: kNN gebruikt afstanden in de vectorruimte; nabij = vergelijkbaa
           "Fout: Random Forests splitsen op drempels per feature, zonder afstanden.",
           "Goed: een SVM is een vectorruimtemodel dat aaneengesloten klassegebieden scheidt.",
           "Fout: beslisbomen splitsen op losse feature-drempels, niet op nabijheid.",
-          "Fout: in de slides wordt de contiguity hypothesis niet aan ANN gekoppeld.",
-          "Fout: in de slides wordt de contiguity hypothesis niet aan logistische regressie gekoppeld."],
-  "De contiguity hypothesis is 'soort zoekt soort': katten liggen in de feature-ruimte in één gebied bij elkaar, honden in een ander. kNN en SVM rekenen erop dat zulke aaneengesloten gebieden bestaan.")
+          "Goed: een neuraal netwerk trekt grenzen in de vectorruimte en rekent op aaneengesloten klassegebieden.",
+          "Goed: logistische regressie trekt een lineaire grens in de vectorruimte tussen twee aaneengesloten gebieden."],
+  "De contiguity hypothesis is 'soort zoekt soort': katten liggen in de feature-ruimte in één gebied bij elkaar, honden in een ander. Alles wat grenzen trekt of buren zoekt in die ruimte (kNN, SVM, logistische regressie, ANN) rekent daarop; bomen splitsen gewoon per feature.")
 e("W23", ["Fout: bij een niet-lineair verband past een rechte lijn slecht.",
           "Goed: lineaire regressie veronderstelt een lineair verband tussen X en Y.",
           "Fout: de fouten moeten juist onafhankelijk (ongecorreleerd) zijn.",

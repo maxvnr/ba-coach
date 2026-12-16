@@ -65,8 +65,19 @@ VISUALS = {
     "V01": ["boxplot-violin"], "V02": ["bubbles"], "V03": ["dual-axis"],
     "N54": ["net-sequence", "net-iteration"], "N56": ["net-and"], "N57": ["net-xor", "bpmn-gateways"],
     "N63": ["net-mutex"], "N64": ["bpmn-gateways"], "N118": ["bpmn-gateways"], "N119": ["bpmn-markers"],
-    "N70": ["flower-model"], "W30": ["flower-model"],
+    "N70": ["flower-model"], "W30": ["flower-model"], "W50": ["bpmn-gateways"],
 }
+
+# Questions that were filed as Wooclap but are not in the official Wooclap quiz (checked against a screen
+# recording on 2026-12-16). They stay as extra practice under a new id; progress under the old id carries over.
+EXTRA_IDS = {
+    "W18": "extra-xai-shap-01", "W20": "extra-visualisatie-valkuilen-01", "W23": "extra-regressie-01",
+    "W25": "extra-onderzoeksparadigmas-01", "W27": "extra-dendrogram-01", "W29": "extra-petri-nets-01",
+    "W31": "extra-process-mining-01", "W32": "extra-conformance-checking-01", "W33": "extra-ml-paradigmas-01",
+    "W34": "extra-cross-validation-01", "W35": "extra-overfitting-01", "W36": "extra-dimensiereductie-01",
+    "W37": "extra-data-leakage-01",
+}
+RENAMED = {f"wooclap-q{int(k[1:]):02d}": v for k, v in EXTRA_IDS.items()}
 
 
 def slug(s):
@@ -77,7 +88,8 @@ def slug(s):
 def semantic_ids(questions):
     """Return {authoring id: semantic id}; new ids are appended to id_map.json, existing ones never change."""
     frozen = json.loads(MAP_FILE.read_text(encoding="utf-8")) if MAP_FILE.exists() else {}
-    used = set(frozen.values())
+    frozen.update(EXTRA_IDS)
+    used = set(frozen.values()) | set(RENAMED)  # an old id is never handed out again
     for q in questions:
         aid = q["id"]
         if aid in frozen:

@@ -22,6 +22,12 @@ export function remapItems(items = {}) {
   return { items: out, orphans };
 }
 
+/** Review-log entries keep the id they were written with; read them under the current id. */
+async function loadRevlog(courseId) {
+  const rl = await revlogAll(courseId);
+  return rl.map((e) => (e.questionId && !BY_ID[e.questionId] && LEGACY_IDS[e.questionId] ? { ...e, questionId: LEGACY_IDS[e.questionId] } : e));
+}
+
 /** Old per-item histories → append-only revlog entries (cbm unknown for old answers). */
 export function historyToRevlog(items, courseId) {
   const entries = [];
@@ -44,7 +50,7 @@ export async function loadPersisted(courseId, defaultState) {
   if (stored && typeof stored === "object") {
     const { items, orphans } = remapItems(stored.items);
     const state = { ...defaultState(), ...stored, items, orphans: { ...(stored.orphans || {}), ...orphans } };
-    return { state, revlog: await revlogAll(courseId), migratedFrom: null };
+    return { state, revlog: await loadRevlog(courseId), migratedFrom: null };
   }
   let legacy = null;
   if (!(await kvGet(migratedKey(courseId)))) {
@@ -62,9 +68,9 @@ export async function loadPersisted(courseId, defaultState) {
     await revlogAddMany(revlog);
     await kvSet(stateKey(courseId), state);
     await kvSet(migratedKey(courseId), { at: Date.now(), items: Object.keys(items).length, reviews: revlog.length });
-    return { state, revlog: await revlogAll(courseId), migratedFrom: { items: Object.keys(items).length, reviews: revlog.length } };
+    return { state, revlog: await loadRevlog(courseId), migratedFrom: { items: Object.keys(items).length, reviews: revlog.length } };
   }
-  return { state: defaultState(), revlog: await revlogAll(courseId), migratedFrom: null };
+  return { state: defaultState(), revlog: await loadRevlog(courseId), migratedFrom: null };
 }
 
 let saveTimer = null;

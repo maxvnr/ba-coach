@@ -1,6 +1,6 @@
 # BA Coach
 
-Static study app for the online multiple-choice exam in Business Analytics (Leiden): 179 questions (37 official Wooclap questions plus 142 from the slides L01–L07, Molnar ch. 3, Data-to-Viz and the two papers), and 8 generators for endless calculation practice. No backend, no API keys. Courses load from `public/courses/*.json`; progress and an append-only review log (revlog) live in IndexedDB, with a localStorage fallback and a one-time automatic migration of older progress.
+Static study app for the online multiple-choice exam in Business Analytics (Leiden): 192 questions (the 37 official Wooclap questions, checked against the live Wooclap quiz, plus 155 from the slides L01–L07, Molnar ch. 3, Data-to-Viz, the two papers and 13 extra practice questions), and 8 generators for endless calculation practice. No backend, no API keys. Courses load from `public/courses/*.json`; progress and an append-only review log (revlog) live in IndexedDB, with a localStorage fallback and a one-time automatic migration of older progress.
 
 ## Starting
 

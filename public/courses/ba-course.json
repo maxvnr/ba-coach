@@ -44,26 +44,26 @@
   "W15": "wooclap-q15",
   "W16": "wooclap-q16",
   "W17": "wooclap-q17",
-  "W18": "wooclap-q18",
+  "W18": "extra-xai-shap-01",
   "W19": "wooclap-q19",
-  "W20": "wooclap-q20",
+  "W20": "extra-visualisatie-valkuilen-01",
   "W21": "wooclap-q21",
   "W22": "wooclap-q22",
-  "W23": "wooclap-q23",
+  "W23": "extra-regressie-01",
   "W24": "wooclap-q24",
-  "W25": "wooclap-q25",
+  "W25": "extra-onderzoeksparadigmas-01",
   "W26": "wooclap-q26",
-  "W27": "wooclap-q27",
+  "W27": "extra-dendrogram-01",
   "W28": "wooclap-q28",
-  "W29": "wooclap-q29",
+  "W29": "extra-petri-nets-01",
   "W30": "wooclap-q30",
-  "W31": "wooclap-q31",
-  "W32": "wooclap-q32",
-  "W33": "wooclap-q33",
-  "W34": "wooclap-q34",
-  "W35": "wooclap-q35",
-  "W36": "wooclap-q36",
-  "W37": "wooclap-q37",
+  "W31": "extra-process-mining-01",
+  "W32": "extra-conformance-checking-01",
+  "W33": "extra-ml-paradigmas-01",
+  "W34": "extra-cross-validation-01",
+  "W35": "extra-overfitting-01",
+  "W36": "extra-dimensiereductie-01",
+  "W37": "extra-data-leakage-01",
   "N01": "l02-visualisatie-valkuilen-01",
   "N02": "l02-visualisatie-valkuilen-02",
   "N03": "l02-visualisatie-valkuilen-03",
@@ -205,7 +205,35 @@
   "S01": "l04-sklearn-cm-01",
   "S02": "l04-sklearn-cm-02",
   "S03": "l04-sklearn-cm-03",
-  "S04": "l04-sklearn-cm-04"
+  "S04": "l04-sklearn-cm-04",
+  "W38": "wooclap-q38",
+  "W39": "wooclap-q39",
+  "W40": "wooclap-q40",
+  "W41": "wooclap-q41",
+  "W42": "wooclap-q42",
+  "W43": "wooclap-q43",
+  "W44": "wooclap-q44",
+  "W45": "wooclap-q45",
+  "W46": "wooclap-q46",
+  "W47": "wooclap-q47",
+  "W48": "wooclap-q48",
+  "W49": "wooclap-q49",
+  "W50": "wooclap-q50"
+ },
+ "renamed_ids": {
+  "wooclap-q18": "extra-xai-shap-01",
+  "wooclap-q20": "extra-visualisatie-valkuilen-01",
+  "wooclap-q23": "extra-regressie-01",
+  "wooclap-q25": "extra-onderzoeksparadigmas-01",
+  "wooclap-q27": "extra-dendrogram-01",
+  "wooclap-q29": "extra-petri-nets-01",
+  "wooclap-q31": "extra-process-mining-01",
+  "wooclap-q32": "extra-conformance-checking-01",
+  "wooclap-q33": "extra-ml-paradigmas-01",
+  "wooclap-q34": "extra-cross-validation-01",
+  "wooclap-q35": "extra-overfitting-01",
+  "wooclap-q36": "extra-dimensiereductie-01",
+  "wooclap-q37": "extra-data-leakage-01"
  },
  "questions": [
   {
@@ -255,6 +283,7 @@
    },
    "simple_example": "Tien mensen in een café verdienen €3.000; dan loopt een miljardair binnen. Het gemiddelde inkomen schiet naar miljoenen, de mediaan blijft €3.000. Ezelsbruggetje: de mediaan 'staat in het midden van de rij' en trekt zich niets aan van één reus achteraan.",
    "lecture": "L01",
+   "wooclap_no": 1,
    "legacy_id": "W01",
    "conceptGroup": "data-exploration",
    "cluster": null,
@@ -270,7 +299,7 @@
    "topic": "Visualisatie-valkuilen",
    "type": "multi",
    "calc": false,
-   "question": "What is wrong in this visualization?",
+   "question": "What is wrong in this visualisation?",
    "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 560 300\" width=\"100%\" style=\"max-width:560px\" role=\"img\" aria-label=\"Bar chart with Year 1 to Year 5 and a much taller TOTAL bar, no y-axis labels\" font-family=\"system-ui, sans-serif\"><line x1=\"10\" x2=\"550\" y1=\"250.0\" y2=\"250.0\" stroke=\"#a1a1a6\" stroke-dasharray=\"2 4\" stroke-width=\"1\"/><line x1=\"10\" x2=\"550\" y1=\"217.1\" y2=\"217.1\" stroke=\"#a1a1a6\" stroke-dasharray=\"2 4\" stroke-width=\"1\"/><line x1=\"10\" x2=\"550\" y1=\"184.3\" y2=\"184.3\" stroke=\"#a1a1a6\" stroke-dasharray=\"2 4\" stroke-width=\"1\"/><line x1=\"10\" x2=\"550\" y1=\"151.4\" y2=\"151.4\" stroke=\"#a1a1a6\" stroke-dasharray=\"2 4\" stroke-width=\"1\"/><line x1=\"10\" x2=\"550\" y1=\"118.6\" y2=\"118.6\" stroke=\"#a1a1a6\" stroke-dasharray=\"2 4\" stroke-width=\"1\"/><line x1=\"10\" x2=\"550\" y1=\"85.7\" y2=\"85.7\" stroke=\"#a1a1a6\" stroke-dasharray=\"2 4\" stroke-width=\"1\"/><line x1=\"10\" x2=\"550\" y1=\"52.9\" y2=\"52.9\" stroke=\"#a1a1a6\" stroke-dasharray=\"2 4\" stroke-width=\"1\"/><rect x=\"22\" y=\"171.1\" width=\"62\" height=\"78.9\" fill=\"#30b0ff\"/><text x=\"53.0\" y=\"189.1\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#111\">$120m</text><text x=\"53.0\" y=\"274\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#f5f5f7\">YEAR 1</text><rect x=\"112\" y=\"184.3\" width=\"62\" height=\"65.7\" fill=\"#30b0ff\"/><text x=\"143.0\" y=\"202.3\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#111\">$100m</text><text x=\"143.0\" y=\"274\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#f5f5f7\">YEAR 2</text><rect x=\"202\" y=\"210.6\" width=\"62\" height=\"39.4\" fill=\"#30b0ff\"/><text x=\"233.0\" y=\"228.6\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#111\">$60m</text><text x=\"233.0\" y=\"274\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#f5f5f7\">YEAR 3</text><rect x=\"292\" y=\"227.0\" width=\"62\" height=\"23.0\" fill=\"#30b0ff\"/><text x=\"323.0\" y=\"221.0\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#f5f5f7\">$35m</text><text x=\"323.0\" y=\"274\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#f5f5f7\">YEAR 4</text><rect x=\"382\" y=\"243.4\" width=\"62\" height=\"6.6\" fill=\"#30b0ff\"/><text x=\"413.0\" y=\"237.4\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#f5f5f7\">$10m</text><text x=\"413.0\" y=\"274\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#f5f5f7\">YEAR 5</text><rect x=\"472\" y=\"36.4\" width=\"62\" height=\"213.6\" fill=\"#30b0ff\"/><text x=\"503.0\" y=\"54.4\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#111\">$325m</text><text x=\"503.0\" y=\"274\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#f5f5f7\">TOTAL</text><line x1=\"10\" x2=\"550\" y1=\"250\" y2=\"250\" stroke=\"#a1a1a6\" stroke-width=\"1.5\"/></svg>",
    "options": [
     {
@@ -310,6 +339,7 @@
    },
    "simple_example": "Stel dat je je weekuitgaven per dag in een grafiek zet en daarnaast een staaf 'hele week'. Die laatste staaf is zo hoog dat alle dagen piepklein lijken, terwijl hij iets totaal anders meet. Totalen horen in een apart getal of een aparte grafiek.",
    "lecture": "L02",
+   "wooclap_no": 2,
    "legacy_id": "W02",
    "conceptGroup": "visualisatie-valkuilen",
    "cluster": null,
@@ -325,23 +355,29 @@
    "topic": "Confusion matrix",
    "type": "calc",
    "calc": true,
-   "question": "What is the recall of the Cat class?\n\n| | Truth: Cat | Truth: Dog |\n|---|---|---|\n| **Assigned: Cat** | 10 | 10 |\n| **Assigned: Dog** | 10 | 40 |",
+   "question": "What is the recall of the Cat class\n\n| | Truth: Cat | Truth: Dog |\n|---|---|---|\n| **Assigned: Cat** | 10 | 10 |\n| **Assigned: Dog** | 20 | 40 |",
    "figure": null,
    "options": [
     {
      "id": "A",
+     "text": "0",
+     "val": 0,
+     "concept": null
+    },
+    {
+     "id": "B",
      "text": "1/3",
      "val": 0.3333333333333333,
      "concept": null
     },
     {
-     "id": "B",
+     "id": "C",
      "text": "1/2",
      "val": 0.5,
      "concept": null
     },
     {
-     "id": "C",
+     "id": "D",
      "text": "1",
      "val": 1,
      "concept": null
@@ -350,9 +386,9 @@
    "correct": [
     "B"
    ],
-   "explanation": "Recall kijkt naar de kolom van de echte klasse: van alle echte katten (10 + 10 = 20) zijn er 10 ook als kat herkend, dus recall = 10/20 = 1/2. Een recall van 1 krijg je alleen als geen enkele echte kat als hond wordt geclassificeerd. Let op de oriëntatie: rijen zijn hier 'Assigned', kolommen 'Truth'.",
-   "hint": "Recall = TP / (TP + FN): van alle échte katten (kolom), hoeveel zijn gevonden?",
-   "steps": "- TP (assigned Cat, truth Cat) = 10\n- FN (assigned Dog, truth Cat) = 10\n- Recall = 10 / (10 + 10) = **1/2**",
+   "explanation": "Recall kijkt naar de kolom van de echte klasse: er zijn 10 + 20 = 30 echte katten, en daarvan zijn er 10 ook als kat herkend. Dus recall = 10/30 = 1/3. 1/2 krijg je als je per ongeluk de rij 'Assigned: Cat' neemt (10 van de 20 kat-voorspellingen klopt): dat is de precision. Let op de oriëntatie: rijen zijn hier 'Assigned', kolommen 'Truth'.",
+   "hint": "Recall = TP / (TP + FN): van alle échte katten (kolom 'Truth: Cat'), hoeveel zijn gevonden?",
+   "steps": "- TP (assigned Cat, truth Cat) = 10\n- FN (assigned Dog, truth Cat) = 20\n- Recall = 10 / (10 + 20) = **1/3**\n- Ter vergelijking: precision = 10 / (10 + 10) = 1/2 (de rij)",
    "check": {
     "kind": "confusion",
     "matrix": [
@@ -361,7 +397,7 @@
       10
      ],
      [
-      10,
+      20,
       40
      ]
     ],
@@ -371,12 +407,14 @@
     ]
    },
    "option_feedback": {
-    "A": "Fout: 1/3 is geen verhouding van cellen uit de kolom 'Truth: Cat'.",
-    "B": "Goed: 10 van de 20 echte katten zijn gevonden, dus recall = 1/2.",
-    "C": "Fout: recall 1 zou betekenen dat geen enkele kat als hond is geclassificeerd, maar dat gebeurde 10 keer."
+    "A": "Fout: recall 0 zou betekenen dat geen enkele echte kat als kat is herkend, maar dat gebeurde 10 keer.",
+    "B": "Goed: 10 van de 30 echte katten (kolom 'Truth: Cat') zijn gevonden, dus recall = 1/3.",
+    "C": "Fout: 1/2 is 10 van de 20 kat-voorspellingen (de rij), dat is de precision.",
+    "D": "Fout: recall 1 zou betekenen dat geen enkele kat als hond is geclassificeerd, maar dat gebeurde 20 keer."
    },
-   "simple_example": "Denk aan een zoekhond die katten moet vinden: recall is 'hoeveel van alle katten in het huis heb je gevonden?'. Er waren er 20, hij vond er 10, dus de helft. Ezelsbruggetje: Recall = Real (kolom van de echte klasse).",
+   "simple_example": "Denk aan een zoekhond die katten moet vinden: recall is 'hoeveel van alle katten in het huis heb je gevonden?'. Er waren er 30, hij vond er 10, dus een derde. Ezelsbruggetje: Recall = Real (kolom van de echte klasse).",
    "lecture": "L03",
+   "wooclap_no": 3,
    "legacy_id": "W03",
    "conceptGroup": "confusion-matrix",
    "cluster": "metrics",
@@ -392,7 +430,7 @@
    "topic": "Confusion matrix",
    "type": "calc",
    "calc": true,
-   "question": "Given the following confusion matrix, what is the Precision for label 1?\n\n| | Expected 1 | Expected 2 | Expected 3 | Expected 4 |\n|---|---|---|---|---|\n| **Predicted 1** | 52 | 3 | 7 | 2 |\n| **Predicted 2** | 2 | … | … | … |\n| **Predicted 3** | 5 | … | … | … |\n| **Predicted 4** | 1 | … | … | … |\n\n*(Alleen rij 1 en kolom 1 zijn nodig. De diagonaal telt in totaal 181 goede voorspellingen.)*",
+   "question": "Given the following confusion matrix, what is the Precision for label 1?\n\n| | Expected 1 | Expected 2 | Expected 3 | Expected 4 |\n|---|---|---|---|---|\n| **Predicted 1** | 52 | 3 | 7 | 2 |\n| **Predicted 2** | 2 | 28 | 2 | 0 |\n| **Predicted 3** | 5 | 2 | 25 | 12 |\n| **Predicted 4** | 1 | 1 | 9 | 40 |",
    "figure": null,
    "options": [
     {
@@ -411,31 +449,66 @@
      "id": "C",
      "text": "Precision = TP / (TP + FP) = 52 / (52 + (3+7+2)) = 0.8125",
      "val": 0.8125,
+     "formula": "TP / (TP + FP)",
+     "concept": "Precision"
+    },
+    {
+     "id": "D",
+     "text": "Precision = TP / (TP + FN) = 52 / (52 + (3+7+2)) = 0.8125",
+     "val": 0.8125,
+     "formula": "TP / (TP + FN)",
      "concept": "Precision"
     }
    ],
    "correct": [
     "C"
    ],
-   "explanation": "Precision voor label 1 kijkt naar de rij 'Predicted 1': van alle 64 keer dat het model label 1 voorspelde, waren er 52 goed. Dus TP / (TP + FP) = 52 / (52 + 3 + 7 + 2) = 0.8125. Optie B is de recall (de kolom), en optie A gebruikt ten onrechte de hele diagonaal (181) als TP.",
+   "explanation": "Precision voor label 1 kijkt naar de rij 'Predicted 1': van alle 64 keer dat het model label 1 voorspelde, waren er 52 goed. Dus TP / (TP + FP) = 52 / (52 + 3 + 7 + 2) = 0.8125. Optie D geeft hetzelfde getal, maar met de formule van recall (TP + FN), dus die klopt niet; optie B is de recall (de kolom), en optie A gebruikt een getal dat niet bij label 1 hoort (181) als TP.",
    "hint": "Precision = TP / (TP + FP). FP = de andere cellen in de rij van de voorspelde klasse.",
-   "steps": "- TP = 52\n- FP = 3 + 7 + 2 = 12 (rij Predicted 1)\n- Precision = 52 / 64 = **0.8125**",
+   "steps": "- TP = 52\n- FP = 3 + 7 + 2 = 12 (rij Predicted 1)\n- Precision = 52 / 64 = **0.8125**\n- De formule moet TP / (TP + **FP**) zijn: optie D heeft het goede getal met de verkeerde formule",
    "check": {
-    "kind": "counts",
-    "tp": 52,
-    "fp": 12,
-    "fn": 8,
+    "kind": "confusion",
+    "matrix": [
+     [
+      52,
+      3,
+      7,
+      2
+     ],
+     [
+      2,
+      28,
+      2,
+      0
+     ],
+     [
+      5,
+      2,
+      25,
+      12
+     ],
+     [
+      1,
+      1,
+      9,
+      40
+     ]
+    ],
+    "cls": 0,
     "metrics": [
      "precision"
-    ]
+    ],
+    "formula": "TP / (TP + FP)"
    },
    "option_feedback": {
-    "A": "Fout: 181 is de hele diagonaal (alle klassen), niet de TP van label 1.",
+    "A": "Fout: 181 hoort niet bij label 1; de TP van label 1 is 52.",
     "B": "Fout: dit is TP/(TP+FN), de recall (kolom), niet de precision.",
-    "C": "Goed: rij 'Predicted 1' geeft 52 goed van 64 voorspellingen, dus 0.8125."
+    "C": "Goed: rij 'Predicted 1' geeft 52 goed van 64 voorspellingen, dus 0.8125.",
+    "D": "Fout: het getal klopt, maar precision is TP/(TP+FP), niet TP/(TP+FN)."
    },
    "simple_example": "Precision is 'als het alarm afgaat, hoe vaak klopt het dan?'. Het model riep 64 keer 'label 1' en had 52 keer gelijk. Ezelsbruggetje: Precision = Predicted (rij van wat het model zei).",
    "lecture": "L03",
+   "wooclap_no": 4,
    "legacy_id": "W04",
    "conceptGroup": "confusion-matrix",
    "cluster": "metrics",
@@ -451,7 +524,7 @@
    "topic": "Confusion matrix",
    "type": "calc",
    "calc": true,
-   "question": "Given the same confusion matrix, what is the Recall for label 1?\n\n| | Expected 1 | Expected 2 | Expected 3 | Expected 4 |\n|---|---|---|---|---|\n| **Predicted 1** | 52 | 3 | 7 | 2 |\n| **Predicted 2** | 2 | … | … | … |\n| **Predicted 3** | 5 | … | … | … |\n| **Predicted 4** | 1 | … | … | … |\n\n*(Alleen rij 1 en kolom 1 zijn nodig. De diagonaal telt in totaal 181 goede voorspellingen.)*",
+   "question": "Given the following confusion matrix, what is the Recall for label 1?\n\n| | Expected 1 | Expected 2 | Expected 3 | Expected 4 |\n|---|---|---|---|---|\n| **Predicted 1** | 52 | 3 | 7 | 2 |\n| **Predicted 2** | 2 | 28 | 2 | 0 |\n| **Predicted 3** | 5 | 2 | 25 | 12 |\n| **Predicted 4** | 1 | 1 | 9 | 40 |",
    "figure": null,
    "options": [
     {
@@ -471,30 +544,62 @@
      "text": "Recall = TP / (TP + FP) = 52 / (52 + (3+7+2)) = 0.8125",
      "val": 0.8125,
      "concept": "Recall"
+    },
+    {
+     "id": "D",
+     "text": "Recall = TP / (TP + FN) = 52 / (52 + (3+7+2)) = 0.8125",
+     "val": 0.8125,
+     "concept": "Recall"
     }
    ],
    "correct": [
     "B"
    ],
-   "explanation": "Recall voor label 1 kijkt naar de kolom 'Expected 1': van de 60 items die echt label 1 hebben, heeft het model er 52 gevonden. Dus TP / (TP + FN) = 52 / (52 + 2 + 5 + 1) ≈ 0.866. Optie C is de precision (de rij) en optie A klopt met geen enkele definitie.",
+   "explanation": "Recall voor label 1 kijkt naar de kolom 'Expected 1': van de 60 items die echt label 1 hebben, heeft het model er 52 gevonden. Dus TP / (TP + FN) = 52 / (52 + 2 + 5 + 1) ≈ 0.866. Optie D noemt de goede formule maar vult de rij in (3+7+2), en optie C is gewoon de precision.",
    "hint": "Recall = TP / (TP + FN). FN = de andere cellen in de kolom van de echte klasse.",
    "steps": "- TP = 52\n- FN = 2 + 5 + 1 = 8 (kolom Expected 1)\n- Recall = 52 / 60 ≈ **0.867**",
    "check": {
-    "kind": "counts",
-    "tp": 52,
-    "fp": 12,
-    "fn": 8,
+    "kind": "confusion",
+    "matrix": [
+     [
+      52,
+      3,
+      7,
+      2
+     ],
+     [
+      2,
+      28,
+      2,
+      0
+     ],
+     [
+      5,
+      2,
+      25,
+      12
+     ],
+     [
+      1,
+      1,
+      9,
+      40
+     ]
+    ],
+    "cls": 0,
     "metrics": [
      "recall"
     ]
    },
    "option_feedback": {
-    "A": "Fout: 181 is de som van de hele diagonaal en hoort niet bij label 1.",
+    "A": "Fout: 181 hoort niet bij label 1 en de formule is die van precision.",
     "B": "Goed: van de 60 echte items met label 1 zijn er 52 gevonden, dus ≈ 0.866.",
-    "C": "Fout: dit is TP/(TP+FP), de precision (rij), al staat er 'Recall' voor."
+    "C": "Fout: dit is TP/(TP+FP), de precision (rij), al staat er 'Recall' voor.",
+    "D": "Fout: de formule klopt, maar 3+7+2 zijn de FP's uit de rij; de FN's staan in de kolom (2+5+1)."
    },
    "simple_example": "Recall is 'van alle echte gevallen, hoeveel heb je er gevangen?'. Een visnet dat 52 van de 60 vissen vangt heeft recall 0.87, los van hoeveel rommel er nog meer in het net zit.",
    "lecture": "L03",
+   "wooclap_no": 5,
    "legacy_id": "W05",
    "conceptGroup": "confusion-matrix",
    "cluster": "metrics",
@@ -549,6 +654,7 @@
    },
    "simple_example": "Een benchmark is als een gestandaardiseerd examen: iedereen maakt dezelfde toets, dus je kunt scores vergelijken. Maar voor het specifieke probleem van jouw bedrijf (bijvoorbeeld klachten over jouw product) bestaat zo'n examen meestal niet.",
    "lecture": "L03",
+   "wooclap_no": 6,
    "legacy_id": "W06",
    "conceptGroup": "dataverzameling",
    "cluster": null,
@@ -611,12 +717,68 @@
    },
    "simple_example": "Gestructureerd is een Excel-achtige tabel met vaste kolommen en relaties, zoals een klantendatabase. Ongestructureerd is alles wat je eerst moet 'vertalen' naar getallen: een e-mail, een foto, een spraakbericht of het trillingssignaal van een brug.",
    "lecture": "L01",
+   "wooclap_no": 7,
    "legacy_id": "W07",
    "conceptGroup": "datatypes",
    "cluster": null,
    "visuals": [],
    "remap_letters": true,
    "targetConcept": "Datatypes"
+  },
+  {
+   "id": "wooclap-q38",
+   "module": "L05",
+   "source": "Wooclap",
+   "ref": "L05 slide (text preprocessing, sparse matrices)",
+   "topic": "Tekst preprocessing",
+   "type": "single",
+   "calc": false,
+   "question": "Is text data typically high-dimensional or low-dimensional? Why?",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "High-dimensional, because a given document contains only a small portion of all the terms.",
+     "concept": null
+    },
+    {
+     "id": "B",
+     "text": "Low-dimensional, because each term from the collection becomes a feature.",
+     "concept": null
+    },
+    {
+     "id": "C",
+     "text": "High-dimensional, because each term from the collection becomes a feature.",
+     "concept": null
+    },
+    {
+     "id": "D",
+     "text": "Low-dimensional, because a given document contains only a small portion of all the terms.",
+     "concept": null
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "explanation": "In een bag-of-words of TF-IDF-representatie wordt elk woord uit de hele collectie een eigen feature, dus je krijgt tienduizenden dimensies: hoog-dimensionaal. Dat één document maar een klein deel van alle woorden bevat, is de reden dat de matrix sparse is, niet de reden dat hij hoog-dimensionaal is.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Fout: dat een document weinig woorden bevat verklaart dat de matrix sparse is, niet waarom er zoveel dimensies zijn.",
+    "B": "Fout: als elk woord een feature wordt, krijg je juist heel veel dimensies.",
+    "C": "Goed: elk woord uit de collectie wordt een feature, dus tienduizenden dimensies.",
+    "D": "Fout: tekstdata is hoog-dimensionaal; 'weinig woorden per document' gaat over sparsity."
+   },
+   "simple_example": "Stel je een spreadsheet voor met een kolom voor elk woord uit het woordenboek: 50.000 kolommen. Een tweet vult er maar 15 van, de rest is 0. Veel kolommen = hoog-dimensionaal, bijna alles 0 = sparse.",
+   "lecture": "L05",
+   "wooclap_no": 8,
+   "legacy_id": "W38",
+   "conceptGroup": "tekst-preprocessing",
+   "cluster": null,
+   "visuals": [],
+   "remap_letters": true,
+   "targetConcept": "Tekst preprocessing"
   },
   {
    "id": "wooclap-q08",
@@ -672,6 +834,7 @@
    },
    "simple_example": "Normaliseren is alle features in dezelfde 'munteenheid' zetten. Huisoppervlak in m² (50–300) en aantal badkamers (1–3) kun je anders niet eerlijk vergelijken; na scaling liggen beide tussen 0 en 1.",
    "lecture": "L05",
+   "wooclap_no": 9,
    "legacy_id": "W08",
    "conceptGroup": "feature-normalisatie",
    "cluster": null,
@@ -726,6 +889,7 @@
    },
    "simple_example": "Vier klassen halen allemaal precies een 7 gemiddeld, maar in de ene klas heeft iedereen een 7 en in de andere de helft een 4 en de helft een 10. Dezelfde samenvatting, totaal andere werkelijkheid: kijk dus altijd naar de grafiek.",
    "lecture": "L01",
+   "wooclap_no": 10,
    "legacy_id": "W09",
    "conceptGroup": "visualisatie",
    "cluster": null,
@@ -788,6 +952,7 @@
    },
    "simple_example": "Denk aan een organogram: de baas staat bovenaan (Control is Up) en afdelingen zijn vakjes (Categories are Containers). Je begrijpt het zonder uitleg, omdat het aansluit bij hoe we over de wereld denken.",
    "lecture": "L01",
+   "wooclap_no": 11,
    "legacy_id": "W10",
    "conceptGroup": "visualisatiemetaforen",
    "cluster": null,
@@ -842,12 +1007,68 @@
    },
    "simple_example": "Een KPI is een dashboardmeter voor het bedrijf, zoals 'gemiddelde wachttijd aan de klantenservice' of 'omzet per maand'. Ezelsbruggetje: KPI = de 'cijferlijst' van een afdeling.",
    "lecture": "L01",
+   "wooclap_no": 12,
    "legacy_id": "W11",
    "conceptGroup": "kpis-dashboards",
    "cluster": null,
    "visuals": [],
    "remap_letters": true,
    "targetConcept": "KPI's & dashboards"
+  },
+  {
+   "id": "wooclap-q39",
+   "module": "L05",
+   "source": "Wooclap",
+   "ref": "L05 slide 49–50 (feature normalization)",
+   "topic": "Feature normalisatie",
+   "type": "single",
+   "calc": false,
+   "question": "Why is normalization/standardization of the values necessary before training a multiple linear regression model?",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "To limit the bias of the model.",
+     "concept": null
+    },
+    {
+     "id": "B",
+     "text": "To prevent overfitting.",
+     "concept": "Overfitting"
+    },
+    {
+     "id": "C",
+     "text": "In order to give each feature the same importance before training the model.",
+     "concept": null
+    },
+    {
+     "id": "D",
+     "text": "In order to use each feature in the regression model.",
+     "concept": null
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "explanation": "Features met grote getallen (zoals inkomen in euro's) zouden anders zwaarder lijken te wegen dan features met kleine getallen (zoals leeftijd). Door te normaliseren of te standaardiseren starten alle features op dezelfde schaal en krijgen ze vooraf hetzelfde gewicht. Het voorkomt geen overfitting en is niet nodig om een feature überhaupt te kunnen gebruiken.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Fout: normaliseren verandert niets aan de bias van het model.",
+    "B": "Fout: overfitting voorkom je met regularisatie of meer data, niet met normaliseren.",
+    "C": "Goed: op dezelfde schaal telt elke feature vooraf even zwaar mee.",
+    "D": "Fout: je kunt elke feature ook zonder normaliseren gebruiken, alleen weegt hij dan oneerlijk."
+   },
+   "simple_example": "Vergelijk huizen op 'prijs in euro's' (300.000) en 'aantal kamers' (4). Zonder schaling lijkt de prijs duizenden keren belangrijker, puur omdat het getal groter is. Normaliseren zet beide op dezelfde meetlat.",
+   "lecture": "L05",
+   "wooclap_no": 13,
+   "legacy_id": "W39",
+   "conceptGroup": "feature-normalisatie",
+   "cluster": null,
+   "visuals": [],
+   "remap_letters": true,
+   "targetConcept": "Feature normalisatie"
   },
   {
    "id": "wooclap-q12",
@@ -857,7 +1078,7 @@
    "topic": "Taakdefinitie",
    "type": "single",
    "calc": false,
-   "question": "What kind of task is the prediction of hand-written digits (the MNIST dataset: 28×28 grey-scale images of the digits 0 to 9)?",
+   "question": "What kind of task is the prediction of hand-written digits?",
    "figure": null,
    "options": [
     {
@@ -867,47 +1088,97 @@
     },
     {
      "id": "B",
-     "text": "A multi-label classification task",
-     "concept": "Multi-label"
+     "text": "A multi-class classification task",
+     "concept": "Multi-class"
     },
     {
      "id": "C",
-     "text": "A multi-class classification task",
-     "concept": "Multi-class"
+     "text": "A multi-label classification task",
+     "concept": "Multi-label"
     },
     {
      "id": "D",
      "text": "A regression task",
      "concept": null
-    },
-    {
-     "id": "E",
-     "text": "A clustering task",
-     "concept": "Clustering"
     }
    ],
    "correct": [
-    "C"
+    "B"
    ],
-   "explanation": "Elke afbeelding krijgt precies één label uit tien klassen (0–9), dus het is multi-class classificatie. Multi-label zou betekenen dat één afbeelding meerdere labels tegelijk kan hebben, binary heeft maar twee klassen, en regressie voorspelt een continu getal.",
+   "explanation": "Elk handgeschreven cijfer krijgt precies één label uit tien klassen (0–9), dus het is multi-class classificatie. Multi-label zou betekenen dat één afbeelding meerdere labels tegelijk kan hebben, binary heeft maar twee klassen, en regressie voorspelt een continu getal.",
    "hint": null,
    "steps": null,
    "check": null,
    "option_feedback": {
     "A": "Fout: binary heeft maar twee klassen, hier zijn het er tien.",
-    "B": "Fout: multi-label betekent meerdere labels per afbeelding, maar elk cijfer heeft er precies één.",
-    "C": "Goed: precies één label per afbeelding uit tien klassen, dus multi-class.",
-    "D": "Fout: het label is een categorie, geen continu getal.",
-    "E": "Fout: er zijn labels beschikbaar, dus het is supervised, geen clustering."
+    "B": "Goed: precies één label per cijfer uit tien klassen (0–9), dus multi-class.",
+    "C": "Fout: multi-label betekent meerdere labels per afbeelding, maar elk cijfer heeft er precies één.",
+    "D": "Fout: het label is een categorie, geen continu getal."
    },
    "simple_example": "Een postsorteermachine leest een handgeschreven cijfer en moet het in één van tien bakjes (0–9) leggen. Eén bakje per brief = multi-class. Zou een brief in meerdere bakjes tegelijk mogen, dan was het multi-label.",
    "lecture": "L02",
+   "wooclap_no": 14,
    "legacy_id": "W12",
    "conceptGroup": "taakdefinitie",
    "cluster": null,
    "visuals": [],
    "remap_letters": true,
    "targetConcept": "Multi-class"
+  },
+  {
+   "id": "wooclap-q40",
+   "module": "L01-L02",
+   "source": "Wooclap",
+   "ref": "L02 slide 77–80",
+   "topic": "Model learning",
+   "type": "single",
+   "calc": false,
+   "question": "Which of the following is an example-based model?",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "KNN",
+     "concept": "kNN"
+    },
+    {
+     "id": "B",
+     "text": "PCA",
+     "concept": "PCA"
+    },
+    {
+     "id": "C",
+     "text": "Random Forest",
+     "concept": "Random Forest"
+    },
+    {
+     "id": "D",
+     "text": "SVM",
+     "concept": "SVM"
+    }
+   ],
+   "correct": [
+    "A"
+   ],
+   "explanation": "kNN is example-based: het bewaart de trainingsvoorbeelden en kijkt pas bij het voorspellen welke buren het dichtst bij liggen. Random Forest en SVM leren vooraf een model uit de data (bomen of een hyperplane), dus die zijn model-based, en PCA is dimensiereductie, geen model om mee te voorspellen.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Goed: kNN bewaart de voorbeelden en vergelijkt pas bij het voorspellen.",
+    "B": "Fout: PCA is dimensiereductie, geen model om mee te voorspellen.",
+    "C": "Fout: een Random Forest leert vooraf een ensemble van bomen.",
+    "D": "Fout: een SVM leert vooraf een hyperplane, dus model-based."
+   },
+   "simple_example": "Example-based is als een nieuwe collega die bij elke vraag in het archief zoekt naar het meest vergelijkbare oude geval. Model-based is een collega die vooraf vuistregels heeft geleerd en het archief niet meer nodig heeft.",
+   "lecture": "L02",
+   "wooclap_no": 15,
+   "legacy_id": "W40",
+   "conceptGroup": "model-learning",
+   "cluster": null,
+   "visuals": [],
+   "remap_letters": true,
+   "targetConcept": "kNN"
   },
   {
    "id": "wooclap-q13",
@@ -956,7 +1227,71 @@
    },
    "simple_example": "MCAR is alsof de koffie omvalt over willekeurige vakjes van een enquêteformulier. Welke vakjes nat worden heeft niets met de antwoorden te maken, dus het ontbreken is pure pech.",
    "lecture": "L03",
+   "wooclap_no": 16,
    "legacy_id": "W13",
+   "conceptGroup": "missing-data",
+   "cluster": "missing",
+   "visuals": [],
+   "remap_letters": true,
+   "targetConcept": "Missing data"
+  },
+  {
+   "id": "wooclap-q41",
+   "module": "L03",
+   "source": "Wooclap",
+   "ref": "L03 slide 10–18 (missing data)",
+   "topic": "Missing data",
+   "type": "multi",
+   "calc": false,
+   "question": "Which of the below are methods to deal with missing values?",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "Missing Indicator Variable",
+     "concept": "MIV"
+    },
+    {
+     "id": "B",
+     "text": "Regression Imputation",
+     "concept": "Regressie-imputatie"
+    },
+    {
+     "id": "C",
+     "text": "Principle Component Replacement",
+     "concept": null
+    },
+    {
+     "id": "D",
+     "text": "Complete Case Analysis",
+     "concept": "CCA"
+    },
+    {
+     "id": "E",
+     "text": "Random Forest",
+     "concept": "Random Forest"
+    }
+   ],
+   "correct": [
+    "A",
+    "B",
+    "D"
+   ],
+   "explanation": "De slides noemen onder meer Complete Case Analysis (rijen met ontbrekende waarden weglaten), een Missing Indicator Variable (een extra 0/1-kolom 'was missend') en regressie-imputatie (de ontbrekende waarde voorspellen uit de andere features). 'Principle Component Replacement' bestaat niet. Random Forest is een voorspelmodel: je kunt het gebruiken binnen model-gebaseerde imputatie, maar op zich is het geen methode om met missende waarden om te gaan.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Goed: een extra 0/1-kolom 'was missend' is een methode uit de slides.",
+    "B": "Goed: regressie-imputatie voorspelt de ontbrekende waarde uit de andere features.",
+    "C": "Fout: 'Principle Component Replacement' is geen bestaande methode.",
+    "D": "Goed: Complete Case Analysis laat de onvolledige rijen weg.",
+    "E": "Fout: Random Forest is een voorspelmodel, geen methode om met missende waarden om te gaan."
+   },
+   "simple_example": "Een enquête waarin mensen hun leeftijd niet invulden: je kunt die mensen weglaten (CCA), noteren dát ze het niet invulden (indicator), of hun leeftijd schatten uit hun andere antwoorden (regressie-imputatie).",
+   "lecture": "L03",
+   "wooclap_no": 17,
+   "legacy_id": "W41",
    "conceptGroup": "missing-data",
    "cluster": "missing",
    "visuals": [],
@@ -1010,12 +1345,68 @@
    },
    "simple_example": "Globaal: 'Bij deze bank telt inkomen gemiddeld het zwaarst mee bij leningen.' Lokaal: 'Jóuw lening werd afgewezen vooral door je korte arbeidscontract.' Het ene gaat over het model, het andere over jou.",
    "lecture": "L04",
+   "wooclap_no": 18,
    "legacy_id": "W14",
    "conceptGroup": "xai",
    "cluster": "xai",
    "visuals": [],
    "remap_letters": true,
    "targetConcept": "XAI"
+  },
+  {
+   "id": "wooclap-q42",
+   "module": "L03",
+   "source": "Wooclap",
+   "ref": "L03 (data collection); Utts (2003) over survey bias",
+   "topic": "Dataverzameling",
+   "type": "single",
+   "calc": false,
+   "question": "What are some common issues associated with using surveys for data collection in market research?",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "They provide highly accurate predictions",
+     "concept": null
+    },
+    {
+     "id": "B",
+     "text": "They are costly and time-consuming to administer",
+     "concept": null
+    },
+    {
+     "id": "C",
+     "text": "They can be easily manipulated to give biased results",
+     "concept": null
+    },
+    {
+     "id": "D",
+     "text": "They may suffer from low response rates and response biases",
+     "concept": null
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "explanation": "Het bekende probleem van enquêtes is dat lang niet iedereen reageert (lage respons) en dat de mensen die wel reageren of de manier van vragen het antwoord kleuren (response bias). Enquêtes geven geen 'zeer accurate voorspellingen', en ze zijn juist relatief goedkoop. Dat de vraagstelling resultaten kan sturen valt onder response bias, maar 'makkelijk te manipuleren' is niet het typische probleem.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Fout: enquêtes meten meningen en gedrag; ze geven geen 'zeer accurate voorspellingen'.",
+    "B": "Fout: enquêtes zijn juist een relatief goedkope manier om veel mensen te bereiken.",
+    "C": "Fout: sturende vragen zijn een vorm van response bias, maar 'makkelijk te manipuleren' is niet het typische probleem.",
+    "D": "Goed: lage respons en response bias zijn de klassieke problemen van enquêtes."
+   },
+   "simple_example": "Een supermarkt mailt een tevredenheidsenquête. Vooral klanten die heel blij of heel boos zijn vullen hem in, en de rest negeert hem. De uitkomst zegt dan vooral iets over die twee groepen.",
+   "lecture": "L03",
+   "wooclap_no": 19,
+   "legacy_id": "W42",
+   "conceptGroup": "dataverzameling",
+   "cluster": null,
+   "visuals": [],
+   "remap_letters": true,
+   "targetConcept": "Dataverzameling"
   },
   {
    "id": "wooclap-q15",
@@ -1064,12 +1455,123 @@
    },
    "simple_example": "Bij een huisprijsvoorspelling vraag je 'hoeveel euro zat ik ernaast?' (MAE, RMSE), niet 'hoeveel van mijn alarmen waren terecht?' (precision). Regressie = afstand tot het echte getal.",
    "lecture": "L03",
+   "wooclap_no": 20,
    "legacy_id": "W15",
    "conceptGroup": "evaluatie-regressie",
    "cluster": "metrics",
    "visuals": [],
    "remap_letters": true,
    "targetConcept": "Precision"
+  },
+  {
+   "id": "wooclap-q43",
+   "module": "L04",
+   "source": "Wooclap",
+   "ref": "L04 slide (FACT: fairness)",
+   "topic": "Ethiek & FACT",
+   "type": "single",
+   "calc": false,
+   "question": "What is essential to ensure fairness in machine learning models?",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "The model should prioritize accuracy over all other metrics.",
+     "concept": "Accuracy"
+    },
+    {
+     "id": "B",
+     "text": "The model must use the same number of features for each class.",
+     "concept": null
+    },
+    {
+     "id": "C",
+     "text": "The model should avoid biases and perform equally well across different demographic groups.",
+     "concept": null
+    },
+    {
+     "id": "D",
+     "text": "The model should incorporate as many features as possible to avoid underfitting.",
+     "concept": "Underfitting"
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "explanation": "Fairness (de F van FACT) betekent dat een model geen groepen benadeelt: het moet vrij zijn van bias en voor verschillende demografische groepen even goed werken. Alleen op accuracy sturen kan juist een minderheidsgroep benadelen, en het aantal features per klasse of zoveel mogelijk features hebben niets met eerlijkheid te maken.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Fout: alleen op accuracy sturen kan een kleine groep juist benadelen.",
+    "B": "Fout: het aantal features per klasse heeft niets met eerlijkheid te maken.",
+    "C": "Goed: geen bias, en even goed presteren voor verschillende groepen.",
+    "D": "Fout: meer features voorkomt underfitting, maar maakt een model niet eerlijker."
+   },
+   "simple_example": "Een sollicitatiemodel dat voor mannen 90% goed zit en voor vrouwen 60% is oneerlijk, ook al is de gemiddelde accuracy hoog. Fairness = voor iedere groep even betrouwbaar.",
+   "lecture": "L04",
+   "wooclap_no": 21,
+   "legacy_id": "W43",
+   "conceptGroup": "ethiek-fact",
+   "cluster": null,
+   "visuals": [],
+   "remap_letters": true,
+   "targetConcept": "Ethiek & FACT"
+  },
+  {
+   "id": "wooclap-q44",
+   "module": "L04",
+   "source": "Wooclap",
+   "ref": "L04 slide (ethics, FACT)",
+   "topic": "Ethiek & FACT",
+   "type": "single",
+   "calc": false,
+   "question": "How can accountability be ensured in deploying machine learning models?",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "By using complex model architectures to enhance performance.",
+     "concept": null
+    },
+    {
+     "id": "B",
+     "text": "By documenting the decision-making process and maintaining logs of model predictions.",
+     "concept": null
+    },
+    {
+     "id": "C",
+     "text": "By maximizing the deployment speed of machine learning models.",
+     "concept": null
+    },
+    {
+     "id": "D",
+     "text": "By deploying models without human oversight.",
+     "concept": null
+    }
+   ],
+   "correct": [
+    "B"
+   ],
+   "explanation": "Accountability betekent dat je achteraf kunt nagaan wie wat besloot en waarom. Daarvoor documenteer je hoe het model tot beslissingen komt en log je de voorspellingen. Complexere modellen of sneller uitrollen helpen daar niet bij, en zonder menselijk toezicht is er juist niemand verantwoordelijk.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Fout: een complexer model is juist moeilijker te verantwoorden.",
+    "B": "Goed: documentatie en logs maken achteraf na te gaan wie wat besliste en waarom.",
+    "C": "Fout: snelheid van uitrollen zegt niets over verantwoording.",
+    "D": "Fout: zonder menselijk toezicht is er juist niemand verantwoordelijk."
+   },
+   "simple_example": "Net als een zwarte doos in een vliegtuig: als er iets misgaat, wil je kunnen terugkijken wat er gebeurde. Logs en documentatie zijn de zwarte doos van een ML-model.",
+   "lecture": "L04",
+   "wooclap_no": 22,
+   "legacy_id": "W44",
+   "conceptGroup": "ethiek-fact",
+   "cluster": null,
+   "visuals": [],
+   "remap_letters": true,
+   "targetConcept": "Ethiek & FACT"
   },
   {
    "id": "wooclap-q16",
@@ -1118,132 +1620,13 @@
    },
    "simple_example": "Transparantie is als een bijsluiter bij een medicijn: je ziet wat erin zit en hoe het werkt. Een model zonder documentatie is een pil zonder bijsluiter.",
    "lecture": "L04",
+   "wooclap_no": 23,
    "legacy_id": "W16",
    "conceptGroup": "ethiek-fact",
    "cluster": null,
    "visuals": [],
    "remap_letters": true,
    "targetConcept": "Ethiek & FACT"
-  },
-  {
-   "id": "wooclap-q17",
-   "module": "L01-L02",
-   "source": "Wooclap",
-   "ref": "L02 slide 72–73",
-   "topic": "Taakdefinitie",
-   "type": "single",
-   "calc": false,
-   "question": "What kind of task is the prediction of Spam versus No-Spam messages?",
-   "figure": null,
-   "options": [
-    {
-     "id": "A",
-     "text": "Binary Regression",
-     "concept": null
-    },
-    {
-     "id": "B",
-     "text": "Multi-label Classification",
-     "concept": "Multi-label"
-    },
-    {
-     "id": "C",
-     "text": "Binary Classification",
-     "concept": "Binary classification"
-    },
-    {
-     "id": "D",
-     "text": "Multi-class classification",
-     "concept": "Multi-class"
-    },
-    {
-     "id": "E",
-     "text": "Regression",
-     "concept": null
-    },
-    {
-     "id": "F",
-     "text": "Ranking",
-     "concept": null
-    }
-   ],
-   "correct": [
-    "C"
-   ],
-   "explanation": "Spam versus geen spam heeft precies twee klassen en elk bericht krijgt er één van: binary classification. 'Binary regression' is geen taaktype, en multi-label of multi-class veronderstellen meerdere labels per item of meer dan twee klassen.",
-   "hint": null,
-   "steps": null,
-   "check": null,
-   "option_feedback": {
-    "A": "Fout: 'binary regression' is geen taaktype; spam is een categorie, geen getal.",
-    "B": "Fout: multi-label betekent meerdere labels per bericht.",
-    "C": "Goed: twee klassen en precies één per bericht: binary classification.",
-    "D": "Fout: multi-class heeft meer dan twee klassen.",
-    "E": "Fout: regressie voorspelt een continu getal.",
-    "F": "Fout: ranking sorteert items; hier krijgt elk bericht een label."
-   },
-   "simple_example": "Een spamfilter is een portier met twee deuren: 'inbox' of 'spambox'. Elke mail gaat door precies één deur, dus binary classification.",
-   "lecture": "L02",
-   "legacy_id": "W17",
-   "conceptGroup": "taakdefinitie",
-   "cluster": null,
-   "visuals": [],
-   "remap_letters": true,
-   "targetConcept": "Binary classification"
-  },
-  {
-   "id": "wooclap-q18",
-   "module": "L04",
-   "source": "Wooclap",
-   "ref": "L04 slide 36–37",
-   "topic": "XAI",
-   "type": "single",
-   "calc": false,
-   "question": "What is the key concept behind SHAP (SHapley Additive exPlanations)?",
-   "figure": null,
-   "options": [
-    {
-     "id": "A",
-     "text": "Visualizing decision trees for easy understanding.",
-     "concept": "Decision tree"
-    },
-    {
-     "id": "B",
-     "text": "Decomposing a prediction into the contribution of each feature based on game theory.",
-     "concept": null
-    },
-    {
-     "id": "C",
-     "text": "Generating synthetic data to improve model accuracy.",
-     "concept": "Accuracy"
-    },
-    {
-     "id": "D",
-     "text": "Reducing the dimensionality of large datasets.",
-     "concept": null
-    }
-   ],
-   "correct": [
-    "B"
-   ],
-   "explanation": "SHAP gebruikt Shapley values uit de coöperatieve speltheorie: de voorspelling wordt eerlijk verdeeld over de features (de 'spelers') op basis van hun gemiddelde marginale bijdrage over alle combinaties. Het visualiseert geen beslisbomen, maakt geen synthetische data (dat doet SMOTE) en is geen dimensiereductie.",
-   "hint": null,
-   "steps": null,
-   "check": null,
-   "option_feedback": {
-    "A": "Fout: SHAP visualiseert geen beslisbomen.",
-    "B": "Goed: SHAP verdeelt de voorspelling eerlijk over de features met Shapley values uit de speltheorie.",
-    "C": "Fout: synthetische data maken doet SMOTE, niet SHAP.",
-    "D": "Fout: dimensiereductie doen PCA en t-SNE, niet SHAP."
-   },
-   "simple_example": "Drie vrienden delen een taxirit; Shapley values bepalen eerlijk wie hoeveel moet betalen op basis van ieders bijdrage. SHAP doet hetzelfde met features: welke feature 'betaalt' hoeveel van de voorspelling?",
-   "lecture": "L04",
-   "legacy_id": "W18",
-   "conceptGroup": "xai",
-   "cluster": "xai",
-   "visuals": [],
-   "remap_letters": true,
-   "targetConcept": "XAI"
   },
   {
    "id": "wooclap-q19",
@@ -1310,8 +1693,9 @@
     "F": "Fout: Gaussian Process Regression is een voorspelmodel.",
     "G": "Fout: een SVM is een classificatiemodel, geen uitlegmethode."
    },
-   "simple_example": "XAI-methoden beantwoorden 'waarom zei het model dit?'. SHAP, LIME en feature importances geven dat antwoord; PCA, SVM en GPR zijn gereedschap om data te verwerken of te voorspellen.",
+   "simple_example": "XAI-methoden beantwoorden 'waarom zei het model dit?'. SHAP, LIME en feature importances geven dat antwoord; PCA, SVM en GPR zijn gereedschap om data te verwerken of te voorspellen, en MCAR gaat over missende data.",
    "lecture": "L04",
+   "wooclap_no": 24,
    "legacy_id": "W19",
    "conceptGroup": "xai",
    "cluster": "xai",
@@ -1320,58 +1704,71 @@
    "targetConcept": "XAI"
   },
   {
-   "id": "wooclap-q20",
+   "id": "wooclap-q17",
    "module": "L01-L02",
    "source": "Wooclap",
-   "ref": "L02 slide 36–45",
-   "topic": "Visualisatie-valkuilen",
+   "ref": "L02 slide 72–73",
+   "topic": "Taakdefinitie",
    "type": "single",
    "calc": false,
-   "question": "What can you see in this visualization?",
-   "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 220\" width=\"100%\" style=\"max-width:460px\" role=\"img\" aria-label=\"Four horizontal bars labelled No data, Some data, Most data, All data, with no axis or numbers\" font-family=\"system-ui, sans-serif\"><text x=\"10\" y=\"24\" font-size=\"16\" font-weight=\"600\" fill=\"#f5f5f7\">We use data to inform decision-making</text><text x=\"10\" y=\"70\" font-size=\"13\" fill=\"#a1a1a6\">No data</text><rect x=\"100\" y=\"50\" width=\"40\" height=\"28\" rx=\"4\" fill=\"#30b0ff\"/><text x=\"10\" y=\"112\" font-size=\"13\" fill=\"#a1a1a6\">Some data</text><rect x=\"100\" y=\"92\" width=\"150\" height=\"28\" rx=\"4\" fill=\"#30b0ff\"/><text x=\"10\" y=\"154\" font-size=\"13\" fill=\"#a1a1a6\">Most data</text><rect x=\"100\" y=\"134\" width=\"260\" height=\"28\" rx=\"4\" fill=\"#30b0ff\"/><text x=\"10\" y=\"196\" font-size=\"13\" fill=\"#a1a1a6\">All data</text><rect x=\"100\" y=\"176\" width=\"330\" height=\"28\" rx=\"4\" fill=\"#30b0ff\"/></svg>",
+   "question": "What kind of task is the prediction of Spam versus No-Spam messages?",
+   "figure": null,
    "options": [
     {
      "id": "A",
-     "text": "It shows how much data different groups use",
+     "text": "Binary Regression",
      "concept": null
     },
     {
      "id": "B",
-     "text": "It is misleading as the bars do not start at zero",
-     "concept": null
+     "text": "Multi-label classification",
+     "concept": "Multi-label"
     },
     {
      "id": "C",
-     "text": "It is misleading as there is no y-axis and the bars are purely illustrative, not corresponding to numbers",
-     "concept": null
+     "text": "Binary Classification",
+     "concept": "Binary classification"
     },
     {
      "id": "D",
-     "text": "There is nothing wrong in this visualization",
+     "text": "Multi-class classification",
+     "concept": "Multi-class"
+    },
+    {
+     "id": "E",
+     "text": "Regression",
+     "concept": null
+    },
+    {
+     "id": "F",
+     "text": "Ranking",
      "concept": null
     }
    ],
    "correct": [
     "C"
    ],
-   "explanation": "De balken 'No data' tot 'All data' hebben geen as en geen getallen: de lengtes zijn puur illustratief en suggereren een kwantitatieve vergelijking die er niet is. Optie B gaat niet op, want er is helemaal geen as die ergens zou moeten beginnen.",
+   "explanation": "Spam versus geen spam heeft precies twee klassen en elk bericht krijgt er één van: binary classification. 'Binary regression' is geen taaktype, en multi-label of multi-class veronderstellen meerdere labels per item of meer dan twee klassen.",
    "hint": null,
    "steps": null,
    "check": null,
    "option_feedback": {
-    "A": "Fout: er staan geen getallen bij, dus de grafiek toont niet hoeveel data groepen gebruiken.",
-    "B": "Fout: er is helemaal geen as, dus 'niet bij nul beginnen' is niet het probleem.",
-    "C": "Goed: geen as en geen getallen, dus de balklengtes zijn puur illustratief en suggereren een kwantiteit.",
-    "D": "Fout: de grafiek suggereert getallen die er niet zijn, dat is misleidend."
+    "A": "Fout: 'binary regression' is geen taaktype; spam is een categorie, geen getal.",
+    "B": "Fout: multi-label betekent meerdere labels per bericht.",
+    "C": "Goed: twee klassen en precies één per bericht: binary classification.",
+    "D": "Fout: multi-class heeft meer dan twee klassen.",
+    "E": "Fout: regressie voorspelt een continu getal.",
+    "F": "Fout: ranking sorteert items; hier krijgt elk bericht een label."
    },
-   "simple_example": "Het is alsof iemand met handgebaren laat zien 'zóveel, zóveel en zóóóveel', maar nooit een getal noemt. Het lijkt een meting, maar het is decoratie.",
+   "simple_example": "Een spamfilter is een portier met twee deuren: 'inbox' of 'spambox'. Elke mail gaat door precies één deur, dus binary classification.",
    "lecture": "L02",
-   "legacy_id": "W20",
-   "conceptGroup": "visualisatie-valkuilen",
+   "wooclap_no": 25,
+   "legacy_id": "W17",
+   "conceptGroup": "taakdefinitie",
    "cluster": null,
    "visuals": [],
    "remap_letters": true,
-   "targetConcept": "Visualisatie-valkuilen"
+   "targetConcept": "Binary classification"
   },
   {
    "id": "wooclap-q21",
@@ -1418,7 +1815,7 @@
    "correct": [
     "C"
    ],
-   "explanation": "kNN is example-based: het leert geen model, maar bewaart alle trainingsvoorbeelden en classificeert een nieuw punt via de meerderheidsklasse van de k dichtstbijzijnde buren. SVM, beslisbomen, Random Forest en neurale netwerken leren vooraf een model; PCA is helemaal geen classificatiemethode.",
+   "explanation": "kNN is example-based: het leert geen model, maar bewaart alle trainingsvoorbeelden en classificeert een nieuw punt via de meerderheidsklasse van de k dichtstbijzijnde buren. SVM, beslisbomen, Random Forest en neurale netwerken (ANN) leren vooraf een model uit de data; PCA is helemaal geen classificatiemethode.",
    "hint": null,
    "steps": null,
    "check": null,
@@ -1432,6 +1829,7 @@
    },
    "simple_example": "kNN werkt zoals wanneer je een nieuwe buurt inschat: 'de drie dichtstbijzijnde huizen zijn duur, dus dit huis ook'. Je onthoudt alle voorbeelden in plaats van een regel te leren.",
    "lecture": "L02",
+   "wooclap_no": 26,
    "legacy_id": "W21",
    "conceptGroup": "model-learning",
    "cluster": null,
@@ -1483,9 +1881,11 @@
    ],
    "correct": [
     "A",
-    "C"
+    "C",
+    "E",
+    "F"
    ],
-   "explanation": "De contiguity hypothesis zegt dat punten van dezelfde klasse een aaneengesloten gebied vormen in de vectorruimte en dat nabijheid gelijkenis betekent. In de slides zijn kNN (buren zoeken op afstand) en SVM (vectorruimtemodel met een scheidend hyperplane) de methoden die op deze aanname bouwen. Beslisbomen en Random Forests splitsen op losse feature-drempels en gebruiken geen afstanden in de vectorruimte.",
+   "explanation": "De contiguity hypothesis zegt dat punten van dezelfde klasse een aaneengesloten gebied vormen in de vectorruimte en dat nabijheid gelijkenis betekent. kNN (buren op afstand), SVM, logistische regressie en neurale netwerken (ANN) werken allemaal in die vectorruimte: ze trekken grenzen tussen aaneengesloten gebieden of kijken naar wie dichtbij ligt, en rekenen er dus op dat zulke gebieden bestaan. Beslisbomen en Random Forests splitsen op losse drempels per feature en hebben die aanname niet nodig. (Wooclap keurt precies deze vier goed.)",
    "hint": null,
    "steps": null,
    "check": null,
@@ -1494,11 +1894,12 @@
     "B": "Fout: Random Forests splitsen op drempels per feature, zonder afstanden.",
     "C": "Goed: een SVM is een vectorruimtemodel dat aaneengesloten klassegebieden scheidt.",
     "D": "Fout: beslisbomen splitsen op losse feature-drempels, niet op nabijheid.",
-    "E": "Fout: in de slides wordt de contiguity hypothesis niet aan ANN gekoppeld.",
-    "F": "Fout: in de slides wordt de contiguity hypothesis niet aan logistische regressie gekoppeld."
+    "E": "Goed: een neuraal netwerk trekt grenzen in de vectorruimte en rekent op aaneengesloten klassegebieden.",
+    "F": "Goed: logistische regressie trekt een lineaire grens in de vectorruimte tussen twee aaneengesloten gebieden."
    },
-   "simple_example": "De contiguity hypothesis is 'soort zoekt soort': katten liggen in de feature-ruimte in één gebied bij elkaar, honden in een ander. kNN en SVM rekenen erop dat zulke aaneengesloten gebieden bestaan.",
+   "simple_example": "De contiguity hypothesis is 'soort zoekt soort': katten liggen in de feature-ruimte in één gebied bij elkaar, honden in een ander. Alles wat grenzen trekt of buren zoekt in die ruimte (kNN, SVM, logistische regressie, ANN) rekent daarop; bomen splitsen gewoon per feature.",
    "lecture": "L02",
+   "wooclap_no": 27,
    "legacy_id": "W22",
    "conceptGroup": "model-learning",
    "cluster": null,
@@ -1507,58 +1908,59 @@
    "targetConcept": "Model learning"
   },
   {
-   "id": "wooclap-q23",
+   "id": "wooclap-q45",
    "module": "L01-L02",
    "source": "Wooclap",
-   "ref": "L01 slide 39–40",
-   "topic": "Regressie",
+   "ref": "L01 slide 59–60",
+   "topic": "Visualisatie",
    "type": "single",
    "calc": false,
-   "question": "What is a correct assumption underlying the usage of a Linear Regression model?",
+   "question": "What is Anscombe's quartet, and why is it important?",
    "figure": null,
    "options": [
     {
      "id": "A",
-     "text": "There is a non-linear relationship between X and Y",
+     "text": "four different visualisation techniques on the same data to show how different ways of visualizing communicates different messages.",
      "concept": null
     },
     {
      "id": "B",
-     "text": "There is a linear relationship between X and Y",
+     "text": "four different datasets visualized the same way to show that while their statistical properties are identical, they are actually very different.",
      "concept": null
     },
     {
      "id": "C",
-     "text": "The errors are correlated",
+     "text": "four different datasets visualized in different ways to show that while their statistical properties are identical, by visualizing them differently, they look very different.",
      "concept": null
     },
     {
      "id": "D",
-     "text": "Y must be a discrete value",
+     "text": "four different groups in a dataset where each group shows a different trend than the complete data combined.",
      "concept": null
     }
    ],
    "correct": [
     "B"
    ],
-   "explanation": "Lineaire regressie (Y = βX + b) neemt aan dat er een lineair verband is tussen X en Y, met onafhankelijke (ongecorreleerde) fouten. Een niet-lineair verband of gecorreleerde fouten schenden juist die aannames, en Y is bij regressie continu, niet discreet.",
+   "explanation": "Anscombe's quartet bestaat uit vier datasets met (bijna) hetzelfde gemiddelde, dezelfde variantie, correlatie en regressielijn, die alle vier op dezelfde manier als scatterplot zijn getekend. Pas in de grafiek zie je dat ze totaal verschillen: daarom moet je data altijd visualiseren en niet alleen samenvatten. De laatste optie beschrijft Simpson's paradox.",
    "hint": null,
    "steps": null,
    "check": null,
    "option_feedback": {
-    "A": "Fout: bij een niet-lineair verband past een rechte lijn slecht.",
-    "B": "Goed: lineaire regressie veronderstelt een lineair verband tussen X en Y.",
-    "C": "Fout: de fouten moeten juist onafhankelijk (ongecorreleerd) zijn.",
-    "D": "Fout: bij regressie is Y continu; een discrete Y vraagt om classificatie."
+    "A": "Fout: het zijn vier verschillende datasets, niet vier technieken op dezelfde data.",
+    "B": "Goed: vier datasets met dezelfde statistieken die er op dezelfde soort plot totaal anders uitzien.",
+    "C": "Fout: ze zijn juist alle vier op dezelfde manier getekend.",
+    "D": "Fout: een trend die omdraait per groep is Simpson's paradox."
    },
-   "simple_example": "Hoe meer m², hoe hoger de huisprijs, ongeveer langs een rechte lijn: dat is lineair. Voor iets als 'groei die eerst snel en dan steeds langzamer gaat' is een rechte lijn de verkeerde vorm.",
+   "simple_example": "Vier klassen hebben precies hetzelfde gemiddelde cijfer. Pas als je de cijfers per leerling tekent, zie je dat de ene klas netjes verdeeld is en de andere bestaat uit enen en tienen. Kijk dus altijd naar de grafiek.",
    "lecture": "L01",
-   "legacy_id": "W23",
-   "conceptGroup": "regressie",
+   "wooclap_no": 28,
+   "legacy_id": "W45",
+   "conceptGroup": "visualisatie",
    "cluster": null,
    "visuals": [],
    "remap_letters": true,
-   "targetConcept": "Regressie"
+   "targetConcept": "Visualisatie"
   },
   {
    "id": "wooclap-q24",
@@ -1608,6 +2010,7 @@
    },
    "simple_example": "Question-driven is een detective met een verdachte die bewijs zoekt. Data-driven is een detective die eerst alle camerabeelden bekijkt en dan pas ziet wie verdacht is.",
    "lecture": "L01",
+   "wooclap_no": 29,
    "legacy_id": "W24",
    "conceptGroup": "onderzoeksparadigmas",
    "cluster": null,
@@ -1616,58 +2019,102 @@
    "targetConcept": "Onderzoeksparadigma's"
   },
   {
-   "id": "wooclap-q25",
+   "id": "wooclap-q46",
    "module": "L01-L02",
    "source": "Wooclap",
-   "ref": "L01 slide 10–11",
-   "topic": "Onderzoeksparadigma's",
+   "ref": "L01 slide 26",
+   "topic": "Datatypes",
    "type": "single",
    "calc": false,
-   "question": "What is a good example of Data-driven research?",
+   "question": "What kind of data is time-series data?",
    "figure": null,
    "options": [
     {
      "id": "A",
-     "text": "Formulating a specific hypothesis about customer churn and collecting survey data to test it.",
+     "text": "Structured",
      "concept": null
     },
     {
      "id": "B",
-     "text": "Exploring a large dataset of e-commerce transactions to discover unexpected purchasing patterns without a predefined hypothesis.",
+     "text": "Semi-structured",
      "concept": null
     },
     {
      "id": "C",
-     "text": "Conducting an A/B test to measure the impact of a new website layout on conversion rates.",
+     "text": "Unstructured",
+     "concept": null
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "explanation": "Volgens de slides is ongestructureerde data 'al het andere' naast databases en semi-gestructureerde formaten, met als voorbeelden beeld, tekst, geluid en tijdreeksen (sensordata). Een tijdreeks is een lange stroom metingen zonder vaste tabelstructuur met relaties, dus geen structured data.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Fout: structured data zijn tabellen met relaties in een database (SQL).",
+    "B": "Fout: semi-structured zijn formaten zoals JSON, XML, CSV en NoSQL.",
+    "C": "Goed: de slides noemen tijdreeksen (sensordata) als unstructured data."
+   },
+   "simple_example": "Een hartslagmeter spuugt elke seconde een getal uit: een eindeloze stroom zonder kolommen of relaties. Net als beeld en geluid valt dat onder unstructured.",
+   "lecture": "L01",
+   "wooclap_no": 30,
+   "legacy_id": "W46",
+   "conceptGroup": "datatypes",
+   "cluster": null,
+   "visuals": [],
+   "remap_letters": true,
+   "targetConcept": "Datatypes"
+  },
+  {
+   "id": "wooclap-q47",
+   "module": "L01-L02",
+   "source": "Wooclap",
+   "ref": "L01 slide 25",
+   "topic": "Datatypes",
+   "type": "single",
+   "calc": false,
+   "question": "What kind of data is inside a NoSQL database?",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "Structured",
      "concept": null
     },
     {
-     "id": "D",
-     "text": "Interviewing domain experts to understand the root causes of supply chain delays.",
+     "id": "B",
+     "text": "Semi-structured",
+     "concept": null
+    },
+    {
+     "id": "C",
+     "text": "Unstructured",
      "concept": null
     }
    ],
    "correct": [
     "B"
    ],
-   "explanation": "Data-driven onderzoek begint bij de data: je verkent een grote dataset en ontdekt patronen zonder vooraf opgestelde hypothese. Een hypothese toetsen met een survey of A/B-test is question-driven, en interviews met experts zijn kwalitatief onderzoek.",
+   "explanation": "De slides noemen NoSQL (zoals ElasticSearch), XML, JSON en CSV als semi-gestructureerde data: er zit wel structuur in (velden, sleutels), maar geen vast schema met tabellen en relaties zoals in SQL. Structured is een relationele database zoals MySQL; unstructured is bijvoorbeeld beeld, tekst of geluid.",
    "hint": null,
    "steps": null,
    "check": null,
    "option_feedback": {
-    "A": "Fout: eerst een hypothese en dan data verzamelen is question-driven.",
-    "B": "Goed: patronen ontdekken in bestaande data zonder vooraf gestelde hypothese is data-driven.",
-    "C": "Fout: een A/B-test toetst een vooraf gestelde vraag, dus question-driven.",
-    "D": "Fout: interviews met experts zijn kwalitatief onderzoek, geen data-driven analyse."
+    "A": "Fout: structured is een relationele database met een vast schema, zoals MySQL.",
+    "B": "Goed: NoSQL (zoals ElasticSearch) staat in de slides bij semi-structured data.",
+    "C": "Fout: unstructured is bijvoorbeeld beeld, tekst of geluid."
    },
-   "simple_example": "Albert Heijn kijkt in de kassadata en ontdekt dat chips en bier vaak samen worden gekocht, zonder dat iemand dat had bedacht. Dat is data-driven: de data brengen de vraag.",
+   "simple_example": "Een NoSQL-database is als een map met JSON-bestanden: elk document heeft velden, maar niet elk document hoeft dezelfde velden te hebben. Wel structuur, geen vast schema = semi-structured.",
    "lecture": "L01",
-   "legacy_id": "W25",
-   "conceptGroup": "onderzoeksparadigmas",
+   "wooclap_no": 31,
+   "legacy_id": "W47",
+   "conceptGroup": "datatypes",
    "cluster": null,
    "visuals": [],
    "remap_letters": true,
-   "targetConcept": "Onderzoeksparadigma's"
+   "targetConcept": "Datatypes"
   },
   {
    "id": "wooclap-q26",
@@ -1716,6 +2163,7 @@
    },
    "simple_example": "Een boxplot is als een klassenfoto waar de 'gewone' leerlingen in het blok staan en de uitzonderingen als losse stipjes ernaast. Die stipjes zijn je outliers.",
    "lecture": "L01",
+   "wooclap_no": 32,
    "legacy_id": "W26",
    "conceptGroup": "data-exploration",
    "cluster": null,
@@ -1724,58 +2172,127 @@
    "targetConcept": "Data exploration"
   },
   {
-   "id": "wooclap-q27",
-   "module": "L01-L02",
+   "id": "wooclap-q48",
+   "module": "L06-L07",
    "source": "Wooclap",
-   "ref": "L02 (visualisatietypes)",
-   "topic": "Visualisatie",
-   "type": "single",
+   "ref": "L06 slide 11 en 27",
+   "topic": "Procesmodellen",
+   "type": "multi",
    "calc": false,
-   "question": "What does a dendrogram show?",
+   "question": "What are formal methods to define Business Process Models (Select all that apply)",
    "figure": null,
    "options": [
     {
      "id": "A",
-     "text": "The distribution of a single continuous variable.",
+     "text": "Petri Dishes",
      "concept": null
     },
     {
      "id": "B",
-     "text": "The correlation between multiple variables in a matrix.",
+     "text": "Petri Nets",
      "concept": null
     },
     {
      "id": "C",
-     "text": "The hierarchical relationship and arrangement of clusters produced by hierarchical clustering.",
-     "concept": "Clustering"
+     "text": "Social Networks",
+     "concept": null
     },
     {
      "id": "D",
-     "text": "The decision boundaries of a classification algorithm.",
+     "text": "BMPN",
+     "concept": null
+    },
+    {
+     "id": "E",
+     "text": "Graphs",
+     "concept": null
+    },
+    {
+     "id": "F",
+     "text": "Business Graph Notation",
+     "concept": null
+    }
+   ],
+   "correct": [
+    "B",
+    "D"
+   ],
+   "explanation": "De slides noemen twee formele talen om bedrijfsprocessen vast te leggen: Petri nets en BPMN (Business Process Model and Notation, in Wooclap gespeld als 'BMPN'). Petri dishes zijn kweekschaaltjes uit de biologie, social networks en 'gewone' graphs zijn geen procesmodelleertalen, en 'Business Graph Notation' bestaat niet.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Fout: Petri dishes zijn kweekschaaltjes uit de biologie.",
+    "B": "Goed: Petri nets zijn een formele taal om processen te modelleren.",
+    "C": "Fout: een sociaal netwerk beschrijft relaties tussen mensen, geen procesverloop.",
+    "D": "Goed: BPMN (hier gespeld als 'BMPN') is de standaardnotatie voor bedrijfsprocessen.",
+    "E": "Fout: een gewone graaf heeft geen vaste semantiek voor processen.",
+    "F": "Fout: 'Business Graph Notation' bestaat niet."
+   },
+   "simple_example": "Ezelsbruggetje: de twee formele procestalen uit het college zijn 'PN en BPMN': Petri Nets voor de wiskunde, BPMN voor de praktijk.",
+   "lecture": "L06",
+   "wooclap_no": 33,
+   "legacy_id": "W48",
+   "conceptGroup": "procesmodellen",
+   "cluster": null,
+   "visuals": [],
+   "remap_letters": true,
+   "targetConcept": "Procesmodellen"
+  },
+  {
+   "id": "wooclap-q49",
+   "module": "L06-L07",
+   "source": "Wooclap",
+   "ref": "L06 slide (Petri net elements)",
+   "topic": "Petri nets",
+   "type": "single",
+   "calc": false,
+   "question": "In a Petri net diagram, what do places (circles) primarily represent?",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "Active elements or events that occur.",
+     "concept": null
+    },
+    {
+     "id": "B",
+     "text": "The causal relation between activities.",
+     "concept": null
+    },
+    {
+     "id": "C",
+     "text": "Passive elements that can hold tokens, such as states, buffers, or conditions.",
+     "concept": null
+    },
+    {
+     "id": "D",
+     "text": "The flow of control, enabling the firing of the next activity.",
      "concept": null
     }
    ],
    "correct": [
     "C"
    ],
-   "explanation": "Een dendrogram is de boomstructuur van hiërarchische clustering: het laat zien welke clusters in welke volgorde en op welke afstand worden samengevoegd. De verdeling van één variabele zie je in een histogram, correlaties in een heatmap, en beslisgrenzen in een scatterplot van de feature-ruimte.",
+   "explanation": "Places zijn de passieve elementen van een Petri net: ze bevatten tokens en stellen toestanden, buffers of voorwaarden voor. De actieve elementen (gebeurtenissen of activiteiten) zijn de transitions (vierkantjes), en de pijlen (arcs) leggen de causale relaties vast.",
    "hint": null,
    "steps": null,
    "check": null,
    "option_feedback": {
-    "A": "Fout: de verdeling van één variabele toon je met een histogram of boxplot.",
-    "B": "Fout: correlaties toon je met een correlatiematrix of heatmap.",
-    "C": "Goed: een dendrogram toont hoe hiërarchische clustering clusters stap voor stap samenvoegt.",
-    "D": "Fout: beslisgrenzen teken je in een scatterplot van de feature-ruimte."
+    "A": "Fout: actieve elementen of gebeurtenissen zijn transitions (vierkantjes).",
+    "B": "Fout: de causale relaties leggen de arcs (pijlen) vast.",
+    "C": "Goed: places zijn passief, bevatten tokens en stellen toestanden of voorwaarden voor.",
+    "D": "Fout: de flow ontstaat door transitions die vuren, niet door places."
    },
-   "simple_example": "Een dendrogram is een stamboom voor data: onderaan staan losse punten, en hoe hoger je komt, hoe meer 'families' samensmelten tot grotere groepen.",
-   "lecture": "L02",
-   "legacy_id": "W27",
-   "conceptGroup": "visualisatie",
+   "simple_example": "Een place is als een parkeerplaats: auto's (tokens) staan er stil te wachten. Een transition is de slagboom die opengaat en ze doorlaat.",
+   "lecture": "L06",
+   "wooclap_no": 34,
+   "legacy_id": "W49",
+   "conceptGroup": "petri-nets",
    "cluster": null,
    "visuals": [],
    "remap_letters": true,
-   "targetConcept": "Clustering"
+   "targetConcept": "Petri nets"
   },
   {
    "id": "wooclap-q28",
@@ -1824,6 +2341,7 @@
    },
    "simple_example": "In een restaurant zijn de tafels en de keukenbalie de places (waar dingen liggen of wachten) en zijn 'koken', 'opdienen' en 'afrekenen' de transities (wat er gebeurt). Rechthoek = actie.",
    "lecture": "L06",
+   "wooclap_no": 35,
    "legacy_id": "W28",
    "conceptGroup": "petri-nets",
    "cluster": null,
@@ -1832,9 +2350,393 @@
    "targetConcept": "Petri nets"
   },
   {
-   "id": "wooclap-q29",
+   "id": "wooclap-q50",
    "module": "L06-L07",
    "source": "Wooclap",
+   "ref": "L06 slide (BPMN gateways)",
+   "topic": "BPMN",
+   "type": "single",
+   "calc": false,
+   "question": "In the context of a BPMN process model, what does an AND-split gateway (a diamond with a plus sign) signify?",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "A conditional split where exactly one of the outgoing paths will be followed.",
+     "concept": null
+    },
+    {
+     "id": "B",
+     "text": "The merging of two or more parallel branches into one subsequent activity.",
+     "concept": "AND (parallel)"
+    },
+    {
+     "id": "C",
+     "text": "The looping structure allowing an activity to be repeated multiple times.",
+     "concept": null
+    },
+    {
+     "id": "D",
+     "text": "The creation of parallel paths, where all outgoing flows are activated simultaneously.",
+     "concept": "AND (parallel)"
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "explanation": "Een AND-split (ruit met een plus) start parallelle paden: alle uitgaande takken worden tegelijk geactiveerd, net als een transitie in een Petri net die tokens naar meerdere places stuurt. Precies één pad kiezen is een XOR-split (ruit met een kruis), het samenvoegen van parallelle takken is een AND-join, en een lus is geen split.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Fout: precies één pad kiezen is een XOR-split (ruit met een kruis).",
+    "B": "Fout: parallelle takken samenvoegen is een AND-join, geen split.",
+    "C": "Fout: een lus is geen gateway-split.",
+    "D": "Goed: een AND-split activeert alle uitgaande paden tegelijk."
+   },
+   "simple_example": "Een AND-split is als 'iedereen aan de slag': na de bestelling gaat het magazijn inpakken én de boekhouding factureren, tegelijk. Bij een XOR-split kies je één weg.",
+   "lecture": "L06",
+   "wooclap_no": 36,
+   "legacy_id": "W50",
+   "conceptGroup": "bpmn",
+   "cluster": null,
+   "visuals": [
+    "bpmn-gateways"
+   ],
+   "remap_letters": true,
+   "targetConcept": "AND (parallel)"
+  },
+  {
+   "id": "wooclap-q30",
+   "module": "L06-L07",
+   "source": "Wooclap",
+   "ref": "L07 slide 58",
+   "topic": "Process discovery kwaliteit",
+   "type": "single",
+   "calc": false,
+   "question": "In process discovery, which requirement relates to preventing underfitting by ensuring the discovered model does not allow for a significant amount of behavior completely unrelated to what was seen in the event log?",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "Fitness",
+     "concept": "Fitness"
+    },
+    {
+     "id": "B",
+     "text": "Simplicity",
+     "concept": "Simplicity"
+    },
+    {
+     "id": "C",
+     "text": "Generalization",
+     "concept": "Generalization"
+    },
+    {
+     "id": "D",
+     "text": "Precision",
+     "concept": "Precision (process model)"
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "explanation": "Precision eist dat het model geen gedrag toestaat dat niets te maken heeft met de log; zo voorkom je underfitting (denk aan het flower model). Fitness gaat over het kunnen afspelen van de log, generalization over het voorkomen van overfitting, en simplicity over een zo eenvoudig mogelijk model.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Fout: fitness gaat over het kunnen afspelen van het gedrag in de log.",
+    "B": "Fout: simplicity gaat over een zo eenvoudig mogelijk model.",
+    "C": "Fout: generalization gaat over overfitting voorkomen, niet underfitting.",
+    "D": "Goed: precision verbiedt gedrag dat niets met de log te maken heeft, tegen underfitting."
+   },
+   "simple_example": "Een routebeschrijving 'je mag elke straat in elke volgorde nemen' brengt je altijd aan (perfecte fitness), maar is waardeloos: veel te weinig precisie. Precision zegt: sta alleen toe wat lijkt op wat er echt gebeurt.",
+   "lecture": "L07",
+   "wooclap_no": 37,
+   "legacy_id": "W30",
+   "conceptGroup": "process-discovery-kwaliteit",
+   "cluster": "pm",
+   "visuals": [
+    "flower-model"
+   ],
+   "remap_letters": true,
+   "targetConcept": "Precision (process model)"
+  },
+  {
+   "id": "extra-xai-shap-01",
+   "module": "L04",
+   "source": "Extra",
+   "ref": "L04 slide 36–37",
+   "topic": "XAI",
+   "type": "single",
+   "calc": false,
+   "question": "What is the key concept behind SHAP (SHapley Additive exPlanations)?",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "Generating synthetic data to improve model accuracy.",
+     "concept": "Accuracy"
+    },
+    {
+     "id": "B",
+     "text": "Reducing the dimensionality of large datasets.",
+     "concept": null
+    },
+    {
+     "id": "C",
+     "text": "Decomposing a prediction into the contribution of each feature based on game theory.",
+     "concept": null
+    },
+    {
+     "id": "D",
+     "text": "Visualizing decision trees for easy understanding.",
+     "concept": "Decision tree"
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "explanation": "SHAP gebruikt Shapley values uit de coöperatieve speltheorie: de voorspelling wordt eerlijk verdeeld over de features (de 'spelers') op basis van hun gemiddelde marginale bijdrage over alle combinaties. Het visualiseert geen beslisbomen, maakt geen synthetische data (dat doet SMOTE) en is geen dimensiereductie.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Fout: synthetische data maken doet SMOTE, niet SHAP.",
+    "B": "Fout: dimensiereductie doen PCA en t-SNE, niet SHAP.",
+    "C": "Goed: SHAP verdeelt de voorspelling eerlijk over de features met Shapley values uit de speltheorie.",
+    "D": "Fout: SHAP visualiseert geen beslisbomen."
+   },
+   "simple_example": "Drie vrienden delen een taxirit; Shapley values bepalen eerlijk wie hoeveel moet betalen op basis van ieders bijdrage. SHAP doet hetzelfde met features: welke feature 'betaalt' hoeveel van de voorspelling?",
+   "lecture": "L04",
+   "legacy_id": "W18",
+   "conceptGroup": "xai",
+   "cluster": "xai",
+   "visuals": [],
+   "remap_letters": true,
+   "targetConcept": "XAI"
+  },
+  {
+   "id": "extra-visualisatie-valkuilen-01",
+   "module": "L01-L02",
+   "source": "Extra",
+   "ref": "L02 slide 36–45",
+   "topic": "Visualisatie-valkuilen",
+   "type": "single",
+   "calc": false,
+   "question": "What can you see in this visualization?",
+   "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 460 220\" width=\"100%\" style=\"max-width:460px\" role=\"img\" aria-label=\"Four horizontal bars labelled No data, Some data, Most data, All data, with no axis or numbers\" font-family=\"system-ui, sans-serif\"><text x=\"10\" y=\"24\" font-size=\"16\" font-weight=\"600\" fill=\"#f5f5f7\">We use data to inform decision-making</text><text x=\"10\" y=\"70\" font-size=\"13\" fill=\"#a1a1a6\">No data</text><rect x=\"100\" y=\"50\" width=\"40\" height=\"28\" rx=\"4\" fill=\"#30b0ff\"/><text x=\"10\" y=\"112\" font-size=\"13\" fill=\"#a1a1a6\">Some data</text><rect x=\"100\" y=\"92\" width=\"150\" height=\"28\" rx=\"4\" fill=\"#30b0ff\"/><text x=\"10\" y=\"154\" font-size=\"13\" fill=\"#a1a1a6\">Most data</text><rect x=\"100\" y=\"134\" width=\"260\" height=\"28\" rx=\"4\" fill=\"#30b0ff\"/><text x=\"10\" y=\"196\" font-size=\"13\" fill=\"#a1a1a6\">All data</text><rect x=\"100\" y=\"176\" width=\"330\" height=\"28\" rx=\"4\" fill=\"#30b0ff\"/></svg>",
+   "options": [
+    {
+     "id": "A",
+     "text": "It shows how much data different groups use",
+     "concept": null
+    },
+    {
+     "id": "B",
+     "text": "There is nothing wrong in this visualization",
+     "concept": null
+    },
+    {
+     "id": "C",
+     "text": "It is misleading as there is no y-axis and the bars are purely illustrative, not corresponding to numbers",
+     "concept": null
+    },
+    {
+     "id": "D",
+     "text": "It is misleading as the bars do not start at zero",
+     "concept": null
+    }
+   ],
+   "correct": [
+    "C"
+   ],
+   "explanation": "De balken 'No data' tot 'All data' hebben geen as en geen getallen: de lengtes zijn puur illustratief en suggereren een kwantitatieve vergelijking die er niet is. Optie D gaat niet op, want er is helemaal geen as die ergens zou moeten beginnen.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Fout: er staan geen getallen bij, dus de grafiek toont niet hoeveel data groepen gebruiken.",
+    "B": "Fout: de grafiek suggereert getallen die er niet zijn, dat is misleidend.",
+    "C": "Goed: geen as en geen getallen, dus de balklengtes zijn puur illustratief en suggereren een kwantiteit.",
+    "D": "Fout: er is helemaal geen as, dus 'niet bij nul beginnen' is niet het probleem."
+   },
+   "simple_example": "Het is alsof iemand met handgebaren laat zien 'zóveel, zóveel en zóóóveel', maar nooit een getal noemt. Het lijkt een meting, maar het is decoratie.",
+   "lecture": "L02",
+   "legacy_id": "W20",
+   "conceptGroup": "visualisatie-valkuilen",
+   "cluster": null,
+   "visuals": [],
+   "remap_letters": true,
+   "targetConcept": "Visualisatie-valkuilen"
+  },
+  {
+   "id": "extra-regressie-01",
+   "module": "L01-L02",
+   "source": "Extra",
+   "ref": "L01 slide 39–40",
+   "topic": "Regressie",
+   "type": "single",
+   "calc": false,
+   "question": "What is a correct assumption underlying the usage of a Linear Regression model?",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "Y must be a discrete value",
+     "concept": null
+    },
+    {
+     "id": "B",
+     "text": "The errors are correlated",
+     "concept": null
+    },
+    {
+     "id": "C",
+     "text": "There is a non-linear relationship between X and Y",
+     "concept": null
+    },
+    {
+     "id": "D",
+     "text": "There is a linear relationship between X and Y",
+     "concept": null
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "explanation": "Lineaire regressie (Y = βX + b) neemt aan dat er een lineair verband is tussen X en Y, met onafhankelijke (ongecorreleerde) fouten. Een niet-lineair verband of gecorreleerde fouten schenden juist die aannames, en Y is bij regressie continu, niet discreet.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Fout: bij regressie is Y continu; een discrete Y vraagt om classificatie.",
+    "B": "Fout: de fouten moeten juist onafhankelijk (ongecorreleerd) zijn.",
+    "C": "Fout: bij een niet-lineair verband past een rechte lijn slecht.",
+    "D": "Goed: lineaire regressie veronderstelt een lineair verband tussen X en Y."
+   },
+   "simple_example": "Hoe meer m², hoe hoger de huisprijs, ongeveer langs een rechte lijn: dat is lineair. Voor iets als 'groei die eerst snel en dan steeds langzamer gaat' is een rechte lijn de verkeerde vorm.",
+   "lecture": "L01",
+   "legacy_id": "W23",
+   "conceptGroup": "regressie",
+   "cluster": null,
+   "visuals": [],
+   "remap_letters": true,
+   "targetConcept": "Regressie"
+  },
+  {
+   "id": "extra-onderzoeksparadigmas-01",
+   "module": "L01-L02",
+   "source": "Extra",
+   "ref": "L01 slide 10–11",
+   "topic": "Onderzoeksparadigma's",
+   "type": "single",
+   "calc": false,
+   "question": "What is a good example of Data-driven research?",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "Interviewing domain experts to understand the root causes of supply chain delays.",
+     "concept": null
+    },
+    {
+     "id": "B",
+     "text": "Conducting an A/B test to measure the impact of a new website layout on conversion rates.",
+     "concept": null
+    },
+    {
+     "id": "C",
+     "text": "Formulating a specific hypothesis about customer churn and collecting survey data to test it.",
+     "concept": null
+    },
+    {
+     "id": "D",
+     "text": "Exploring a large dataset of e-commerce transactions to discover unexpected purchasing patterns without a predefined hypothesis.",
+     "concept": null
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "explanation": "Data-driven onderzoek begint bij de data: je verkent een grote dataset en ontdekt patronen zonder vooraf opgestelde hypothese. Een hypothese toetsen met een survey of A/B-test is question-driven, en interviews met experts zijn kwalitatief onderzoek.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Fout: interviews met experts zijn kwalitatief onderzoek, geen data-driven analyse.",
+    "B": "Fout: een A/B-test toetst een vooraf gestelde vraag, dus question-driven.",
+    "C": "Fout: eerst een hypothese en dan data verzamelen is question-driven.",
+    "D": "Goed: patronen ontdekken in bestaande data zonder vooraf gestelde hypothese is data-driven."
+   },
+   "simple_example": "Albert Heijn kijkt in de kassadata en ontdekt dat chips en bier vaak samen worden gekocht, zonder dat iemand dat had bedacht. Dat is data-driven: de data brengen de vraag.",
+   "lecture": "L01",
+   "legacy_id": "W25",
+   "conceptGroup": "onderzoeksparadigmas",
+   "cluster": null,
+   "visuals": [],
+   "remap_letters": true,
+   "targetConcept": "Onderzoeksparadigma's"
+  },
+  {
+   "id": "extra-dendrogram-01",
+   "module": "L01-L02",
+   "source": "Extra",
+   "ref": "L02 (visualisatietypes)",
+   "topic": "Visualisatie",
+   "type": "single",
+   "calc": false,
+   "question": "What does a dendrogram show?",
+   "figure": null,
+   "options": [
+    {
+     "id": "A",
+     "text": "The correlation between multiple variables in a matrix.",
+     "concept": null
+    },
+    {
+     "id": "B",
+     "text": "The decision boundaries of a classification algorithm.",
+     "concept": null
+    },
+    {
+     "id": "C",
+     "text": "The distribution of a single continuous variable.",
+     "concept": null
+    },
+    {
+     "id": "D",
+     "text": "The hierarchical relationship and arrangement of clusters produced by hierarchical clustering.",
+     "concept": "Clustering"
+    }
+   ],
+   "correct": [
+    "D"
+   ],
+   "explanation": "Een dendrogram is de boomstructuur van hiërarchische clustering: het laat zien welke clusters in welke volgorde en op welke afstand worden samengevoegd. De verdeling van één variabele zie je in een histogram, correlaties in een heatmap, en beslisgrenzen in een scatterplot van de feature-ruimte.",
+   "hint": null,
+   "steps": null,
+   "check": null,
+   "option_feedback": {
+    "A": "Fout: correlaties toon je met een correlatiematrix of heatmap.",
+    "B": "Fout: beslisgrenzen teken je in een scatterplot van de feature-ruimte.",
+    "C": "Fout: de verdeling van één variabele toon je met een histogram of boxplot.",
+    "D": "Goed: een dendrogram toont hoe hiërarchische clustering clusters stap voor stap samenvoegt."
+   },
+   "simple_example": "Een dendrogram is een stamboom voor data: onderaan staan losse punten, en hoe hoger je komt, hoe meer 'families' samensmelten tot grotere groepen.",
+   "lecture": "L02",
+   "legacy_id": "W27",
+   "conceptGroup": "visualisatie",
+   "cluster": null,
+   "visuals": [],
+   "remap_letters": true,
+   "targetConcept": "Clustering"
+  },
+  {
+   "id": "extra-petri-nets-01",
+   "module": "L06-L07",
+   "source": "Extra",
    "ref": "L06 slide 34–35",
    "topic": "Petri nets",
    "type": "single",
@@ -1886,65 +2788,9 @@
    "targetConcept": "Petri nets"
   },
   {
-   "id": "wooclap-q30",
+   "id": "extra-process-mining-01",
    "module": "L06-L07",
-   "source": "Wooclap",
-   "ref": "L07 slide 58",
-   "topic": "Process discovery kwaliteit",
-   "type": "single",
-   "calc": false,
-   "question": "In process discovery, which requirement relates to preventing underfitting by ensuring the discovered model does not allow for a significant amount of behavior completely unrelated to what was seen in the event log?",
-   "figure": null,
-   "options": [
-    {
-     "id": "A",
-     "text": "Fitness",
-     "concept": "Fitness"
-    },
-    {
-     "id": "B",
-     "text": "Simplicity",
-     "concept": "Simplicity"
-    },
-    {
-     "id": "C",
-     "text": "Generalization",
-     "concept": "Generalization"
-    },
-    {
-     "id": "D",
-     "text": "Precision",
-     "concept": "Precision (process model)"
-    }
-   ],
-   "correct": [
-    "D"
-   ],
-   "explanation": "Precision eist dat het model geen gedrag toestaat dat niets te maken heeft met de log; zo voorkom je underfitting (denk aan het flower model). Fitness gaat over het kunnen afspelen van de log, generalization over het voorkomen van overfitting, en simplicity over een zo eenvoudig mogelijk model.",
-   "hint": null,
-   "steps": null,
-   "check": null,
-   "option_feedback": {
-    "A": "Fout: fitness gaat over het kunnen afspelen van het gedrag in de log.",
-    "B": "Fout: simplicity gaat over een zo eenvoudig mogelijk model.",
-    "C": "Fout: generalization gaat over overfitting voorkomen, niet underfitting.",
-    "D": "Goed: precision verbiedt gedrag dat niets met de log te maken heeft, tegen underfitting."
-   },
-   "simple_example": "Een routebeschrijving 'je mag elke straat in elke volgorde nemen' brengt je altijd aan (perfecte fitness), maar is waardeloos: veel te weinig precisie. Precision zegt: sta alleen toe wat lijkt op wat er echt gebeurt.",
-   "lecture": "L07",
-   "legacy_id": "W30",
-   "conceptGroup": "process-discovery-kwaliteit",
-   "cluster": "pm",
-   "visuals": [
-    "flower-model"
-   ],
-   "remap_letters": true,
-   "targetConcept": "Precision (process model)"
-  },
-  {
-   "id": "wooclap-q31",
-   "module": "L06-L07",
-   "source": "Wooclap",
+   "source": "Extra",
    "ref": "L06 slide 21",
    "topic": "Process mining",
    "type": "single",
@@ -1954,13 +2800,13 @@
    "options": [
     {
      "id": "A",
-     "text": "Process Discovery",
-     "concept": "Discovery"
+     "text": "Process Automation",
+     "concept": null
     },
     {
      "id": "B",
-     "text": "Conformance Checking",
-     "concept": "Conformance"
+     "text": "Process Discovery",
+     "concept": "Discovery"
     },
     {
      "id": "C",
@@ -1969,22 +2815,22 @@
     },
     {
      "id": "D",
-     "text": "Process Automation",
-     "concept": null
+     "text": "Conformance Checking",
+     "concept": "Conformance"
     }
    ],
    "correct": [
-    "D"
+    "A"
    ],
    "explanation": "De drie typen process mining zijn discovery (model uit de log afleiden), conformance checking (model en log vergelijken) en enhancement (het model verrijken met informatie uit de log). Process automation (zoals RPA) is geen type process mining.",
    "hint": null,
    "steps": null,
    "check": null,
    "option_feedback": {
-    "A": "Fout: discovery is een van de drie typen (model maken uit de log).",
-    "B": "Fout: conformance checking is een van de drie typen (model vs. log).",
+    "A": "Goed: process automation (zoals RPA) is geen type process mining.",
+    "B": "Fout: discovery is een van de drie typen (model maken uit de log).",
     "C": "Fout: enhancement is een van de drie typen (model verrijken met log-info).",
-    "D": "Goed: process automation (zoals RPA) is geen type process mining."
+    "D": "Fout: conformance checking is een van de drie typen (model vs. log)."
    },
    "simple_example": "Ezelsbruggetje D-C-E: Discovery (tekenen hoe het gaat), Conformance (controleren of het gaat zoals gepland), Enhancement (verbeteren met extra info zoals wachttijden). Automatiseren is een ander vak.",
    "lecture": "L06",
@@ -1996,9 +2842,9 @@
    "targetConcept": "Process mining"
   },
   {
-   "id": "wooclap-q32",
+   "id": "extra-conformance-checking-01",
    "module": "L06-L07",
-   "source": "Wooclap",
+   "source": "Extra",
    "ref": "L06 slide 21, L07 slide 25–26",
    "topic": "Process mining",
    "type": "single",
@@ -2008,37 +2854,37 @@
    "options": [
     {
      "id": "A",
-     "text": "To automatically generate a process model from raw event log data.",
-     "concept": null
-    },
-    {
-     "id": "B",
-     "text": "To compare an existing process model with an event log of the same process to check if reality conforms to the model.",
-     "concept": null
-    },
-    {
-     "id": "C",
      "text": "To predict the remaining time of an ongoing process instance.",
      "concept": null
     },
     {
-     "id": "D",
+     "id": "B",
      "text": "To optimize resource allocation in a business process.",
+     "concept": null
+    },
+    {
+     "id": "C",
+     "text": "To compare an existing process model with an event log of the same process to check if reality conforms to the model.",
+     "concept": null
+    },
+    {
+     "id": "D",
+     "text": "To automatically generate a process model from raw event log data.",
      "concept": null
     }
    ],
    "correct": [
-    "B"
+    "C"
    ],
    "explanation": "Bij conformance checking vergelijk je een bestaand procesmodel met de event log van hetzelfde proces om te zien waar de werkelijkheid afwijkt (bijvoorbeeld via replay). Een model genereren uit de log is discovery; resttijd voorspellen of resources optimaliseren valt onder enhancement en operational support.",
    "hint": null,
    "steps": null,
    "check": null,
    "option_feedback": {
-    "A": "Fout: een model genereren uit de log is process discovery.",
-    "B": "Goed: conformance checking vergelijkt het model met de echte log om afwijkingen te vinden.",
-    "C": "Fout: resttijd voorspellen is operational support / enhancement.",
-    "D": "Fout: resourceoptimalisatie hoort bij enhancement en procesverbetering."
+    "A": "Fout: resttijd voorspellen is operational support / enhancement.",
+    "B": "Fout: resourceoptimalisatie hoort bij enhancement en procesverbetering.",
+    "C": "Goed: conformance checking vergelijkt het model met de echte log om afwijkingen te vinden.",
+    "D": "Fout: een model genereren uit de log is process discovery."
    },
    "simple_example": "Het protocol zegt 'eerst betalen, dan leveren'. Conformance checking kijkt in de log of het magazijn ooit levert vóór de betaling binnen is. Het is een audit: klopt de praktijk met het boekje?",
    "lecture": "L06",
@@ -2050,9 +2896,9 @@
    "targetConcept": "Process mining"
   },
   {
-   "id": "wooclap-q33",
+   "id": "extra-ml-paradigmas-01",
    "module": "L04",
-   "source": "Wooclap",
+   "source": "Extra",
    "ref": "L04 slide 21, paper Jordan & Mitchell",
    "topic": "ML-paradigma's",
    "type": "single",
@@ -2062,8 +2908,8 @@
    "options": [
     {
      "id": "A",
-     "text": "K-means clustering",
-     "concept": "Clustering"
+     "text": "Predicting house prices based on square footage and location",
+     "concept": null
     },
     {
      "id": "B",
@@ -2072,27 +2918,27 @@
     },
     {
      "id": "C",
-     "text": "Predicting house prices based on square footage and location",
+     "text": "Association rule mining (e.g., market basket analysis)",
      "concept": null
     },
     {
      "id": "D",
-     "text": "Association rule mining (e.g., market basket analysis)",
-     "concept": null
+     "text": "K-means clustering",
+     "concept": "Clustering"
     }
    ],
    "correct": [
-    "C"
+    "A"
    ],
    "explanation": "Supervised learning leert van gelabelde voorbeelden (input x met bekende output y); huisprijzen voorspellen uit oppervlakte en locatie is regressie met bekende verkoopprijzen als labels. K-means, PCA en association rule mining gebruiken geen labels en zijn dus unsupervised.",
    "hint": null,
    "steps": null,
    "check": null,
    "option_feedback": {
-    "A": "Fout: k-means clustert zonder labels, dus unsupervised.",
+    "A": "Goed: huisprijzen voorspellen uit gelabelde voorbeelden met bekende prijzen is supervised.",
     "B": "Fout: PCA gebruikt geen labels, dus unsupervised.",
-    "C": "Goed: huisprijzen voorspellen uit gelabelde voorbeelden met bekende prijzen is supervised.",
-    "D": "Fout: association rule mining zoekt patronen zonder labels, dus unsupervised."
+    "C": "Fout: association rule mining zoekt patronen zonder labels, dus unsupervised.",
+    "D": "Fout: k-means clustert zonder labels, dus unsupervised."
    },
    "simple_example": "Supervised learning is leren met een antwoordenblad: je ziet duizend huizen mét verkoopprijs en leert daaruit de prijs van een nieuw huis te schatten.",
    "lecture": "L04",
@@ -2104,9 +2950,9 @@
    "targetConcept": "ML-paradigma's"
   },
   {
-   "id": "wooclap-q34",
+   "id": "extra-cross-validation-01",
    "module": "L04",
-   "source": "Wooclap",
+   "source": "Extra",
    "ref": "L03 slide 20–22, L04 slide 26",
    "topic": "Evaluatie-opzet",
    "type": "single",
@@ -2116,13 +2962,13 @@
    "options": [
     {
      "id": "A",
-     "text": "To speed up the training time of complex neural networks.",
-     "concept": "Neural network"
+     "text": "To assess how the results of a statistical analysis or ML model will generalize to an independent dataset and prevent overfitting.",
+     "concept": "Overfitting"
     },
     {
      "id": "B",
-     "text": "To assess how the results of a statistical analysis or ML model will generalize to an independent dataset and prevent overfitting.",
-     "concept": "Overfitting"
+     "text": "To speed up the training time of complex neural networks.",
+     "concept": "Neural network"
     },
     {
      "id": "C",
@@ -2136,15 +2982,15 @@
     }
    ],
    "correct": [
-    "B"
+    "A"
    ],
    "explanation": "Cross-validation schat hoe goed een model generaliseert naar onafhankelijke data, door herhaald te trainen en te testen op wisselende delen (folds) van de data; zo zie je overfitting. Het versnelt training niet, kiest niet zelf features en lost class imbalance niet op.",
    "hint": null,
    "steps": null,
    "check": null,
    "option_feedback": {
-    "A": "Fout: cross-validation kost juist méér rekentijd, omdat je meerdere keren traint.",
-    "B": "Goed: het schat hoe goed het model generaliseert en helpt overfitting te herkennen.",
+    "A": "Goed: het schat hoe goed het model generaliseert en helpt overfitting te herkennen.",
+    "B": "Fout: cross-validation kost juist méér rekentijd, omdat je meerdere keren traint.",
     "C": "Fout: feature selection is een aparte stap (bijvoorbeeld met mutual information).",
     "D": "Fout: class imbalance los je op met over- of undersampling (zoals SMOTE)."
    },
@@ -2158,9 +3004,9 @@
    "targetConcept": "Overfitting"
   },
   {
-   "id": "wooclap-q35",
+   "id": "extra-overfitting-01",
    "module": "L04",
-   "source": "Wooclap",
+   "source": "Extra",
    "ref": "L04 slide 25",
    "topic": "Overfitting",
    "type": "single",
@@ -2212,9 +3058,9 @@
    "targetConcept": "Accuracy"
   },
   {
-   "id": "wooclap-q36",
+   "id": "extra-dimensiereductie-01",
    "module": "L05",
-   "source": "Wooclap",
+   "source": "Extra",
    "ref": "L05 slide 54–55",
    "topic": "Dimensiereductie",
    "type": "single",
@@ -2234,13 +3080,13 @@
     },
     {
      "id": "C",
-     "text": "K-means",
-     "concept": null
+     "text": "Decision Trees",
+     "concept": "Decision tree"
     },
     {
      "id": "D",
-     "text": "Decision Trees",
-     "concept": "Decision tree"
+     "text": "K-means",
+     "concept": null
     }
    ],
    "correct": [
@@ -2253,8 +3099,8 @@
    "option_feedback": {
     "A": "Fout: t-SNE behoudt lokale buurten en maximaliseert geen variantie.",
     "B": "Goed: PCA vindt orthogonale assen die achtereenvolgens de meeste variantie vangen.",
-    "C": "Fout: k-means is een clusteralgoritme, geen dimensiereductie.",
-    "D": "Fout: beslisbomen zijn classificatie- of regressiemodellen."
+    "C": "Fout: beslisbomen zijn classificatie- of regressiemodellen.",
+    "D": "Fout: k-means is een clusteralgoritme, geen dimensiereductie."
    },
    "simple_example": "PCA is als een foto van een 3D-object vanuit de hoek waarin je de meeste vorm ziet. Je verliest één dimensie, maar behoudt zoveel mogelijk van het verschil tussen de punten.",
    "lecture": "L05",
@@ -2266,9 +3112,9 @@
    "targetConcept": "PCA"
   },
   {
-   "id": "wooclap-q37",
+   "id": "extra-data-leakage-01",
    "module": "L05",
-   "source": "Wooclap",
+   "source": "Extra",
    "ref": "L03 slide 20–22, L05 slide 50",
    "topic": "Preprocessing",
    "type": "single",
@@ -2283,13 +3129,13 @@
     },
     {
      "id": "B",
-     "text": "To prevent data leakage from the test set into the training process, which would lead to overly optimistic performance estimates.",
-     "concept": "Data leakage"
+     "text": "Because scaling algorithms cannot handle large datasets all at once.",
+     "concept": "Scaling"
     },
     {
      "id": "C",
-     "text": "Because scaling algorithms cannot handle large datasets all at once.",
-     "concept": "Scaling"
+     "text": "To prevent data leakage from the test set into the training process, which would lead to overly optimistic performance estimates.",
+     "concept": "Data leakage"
     },
     {
      "id": "D",
@@ -2298,7 +3144,7 @@
     }
    ],
    "correct": [
-    "B"
+    "C"
    ],
    "explanation": "Als je scaling of imputatie op de hele dataset fit, lekt informatie uit de testset (zoals het gemiddelde) naar het trainingsproces: data leakage. Daardoor wordt je prestatieschatting te optimistisch. Fit preprocessing dus alleen op de trainset en pas die transformatie daarna toe op de testset.",
    "hint": null,
@@ -2306,8 +3152,8 @@
    "check": null,
    "option_feedback": {
     "A": "Fout: geheugen is niet de reden; het gaat om eerlijke evaluatie.",
-    "B": "Goed: anders lekt informatie uit de testset in de training (data leakage) en is je score te optimistisch.",
-    "C": "Fout: scaling kan prima grote datasets aan.",
+    "B": "Fout: scaling kan prima grote datasets aan.",
+    "C": "Goed: anders lekt informatie uit de testset in de training (data leakage) en is je score te optimistisch.",
     "D": "Fout: de testset hoeft niet hetzelfde gemiddelde te hebben; hij moet juist ongezien blijven."
    },
    "simple_example": "Het is alsof je tijdens het leren al het gemiddelde cijfer van het echte tentamen kent. Je 'oefenscore' wordt dan te mooi. Bereken het gemiddelde voor scaling dus alleen op je eigen oefenmateriaal (de trainset).",

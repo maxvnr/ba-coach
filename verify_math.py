@@ -393,7 +393,9 @@ def truth_of(q):
         seen, _ = reach(c["net"], c["marking"])
         return [o["val"] not in seen for o in q["options"]], f"reachable: {sorted(seen)}"
     result = compute(c)
-    return [close(o["val"], result) for o in q["options"]], result
+    # Two options can give the same number; then the formula decides (e.g. TP / (TP + FP) vs TP / (TP + FN)).
+    formula_ok = lambda o: "formula" not in o or o["formula"] == c.get("formula")
+    return [close(o["val"], result) and formula_ok(o) for o in q["options"]], result
 
 
 def fmt(v):

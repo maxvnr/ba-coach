@@ -40,6 +40,7 @@ export async function loadCourse(entry) {
   MODULES = data.modules;
   MODULE_NAMES = data.module_names;
   CLUSTERS = data.clusters ?? {};
-  LEGACY_IDS = data.legacy_ids ?? {};
+  // Old authoring ids (W04) and renamed semantic ids (questions moved out of the Wooclap set) → current id.
+  LEGACY_IDS = { ...(data.legacy_ids ?? {}), ...(data.renamed_ids ?? {}) };
   return data;
 }

@@ -17,12 +17,14 @@ QUESTIONS = []
 LETTERS = "ABCDEFGH"
 
 
-def O(text, val=None, claim=None):
+def O(text, val=None, claim=None, formula=None):
     o = {"text": text}
     if val is not None:
         o["val"] = val
     if claim is not None:
         o["claim"] = claim
+    if formula is not None:
+        o["formula"] = formula  # verify_math checks the formula too, when two options give the same number
     return o
 
 
@@ -90,6 +92,7 @@ def cm2(rows, cols, m):
 # 1. The 37 official Wooclap questions
 # ======================================================================================
 W = "Wooclap"
+EXTRA = "Extra"  # from the old practice file, but not part of the official Wooclap quiz
 
 Q("W01", "L01-L02", "Data exploration", "single",
   "In what situations is it more informative to report the median than the mean? Why?",
@@ -103,7 +106,7 @@ Q("W01", "L01-L02", "Data exploration", "single",
   source=W, ref="L01 slide 35")
 
 Q("W02", "L01-L02", "Visualisatie-valkuilen", "multi",
-  "What is wrong in this visualization?",
+  "What is wrong in this visualisation?",
   ["It is misleading as the total is shown as another bar, where you would expect the next year to be.",
    "The growth of the company seems to increase every year but this is false since the chart shows a cumulative growth.",
    "The total value of the last bar seems to be incorrect.",
@@ -113,43 +116,44 @@ Q("W02", "L01-L02", "Visualisatie-valkuilen", "multi",
   source=W, ref="L02 slide 52 (Parts and sums)", figure=fig.bar_chart_total())
 
 Q("W03", "L03", "Confusion matrix", "calc",
-  "What is the recall of the Cat class?\n\n" + cm2(["Assigned: Cat", "Assigned: Dog"], ["Truth: Cat", "Truth: Dog"], [[10, 10], [10, 40]]),
-  [O("1/3", 1 / 3), O("1/2", 0.5), O("1", 1)], "B",
-  "Recall kijkt naar de kolom van de echte klasse: van alle echte katten (10 + 10 = 20) zijn er 10 ook als kat herkend, dus recall = 10/20 = 1/2. "
-  "Een recall van 1 krijg je alleen als geen enkele echte kat als hond wordt geclassificeerd. Let op de oriëntatie: rijen zijn hier 'Assigned', kolommen 'Truth'.",
+  "What is the recall of the Cat class\n\n" + cm2(["Assigned: Cat", "Assigned: Dog"], ["Truth: Cat", "Truth: Dog"], [[10, 10], [20, 40]]),
+  [O("0", 0), O("1/3", 1 / 3), O("1/2", 0.5), O("1", 1)], "B",
+  "Recall kijkt naar de kolom van de echte klasse: er zijn 10 + 20 = 30 echte katten, en daarvan zijn er 10 ook als kat herkend. Dus recall = 10/30 = 1/3. "
+  "1/2 krijg je als je per ongeluk de rij 'Assigned: Cat' neemt (10 van de 20 kat-voorspellingen klopt): dat is de precision. Let op de oriëntatie: rijen zijn hier 'Assigned', kolommen 'Truth'.",
   source=W, ref="L03 slide 29–33",
-  hint="Recall = TP / (TP + FN): van alle échte katten (kolom), hoeveel zijn gevonden?",
-  steps="- TP (assigned Cat, truth Cat) = 10\n- FN (assigned Dog, truth Cat) = 10\n- Recall = 10 / (10 + 10) = **1/2**",
-  check={"kind": "confusion", "matrix": [[10, 10], [10, 40]], "cls": 0, "metrics": ["recall"]})
+  hint="Recall = TP / (TP + FN): van alle échte katten (kolom 'Truth: Cat'), hoeveel zijn gevonden?",
+  steps="- TP (assigned Cat, truth Cat) = 10\n- FN (assigned Dog, truth Cat) = 20\n- Recall = 10 / (10 + 20) = **1/3**\n- Ter vergelijking: precision = 10 / (10 + 10) = 1/2 (de rij)",
+  check={"kind": "confusion", "matrix": [[10, 10], [20, 40]], "cls": 0, "metrics": ["recall"]})
 
-CM4 = ("| | Expected 1 | Expected 2 | Expected 3 | Expected 4 |\n|---|---|---|---|---|\n"
-       "| **Predicted 1** | 52 | 3 | 7 | 2 |\n| **Predicted 2** | 2 | … | … | … |\n"
-       "| **Predicted 3** | 5 | … | … | … |\n| **Predicted 4** | 1 | … | … | … |\n\n"
-       "*(Alleen rij 1 en kolom 1 zijn nodig. De diagonaal telt in totaal 181 goede voorspellingen.)*")
+CM4_M = [[52, 3, 7, 2], [2, 28, 2, 0], [5, 2, 25, 12], [1, 1, 9, 40]]
+CM4 = cm2([f"Predicted {i}" for i in range(1, 5)], [f"Expected {i}" for i in range(1, 5)], CM4_M)
 
 Q("W04", "L03", "Confusion matrix", "calc",
   "Given the following confusion matrix, what is the Precision for label 1?\n\n" + CM4,
   [O("Precision = TP / (TP + FP) = 181 / (181 + (3+7+2)) = 0.9378", 0.9378),
    O("Precision = TP / (TP + FN) = 52 / (52 + (2+5+1)) = 0.866", 0.8667),
-   O("Precision = TP / (TP + FP) = 52 / (52 + (3+7+2)) = 0.8125", 0.8125)], "C",
+   O("Precision = TP / (TP + FP) = 52 / (52 + (3+7+2)) = 0.8125", 0.8125, formula="TP / (TP + FP)"),
+   O("Precision = TP / (TP + FN) = 52 / (52 + (3+7+2)) = 0.8125", 0.8125, formula="TP / (TP + FN)")], "C",
   "Precision voor label 1 kijkt naar de rij 'Predicted 1': van alle 64 keer dat het model label 1 voorspelde, waren er 52 goed. "
-  "Dus TP / (TP + FP) = 52 / (52 + 3 + 7 + 2) = 0.8125. Optie B is de recall (de kolom), en optie A gebruikt ten onrechte de hele diagonaal (181) als TP.",
+  "Dus TP / (TP + FP) = 52 / (52 + 3 + 7 + 2) = 0.8125. Optie D geeft hetzelfde getal, maar met de formule van recall (TP + FN), dus die klopt niet; "
+  "optie B is de recall (de kolom), en optie A gebruikt een getal dat niet bij label 1 hoort (181) als TP.",
   source=W, ref="L03 slide 29, L04 slide 12–13",
   hint="Precision = TP / (TP + FP). FP = de andere cellen in de rij van de voorspelde klasse.",
-  steps="- TP = 52\n- FP = 3 + 7 + 2 = 12 (rij Predicted 1)\n- Precision = 52 / 64 = **0.8125**",
-  check={"kind": "counts", "tp": 52, "fp": 12, "fn": 8, "metrics": ["precision"]})
+  steps="- TP = 52\n- FP = 3 + 7 + 2 = 12 (rij Predicted 1)\n- Precision = 52 / 64 = **0.8125**\n- De formule moet TP / (TP + **FP**) zijn: optie D heeft het goede getal met de verkeerde formule",
+  check={"kind": "confusion", "matrix": CM4_M, "cls": 0, "metrics": ["precision"], "formula": "TP / (TP + FP)"})
 
 Q("W05", "L03", "Confusion matrix", "calc",
-  "Given the same confusion matrix, what is the Recall for label 1?\n\n" + CM4,
+  "Given the following confusion matrix, what is the Recall for label 1?\n\n" + CM4,
   [O("Recall = TP / (TP + FP) = 181 / (181 + (3+7+2)) = 0.9378", 0.9378),
    O("Recall = TP / (TP + FN) = 52 / (52 + (2+5+1)) = 0.866", 0.8667),
-   O("Recall = TP / (TP + FP) = 52 / (52 + (3+7+2)) = 0.8125", 0.8125)], "B",
+   O("Recall = TP / (TP + FP) = 52 / (52 + (3+7+2)) = 0.8125", 0.8125),
+   O("Recall = TP / (TP + FN) = 52 / (52 + (3+7+2)) = 0.8125", 0.8125)], "B",
   "Recall voor label 1 kijkt naar de kolom 'Expected 1': van de 60 items die echt label 1 hebben, heeft het model er 52 gevonden. "
-  "Dus TP / (TP + FN) = 52 / (52 + 2 + 5 + 1) ≈ 0.866. Optie C is de precision (de rij) en optie A klopt met geen enkele definitie.",
+  "Dus TP / (TP + FN) = 52 / (52 + 2 + 5 + 1) ≈ 0.866. Optie D noemt de goede formule maar vult de rij in (3+7+2), en optie C is gewoon de precision.",
   source=W, ref="L03 slide 29",
   hint="Recall = TP / (TP + FN). FN = de andere cellen in de kolom van de echte klasse.",
   steps="- TP = 52\n- FN = 2 + 5 + 1 = 8 (kolom Expected 1)\n- Recall = 52 / 60 ≈ **0.867**",
-  check={"kind": "counts", "tp": 52, "fp": 12, "fn": 8, "metrics": ["recall"]})
+  check={"kind": "confusion", "matrix": CM4_M, "cls": 0, "metrics": ["recall"]})
 
 Q("W06", "L03", "Dataverzameling", "single",
   "What is not an advantage of using benchmark data for training and evaluating machine learning methods?",
@@ -195,9 +199,9 @@ Q("W11", "L01-L02", "KPI's & dashboards", "single",
   source=W, ref="L01 slide 70")
 
 Q("W12", "L01-L02", "Taakdefinitie", "single",
-  "What kind of task is the prediction of hand-written digits (the MNIST dataset: 28×28 grey-scale images of the digits 0 to 9)?",
-  ["A binary classification task", "A multi-label classification task", "A multi-class classification task", "A regression task", "A clustering task"], "C",
-  "Elke afbeelding krijgt precies één label uit tien klassen (0–9), dus het is multi-class classificatie. "
+  "What kind of task is the prediction of hand-written digits?",
+  ["A binary classification task", "A multi-class classification task", "A multi-label classification task", "A regression task"], "B",
+  "Elk handgeschreven cijfer krijgt precies één label uit tien klassen (0–9), dus het is multi-class classificatie. "
   "Multi-label zou betekenen dat één afbeelding meerdere labels tegelijk kan hebben, binary heeft maar twee klassen, en regressie voorspelt een continu getal.",
   source=W, ref="L02 slide 72–75")
 
@@ -238,7 +242,7 @@ Q("W16", "L04", "Ethiek & FACT", "single",
 
 Q("W17", "L01-L02", "Taakdefinitie", "single",
   "What kind of task is the prediction of Spam versus No-Spam messages?",
-  ["Binary Regression", "Multi-label Classification", "Binary Classification", "Multi-class classification", "Regression", "Ranking"], "C",
+  ["Binary Regression", "Multi-label classification", "Binary Classification", "Multi-class classification", "Regression", "Ranking"], "C",
   "Spam versus geen spam heeft precies twee klassen en elk bericht krijgt er één van: binary classification. "
   "'Binary regression' is geen taaktype, en multi-label of multi-class veronderstellen meerdere labels per item of meer dan twee klassen.",
   source=W, ref="L02 slide 72–73")
@@ -250,7 +254,7 @@ Q("W18", "L04", "XAI", "single",
    "Generating synthetic data to improve model accuracy.", "Reducing the dimensionality of large datasets."], "B",
   "SHAP gebruikt Shapley values uit de coöperatieve speltheorie: de voorspelling wordt eerlijk verdeeld over de features (de 'spelers') op basis van hun gemiddelde marginale bijdrage over alle combinaties. "
   "Het visualiseert geen beslisbomen, maakt geen synthetische data (dat doet SMOTE) en is geen dimensiereductie.",
-  source=W, ref="L04 slide 36–37")
+  source=EXTRA, ref="L04 slide 36–37")
 
 Q("W19", "L04", "XAI", "multi",
   "Select which of the below are XAI methods",
@@ -266,21 +270,21 @@ Q("W20", "L01-L02", "Visualisatie-valkuilen", "single",
    "There is nothing wrong in this visualization"], "C",
   "De balken 'No data' tot 'All data' hebben geen as en geen getallen: de lengtes zijn puur illustratief en suggereren een kwantitatieve vergelijking die er niet is. "
   "Optie B gaat niet op, want er is helemaal geen as die ergens zou moeten beginnen.",
-  source=W, ref="L02 slide 36–45", figure=fig.illustrative_bars())
+  source=EXTRA, ref="L02 slide 36–45", figure=fig.illustrative_bars())
 
 Q("W21", "L01-L02", "Model learning", "single",
   "Which of the below is an Example-based method for classification?",
   ["SVM", "Decision Trees", "kNN", "Random Forest", "ANN", "PCA"], "C",
   "kNN is example-based: het leert geen model, maar bewaart alle trainingsvoorbeelden en classificeert een nieuw punt via de meerderheidsklasse van de k dichtstbijzijnde buren. "
-  "SVM, beslisbomen, Random Forest en neurale netwerken leren vooraf een model; PCA is helemaal geen classificatiemethode.",
+  "SVM, beslisbomen, Random Forest en neurale netwerken (ANN) leren vooraf een model uit de data; PCA is helemaal geen classificatiemethode.",
   source=W, ref="L02 slide 77–80")
 
 Q("W22", "L01-L02", "Model learning", "multi",
   "Which of the below are methods that assume the contiguity hypothesis? (Select all that apply)",
-  ["kNN", "Random Forests", "SVM", "Decision Trees", "ANN", "Logistic Regression"], "AC",
+  ["kNN", "Random Forests", "SVM", "Decision Trees", "ANN", "Logistic Regression"], "ACEF",
   "De contiguity hypothesis zegt dat punten van dezelfde klasse een aaneengesloten gebied vormen in de vectorruimte en dat nabijheid gelijkenis betekent. "
-  "In de slides zijn kNN (buren zoeken op afstand) en SVM (vectorruimtemodel met een scheidend hyperplane) de methoden die op deze aanname bouwen. "
-  "Beslisbomen en Random Forests splitsen op losse feature-drempels en gebruiken geen afstanden in de vectorruimte.",
+  "kNN (buren op afstand), SVM, logistische regressie en neurale netwerken (ANN) werken allemaal in die vectorruimte: ze trekken grenzen tussen aaneengesloten gebieden of kijken naar wie dichtbij ligt, en rekenen er dus op dat zulke gebieden bestaan. "
+  "Beslisbomen en Random Forests splitsen op losse drempels per feature en hebben die aanname niet nodig. (Wooclap keurt precies deze vier goed.)",
   source=W, ref="L02 slide 78–81")
 
 Q("W23", "L01-L02", "Regressie", "single",
@@ -289,7 +293,7 @@ Q("W23", "L01-L02", "Regressie", "single",
    "The errors are correlated", "Y must be a discrete value"], "B",
   "Lineaire regressie (Y = βX + b) neemt aan dat er een lineair verband is tussen X en Y, met onafhankelijke (ongecorreleerde) fouten. "
   "Een niet-lineair verband of gecorreleerde fouten schenden juist die aannames, en Y is bij regressie continu, niet discreet.",
-  source=W, ref="L01 slide 39–40")
+  source=EXTRA, ref="L01 slide 39–40")
 
 Q("W24", "L01-L02", "Onderzoeksparadigma's", "multi",
   "Which of the below is a research paradigm? Select all that apply.",
@@ -306,7 +310,7 @@ Q("W25", "L01-L02", "Onderzoeksparadigma's", "single",
    "Interviewing domain experts to understand the root causes of supply chain delays."], "B",
   "Data-driven onderzoek begint bij de data: je verkent een grote dataset en ontdekt patronen zonder vooraf opgestelde hypothese. "
   "Een hypothese toetsen met een survey of A/B-test is question-driven, en interviews met experts zijn kwalitatief onderzoek.",
-  source=W, ref="L01 slide 10–11")
+  source=EXTRA, ref="L01 slide 10–11")
 
 Q("W26", "L01-L02", "Data exploration", "single",
   "What kind of visualization technique can help in finding outliers?",
@@ -322,7 +326,7 @@ Q("W27", "L01-L02", "Visualisatie", "single",
    "The decision boundaries of a classification algorithm."], "C",
   "Een dendrogram is de boomstructuur van hiërarchische clustering: het laat zien welke clusters in welke volgorde en op welke afstand worden samengevoegd. "
   "De verdeling van één variabele zie je in een histogram, correlaties in een heatmap, en beslisgrenzen in een scatterplot van de feature-ruimte.",
-  source=W, ref="L02 (visualisatietypes)")
+  source=EXTRA, ref="L02 (visualisatietypes)")
 
 Q("W28", "L06-L07", "Petri nets", "single",
   "In a Petri net diagram, what do transitions (squares) primarily represent?",
@@ -339,7 +343,7 @@ Q("W29", "L06-L07", "Petri nets", "single",
    "When each of its input places contains at least one token.", "Whenever the process reaches its final state."], "C",
   "Een transitie is enabled als élk van haar input-places minstens één token bevat. "
   "Een token in maar één van de inputs is niet genoeg (de valkuil bij een AND-join), en de output-places hoeven niet leeg te zijn.",
-  source=W, ref="L06 slide 34–35")
+  source=EXTRA, ref="L06 slide 34–35")
 
 Q("W30", "L06-L07", "Process discovery kwaliteit", "single",
   "In process discovery, which requirement relates to preventing underfitting by ensuring the discovered model does not allow for a significant amount of behavior completely unrelated to what was seen in the event log?",
@@ -353,7 +357,7 @@ Q("W31", "L06-L07", "Process mining", "single",
   ["Process Discovery", "Conformance Checking", "Process Enhancement", "Process Automation"], "D",
   "De drie typen process mining zijn discovery (model uit de log afleiden), conformance checking (model en log vergelijken) en enhancement (het model verrijken met informatie uit de log). "
   "Process automation (zoals RPA) is geen type process mining.",
-  source=W, ref="L06 slide 21")
+  source=EXTRA, ref="L06 slide 21")
 
 Q("W32", "L06-L07", "Process mining", "single",
   "What is the primary goal of Conformance Checking in process mining?",
@@ -362,7 +366,7 @@ Q("W32", "L06-L07", "Process mining", "single",
    "To predict the remaining time of an ongoing process instance.", "To optimize resource allocation in a business process."], "B",
   "Bij conformance checking vergelijk je een bestaand procesmodel met de event log van hetzelfde proces om te zien waar de werkelijkheid afwijkt (bijvoorbeeld via replay). "
   "Een model genereren uit de log is discovery; resttijd voorspellen of resources optimaliseren valt onder enhancement en operational support.",
-  source=W, ref="L06 slide 21, L07 slide 25–26")
+  source=EXTRA, ref="L06 slide 21, L07 slide 25–26")
 
 Q("W33", "L04", "ML-paradigma's", "single",
   "Which of the following is an example of supervised learning?",
@@ -370,7 +374,7 @@ Q("W33", "L04", "ML-paradigma's", "single",
    "Association rule mining (e.g., market basket analysis)"], "C",
   "Supervised learning leert van gelabelde voorbeelden (input x met bekende output y); huisprijzen voorspellen uit oppervlakte en locatie is regressie met bekende verkoopprijzen als labels. "
   "K-means, PCA en association rule mining gebruiken geen labels en zijn dus unsupervised.",
-  source=W, ref="L04 slide 21, paper Jordan & Mitchell")
+  source=EXTRA, ref="L04 slide 21, paper Jordan & Mitchell")
 
 Q("W34", "L04", "Evaluatie-opzet", "single",
   "What is the main purpose of cross-validation in machine learning?",
@@ -379,7 +383,7 @@ Q("W34", "L04", "Evaluatie-opzet", "single",
    "To automatically select the best features from a high-dimensional dataset.", "To balance imbalanced classes in a classification problem."], "B",
   "Cross-validation schat hoe goed een model generaliseert naar onafhankelijke data, door herhaald te trainen en te testen op wisselende delen (folds) van de data; zo zie je overfitting. "
   "Het versnelt training niet, kiest niet zelf features en lost class imbalance niet op.",
-  source=W, ref="L03 slide 20–22, L04 slide 26")
+  source=EXTRA, ref="L03 slide 20–22, L04 slide 26")
 
 Q("W35", "L04", "Overfitting", "single",
   "What happens when a machine learning model is overfitted?",
@@ -389,14 +393,14 @@ Q("W35", "L04", "Overfitting", "single",
    "It is too simple to capture the complexity of the data."], "C",
   "Een overfit model leert de trainingsdata inclusief ruis en uitschieters uit het hoofd: hoge training-accuracy, maar slechte prestaties op nieuwe testdata. "
   "Slecht op zowel train als test (opties A en D) is juist underfitting, en optie B beschrijft een goed generaliserend model.",
-  source=W, ref="L04 slide 25")
+  source=EXTRA, ref="L04 slide 25")
 
 Q("W36", "L05", "Dimensiereductie", "single",
   "Which dimensionality reduction technique finds new orthogonal axes (principal components) that maximize the variance in the data?",
   ["t-SNE", "PCA (Principal Component Analysis)", "K-means", "Decision Trees"], "B",
   "PCA zoekt nieuwe, orthogonale assen (principal components) die achtereenvolgens zoveel mogelijk variantie vangen. "
   "t-SNE is een niet-lineaire methode die lokale buurten bewaart, k-means is clustering en beslisbomen zijn een classificatiemodel.",
-  source=W, ref="L05 slide 54–55")
+  source=EXTRA, ref="L05 slide 54–55")
 
 Q("W37", "L05", "Preprocessing", "single",
   "Why is it important to split data into training and testing sets before applying preprocessing steps like scaling or imputation?",
@@ -406,7 +410,125 @@ Q("W37", "L05", "Preprocessing", "single",
    "To ensure the test set has the exact same mean and variance as the training set."], "B",
   "Als je scaling of imputatie op de hele dataset fit, lekt informatie uit de testset (zoals het gemiddelde) naar het trainingsproces: data leakage. "
   "Daardoor wordt je prestatieschatting te optimistisch. Fit preprocessing dus alleen op de trainset en pas die transformatie daarna toe op de testset.",
-  source=W, ref="L03 slide 20–22, L05 slide 50")
+  source=EXTRA, ref="L03 slide 20–22, L05 slide 50")
+
+# --- The 13 official Wooclap questions that were missing from the practice file (checked against the
+# --- screen recording of the Wooclap quiz, 2026-12-16). Answers follow the slides.
+Q("W38", "L05", "Tekst preprocessing", "single",
+  "Is text data typically high-dimensional or low-dimensional? Why?",
+  ["High-dimensional, because a given document contains only a small portion of all the terms.",
+   "Low-dimensional, because each term from the collection becomes a feature.",
+   "High-dimensional, because each term from the collection becomes a feature.",
+   "Low-dimensional, because a given document contains only a small portion of all the terms."], "C",
+  "In een bag-of-words of TF-IDF-representatie wordt elk woord uit de hele collectie een eigen feature, dus je krijgt tienduizenden dimensies: hoog-dimensionaal. "
+  "Dat één document maar een klein deel van alle woorden bevat, is de reden dat de matrix sparse is, niet de reden dat hij hoog-dimensionaal is.",
+  source=W, ref="L05 slide (text preprocessing, sparse matrices)")
+
+Q("W39", "L05", "Feature normalisatie", "single",
+  "Why is normalization/standardization of the values necessary before training a multiple linear regression model?",
+  ["To limit the bias of the model.", "To prevent overfitting.",
+   "In order to give each feature the same importance before training the model.",
+   "In order to use each feature in the regression model."], "C",
+  "Features met grote getallen (zoals inkomen in euro's) zouden anders zwaarder lijken te wegen dan features met kleine getallen (zoals leeftijd). "
+  "Door te normaliseren of te standaardiseren starten alle features op dezelfde schaal en krijgen ze vooraf hetzelfde gewicht. Het voorkomt geen overfitting en is niet nodig om een feature überhaupt te kunnen gebruiken.",
+  source=W, ref="L05 slide 49–50 (feature normalization)")
+
+Q("W40", "L01-L02", "Model learning", "single",
+  "Which of the following is an example-based model?",
+  ["KNN", "PCA", "Random Forest", "SVM"], "A",
+  "kNN is example-based: het bewaart de trainingsvoorbeelden en kijkt pas bij het voorspellen welke buren het dichtst bij liggen. "
+  "Random Forest en SVM leren vooraf een model uit de data (bomen of een hyperplane), dus die zijn model-based, en PCA is dimensiereductie, geen model om mee te voorspellen.",
+  source=W, ref="L02 slide 77–80")
+
+Q("W41", "L03", "Missing data", "multi",
+  "Which of the below are methods to deal with missing values?",
+  ["Missing Indicator Variable", "Regression Imputation", "Principle Component Replacement", "Complete Case Analysis", "Random Forest"], "ABD",
+  "De slides noemen onder meer Complete Case Analysis (rijen met ontbrekende waarden weglaten), een Missing Indicator Variable (een extra 0/1-kolom 'was missend') en regressie-imputatie (de ontbrekende waarde voorspellen uit de andere features). "
+  "'Principle Component Replacement' bestaat niet. Random Forest is een voorspelmodel: je kunt het gebruiken binnen model-gebaseerde imputatie, maar op zich is het geen methode om met missende waarden om te gaan.",
+  source=W, ref="L03 slide 10–18 (missing data)")
+
+Q("W42", "L03", "Dataverzameling", "single",
+  "What are some common issues associated with using surveys for data collection in market research?",
+  ["They provide highly accurate predictions", "They are costly and time-consuming to administer",
+   "They can be easily manipulated to give biased results", "They may suffer from low response rates and response biases"], "D",
+  "Het bekende probleem van enquêtes is dat lang niet iedereen reageert (lage respons) en dat de mensen die wel reageren of de manier van vragen het antwoord kleuren (response bias). "
+  "Enquêtes geven geen 'zeer accurate voorspellingen', en ze zijn juist relatief goedkoop. Dat de vraagstelling resultaten kan sturen valt onder response bias, maar 'makkelijk te manipuleren' is niet het typische probleem.",
+  source=W, ref="L03 (data collection); Utts (2003) over survey bias")
+
+Q("W43", "L04", "Ethiek & FACT", "single",
+  "What is essential to ensure fairness in machine learning models?",
+  ["The model should prioritize accuracy over all other metrics.",
+   "The model must use the same number of features for each class.",
+   "The model should avoid biases and perform equally well across different demographic groups.",
+   "The model should incorporate as many features as possible to avoid underfitting."], "C",
+  "Fairness (de F van FACT) betekent dat een model geen groepen benadeelt: het moet vrij zijn van bias en voor verschillende demografische groepen even goed werken. "
+  "Alleen op accuracy sturen kan juist een minderheidsgroep benadelen, en het aantal features per klasse of zoveel mogelijk features hebben niets met eerlijkheid te maken.",
+  source=W, ref="L04 slide (FACT: fairness)")
+
+Q("W44", "L04", "Ethiek & FACT", "single",
+  "How can accountability be ensured in deploying machine learning models?",
+  ["By using complex model architectures to enhance performance.",
+   "By documenting the decision-making process and maintaining logs of model predictions.",
+   "By maximizing the deployment speed of machine learning models.",
+   "By deploying models without human oversight."], "B",
+  "Accountability betekent dat je achteraf kunt nagaan wie wat besloot en waarom. Daarvoor documenteer je hoe het model tot beslissingen komt en log je de voorspellingen. "
+  "Complexere modellen of sneller uitrollen helpen daar niet bij, en zonder menselijk toezicht is er juist niemand verantwoordelijk.",
+  source=W, ref="L04 slide (ethics, FACT)")
+
+Q("W45", "L01-L02", "Visualisatie", "single",
+  "What is Anscombe's quartet, and why is it important?",
+  ["four different visualisation techniques on the same data to show how different ways of visualizing communicates different messages.",
+   "four different datasets visualized the same way to show that while their statistical properties are identical, they are actually very different.",
+   "four different datasets visualized in different ways to show that while their statistical properties are identical, by visualizing them differently, they look very different.",
+   "four different groups in a dataset where each group shows a different trend than the complete data combined."], "B",
+  "Anscombe's quartet bestaat uit vier datasets met (bijna) hetzelfde gemiddelde, dezelfde variantie, correlatie en regressielijn, die alle vier op dezelfde manier als scatterplot zijn getekend. "
+  "Pas in de grafiek zie je dat ze totaal verschillen: daarom moet je data altijd visualiseren en niet alleen samenvatten. De laatste optie beschrijft Simpson's paradox.",
+  source=W, ref="L01 slide 59–60")
+
+Q("W46", "L01-L02", "Datatypes", "single",
+  "What kind of data is time-series data?",
+  ["Structured", "Semi-structured", "Unstructured"], "C",
+  "Volgens de slides is ongestructureerde data 'al het andere' naast databases en semi-gestructureerde formaten, met als voorbeelden beeld, tekst, geluid en tijdreeksen (sensordata). "
+  "Een tijdreeks is een lange stroom metingen zonder vaste tabelstructuur met relaties, dus geen structured data.",
+  source=W, ref="L01 slide 26")
+
+Q("W47", "L01-L02", "Datatypes", "single",
+  "What kind of data is inside a NoSQL database?",
+  ["Structured", "Semi-structured", "Unstructured"], "B",
+  "De slides noemen NoSQL (zoals ElasticSearch), XML, JSON en CSV als semi-gestructureerde data: er zit wel structuur in (velden, sleutels), maar geen vast schema met tabellen en relaties zoals in SQL. "
+  "Structured is een relationele database zoals MySQL; unstructured is bijvoorbeeld beeld, tekst of geluid.",
+  source=W, ref="L01 slide 25")
+
+Q("W48", "L06-L07", "Procesmodellen", "multi",
+  "What are formal methods to define Business Process Models (Select all that apply)",
+  ["Petri Dishes", "Petri Nets", "Social Networks", "BMPN", "Graphs", "Business Graph Notation"], "BD",
+  "De slides noemen twee formele talen om bedrijfsprocessen vast te leggen: Petri nets en BPMN (Business Process Model and Notation, in Wooclap gespeld als 'BMPN'). "
+  "Petri dishes zijn kweekschaaltjes uit de biologie, social networks en 'gewone' graphs zijn geen procesmodelleertalen, en 'Business Graph Notation' bestaat niet.",
+  source=W, ref="L06 slide 11 en 27")
+
+Q("W49", "L06-L07", "Petri nets", "single",
+  "In a Petri net diagram, what do places (circles) primarily represent?",
+  ["Active elements or events that occur.", "The causal relation between activities.",
+   "Passive elements that can hold tokens, such as states, buffers, or conditions.",
+   "The flow of control, enabling the firing of the next activity."], "C",
+  "Places zijn de passieve elementen van een Petri net: ze bevatten tokens en stellen toestanden, buffers of voorwaarden voor. "
+  "De actieve elementen (gebeurtenissen of activiteiten) zijn de transitions (vierkantjes), en de pijlen (arcs) leggen de causale relaties vast.",
+  source=W, ref="L06 slide (Petri net elements)")
+
+Q("W50", "L06-L07", "BPMN", "single",
+  "In the context of a BPMN process model, what does an AND-split gateway (a diamond with a plus sign) signify?",
+  ["A conditional split where exactly one of the outgoing paths will be followed.",
+   "The merging of two or more parallel branches into one subsequent activity.",
+   "The looping structure allowing an activity to be repeated multiple times.",
+   "The creation of parallel paths, where all outgoing flows are activated simultaneously."], "D",
+  "Een AND-split (ruit met een plus) start parallelle paden: alle uitgaande takken worden tegelijk geactiveerd, net als een transitie in een Petri net die tokens naar meerdere places stuurt. "
+  "Precies één pad kiezen is een XOR-split (ruit met een kruis), het samenvoegen van parallelle takken is een AND-join, en een lus is geen split.",
+  source=W, ref="L06 slide (BPMN gateways)")
+
+# Official position (1–37) of every Wooclap question, from the screen recording of the quiz.
+WOOCLAP_ORDER = ["W01", "W02", "W03", "W04", "W05", "W06", "W07", "W38", "W08", "W09", "W10", "W11", "W39", "W12",
+                 "W40", "W13", "W41", "W14", "W42", "W15", "W43", "W44", "W16", "W19", "W17", "W21", "W22", "W45",
+                 "W24", "W46", "W47", "W26", "W48", "W49", "W28", "W50", "W30"]
 
 
 # ======================================================================================
@@ -1393,11 +1515,18 @@ def main():
     for q in QUESTIONS:  # lecture tag for per-lecture reporting
         m = re.search(r"\bL0(\d)", q["ref"])
         q["lecture"] = f"L0{m.group(1)}" if m else q["module"]
+    woo = [q["id"] for q in QUESTIONS if q["source"] == "Wooclap"]
+    assert sorted(woo) == sorted(WOOCLAP_ORDER) and len(WOOCLAP_ORDER) == 37, "Wooclap set must be exactly the 37 official questions"
+    pos = {qid: i + 1 for i, qid in enumerate(WOOCLAP_ORDER)}
+    for q in QUESTIONS:
+        if q["id"] in pos:
+            q["wooclap_no"] = pos[q["id"]]
+    QUESTIONS.sort(key=lambda q: (0, q["wooclap_no"]) if q["source"] == "Wooclap" else (1, 0))  # stable for the rest
     legacy = course_meta.annotate(QUESTIONS)
     course = {
         "id": "business-analytics", "title": "Business Analytics (Leiden, 2026-2027)", "version": 3,
         "exam_hint": "Donderdag 12:00", "modules": MODULE_ORDER, "module_names": MODULE_NAME,
-        "clusters": course_meta.CLUSTERS, "legacy_ids": legacy, "questions": QUESTIONS,
+        "clusters": course_meta.CLUSTERS, "legacy_ids": legacy, "renamed_ids": course_meta.RENAMED, "questions": QUESTIONS,
     }
     out = ROOT / "public" / "courses"
     out.mkdir(parents=True, exist_ok=True)

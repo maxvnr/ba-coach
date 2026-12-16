@@ -182,7 +182,7 @@ export default function Study({ state, setState, forced, logReview, revlog = [] 
           <article key={`${q.id}-${outcome ? "r" : "q"}`} className="animate-rise relative mt-10 rounded-[28px] bg-surface/50 px-7 py-8 ring-1 ring-line sm:px-12 sm:py-11">
             <Shortcuts calc={q.calc} n={order.length} revealed={revealed} />
             <p className="pr-8 text-[12px] tracking-wide text-fg-3" title={cur.reason}>
-              {[MODULE_NAMES[q.module]?.split(" · ")[0], q.topic, KIND_LABEL[cur.kind] ?? "Nieuw", q.source === "Wooclap" ? "Wooclap" : null, q.calc ? "Rekenvraag" : null].filter(Boolean).join(" · ")}
+              {[MODULE_NAMES[q.module]?.split(" · ")[0], q.topic, KIND_LABEL[cur.kind] ?? "Nieuw", q.source === "Wooclap" ? `Wooclap ${q.wooclap_no ?? ""}`.trim() : null, q.calc ? "Rekenvraag" : null].filter(Boolean).join(" · ")}
               {prog?.leech && <span className="text-red-term" title="≥ 3 keer fout of ≥ 2 keer stellig fout"> · Valkuil</span>}
             </p>
             {isMulti(q) && <p className="mt-3 text-[13px] font-semibold text-accent">Meerdere antwoorden mogelijk</p>}
